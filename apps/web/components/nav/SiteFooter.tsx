@@ -18,7 +18,6 @@ export async function SiteFooter() {
     b.taxId === null ? null : `${t("business.taxId")} ${b.taxId}`,
     b.registrationNo === null ? null : `${t("business.registrationNo")} ${b.registrationNo}`,
     b.address,
-    b.phone,
   ].filter((part): part is string => part !== null);
 
   return (
