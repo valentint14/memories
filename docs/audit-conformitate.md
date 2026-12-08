@@ -29,7 +29,7 @@ Legendă: ✅ acoperit · ⚠️ parțial sau neconcordanțe · ❌ lipsește.
 | 17 | Formulare folosibile de la tastatură | ✅ |
 | 18 | Afirmații nesusținute | ⚠️ |
 
-**Cele mai importante două probleme:** (a) paginile legale sunt încă „schiță”, fără datele firmei și fără o adresă de contact, deși textele trimit la ea; (b) textele despre furnizori se contrazic (politica spune Brevo, nota pentru invitați spune Vercel și Resend, codul folosește Resend și Oracle). Sunt detaliate la punctele 4, 15 și 18.
+**Cele mai importante două probleme la momentul auditului:** (a) paginile legale erau „schiță”, fără datele firmei și fără o adresă de contact; (b) textele despre furnizori se contraziceau (politica spunea Brevo, nota pentru invitați Vercel și Resend, codul folosea Resend și Oracle). Ambele sunt rezolvate în versiunile curente (vezi tabelul de mai jos).
 
 ## Stare după remedieri
 
@@ -216,19 +216,14 @@ Alte măsuri: locația (GPS) din fișiere se elimină, evenimentele neconfirmate
 3. **Pasul 3 din „Eveniment nou” (`organizer.new.step3`):** „Trimiți o cerere de activare: administratorul te contactează pentru plată”. Restul aplicației (`activation.how`, termenii) spune că plata se face online, direct, deci textul pare rămas dintr-un flux mai vechi.
 4. **Copiile de siguranță:** „dispar în cel mult 7 zile” (politică și nota invitaților). Perioada depinde de planul Supabase și de configurarea de pe server; nu e verificabilă din repository.
 5. **„Datele sunt găzduite în Uniunea Europeană”** (`home.footnote`) fără nuanța din politică: Stripe și Cloudflare pot prelucra date și în afara UE.
-6. **Avertismentul „Schiță”** pe paginile legale publice (punctul 4) spune utilizatorilor că textul nu e final.
+6. ~~Avertismentul „Schiță” pe paginile legale publice~~: scos din versiunea `2026-10-11` și din cele următoare; paginile afișează doar versiunea curentă.
 
 ---
 
 ## Ce rămâne de făcut
 
-În ordinea importanței:
+Starea la 2026-12-08: textele legale sunt în forma finală (versiunile `2026-12-08`, fără marcaj „Schiță”; versiunile mai vechi din repository se păstrează doar ca dovadă a acceptărilor și nu se mai afișează). Datele publice ale prestatorului sunt numele, CUI-ul, numărul de înregistrare, sediul și emailul; telefonul nu se mai afișează. Rămân:
 
-1. **Completează datele firmei și adresa de contact (15)** în aplicație (de exemplu într-un footer) și în `terms`/`privacy`; fără ele, trimiterile din texte sunt goale.
-2. **Finalizează textele legale cu un jurist (4, 6, 12)** și scoate marcajul „Schiță” abia după aceea.
-3. **Scrie politica de rambursare și informarea despre retragere (3)**, cu consimțământ expres la plată dacă se renunță la dreptul de retragere.
-4. **Aliniază furnizorii (18.1, 18.2):** o singură listă, aceeași în politică, în nota invitaților și în cod.
-5. **Corectează `organizer.new.step3` (18.3)** și confirmă promisiunea despre copiile de siguranță (18.4).
-6. **Adaugă o secțiune „Cookie-uri” în politică (9)** cu cele două cookie-uri strict necesare.
-7. **Adaugă un footer cu linkuri către termeni, politică și contact (4, 6, 15).** Acum aceste linkuri apar doar lângă formularele de creare; un invitat sau un organizator autentificat nu le găsește.
-8. **Opțional:** link „Sari la conținut”, pagini noi (404, eroare) în `a11y.spec.ts`, un test manual cu cititor de ecran.
+1. **Verificarea juridică** a textelor, mai ales a renunțării la dreptul de retragere (secțiunea 6 din termeni).
+2. **Datele PFA în `web.env`** și restul pașilor din [`pfa-obligatii.md`](pfa-obligatii.md).
+3. **Confirmarea copiilor de siguranță** (18.4): promisiunea „cel mult 7 zile” se schimbă dacă se activează PITR sau o retenție mai lungă.

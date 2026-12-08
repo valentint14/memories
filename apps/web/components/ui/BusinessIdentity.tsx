@@ -13,7 +13,6 @@ export function BusinessIdentity() {
     [t("business.registrationNo"), b.registrationNo],
     [t("business.address"), b.address],
     [t("business.email"), b.email],
-    [t("business.phone"), b.phone],
   ].filter((row): row is [string, string] => row[1] !== null);
   if (b.name === null && rows.length === 0) return null;
 

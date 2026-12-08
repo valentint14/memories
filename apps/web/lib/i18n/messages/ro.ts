@@ -656,7 +656,6 @@ export const ro = {
   "business.registrationNo": "Nr. de înregistrare",
   "business.address": "Sediul",
   "business.email": "Email",
-  "business.phone": "Telefon",
   "nav.skipToContent": "Sari la conținut",
 
   // Previzualizarea linkurilor trimise în mesagerie (Open Graph)

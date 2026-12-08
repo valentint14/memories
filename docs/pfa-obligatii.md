@@ -26,7 +26,6 @@ consumatori; confirmă-le cu contabilul și, la nevoie, cu un jurist.
 | `BUSINESS_REGISTRATION_NO` | numărul din Registrul Comerțului (`F40/…/anul`) |
 | `BUSINESS_ADDRESS` | sediul profesional din certificat |
 | `BUSINESS_EMAIL` | adresa de contact (primește cereri GDPR, de rambursare, sesizări) |
-| `BUSINESS_PHONE` | opțional |
 
 Sediul unui PFA este public în Registrul Comerțului; dacă e domiciliul tău, ia în calcul un sediu
 profesional separat (spațiu de închiriat/domiciliere), ca adresa afișată să nu fie cea personală.

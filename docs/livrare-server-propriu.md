@@ -243,7 +243,7 @@ Completează fișierele cu `nano` (valorile direct după `=`, fără ghilimele, 
 `SMTP_FROM`): `worker.env` cu datele din pașii 2 și 4, `web.env` cu cheia `service_role`,
 `APP_URL` (fără `/` la final), `IP_HASH_SECRET` și `TURNSTILE_SECRET_KEY`, `.env` cu tokenul
 tunelului. Tot în `web.env` intră datele firmei (`BUSINESS_NAME`, `BUSINESS_TAX_ID`,
-`BUSINESS_REGISTRATION_NO`, `BUSINESS_ADDRESS`, `BUSINESS_EMAIL`, `BUSINESS_PHONE`): apar în
+`BUSINESS_REGISTRATION_NO`, `BUSINESS_ADDRESS`, `BUSINESS_EMAIL`): apar în
 subsolul paginilor și pe paginile legale, iar un rând gol nu se afișează. Completează-le pe toate
 înainte de lansare, cu datele PFA din certificatul de înregistrare (vezi
 [`pfa-obligatii.md`](pfa-obligatii.md)). Apoi:
