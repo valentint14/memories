@@ -245,7 +245,8 @@ Completează fișierele cu `nano` (valorile direct după `=`, fără ghilimele, 
 tunelului. Tot în `web.env` intră datele firmei (`BUSINESS_NAME`, `BUSINESS_TAX_ID`,
 `BUSINESS_REGISTRATION_NO`, `BUSINESS_ADDRESS`, `BUSINESS_EMAIL`, `BUSINESS_PHONE`): apar în
 subsolul paginilor și pe paginile legale, iar un rând gol nu se afișează. Completează-le pe toate
-înainte de lansare. Apoi:
+înainte de lansare, cu datele PFA din certificatul de înregistrare (vezi
+[`pfa-obligatii.md`](pfa-obligatii.md)). Apoi:
 
 ```sh
 docker compose pull

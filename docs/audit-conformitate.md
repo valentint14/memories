@@ -46,7 +46,9 @@ Toate finding-urile au fost tratate în cod pe `feat/lista-cerinte`. Ce a rămas
 
 Textele legale sunt scrise pentru a fi complete, dar **nu sunt verificate juridic**: merită citite de un jurist, mai ales formularea renunțării la retragere (la un serviciu continuu, legea poate cere doar plata proporțională).
 
-Textele de mai jos descriu starea la momentul auditului.
+| 12, 15 (PFA) | Prestatorul este acum un PFA. Versiunile `2026-12-08` ale ambelor documente (migrarea `20261208000100_legal_pfa.sql`) numesc prestatorul și operatorul ca persoană fizică autorizată, adaugă clauza de continuitate la schimbarea formei de organizare, mențiunea TVA pe factură și destinatarii datelor de facturare (contabil, ANAF). Păstrarea datelor de facturare a trecut de la 3 la 5 ani (documente justificative contabile), iar `anonymize_expired_events` a fost aliniată. Organizatorii reacceptă termenii. Ce rămâne în afara codului: [`pfa-obligatii.md`](pfa-obligatii.md). |
+
+Textele de mai jos descriu starea la momentul auditului (înainte de versiunile `2026-12-08`).
 
 ---
 
