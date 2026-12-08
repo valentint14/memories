@@ -48,6 +48,8 @@ Textele legale sunt scrise pentru a fi complete, dar **nu sunt verificate juridi
 
 | 12, 15 (PFA) | Prestatorul este acum un PFA. Versiunile `2026-12-08` ale ambelor documente (migrarea `20261208000100_legal_pfa.sql`) numesc prestatorul și operatorul ca persoană fizică autorizată, adaugă clauza de continuitate la schimbarea formei de organizare, mențiunea TVA pe factură și destinatarii datelor de facturare (contabil, ANAF). Păstrarea datelor de facturare a trecut de la 3 la 5 ani (documente justificative contabile), iar `anonymize_expired_events` a fost aliniată. Organizatorii reacceptă termenii. Ce rămâne în afara codului: [`pfa-obligatii.md`](pfa-obligatii.md). |
 
+| Evenimente create de administrator | Termenii `2026-12-09` (migrarea `20261209000200_legal_client_events.sql`) descriu evenimentul creat de prestator pentru un client: preț stabilit în scris, factură pe email, plată prin transfer, cererea expresă de începere imediată dată în scris înainte de creare, acceptarea termenilor la prima autentificare. |
+
 Textele de mai jos descriu starea la momentul auditului (înainte de versiunile `2026-12-08`).
 
 ---

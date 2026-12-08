@@ -4,7 +4,7 @@ import { closePool, createTestEvent, organizerClient, randomEmail, sql, type Sup
 // Crearea din cont, fără email de confirmare (002: FR-005, FR-021, FR-041).
 afterAll(closePool);
 
-const TERMS = "2026-12-08";
+const TERMS = "2026-12-09";
 const PRIVACY = "2026-12-08";
 
 function inDays(days: number): string {

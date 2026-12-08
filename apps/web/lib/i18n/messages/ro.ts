@@ -279,7 +279,7 @@ export const ro = {
   "admin.status.awaiting_activation": "În așteptarea activării",
   "admin.status.suspended": "Suspendat",
   "admin.status.unconfirmed": "Neconfirmat",
-  "admin.newEventIntro": "Evenimentul creat de administrator e activ imediat: invitații pot încărca în perioada aleasă, la prețul și cu limitele de mai jos.",
+  "admin.newEventIntro": "Evenimentul creat de administrator e activ imediat: invitații pot încărca în perioada aleasă, la prețul și cu limitele de mai jos. Clientul nu plătește în aplicație: prețul se stabilește în scris înainte de creare, iar factura și încasarea se fac separat.",
   "admin.form.sheet.event": "Evenimentul",
   "admin.form.sheet.uploads": "Perioada de încărcare",
   "admin.form.uploadsHint": "Invitații pot încărca fișiere doar între aceste două momente.",
