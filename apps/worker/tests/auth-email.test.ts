@@ -29,7 +29,7 @@ async function mailBody(id: string): Promise<{ Text: string; HTML: string }> {
 
 async function createRequest(email: string, name: string): Promise<string> {
   const [row] = await query<{ id: string }>(
-    "select public.request_self_service_event($1, $2, current_date + 10, '2026-12-08', '2026-12-08') as id",
+    "select public.request_self_service_event($1, $2, current_date + 10, '2026-12-09', '2026-12-08') as id",
     [email, name],
   );
   return row?.id ?? "";

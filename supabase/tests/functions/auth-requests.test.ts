@@ -4,7 +4,7 @@ import { closePool, createUser, randomEmail, serviceClient, signedInClient, sql 
 // Crearea self-service și confirmarea (002: FR-003–FR-009, FR-021, FR-040; research R4).
 afterAll(closePool);
 
-const TERMS = "2026-12-08";
+const TERMS = "2026-12-09";
 const PRIVACY = "2026-12-08";
 
 function tomorrow(offsetDays = 1): string {

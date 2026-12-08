@@ -239,6 +239,24 @@ export type Database = {
           },
         ]
       }
+      client_invitations: {
+        Row: {
+          email: string
+          invited_at: string
+          invited_by: string | null
+        }
+        Insert: {
+          email: string
+          invited_at?: string
+          invited_by?: string | null
+        }
+        Update: {
+          email?: string
+          invited_at?: string
+          invited_by?: string | null
+        }
+        Relationships: []
+      }
       discount_codes: {
         Row: {
           batch_id: string
@@ -1146,6 +1164,10 @@ export type Database = {
           surcharge_minor: number
         }[]
       }
+      accept_legal_documents: {
+        Args: { p_privacy_version: string; p_terms_version: string }
+        Returns: undefined
+      }
       admin_discount_codes: {
         Args: never
         Returns: {
@@ -1173,6 +1195,10 @@ export type Database = {
         }[]
       }
       admin_event_token: { Args: { p_event_id: string }; Returns: string }
+      admin_invite_organizer: {
+        Args: { p_event_id: string; p_notify?: boolean }
+        Returns: undefined
+      }
       admin_update_pending_event: {
         Args: { p_event_date: string; p_event_id: string; p_name: string }
         Returns: undefined
@@ -1413,6 +1439,7 @@ export type Database = {
       new_event_token: { Args: { p_name: string }; Returns: string }
       normalize_discount_code: { Args: { p_code: string }; Returns: string }
       organizer_event_token: { Args: { p_event_id: string }; Returns: string }
+      organizer_must_accept_terms: { Args: never; Returns: boolean }
       organizer_needs_terms: { Args: never; Returns: boolean }
       organizer_owns_active_event: {
         Args: { p_object_name: string }

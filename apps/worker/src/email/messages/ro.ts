@@ -48,6 +48,17 @@ export const ro = {
     receipt: "Chitanța plății vine separat, pe email, de la procesatorul de plăți Stripe.",
     open: "Deschide pagina evenimentului",
   },
+  clientEventNotice: {
+    subject: (eventName: string) => `Evenimentul „${eventName}” a fost creat pentru tine`,
+    intro: (eventName: string, eventDate: string) => `Am creat pentru tine evenimentul „${eventName}”, din ${eventDate}, în Memories. Evenimentul este activ.`,
+    window: (starts: string, ends: string) => `Invitații pot încărca pozele și filmările între ${starts} și ${ends}, scanând codul QR sau deschizând linkul evenimentului.`,
+    retention: (purgeDate: string) => `Fișierele se păstrează până pe ${purgeDate} și se șterg automat atunci. Până la acea dată le poți descărca din pagina evenimentului.`,
+    access: "Te autentifici fără parolă, cu un cod trimis pe această adresă de email. Din pagina evenimentului descarci codul QR pe care îl dai invitaților.",
+    terms: "La prima autentificare ți se cere să citești și să accepți termenii și condițiile și politica de confidențialitate.",
+    termsLink: "Termeni și condiții",
+    privacyLink: "Politica de confidențialitate",
+    open: "Deschide evenimentul",
+  },
   adminPaymentNotice: {
     subject: (eventName: string) => `Plată de verificat: ${eventName}`,
     reasons: {

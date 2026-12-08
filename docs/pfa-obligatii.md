@@ -52,6 +52,11 @@ profesional separat (spațiu de închiriat/domiciliere), ca adresa afișată să
 8. **Răspundere**: un PFA răspunde cu tot patrimoniul personal. Clauza de limitare din termeni (secțiunea
    10) ajută doar în limitele legii; pentru un risc mai mare, ia în calcul o asigurare sau o societate
    (clauza de continuitate din secțiunea 12 a termenilor permite trecerea).
-9. **Marca „Memories by AVIFY”**: dacă numele aparține altei persoane sau firme, ai nevoie de acordul
+9. **Evenimente create de tine pentru clienți** (termenii, secțiunea 4.2): înainte să creezi evenimentul,
+   stabilește în scris (email) prețul, perioada de păstrare și limitele și cere clientului consumator
+   să confirme expres că vrea ca serviciul să înceapă imediat și că pierde dreptul de retragere odată
+   ce evenimentul e activ. Păstrează emailul ca dovadă; fără el, așteaptă cele 14 zile. Apoi emiți
+   factura și o trimiți pe email; plata se face prin transfer. Aplicația nu înregistrează încasarea.
+10. **Marca „Memories by AVIFY”**: dacă numele aparține altei persoane sau firme, ai nevoie de acordul
    titularului sau de o înregistrare la OSIM pe numele tău; termenii (7.2) spun că denumirea aparține
    prestatorului.
