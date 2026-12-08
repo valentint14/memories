@@ -29,6 +29,21 @@ test("vede evenimentele create de administrator și pe cele self-service, cu sta
   await expect(ownCard).toContainText("În așteptarea activării");
 });
 
+test("fără evenimente, pe ecrane sub desktop, mesajul e ultimul bloc din pagină, fără gol dedesubt", async ({ page }) => {
+  const viewport = page.viewportSize();
+  test.skip(viewport === null || viewport.width >= 1024, "pe desktop, sub mesaj stă foaia „Eveniment nou”");
+  await loginWithMagicLink(page, await createOrganizer());
+  await gotoHydrated(page, "/events");
+
+  const notice = page.getByText("Nu ai încă evenimente asociate acestei adrese de email.");
+  await expect(notice).toBeVisible();
+  const noticeBox = await notice.boundingBox();
+  const mainBox = await page.locator("main").boundingBox();
+  if (noticeBox === null || mainBox === null) throw new Error("fără dimensiuni");
+  // Sub mesaj rămâne doar marginea paginii (cel mult 40 px), nu și distanța unei liste ascunse.
+  expect(mainBox.y + mainBox.height - (noticeBox.y + noticeBox.height)).toBeLessThanOrEqual(41);
+});
+
 test("creează din cont fără email; la limită primește mesajul explicativ", async ({ page }) => {
   const email = await createOrganizer();
   await loginWithMagicLink(page, email);
