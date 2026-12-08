@@ -69,6 +69,7 @@ export function EventForm({
   const [formError, setFormError] = useState<string | null>(null);
   const [basePriceLei, setBasePriceLei] = useState(initial ? String(initial.basePriceMinor / 100) : "");
   const [uploadEndsLocal, setUploadEndsLocal] = useState(initial ? isoToLocalInput(initial.uploadEndsAt) : "");
+  const [notifyOrganizer, setNotifyOrganizer] = useState(true);
   const [optionId, setOptionId] = useState<string>(initial?.retentionOptionId ?? options[0]?.id ?? "");
 
   const option = options.find((o) => o.id === optionId);
@@ -102,6 +103,29 @@ export function EventForm({
       <Input className={inputClass} autoComplete="off" />
       <FieldError className={errorClass} />
     </TextField>
+  );
+  // Doar la creare: emailul către client (la editare, clientul știe deja de eveniment).
+  const notifyField = initial ? null : (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex items-start gap-3">
+        <input
+          id="ef-notify"
+          type="checkbox"
+          checked={notifyOrganizer}
+          onChange={(e) => {
+            setNotifyOrganizer(e.target.checked);
+          }}
+          aria-describedby="ef-notify-hint"
+          className={`${ui.checkbox} mt-0.5`}
+        />
+        <label htmlFor="ef-notify" className="leading-snug">
+          {t("admin.form.notifyOrganizer")}
+        </label>
+      </div>
+      <p id="ef-notify-hint" className={ui.hint}>
+        {t("admin.form.notifyOrganizerHint")}
+      </p>
+    </div>
   );
   const startsField = (
     <DateField
@@ -214,7 +238,7 @@ export function EventForm({
         setErrors({});
         setFormError(null);
         startTransition(async () => {
-          const result = initial ? await updateEvent(initial.eventId, input) : await createEvent(input);
+          const result = initial ? await updateEvent(initial.eventId, input) : await createEvent(input, { notifyOrganizer });
           if (result.ok) {
             router.push(`/admin/events/${result.data.eventId}`);
             router.refresh();
@@ -234,6 +258,7 @@ export function EventForm({
               {nameField}
               {eventDateField}
               {organizerField}
+              {notifyField}
             </Sheet>
             <Sheet id="ef-uploads-title" title={t("admin.form.sheet.uploads")}>
               {startsField}
@@ -271,6 +296,7 @@ export function EventForm({
           {nameField}
           {eventDateField}
           {organizerField}
+          {notifyField !== null && <div className="sm:col-span-2">{notifyField}</div>}
           {startsField}
           {endsField}
           {maxFilesField}

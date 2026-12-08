@@ -12,6 +12,7 @@ export type JobMessage =
   | { type: "auth_rotate"; email: string; request_id: string }
   | { type: "admin_activation_notice"; event_id: string }
   | { type: "payment_confirmation"; payment_id: string }
+  | { type: "client_event_notice"; event_id: string }
   | {
       type: "admin_payment_notice";
       payment_id: string;

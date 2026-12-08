@@ -152,6 +152,31 @@ export async function createEventForm(_prev: FormState, formData: FormData): Pro
   redirect(`/events/${data}`);
 }
 
+/**
+ * Acceptarea termenilor și a politicii de către un client al cărui eveniment l-a creat administratorul
+ * (zona /events cere acceptarea până atunci). Versiunile trebuie să fie cele în vigoare.
+ */
+export async function acceptLegalDocumentsForm(_prev: FormState, formData: FormData): Promise<FormState> {
+  const text = (name: string) => {
+    const value = formData.get(name);
+    return typeof value === "string" ? value : "";
+  };
+  if (formData.get("accepted") !== "on") {
+    return { status: "error", error: "VALIDATION", fields: { accepted: "validation.acceptTerms" } };
+  }
+  const supabase = await serverSupabase();
+  const { error } = await supabase.rpc("accept_legal_documents", {
+    p_terms_version: text("termsVersion"),
+    p_privacy_version: text("privacyVersion"),
+  });
+  if (error) {
+    const { code } = mapDbError(error);
+    return { status: "error", error: code === "TERMS_OUTDATED" || code === "FORBIDDEN" ? code : "INTERNAL" };
+  }
+  revalidatePath("/events", "layout");
+  redirect("/events");
+}
+
 /** Numele și data evenimentului propriu (002: FR-033, FR-034); linkul și codul QR rămân aceleași. */
 export async function updateOwnEvent(input: { eventId: string; name: string; eventDate: string }): Promise<ActionResult<null>> {
   return runAction(eventBasicsSchema(new Date()).extend({ eventId: z.uuid() }), input, async ({ eventId, name, eventDate }) => {

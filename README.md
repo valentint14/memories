@@ -42,6 +42,11 @@ orice autentificare. Emailurile locale apar în Mailpit: <http://localhost:54324
 seed: `admin@example.test` (înrolează TOTP la prima autentificare), `org-a@example.test`,
 `org-b@example.test`.
 
+Când administratorul creează un eveniment pentru un client (`/admin/events/new`), clientul poate primi
+un email cu evenimentul (bifă, implicit activă) și, la prima autentificare, trebuie să accepte termenii
+și politica de confidențialitate înainte să vadă evenimentul (`client_invitations`,
+`organizer_must_accept_terms`, `accept_legal_documents`).
+
 Autentificarea (organizatori și administratori) se face cu codul sau linkul din email, fără parolă;
 linkul deschide o pagină cu buton „Confirmă”. Oricine își poate crea un eveniment de pe pagina
 principală (`/`); evenimentul așteaptă activarea pachetului complet de către administrator
