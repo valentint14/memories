@@ -271,7 +271,7 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                     )}
                   </section>
 
-                  <div className="flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:justify-end [&>*]:w-full sm:[&>*]:w-auto">
+                  <div className={ui.dialogActionsStacked}>
                     {selected.uses === 0 && (
                       <Button
                         onPress={() => {

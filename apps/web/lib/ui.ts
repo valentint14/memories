@@ -118,6 +118,10 @@ export const ui = {
   dialogActions: "flex flex-wrap justify-end gap-3 border-t border-rule pt-4",
   /** Butoanele unui dialog al cărui conținut se încheie deja cu o linie (de ex. o listă încadrată). */
   dialogActionsBare: "flex flex-wrap justify-end gap-3",
+  /** Ca `dialogActionsBare`, dar pe telefon butoanele stau unul sub altul, pe toată lățimea (primul din cod, jos). */
+  dialogActionsStacked: "flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:justify-end [&>*]:w-full sm:[&>*]:w-auto",
+  /** Ca `dialogActions` (cu linie deasupra), dar pe telefon butoanele stau alături, de lățime egală: ferestrele cu formular. */
+  dialogActionsSplit: "flex gap-3 border-t border-rule pt-4 sm:flex-wrap sm:justify-end [&>*]:flex-1 sm:[&>*]:flex-none",
 
   table: "w-full border-collapse text-left",
   th: "px-2 py-3 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-ink-muted",

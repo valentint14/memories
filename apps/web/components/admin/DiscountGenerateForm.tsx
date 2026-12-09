@@ -69,7 +69,7 @@ function GeneratedDialog({ generated, onClose }: { generated: Generated | null; 
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:justify-end [&>*]:w-full sm:[&>*]:w-auto">
+              <div className={ui.dialogActionsStacked}>
                 {/* Anunțul „copiat”, doar pentru cititoarele de ecran: nu ocupă loc. */}
                 <p role="status" className="sr-only">
                   {copied?.message ?? ""}
@@ -265,7 +265,7 @@ export function DiscountGenerateForm() {
                       {error}
                     </p>
                   )}
-                  <div className="flex gap-3 border-t border-rule pt-4 sm:flex-wrap sm:justify-end [&>*]:flex-1 sm:[&>*]:flex-none">
+                  <div className={ui.dialogActionsSplit}>
                     <Button onPress={close} isDisabled={pending} className={ui.buttonSecondary}>
                       {t("common.cancel")}
                     </Button>
