@@ -156,25 +156,21 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                   className="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
                 >
                   <span className="flex min-w-0 flex-1 flex-col gap-3">
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="flex min-w-0 flex-col gap-0.5">
-                        <span className={`${ui.data} break-all text-lg leading-tight`}>{c.code}</span>
-                        <span className="text-sm text-ink-muted">
-                          {t(`admin.discounts.kindLabel.${c.kind}`)} · <span className={ui.data}>{reduction(c)}</span>
-                        </span>
+                    <span className="flex flex-col gap-0.5">
+                      <span className={`${ui.data} break-all text-lg leading-tight`}>{c.code}</span>
+                      <span className="text-sm text-ink-muted">
+                        {t(`admin.discounts.kindLabel.${c.kind}`)} · <span className={ui.data}>{reduction(c)}</span>
+                        {c.expiresAt !== null && <> · {t("admin.discounts.expires", { date: formatDate(c.expiresAt) })}</>}
                       </span>
-                      <Stamp status={c.status} />
                     </span>
-                    <span className="flex items-end justify-between gap-3">
-                      <span className="flex flex-col gap-1.5">
+                    <span className="flex items-center justify-between gap-3">
+                      <Stamp status={c.status} />
+                      <span className="flex flex-col items-end gap-1.5">
                         <span className={`${ui.data} text-xs text-ink-muted`}>{t("admin.discounts.usesShort", { uses: c.uses, max: c.maxUses })}</span>
                         <span aria-hidden="true" className="block h-1 w-20 bg-rule">
                           <span className="block h-1 bg-ink" style={{ width: `${String(Math.min(100, (c.uses / c.maxUses) * 100))}%` }} />
                         </span>
                       </span>
-                      {c.expiresAt !== null && (
-                        <span className="text-xs text-ink-muted">{t("admin.discounts.expires", { date: formatDate(c.expiresAt) })}</span>
-                      )}
                     </span>
                   </span>
                   <ChevronRightIcon className="size-4 shrink-0 text-ink-muted" />
