@@ -42,8 +42,8 @@ function GeneratedDialog({ generated, onClose }: { generated: Generated | null; 
       }}
       className={ui.overlay}
     >
-      <Modal className={`${ui.dialog} flex max-h-[85dvh] flex-col`}>
-        <Dialog className="flex min-h-0 flex-col gap-4 outline-none">
+      <Modal className="flex max-h-[85dvh] w-full max-w-md flex-col rounded-xs border border-ink bg-paper-raised p-4 shadow-dialog sm:p-6">
+        <Dialog className="flex min-h-0 flex-col gap-5 outline-none">
           {({ close }) => (
             <>
               <Heading slot="title" className={`${ui.dialogTitle} flex items-center gap-3`}>
@@ -55,8 +55,8 @@ function GeneratedDialog({ generated, onClose }: { generated: Generated | null; 
               <p className="text-ink-muted">{generated?.summary}</p>
               <ul aria-label={t("admin.discounts.generated")} className="flex min-h-0 flex-col overflow-y-auto border-y border-rule">
                 {generated?.codes.map((c) => (
-                  <li key={c} className="flex items-center justify-between gap-3 border-b border-rule py-1 last:border-b-0">
-                    <span className={`${ui.data} text-lg`}>{c}</span>
+                  <li key={c} className="flex items-center justify-between gap-3 border-b border-rule py-1.5 last:border-b-0">
+                    <span className={`${ui.data} min-w-0 break-all text-lg`}>{c}</span>
                     <Button
                       aria-label={t("admin.discounts.copyCode", { code: c })}
                       onPress={() => {
@@ -69,7 +69,7 @@ function GeneratedDialog({ generated, onClose }: { generated: Generated | null; 
                   </li>
                 ))}
               </ul>
-              <div className={ui.dialogActionsBare}>
+              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:justify-end [&>*]:w-full sm:[&>*]:w-auto">
                 {/* Anunțul „copiat”, doar pentru cititoarele de ecran: nu ocupă loc. */}
                 <p role="status" className="sr-only">
                   {copied?.message ?? ""}
@@ -79,7 +79,7 @@ function GeneratedDialog({ generated, onClose }: { generated: Generated | null; 
                     copy(generated?.codes.join("\n") ?? "", "all", t("admin.discounts.copied"));
                   }}
                   // Lățime fixă: butoanele nu se mută când textul devine „Copiat”.
-                  className={`${ui.buttonSecondary} min-w-36`}
+                  className={`${ui.buttonSecondary} sm:min-w-36`}
                 >
                   {copied?.key === "all" ? t("admin.discounts.copiedShort") : t("admin.discounts.copyAll")}
                 </Button>
