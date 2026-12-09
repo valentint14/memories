@@ -170,7 +170,7 @@ export function DiscountGenerateForm() {
         }}
         className={ui.overlay}
       >
-        <Modal className={`${ui.dialogWide} flex flex-col`}>
+        <Modal className="flex max-h-full w-full max-w-2xl flex-col rounded-xs border border-ink bg-paper-raised p-4 shadow-dialog sm:p-6">
           <Dialog className="flex min-h-0 flex-col gap-5 outline-none">
             {({ close }) => (
               <>
@@ -265,7 +265,7 @@ export function DiscountGenerateForm() {
                       {error}
                     </p>
                   )}
-                  <div className={ui.dialogActions}>
+                  <div className="flex gap-3 border-t border-rule pt-4 sm:flex-wrap sm:justify-end [&>*]:flex-1 sm:[&>*]:flex-none">
                     <Button onPress={close} isDisabled={pending} className={ui.buttonSecondary}>
                       {t("common.cancel")}
                     </Button>
