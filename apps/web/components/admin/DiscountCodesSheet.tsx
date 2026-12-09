@@ -153,16 +153,24 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                   onClick={() => {
                     openCode(c.id);
                   }}
-                  className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
+                  className="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
                 >
-                  <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <span className="flex items-center justify-between gap-3">
-                      <span className={`${ui.data} text-base`}>{c.code}</span>
-                      <Stamp status={c.status} />
+                  <span className="flex min-w-0 flex-1 flex-col gap-3">
+                    <span className="flex flex-col gap-0.5">
+                      <span className={`${ui.data} break-all text-lg leading-tight`}>{c.code}</span>
+                      <span className="text-sm text-ink-muted">
+                        {t(`admin.discounts.kindLabel.${c.kind}`)} · <span className={ui.data}>{reduction(c)}</span>
+                        {c.expiresAt !== null && <> · {t("admin.discounts.expires", { date: formatDate(c.expiresAt) })}</>}
+                      </span>
                     </span>
-                    <span className="text-sm text-ink-muted">
-                      {reduction(c)} · {t(`admin.discounts.kindLabel.${c.kind}`)} ·{" "}
-                      <span className={ui.data}>{t("admin.discounts.usesShort", { uses: c.uses, max: c.maxUses })}</span>
+                    <span className="flex items-center justify-between gap-3">
+                      <Stamp status={c.status} />
+                      <span className="flex flex-col items-end gap-1.5">
+                        <span className={`${ui.data} text-xs text-ink-muted`}>{t("admin.discounts.usesShort", { uses: c.uses, max: c.maxUses })}</span>
+                        <span aria-hidden="true" className="block h-1 w-20 bg-rule">
+                          <span className="block h-1 bg-ink" style={{ width: `${String(Math.min(100, (c.uses / c.maxUses) * 100))}%` }} />
+                        </span>
+                      </span>
                     </span>
                   </span>
                   <ChevronRightIcon className="size-4 shrink-0 text-ink-muted" />
@@ -181,14 +189,14 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
         }}
         className={ui.overlay}
       >
-        <Modal className={`${ui.dialog} flex flex-col`}>
+        <Modal className="flex max-h-full w-full max-w-md flex-col rounded-xs border border-ink bg-paper-raised p-4 shadow-dialog sm:p-6">
           <Dialog className="flex min-h-0 flex-col gap-5 overflow-y-auto outline-none">
             {({ close }) =>
               selected !== null && (
                 <>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex flex-col gap-2">
-                      <Heading slot="title" className={`${ui.data} text-2xl`}>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex min-w-0 flex-col items-start gap-2">
+                      <Heading slot="title" className={`${ui.data} break-all text-2xl leading-tight`}>
                         {selected.code}
                       </Heading>
                       <Stamp status={selected.status} />
@@ -199,7 +207,7 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                           setCopied(true);
                         });
                       }}
-                      className={`${ui.buttonSecondaryCompact} min-w-28`}
+                      className={`${ui.buttonSecondaryCompact} w-full sm:w-auto sm:min-w-28`}
                     >
                       {copied ? <CheckIcon className="size-4 text-success" /> : <CopyIcon className="size-4" />}
                       {t(copied ? "admin.discounts.copiedShort" : "admin.discounts.copy")}
@@ -209,7 +217,7 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                     {copied ? t("admin.discounts.copiedOne", { code: selected.code }) : ""}
                   </p>
 
-                  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xs border border-rule bg-rule">
+                  <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xs border border-rule bg-rule text-left">
                     {(
                       [
                         ["admin.discounts.col.reduction", reduction(selected)],
@@ -239,7 +247,7 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                     ) : (
                       <ul className="flex flex-col border-y border-rule">
                         {selected.redemptions.map((r) => (
-                          <li key={r.paymentId} className="flex items-center justify-between gap-3 border-b border-rule py-2 text-sm last:border-b-0">
+                          <li key={r.paymentId} className="flex flex-col gap-1.5 border-b border-rule py-3 text-sm last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                             <span className="flex min-w-0 flex-col">
                               {r.eventId === null ? (
                                 <span>{r.eventName ?? "—"}</span>
@@ -248,9 +256,9 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                                   {r.eventName ?? "—"}
                                 </Link>
                               )}
-                              <span className="truncate text-xs text-ink-muted">{r.organizerEmail ?? "—"}</span>
+                              <span className="break-all text-xs text-ink-muted sm:truncate sm:break-normal">{r.organizerEmail ?? "—"}</span>
                             </span>
-                            <span className="flex shrink-0 flex-col items-end">
+                            <span className="flex shrink-0 flex-row flex-wrap items-baseline gap-x-2 sm:flex-col sm:items-end sm:gap-x-0">
                               <span className={ui.data}>{r.status === "open" ? "—" : formatDate(r.paidAt ?? r.createdAt)}</span>
                               <span className={`text-xs ${r.status === "open" ? "text-accent" : "text-ink-muted"}`}>
                                 {t(`admin.discounts.redemption.${r.status === "open" || r.status === "refund_due" ? r.status : "paid"}`)}
@@ -263,7 +271,7 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                     )}
                   </section>
 
-                  <div className={ui.dialogActionsBare}>
+                  <div className={ui.dialogActionsStacked}>
                     {selected.uses === 0 && (
                       <Button
                         onPress={() => {
