@@ -89,11 +89,3 @@ export function CloseIcon({ className = "size-5" }: { className?: string }) {
     </svg>
   );
 }
-
-export function ChevronUpIcon({ className = "size-5" }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className={className}>
-      <path d="M4 10l4-4 4 4" />
-    </svg>
-  );
-}
