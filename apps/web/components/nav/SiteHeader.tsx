@@ -1,7 +1,7 @@
 import { t, type MessageKey } from "@/lib/i18n";
 import { serverSupabase } from "@/lib/supabase/server";
 import { ui } from "@/lib/ui";
-import { capTrim, Wordmark } from "../ui/Wordmark";
+import { Wordmark } from "../ui/Wordmark";
 import { ADMIN_HOME } from "./links";
 import { MobileMenu, NavLinks, PublicAction, SignOutButton } from "./SiteNav";
 
@@ -72,10 +72,7 @@ export async function SiteHeader({
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
       <div className={inner}>
         <div className="flex min-w-0 items-center gap-10">
-          <span className="flex items-baseline gap-3">
-            <Wordmark href={home} trim />
-            {kicker !== undefined && <span className={`${ui.kicker} ${capTrim} block text-accent`}>{kicker}</span>}
-          </span>
+          <Wordmark href={home} trim kicker={kicker} />
           <NavLinks links={links} label={label} />
         </div>
 
