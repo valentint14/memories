@@ -54,6 +54,15 @@ strong {
 }
 
 /*
+ * Fereastra de dialog primește focusul la deschidere, ca recipient: nu e un control. Fără regula asta,
+ * prima tastă apăsată (înainte de a ajunge într-un câmp) o încadrează în contur negru pe tot perimetrul;
+ * `outline-none` din clasele Tailwind nu o bate, fiindcă regula globală de mai sus nu e într-un strat.
+ */
+[role="dialog"]:focus-visible {
+  outline: none;
+}
+
+/*
  * Câmpurile de text nu primesc contur: focusul se vede prin bordura care trece din `field` în
  * cerneală. Un câmp invalid își păstrează bordura de eroare și când e focusat.
  */
