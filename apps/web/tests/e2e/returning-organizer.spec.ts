@@ -86,3 +86,16 @@ test("administratorul se autentifică cu cod și trece prin al doilea factor", a
   await loginAsNewAdmin(page, await createAdmin());
   await expect(page).toHaveURL(/\/admin\/events$/);
 });
+
+test("administratorul autentificat are un link spre panou în bara paginii principale; organizatorul nu", async ({ page }) => {
+  await loginAsNewAdmin(page, await createAdmin());
+  await gotoHydrated(page, "/");
+  await page.getByRole("link", { name: "Panou administrare" }).click();
+  await expect(page).toHaveURL(/\/admin\/events$/);
+
+  await page.context().clearCookies();
+  await loginWithMagicLink(page, await createOrganizer());
+  await gotoHydrated(page, "/");
+  await expect(page.getByRole("link", { name: "Evenimentele mele" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Panou administrare" })).toHaveCount(0);
+});

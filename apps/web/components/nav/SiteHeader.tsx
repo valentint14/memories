@@ -2,6 +2,7 @@ import { t, type MessageKey } from "@/lib/i18n";
 import { serverSupabase } from "@/lib/supabase/server";
 import { ui } from "@/lib/ui";
 import { capTrim, Wordmark } from "../ui/Wordmark";
+import { ADMIN_HOME } from "./links";
 import { MobileMenu, NavLinks, PublicAction, SignOutButton } from "./SiteNav";
 
 /** Unde se află utilizatorul: fiecare zonă are linkurile ei. Pagina invitatului nu are bară. */
@@ -27,11 +28,25 @@ const LINKS: Record<Exclude<NavContext, "public">, { href: string; key: MessageK
  * `email` vine de la layout-urile care au citit deja utilizatorul; lipsa lui înseamnă că bara îl
  * citește singură (paginile publice).
  */
-export async function SiteHeader({ context, email }: { context: NavContext; email?: string | null }) {
+export async function SiteHeader({
+  context,
+  email,
+  isAdmin,
+}: {
+  context: NavContext;
+  email?: string | null;
+  /** Layout-urile care știu deja dacă utilizatorul e administrator îl trimit; altfel bara întreabă singură. */
+  isAdmin?: boolean;
+}) {
   let current = email;
   if (current === undefined) {
     const { data } = await (await serverSupabase()).auth.getUser();
     current = data.user?.email ?? null;
+  }
+  // Administratorul ajunge din orice zonă la panou. „Platform admin” (nu și aal2): după autentificare, panoul îl duce la al doilea factor.
+  let showAdminLink = false;
+  if (context !== "admin" && current !== null) {
+    showAdminLink = isAdmin ?? (await (await serverSupabase()).rpc("is_platform_admin_user")).data === true;
   }
 
   const inner = "mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-8";
@@ -41,13 +56,14 @@ export async function SiteHeader({ context, email }: { context: NavContext; emai
       <header className="sticky top-0 z-40 border-b border-rule bg-paper">
         <div className={inner}>
           <Wordmark trim />
-          <PublicAction signedIn={current !== null} />
+          <PublicAction signedIn={current !== null} adminLabel={showAdminLink ? t("nav.adminPanel") : null} />
         </div>
       </header>
     );
   }
 
   const links = LINKS[context].map((l) => ({ href: l.href, label: t(l.key) }));
+  if (showAdminLink) links.push({ href: ADMIN_HOME, label: t("nav.adminPanel") });
   const label = t(context === "admin" ? "admin.nav" : "organizer.nav");
   const home = links[0]?.href ?? "/";
   const kicker = context === "admin" ? t("admin.title") : undefined;
