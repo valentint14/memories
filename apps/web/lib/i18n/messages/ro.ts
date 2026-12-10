@@ -125,6 +125,7 @@ export const ro = {
   "nav.menu": "Meniu",
   "nav.closeMenu": "Închide meniul",
   "nav.account": "Cont",
+  "nav.backToTop": "Înapoi sus",
   "nav.signOut": "Ieși din cont",
   "nav.adminPanel": "Panou administrare",
   "admin.title": "Administrare",
