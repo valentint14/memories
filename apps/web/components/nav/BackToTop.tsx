@@ -5,8 +5,11 @@ import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
 import { ChevronUpIcon } from "../ui/icons";
 
+/** Cât de mult trebuie derulată pagina ca butonul să apară; paginile aplicației sunt scurte, un ecran întreg ar fi prea mult. */
+const SHOW_AFTER_PX = 300;
+
 /**
- * Butonul „Sus”: apare după ce pagina a fost derulată cam cât un ecran și o duce înapoi la început.
+ * Butonul „Sus”: apare după ce pagina a fost derulată puțin și o duce înapoi la început.
  * Pagina invitatului (`/e/…`) nu îl are: acolo stă fixată jos banda cu acțiunea de încărcare.
  */
 export function BackToTop() {
@@ -15,7 +18,7 @@ export function BackToTop() {
 
   useEffect(() => {
     const update = () => {
-      setVisible(window.scrollY > window.innerHeight);
+      setVisible(window.scrollY > SHOW_AFTER_PX);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
