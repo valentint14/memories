@@ -106,7 +106,6 @@ const optionSchema = z.object({
   id: z.uuid().optional(),
   months: z.coerce.number("validation.months").int("validation.months").min(1, "validation.months").max(60, "validation.months"),
   surchargeLei: z.coerce.number("validation.price").min(0, "validation.price").max(1_000_000, "validation.price"),
-  uploadDays: z.coerce.number("validation.uploadDays").int("validation.uploadDays").min(1, "validation.uploadDays").max(90, "validation.uploadDays"),
   active: z.boolean(),
 });
 
@@ -115,12 +114,11 @@ export async function upsertRetentionOption(input: {
   id?: string;
   months: number | string;
   surchargeLei: number | string;
-  uploadDays: number | string;
   active: boolean;
 }): Promise<ActionResult<{ id: string }>> {
   return runAction(optionSchema, input, async (data) => {
     const supabase = await requireAdmin();
-    const row = { months: data.months, surcharge_minor: leiToMinor(data.surchargeLei), upload_days: data.uploadDays, active: data.active };
+    const row = { months: data.months, surcharge_minor: leiToMinor(data.surchargeLei), active: data.active };
     const query = data.id
       ? supabase.from("retention_options").update(row).eq("id", data.id).select("id").single()
       : supabase.from("retention_options").insert(row).select("id").single();

@@ -134,8 +134,6 @@ export async function listActiveRetentionOptions(): Promise<RetentionOptionRow[]
 }
 
 export interface CatalogOptionRow extends RetentionOptionRow {
-  /** Zile după data evenimentului în care invitații pot încărca. */
-  uploadDays: number;
   usedBy: number;
 }
 
@@ -143,7 +141,7 @@ export interface CatalogOptionRow extends RetentionOptionRow {
 export async function listRetentionCatalog(): Promise<CatalogOptionRow[]> {
   const supabase = await requireAdmin();
   const [options, events] = await Promise.all([
-    supabase.from("retention_options").select("id, months, surcharge_minor, active, upload_days").order("months"),
+    supabase.from("retention_options").select("id, months, surcharge_minor, active").order("months"),
     supabase.from("events").select("retention_option_id"),
   ]);
   throwIfDbError(options.error);
@@ -157,7 +155,6 @@ export async function listRetentionCatalog(): Promise<CatalogOptionRow[]> {
     months: o.months,
     surchargeMinor: o.surcharge_minor,
     active: o.active,
-    uploadDays: o.upload_days,
     usedBy: usage.get(o.id) ?? 0,
   }));
 }
