@@ -382,7 +382,6 @@ export const ro = {
   "home.step1": "Creezi evenimentul și descarci codul QR pentru mese.",
   "home.step2": "Invitații scanează codul și încarcă din browser. Fără cont, fără instalare.",
   "home.step3": "Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.",
-  "home.footnote": "Fișierele sunt găzduite în Uniunea Europeană și se șterg automat la sfârșitul perioadei de păstrare alese.",
   "code.title": "Verifică-ți emailul",
   "code.intro": "Dacă adresa poate primi un cod, ți-am trimis un email cu un cod de 6 cifre și un link. Codul este valabil 15 minute.",
   "code.otherDevice": "Poți introduce codul aici, chiar dacă ai deschis emailul pe alt dispozitiv, sau poți apăsa pe linkul din email.",
