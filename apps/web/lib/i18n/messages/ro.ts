@@ -38,7 +38,7 @@ export const ro = {
   "errors.RETENTION_DATE_IN_PAST": "Cu această modificare, data ștergerii automate ar fi în trecut.",
   "errors.EVENT_NOT_ACTIVE": "Evenimentul nu mai poate fi modificat.",
   "errors.EVENT_EXPIRED": "Perioada de păstrare a evenimentului s-a încheiat; fișierele au fost șterse.",
-  "errors.EVENT_NOT_ACTIVATED": "Încărcarea fișierelor nu este încă deschisă pentru acest eveniment. Revino mai târziu sau ia legătura cu organizatorul.",
+  "errors.EVENT_NOT_ACTIVATED": "Încărcarea fișierelor nu este încă deschisă pentru acest eveniment. Va începe de îndată ce organizatorul îl activează; revino atunci pe acest link sau ia legătura cu organizatorul.",
   "errors.EVENT_SUSPENDED": "Evenimentul nu primește momentan fișiere.",
   "errors.AWAITING_LIMIT_REACHED": "Ai deja numărul maxim de evenimente care așteaptă activarea. Activează sau șterge unul dintre ele înainte de a crea altul.",
   "errors.TERMS_OUTDATED": "Termenii sau politica de confidențialitate s-au actualizat. Citește și acceptă versiunea nouă.",
@@ -577,7 +577,7 @@ export const ro = {
   "archive.expired": "Arhiva anterioară nu mai este disponibilă (a expirat sau s-au șters fișiere). Cere o arhivă nouă.",
 
   // Pagina invitatului
-  "guest.notActivated": "Încărcarea fișierelor nu este încă deschisă pentru acest eveniment. Revino mai târziu sau ia legătura cu organizatorul.",
+  "guest.notActivated": "Încărcarea fișierelor nu este încă deschisă pentru acest eveniment. Va începe de îndată ce organizatorul îl activează; revino atunci pe acest link sau ia legătura cu organizatorul.",
   "guest.suspended": "Evenimentul nu primește momentan fișiere. Îți mulțumim pentru înțelegere.",
   "guest.intro": "Adaugă pozele și filmările tale de la eveniment. Nu ai nevoie de cont sau de aplicație.",
   "guest.nameLabel": "Numele tău (opțional)",
