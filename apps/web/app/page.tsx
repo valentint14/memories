@@ -18,7 +18,7 @@ const STEPS = ["home.step1", "home.step2", "home.step3"] as const;
 /** Cei trei pași: pe ecrane late, trei coloane egale, fiecare deschisă de o linie; pe telefon, una sub alta. */
 function Steps() {
   return (
-    <section aria-label={t("home.stepsLabel")} className="flex flex-col gap-6">
+    <section aria-label={t("home.stepsLabel")}>
       <ol className="grid gap-6 sm:grid-cols-3">
         {STEPS.map((key, i) => (
           <li key={key} className="flex flex-col gap-2 border-t border-rule pt-4">
@@ -27,7 +27,6 @@ function Steps() {
           </li>
         ))}
       </ol>
-      <p className="text-sm leading-relaxed text-ink-muted">{t("home.footnote")}</p>
     </section>
   );
 }
