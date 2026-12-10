@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
 import type { ReactNode } from "react";
 import { HydrationMarker } from "@/components/HydrationMarker";
+import { BackToTop } from "@/components/nav/BackToTop";
 import { SiteFooter } from "@/components/nav/SiteFooter";
 import { t } from "@/lib/i18n";
 import { PAPER } from "@/lib/ui";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         {children}
         <SiteFooter />
+        <BackToTop />
         <HydrationMarker />
       </body>
     </html>
