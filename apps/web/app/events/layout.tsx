@@ -22,7 +22,7 @@ export default async function EventsLayout({ children }: { children: ReactNode }
 
   return (
     <div className="flex-1">
-      <SiteHeader context="organizer" email={data.user.email ?? null} />
+      <SiteHeader context="organizer" email={data.user.email ?? null} isAdmin={isAdminUser === true} />
       <main id="continut" className={ui.pageColumn}>
         {isAdminUser === true && (
           <p role="status" className={ui.caution}>

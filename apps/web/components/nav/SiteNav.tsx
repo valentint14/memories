@@ -8,6 +8,7 @@ import { t } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 import { CloseIcon, MenuIcon } from "../ui/icons";
 import { capTrim, Wordmark } from "../ui/Wordmark";
+import { ADMIN_HOME } from "./links";
 
 export interface NavLink {
   href: string;
@@ -53,13 +54,20 @@ export function SignOutButton({ className }: { className: string }) {
 }
 
 /** Acțiunea din dreapta pe paginile publice; pe paginile de autentificare nu apare nimic. */
-export function PublicAction({ signedIn }: { signedIn: boolean }) {
+export function PublicAction({ signedIn, adminLabel }: { signedIn: boolean; adminLabel: string | null }) {
   const pathname = usePathname();
   if (pathname.startsWith("/login") || pathname.startsWith("/auth")) return null;
   return signedIn ? (
-    <Link href="/events" className={`${ui.link} text-sm`}>
-      {t("organizer.myEvents")}
-    </Link>
+    <div className="flex items-center gap-5 text-sm">
+      {adminLabel !== null && (
+        <Link href={ADMIN_HOME} className={ui.link}>
+          {adminLabel}
+        </Link>
+      )}
+      <Link href="/events" className={ui.link}>
+        {t("organizer.myEvents")}
+      </Link>
+    </div>
   ) : (
     <p className="text-sm text-ink-muted">
       <span className="hidden sm:inline">{t("home.haveAccount")} </span>
