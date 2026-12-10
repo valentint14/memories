@@ -41,6 +41,7 @@ export function PayActivationForm({ eventId, options }: { eventId: string; optio
               {t(o.included ? "activation.optionIncluded" : "activation.option", {
                 months: tp("plural.months", o.months),
                 price: formatMoney(o.amountMinor),
+                uploadDate: formatDate(o.uploadLastDay),
                 date: formatDate(o.purgeAt),
               })}
               {o.discountMinor > 0 && (

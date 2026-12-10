@@ -973,6 +973,7 @@ export type Database = {
           months: number
           surcharge_minor: number
           updated_at: string
+          upload_days: number
         }
         Insert: {
           active?: boolean
@@ -981,6 +982,7 @@ export type Database = {
           months: number
           surcharge_minor: number
           updated_at?: string
+          upload_days?: number
         }
         Update: {
           active?: boolean
@@ -989,6 +991,7 @@ export type Database = {
           months?: number
           surcharge_minor?: number
           updated_at?: string
+          upload_days?: number
         }
         Relationships: []
       }
@@ -1162,6 +1165,7 @@ export type Database = {
           option_id: string
           purge_at: string
           surcharge_minor: number
+          upload_last_day: string
         }[]
       }
       accept_legal_documents: {
@@ -1325,6 +1329,7 @@ export type Database = {
           months: number
           option_id: string
           purge_at: string
+          upload_last_day: string
         }[]
       }
       enqueue_activation_notices: { Args: { p_now?: string }; Returns: number }
