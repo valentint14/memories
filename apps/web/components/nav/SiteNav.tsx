@@ -7,7 +7,7 @@ import { signOut } from "@/lib/actions/auth";
 import { t } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 import { CloseIcon, MenuIcon } from "../ui/icons";
-import { capTrim, Wordmark } from "../ui/Wordmark";
+import { Wordmark } from "../ui/Wordmark";
 import { ADMIN_HOME } from "./links";
 
 export interface NavLink {
@@ -108,10 +108,7 @@ export function MobileMenu({
             {({ close }) => (
               <div className="flex flex-col px-4 pb-6">
                 <div className="flex h-16 items-center justify-between gap-4">
-                  <span className="flex items-baseline gap-3">
-                    <Wordmark href={wordmarkHref} trim />
-                    {kicker !== undefined && <span className={`${ui.kicker} ${capTrim} block text-accent`}>{kicker}</span>}
-                  </span>
+                  <Wordmark href={wordmarkHref} trim kicker={kicker} />
                   <Button
                     onPress={close}
                     aria-label={t("nav.closeMenu")}
