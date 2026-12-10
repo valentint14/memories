@@ -66,12 +66,13 @@ describe("organizer_update_event", () => {
     const newDate = inDays(30);
     expect((await owner.rpc("organizer_update_event", { p_event_id: eventId, p_name: "Mutat", p_event_date: newDate })).error).toBeNull();
     const after = await row(eventId);
-    expect(after?.upload_ends_at?.getTime()).toBe(await endOfDayAfter(newDate, 2));
-    const [purge] = await sql<{ at: Date }>(
-      "select ((($1::date + 2)::timestamp + interval '3 months') at time zone 'Europe/Bucharest') as at",
+    // Pachetul inclus are 3 luni: încărcările și păstrarea țin până la sfârșitul zilei „noua dată + 3 luni”.
+    const [ends] = await sql<{ at: Date }>(
+      "select ((($1::date + interval '3 months')::date + 1)::timestamp at time zone 'Europe/Bucharest') as at",
       [newDate],
     );
-    expect(after?.purge_at?.getTime()).toBe(purge?.at.getTime());
+    expect(after?.upload_ends_at?.getTime()).toBe(ends?.at.getTime());
+    expect(after?.purge_at?.getTime()).toBe(ends?.at.getTime());
   });
 
   it("după sfârșitul uploadului, data ștergerii nu se mai schimbă", async () => {

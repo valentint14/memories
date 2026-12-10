@@ -973,7 +973,6 @@ export type Database = {
           months: number
           surcharge_minor: number
           updated_at: string
-          upload_days: number
         }
         Insert: {
           active?: boolean
@@ -982,7 +981,6 @@ export type Database = {
           months: number
           surcharge_minor: number
           updated_at?: string
-          upload_days?: number
         }
         Update: {
           active?: boolean
@@ -991,7 +989,6 @@ export type Database = {
           months?: number
           surcharge_minor?: number
           updated_at?: string
-          upload_days?: number
         }
         Relationships: []
       }

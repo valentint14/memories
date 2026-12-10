@@ -91,14 +91,14 @@ describe("activate_event (FR-025)", () => {
     });
     expect(event?.activated_at).toBeInstanceOf(Date);
     expect(Math.abs((event?.upload_starts_at?.getTime() ?? 0) - Date.now())).toBeLessThan(60_000);
-    // Sfârșitul zilei de după data evenimentului, ora României.
-    const [expected] = await sql<{ ends: Date; purge: Date }>(
-      `select (($1::date + 2)::timestamp at time zone 'Europe/Bucharest') as ends,
-              ((($1::date + 2)::timestamp + interval '3 months') at time zone 'Europe/Bucharest') as purge`,
+    // Opțiunea inclusă are 3 luni: încărcările și păstrarea țin până la sfârșitul zilei
+    // „data evenimentului + 3 luni”, ora României; fișierele se șterg atunci.
+    const [expected] = await sql<{ ends: Date }>(
+      `select (((($1::date + interval '3 months')::date) + 1)::timestamp at time zone 'Europe/Bucharest') as ends`,
       [eventDate],
     );
     expect(event?.upload_ends_at?.getTime()).toBe(expected?.ends.getTime());
-    expect(event?.purge_at?.getTime()).toBe(expected?.purge.getTime());
+    expect(event?.purge_at?.getTime()).toBe(expected?.ends.getTime());
 
     expect(await history(eventId)).toContainEqual({
       from_status: "awaiting_activation",
@@ -110,12 +110,12 @@ describe("activate_event (FR-025)", () => {
     });
   });
 
-  it("pentru un eveniment cu data trecută, uploadul se închide la sfârșitul zilei de după activare", async () => {
+  it("pentru un eveniment cu data trecută, perioada se numără de la activare", async () => {
     const eventId = await awaitingEvent(inDays(1));
     await sql("update public.events set event_date = current_date - 5 where id = $1", [eventId]);
     await admin.rpc("activate_event", { p_event_id: eventId, p_source: "admin", p_reason: "activare întârziată" });
     const [expected] = await sql<{ ends: Date }>(
-      "select ((((now() at time zone 'Europe/Bucharest')::date + 2)::timestamp) at time zone 'Europe/Bucharest') as ends",
+      "select ((((now() at time zone 'Europe/Bucharest')::date + interval '3 months')::date + 1)::timestamp at time zone 'Europe/Bucharest') as ends",
     );
     expect((await eventRow(eventId))?.upload_ends_at?.getTime()).toBe(expected?.ends.getTime());
   });
@@ -249,50 +249,38 @@ describe("activate_event cu plată (003: FR-002, FR-005, research R6)", () => {
   });
 });
 
-describe("upload_days: încărcările se închid după opțiunea aleasă", () => {
-  // O opțiune inactivă, doar a testului: nu apare în ofertele celorlalte teste.
-  const MONTHS = 58;
-
-  beforeAll(async () => {
-    await sql(
-      `insert into public.retention_options (months, surcharge_minor, active, upload_days) values ($1, 0, false, 5)
-       on conflict (months) do update set upload_days = 5, active = false`,
-      [MONTHS],
+describe("încărcările și păstrarea după opțiunea aleasă", () => {
+  async function endsAfterMonths(eventDate: string, months: number): Promise<number> {
+    const [r] = await sql<{ at: Date }>(
+      `select (((($1::date + make_interval(months => $2::int))::date) + 1)::timestamp at time zone 'Europe/Bucharest') as at`,
+      [eventDate, months],
     );
-  });
-
-  afterAll(async () => {
-    await sql(
-      `delete from public.events where id in (select event_id from public.payments where retention_months = $1 and event_id is not null)`,
-      [MONTHS],
-    );
-    await sql("delete from public.payments where retention_months = $1", [MONTHS]);
-    await sql("delete from public.retention_options where months = $1", [MONTHS]);
-  });
-
-  async function endsAt(eventDate: string, daysAfter: number): Promise<number> {
-    const [r] = await sql<{ at: Date }>(`select (($1::date + $2::int + 1)::timestamp at time zone 'Europe/Bucharest') as at`, [eventDate, daysAfter]);
     return r?.at.getTime() ?? 0;
   }
 
-  it("la activarea prin plată, uploadul rămâne deschis `upload_days` zile după eveniment", async () => {
-    const { eventId } = await awaitingEventFor("upload-days", 10);
+  it("la activarea prin plată cu 12 luni, încărcările și păstrarea țin 12 luni de la eveniment", async () => {
+    const { eventId } = await awaitingEventFor("upload-months", 10);
     const [ev] = await sql<{ event_date: string }>("select event_date::text from public.events where id = $1", [eventId]);
-    const paymentId = await insertPayment({ eventId, months: MONTHS });
+    const paymentId = await insertPayment({ eventId, months: 12 });
     await sql("select public.activate_event($1, 'payment', null, $2, $3)", [eventId, `cs_ref_${paymentId}`, paymentId]);
 
     const event = await eventRow(eventId);
-    expect(event?.upload_ends_at?.getTime()).toBe(await endsAt(ev?.event_date ?? "", 5));
+    const expected = await endsAfterMonths(ev?.event_date ?? "", 12);
+    expect(event?.upload_ends_at?.getTime()).toBe(expected);
+    expect(event?.purge_at?.getTime()).toBe(expected);
   });
 
-  it("dacă organizatorul schimbă data, uploadul se recalculează cu zilele opțiunii evenimentului", async () => {
-    const { client, eventId } = await awaitingEventFor("upload-days-edit", 10);
-    const paymentId = await insertPayment({ eventId, months: MONTHS });
+  it("dacă organizatorul schimbă data, perioada se recalculează cu luni de la noua dată", async () => {
+    const { client, eventId } = await awaitingEventFor("upload-months-edit", 10);
+    const paymentId = await insertPayment({ eventId, months: 12 });
     await sql("select public.activate_event($1, 'payment', null, $2, $3)", [eventId, `cs_ref_${paymentId}`, paymentId]);
 
     const newDate = inDays(30);
     const { error } = await client.rpc("organizer_update_event", { p_event_id: eventId, p_name: "Nuntă mutată", p_event_date: newDate });
     expect(error).toBeNull();
-    expect((await eventRow(eventId))?.upload_ends_at?.getTime()).toBe(await endsAt(newDate, 5));
+    const event = await eventRow(eventId);
+    const expected = await endsAfterMonths(newDate, 12);
+    expect(event?.upload_ends_at?.getTime()).toBe(expected);
+    expect(event?.purge_at?.getTime()).toBe(expected);
   });
 });
