@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ui } from "@/lib/ui";
 import { Logomark } from "./Logomark";
 
 /**
@@ -15,15 +16,29 @@ export function Wordmark({
   href = "/",
   className = "text-2xl",
   trim = false,
+  kicker,
 }: {
   href?: string | null;
   className?: string;
   trim?: boolean;
+  /** Eticheta zonei (ex. „Administrare”), pe aceeași linie de bază cu numele. */
+  kicker?: string | undefined;
 }) {
+  const name = (
+    <span className={`font-serif tracking-tight ${trim ? `block leading-none ${capTrim}` : ""} ${className}`}>Memories</span>
+  );
+  // Rând flex (nu inline-flex) în bară: altfel linia de text a părintelui adaugă spațiu sub el și semnul pare ridicat.
   const text = (
-    <span className="inline-flex items-center gap-2.5">
+    <span className={`${trim ? "flex" : "inline-flex"} items-center gap-2.5`}>
       <Logomark />
-      <span className={`font-serif tracking-tight ${trim ? `block leading-none ${capTrim}` : ""} ${className}`}>Memories</span>
+      {kicker === undefined ? (
+        name
+      ) : (
+        <span className="flex items-baseline gap-3">
+          {name}
+          <span className={`${ui.kicker} ${trim ? `${capTrim} block` : ""} text-accent`}>{kicker}</span>
+        </span>
+      )}
     </span>
   );
   if (href === null) return text;
