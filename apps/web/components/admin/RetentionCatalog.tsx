@@ -12,6 +12,7 @@ export interface CatalogRow {
   id: string;
   months: number;
   surchargeMinor: number;
+  uploadDays: number;
   active: boolean;
   usedBy: number;
 }
@@ -28,7 +29,7 @@ function toMinor(lei: string): number | null {
 }
 
 /** Coloanele tabelului, comune antetului și rândurilor (pe ecrane late). */
-const COLUMNS = "sm:grid sm:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)_4rem_6rem_minmax(0,1.2fr)] sm:items-center sm:gap-4";
+const COLUMNS = "sm:grid sm:grid-cols-[minmax(0,1fr)_7rem_7rem_minmax(0,1fr)_4rem_5rem_minmax(0,1.2fr)] sm:items-center sm:gap-4";
 
 /**
  * O opțiune ca rând de tabel: perioada, suplimentul (editabil pe loc), prețul pentru organizator
@@ -40,6 +41,7 @@ const COLUMNS = "sm:grid sm:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)_4rem_6re
 function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; basePriceMinor: number; included: boolean }) {
   const router = useRouter();
   const [surcharge, setSurcharge] = useState(String(option.surchargeMinor / 100));
+  const [uploadDays, setUploadDays] = useState(String(option.uploadDays));
   const [active, setActive] = useState(option.active);
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
   const [pending, startTransition] = useTransition();
@@ -49,7 +51,8 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
   const period = tp("plural.months", option.months);
   const labelId = `option-${option.id}`;
   const surchargeMinor = toMinor(surcharge);
-  const dirty = surchargeMinor !== option.surchargeMinor || active !== option.active;
+  const uploadDaysValid = /^\d+$/.test(uploadDays.trim()) && Number(uploadDays) >= 1 && Number(uploadDays) <= 90;
+  const dirty = surchargeMinor !== option.surchargeMinor || Number(uploadDays) !== option.uploadDays || active !== option.active;
   const price = surchargeMinor === null ? "—" : formatMoney(basePriceMinor + surchargeMinor);
   const events = option.usedBy === 0 ? t("admin.retentionPage.unused") : tp("plural.usedByEvents", option.usedBy);
 
@@ -83,6 +86,22 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
           }}
           className={`${ui.inputCompact} ${ui.data} w-28 sm:w-full`}
         />
+        <input
+          type="number"
+          min={1}
+          max={90}
+          step={1}
+          inputMode="numeric"
+          aria-label={t("admin.retentionPage.uploadDays")}
+          title={t("admin.retentionPage.uploadDays")}
+          aria-invalid={!uploadDaysValid}
+          value={uploadDays}
+          onChange={(e) => {
+            setUploadDays(e.target.value);
+            setMessage(null);
+          }}
+          className={`${ui.inputCompact} ${ui.data} w-28 sm:w-full`}
+        />
         <span className={`${ui.data} hidden text-sm sm:block`}>{price}</span>
         <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm">
           <input
@@ -104,13 +123,14 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
           {dirty && (
             <button
               type="button"
-              disabled={pending || surchargeMinor === null}
+              disabled={pending || surchargeMinor === null || !uploadDaysValid}
               onClick={() => {
                 startTransition(async () => {
                   const result = await upsertRetentionOption({
                     id: option.id,
                     months: option.months,
                     surchargeLei: surcharge.replace(",", "."),
+                    uploadDays,
                     active,
                   });
                   setMessage(result.ok ? { text: t("admin.retentionPage.saved"), ok: true } : { text: errorText(result), ok: false });
@@ -183,6 +203,7 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
                         id: option.id,
                         months: option.months,
                         surchargeLei: String(option.surchargeMinor / 100),
+                        uploadDays: option.uploadDays,
                         active: false,
                       });
                       if (result.ok) {
@@ -235,6 +256,7 @@ export function AddRetentionOption() {
   const [open, setOpen] = useState(false);
   const [months, setMonths] = useState("");
   const [surcharge, setSurcharge] = useState("");
+  const [uploadDays, setUploadDays] = useState("1");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -244,6 +266,7 @@ export function AddRetentionOption() {
         onPress={() => {
           setMonths("");
           setSurcharge("");
+          setUploadDays("1");
           setError(null);
           setOpen(true);
         }}
@@ -274,7 +297,7 @@ export function AddRetentionOption() {
                     e.preventDefault();
                     setError(null);
                     startTransition(async () => {
-                      const result = await upsertRetentionOption({ months, surchargeLei: surcharge.replace(",", "."), active: true });
+                      const result = await upsertRetentionOption({ months, surchargeLei: surcharge.replace(",", "."), uploadDays, active: true });
                       if (result.ok) {
                         setOpen(false);
                         router.refresh();
@@ -318,6 +341,28 @@ export function AddRetentionOption() {
                         }}
                         className={`${ui.input} ${ui.data}`}
                       />
+                    </div>
+                    <div className="flex flex-col gap-1.5 sm:col-span-2">
+                      <label htmlFor="new-upload-days" className={ui.label}>
+                        {t("admin.retentionPage.uploadDays")}
+                      </label>
+                      <input
+                        id="new-upload-days"
+                        type="number"
+                        min={1}
+                        max={90}
+                        step={1}
+                        inputMode="numeric"
+                        aria-describedby="new-upload-days-hint"
+                        value={uploadDays}
+                        onChange={(e) => {
+                          setUploadDays(e.target.value);
+                        }}
+                        className={`${ui.input} ${ui.data}`}
+                      />
+                      <p id="new-upload-days-hint" className={ui.hint}>
+                        {t("admin.retentionPage.uploadDaysHint")}
+                      </p>
                     </div>
                   </div>
                   {error !== null && (
@@ -367,6 +412,7 @@ export function RetentionCatalog({
           [
             "admin.retentionPage.col.period",
             "admin.retentionPage.surcharge",
+            "admin.retentionPage.col.uploadDays",
             "admin.retentionPage.col.price",
             "admin.retentionPage.active",
             "admin.retentionPage.col.events",

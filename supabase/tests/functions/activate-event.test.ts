@@ -8,7 +8,7 @@ import {
   sql,
   type SupabaseClient,
 } from "../support/clients.ts";
-import { insertPayment, optionId } from "../support/payments.ts";
+import { awaitingEvent as awaitingEventFor, insertPayment, optionId } from "../support/payments.ts";
 
 // Activarea pachetului complet (002: FR-016, FR-025, FR-026, FR-028).
 afterAll(closePool);
@@ -246,5 +246,53 @@ describe("activate_event cu plată (003: FR-002, FR-005, research R6)", () => {
       const { error } = await serviceClient().rpc("activate_event", { p_event_id: eventId, p_source: "payment", p_payment_id: paymentId });
       expect(error?.message).toBe("FORBIDDEN");
     }
+  });
+});
+
+describe("upload_days: încărcările se închid după opțiunea aleasă", () => {
+  // O opțiune inactivă, doar a testului: nu apare în ofertele celorlalte teste.
+  const MONTHS = 58;
+
+  beforeAll(async () => {
+    await sql(
+      `insert into public.retention_options (months, surcharge_minor, active, upload_days) values ($1, 0, false, 5)
+       on conflict (months) do update set upload_days = 5, active = false`,
+      [MONTHS],
+    );
+  });
+
+  afterAll(async () => {
+    await sql(
+      `delete from public.events where id in (select event_id from public.payments where retention_months = $1 and event_id is not null)`,
+      [MONTHS],
+    );
+    await sql("delete from public.payments where retention_months = $1", [MONTHS]);
+    await sql("delete from public.retention_options where months = $1", [MONTHS]);
+  });
+
+  async function endsAt(eventDate: string, daysAfter: number): Promise<number> {
+    const [r] = await sql<{ at: Date }>(`select (($1::date + $2::int + 1)::timestamp at time zone 'Europe/Bucharest') as at`, [eventDate, daysAfter]);
+    return r?.at.getTime() ?? 0;
+  }
+
+  it("la activarea prin plată, uploadul rămâne deschis `upload_days` zile după eveniment", async () => {
+    const { eventId } = await awaitingEventFor("upload-days", 10);
+    const [ev] = await sql<{ event_date: string }>("select event_date::text from public.events where id = $1", [eventId]);
+    const paymentId = await insertPayment({ eventId, months: MONTHS });
+    await sql("select public.activate_event($1, 'payment', null, $2, $3)", [eventId, `cs_ref_${paymentId}`, paymentId]);
+
+    const event = await eventRow(eventId);
+    expect(event?.upload_ends_at?.getTime()).toBe(await endsAt(ev?.event_date ?? "", 5));
+  });
+
+  it("dacă organizatorul schimbă data, uploadul se recalculează cu zilele opțiunii evenimentului", async () => {
+    const { client, eventId } = await awaitingEventFor("upload-days-edit", 10);
+    const paymentId = await insertPayment({ eventId, months: MONTHS });
+    await sql("select public.activate_event($1, 'payment', null, $2, $3)", [eventId, `cs_ref_${paymentId}`, paymentId]);
+
+    const newDate = inDays(30);
+    const { error } = await client.rpc("organizer_update_event", { p_event_id: eventId, p_name: "Nuntă mutată", p_event_date: newDate });
+    expect(error).toBeNull();
+    expect((await eventRow(eventId))?.upload_ends_at?.getTime()).toBe(await endsAt(newDate, 5));
   });
 });
