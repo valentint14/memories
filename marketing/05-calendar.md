@@ -235,7 +235,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 ### P03 — Revelion și petreceri de sărbători: toate pozele într-un loc
 
-**Duminică, 2026-12-20** · TikTok 20:00 · Instagram 20:30 · Facebook 11:00 · pilon **Idei pentru eveniment** · P3 · TOFU · stare `planificat`
+**Duminică, 2026-12-20** · TikTok 20:00 · Instagram 20:30 · Facebook 11:00 · pilon **Idei pentru eveniment** · P3 · TOFU · stare `gata`
 
 **Obiectiv:** Prinde contextul sezonier; public P3/P4; prima postare salvabilă.
 
@@ -257,7 +257,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 - 4 — «Pasul 2»: pui codul pe masă, pe ușa frigiderului sau îl trimiți pe grup ca link.
 - 5 — «Pasul 3»: la miezul nopții toată lumea filmează; toți încarcă în același loc, fără aplicație.
 - 6 — «Pe 1 ianuarie»: descarci tot într-o arhivă ZIP, cu originalele.
-- 7 — CTA: «Creezi gratuit, activezi când vrei. Link în bio.» + logo.
+- 7 — CTA: «Creezi gratuit și descarci codul QR. Plătești doar când îl activezi, înainte de petrecere.» + logo + «Link în bio».
 
 **Descriere TikTok:**
 
@@ -303,9 +303,17 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 - Prețul activării verificat în ziua publicării (pentru răspunsurile din comentarii)
 
-**Fapte folosite (01 §3):** F1, F2, F9, F16
+**Fapte folosite (01 §3):** F1, F2, F7, F8, F9, F16, F19, F21, F24, F26
 
 **KPI principal:** Salvări / acoperire ≥ 2%
+
+**Note:** Carusel desenat în stilul „Foaie de contact” (fără fotografii și fără AI), cu textele reale ale interfeței. Slide-ul 7 corectat: invitații pot încărca doar după activare, deci „activezi când vrei” era înșelător.
+
+**Materiale produse:** [`marketing/assets/2026-12-20_P03/`](assets/2026-12-20_P03/) — fișa de publicare: [`README.md`](assets/2026-12-20_P03/README.md)
+- TikTok: `P03_tiktok_01.jpg`, `P03_tiktok_02.jpg`, `P03_tiktok_03.jpg`, `P03_tiktok_04.jpg`, `P03_tiktok_05.jpg`, `P03_tiktok_06.jpg`, `P03_tiktok_07.jpg`
+- Instagram: `P03_ig_01.jpg`, `P03_ig_02.jpg`, `P03_ig_03.jpg`, `P03_ig_04.jpg`, `P03_ig_05.jpg`, `P03_ig_06.jpg`, `P03_ig_07.jpg`
+- Facebook: `P03_fb_01.jpg`, `P03_fb_02.jpg`, `P03_fb_03.jpg`, `P03_fb_04.jpg`, `P03_fb_05.jpg`, `P03_fb_06.jpg`, `P03_fb_07.jpg`
+- De făcut la publicare: sunet din TikTok Commercial Music Library (mod foto); textul alternativ pe fiecare imagine (IG, FB), din fișă; linkul UTM P03 în bio la ora postării; prețul verificat în ziua publicării, pentru comentarii
 
 <a id="p04"></a>
 
