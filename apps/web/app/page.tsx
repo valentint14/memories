@@ -50,8 +50,10 @@ export default async function HomePage() {
 
       {/* Prezentarea (cu video-ul alături), formularul ca bandă pe toată lățimea, apoi pașii. */}
       <main id="continut" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10 sm:px-8 sm:py-14">
-        {/* Pe ecrane late, prezentarea în stânga și video-ul în dreapta; pe telefon, video-ul vine după text. */}
-        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+        {/* Pe ecrane late, prezentarea în stânga și video-ul în dreapta; pe telefon, video-ul vine după text.
+            Coloanele pornesc de la 0 (minmax): altfel Safari, după rotirea telefonului, păstrează lățimea
+            video-ului din modul peisaj ca minim al coloanei și video-ul iese din ecran. */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
           <div className="flex flex-col gap-6">
             <p className={`${ui.kicker} text-accent`}>{t("home.title")}</p>
             <h1 className="font-serif text-5xl leading-[1.03] tracking-tight text-balance sm:text-6xl xl:text-7xl">
