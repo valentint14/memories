@@ -71,7 +71,7 @@ pot diferi; ambele apar în primele 1,5 s. **[Test]** = încă netestat; agentul
 14. „«Și cine îmi vede pozele?» Doar tu.”
 15. „«Invitații mei nu sunt tehnici.» Nici nu trebuie.”
 16. „«Încă o aplicație de instalat?» Nu. Zero.”
-17. „Ce se întâmplă cu pozele după 3 luni? (răspunsul sincer)”
+17. „Ce se întâmplă cu pozele când expiră perioada aleasă? (răspunsul sincer)”
 18. „Știi că pozele tale spun unde ai fost? Noi ștergem asta.”
 
 ### Idei / listă
@@ -82,7 +82,7 @@ pot diferi; ambele apar în primele 1,5 s. **[Test]** = încă netestat; agentul
 23. „Checklist de martie pentru nunțile de vară.”
 
 ### Preț / ofertă
-24. „299 de lei pentru toate pozele invitaților. Hai să facem calculul.”
+24. „199 de lei pentru toate pozele invitaților. Hai să facem calculul.”
 25. „Cât costă o poză pierdută de la nunta ta?”
 26. „Creezi evenimentul gratuit azi. Plătești doar când îl activezi.”
 

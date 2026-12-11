@@ -7,7 +7,7 @@ Prețurile se verifică pe site înainte de folosire.
 
 | Întrebare | Răspuns |
 | --- | --- |
-| Cât costă? | „299 lei pentru tot evenimentul, cu păstrarea pozelor 3 luni (348 lei pentru 6 luni, 398 lei pentru 12). Creezi evenimentul gratuit și plătești doar când îl activezi 🤍” |
+| Cât costă? | „199 lei pentru tot evenimentul, cu păstrarea pozelor o lună (248 lei pentru 3 luni, 298 lei pentru 6). Creezi evenimentul gratuit și plătești doar când îl activezi 🤍” |
 | Trebuie să instaleze invitații ceva? | „Nimic. Scanează codul QR cu camera telefonului și încarcă din browser, fără cont și fără aplicație.” |
 | Merge pe iPhone / Android? | „Da, pe amândouă, în browser. Și cu pozele HEIC de pe iPhone, și cu filmările MP4/MOV.” |
 | Cât de mari pot fi filmările? | „Până la 1 GB fiecare filmare și 50 MB fiecare poză.” |
@@ -15,14 +15,14 @@ Prețurile se verifică pe site înainte de folosire.
 | Câți invitați pot încărca? | „Oricâți.” (doar după aprobarea F6) |
 | Văd invitații pozele celorlalți? | „Nu, le vezi doar tu. Dacă vrei să le dai tuturor, descarci arhiva și o trimiți cui vrei.” |
 | Se pierde calitatea? | „Nu: descarci originalele, exact cum au fost încărcate din telefon.” |
-| Cât timp le păstrați? | „Cât alegi: 3, 6 sau 12 luni. Primești emailuri cu 30, 7 și o zi înainte de ștergere și poți prelungi oricând, plătind diferența.” |
+| Cât timp le păstrați? | „Cât alegi: o lună, 3 sau 6 luni. Primești emailuri cu 30, 7 și o zi înainte de ștergere și poți prelungi oricând, plătind diferența.” |
 | Ce se întâmplă dacă nu e semnal în sală? | „Încărcarea se pune pe pauză și se reia singură când revine semnalul, cât pagina rămâne deschisă. Și pot încărca și a doua zi, cât e deschisă perioada de încărcare.” |
 | Pot să-l fac acum, pentru nunta din august? | „Sigur. Îl creezi acum, gratuit, descarci codul QR pentru invitații tipărite și îl activezi oricând înainte de nuntă.” |
 | E sigur? Unde sunt pozele? | „Sunt găzduite în Uniunea Europeană, le vezi doar tu și ștergem automat locația GPS din poze.” |
 | Aveți slideshow / ecran live? | „Încă nu. Momentan pozele le vezi tu, live, în galeria ta. Am notat cererea 🤍” |
 | Aveți în engleză? | „Momentan pagina e în română, dar e foarte simplă: un buton pentru poze. Am notat cererea.” |
 | Se poate plăti prin transfer / cu factură pe firmă? | „Pentru firme creăm noi evenimentul și emitem factură. Scrie-ne în privat sau la {{EMAIL_CONTACT}}.” |
-| E scump. | „Înțelegem. La o nuntă cu 120 de invitați înseamnă cam 2,5 lei de invitat, pentru toate pozele lor, la calitate originală, într-un singur loc. Și creezi evenimentul gratuit, ca să vezi cum arată înainte să plătești.” |
+| E scump. | „Înțelegem. La o nuntă cu 120 de invitați înseamnă cam 1,7 lei de invitat, pentru toate pozele lor, la calitate originală, într-un singur loc. Și creezi evenimentul gratuit, ca să vezi cum arată înainte să plătești.” |
 | Am o problemă cu plata / evenimentul / vreau rambursare | „Ne pare rău pentru neplăcere. Îți scriem chiar acum în privat, ca să rezolvăm.” → **escaladare imediată** |
 
 **Răspunsul automat la „QR”** (comentariu → mesaj privat, unde platforma permite automatizarea; altfel manual):

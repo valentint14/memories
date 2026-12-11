@@ -20,7 +20,7 @@ Fus orar: **Europe/Bucharest**. Ritm: **marți, joi, duminică**, pe TikTok, Ins
 | [P10](#p10) | 4 | 2027-01-05 | Marți | 1. Lansare | Produsul | P1 | MOFU | Ce primești, de fapt (tur de funcții) |
 | [P11](#p11) | 4 | 2027-01-07 | Joi | 1. Lansare | Încredere | P1 | MOFU | Cine vede pozele? Doar tu. |
 | [P12](#p12) | 4 | 2027-01-10 | Duminică | 1. Lansare | Problema | P1 | TOFU | Fotograful vs. invitații (nu e o competiție) |
-| [P13](#p13) | 5 | 2027-01-12 | Marți | 2. Educație și dovadă | Ofertă | P1 | BOFU | 299 de lei: hai să facem calculul |
+| [P13](#p13) | 5 | 2027-01-12 | Marți | 2. Educație și dovadă | Ofertă | P1 | BOFU | 199 de lei: hai să facem calculul |
 | [P14](#p14) | 5 | 2027-01-14 | Joi | 2. Educație și dovadă | Încredere | P1 | MOFU | Întrebarea săptămânii #1: invitații văd pozele celorlalți? |
 | [P15](#p15) | 5 | 2027-01-17 | Duminică | 2. Educație și dovadă | Idei pentru eveniment | P2 | TOFU | Botez: 5 cadre pe care nu le prinde nimeni (decât invitații) |
 | [P16](#p16) | 6 | 2027-01-19 | Marți | 2. Educație și dovadă | Povești | P1 | MOFU | De ce am făcut Memories (povestea fondatorului) |
@@ -32,7 +32,7 @@ Fus orar: **Europe/Bucharest**. Ritm: **marți, joi, duminică**, pe TikTok, Ins
 | [P22](#p22) | 8 | 2027-02-02 | Marți | 2. Educație și dovadă | Produsul | P1 | MOFU | Galeria live: pozele apar în timp ce petrecerea e în toi |
 | [P23](#p23) | 8 | 2027-02-04 | Joi | 2. Educație și dovadă | Idei pentru eveniment | P1 | MOFU | 10 texte pentru cartonașul cu QR |
 | [P24](#p24) | 8 | 2027-02-07 | Duminică | 2. Educație și dovadă | Idei pentru eveniment | P4 | MOFU | Team building și conferințe: pozele colegilor într-un loc |
-| [P25](#p25) | 9 | 2027-02-09 | Marți | 2. Educație și dovadă | Încredere | P1 | MOFU | Ce se întâmplă cu pozele după 3 luni? (răspunsul sincer) |
+| [P25](#p25) | 9 | 2027-02-09 | Marți | 2. Educație și dovadă | Încredere | P1 | MOFU | Ce se întâmplă cu pozele când expiră perioada aleasă? (răspunsul sincer) |
 | [P26](#p26) | 9 | 2027-02-11 | Joi | 2. Educație și dovadă | Povești | P5 | MOFU | Program pentru parteneri: wedding planneri, fotografi, locații |
 | [P27](#p27) | 9 | 2027-02-14 | Duminică | 2. Educație și dovadă | Divertisment | P1 | TOFU | Valentine's Day: cererea de azi, nunta de la anul |
 | [P28](#p28) | 10 | 2027-02-16 | Marți | 3. Conversie | Produsul | P1 | BOFU | Am creat un eveniment în mai puțin de un minut (cu cronometru) |
@@ -989,7 +989,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 <a id="p13"></a>
 
-### P13 — 299 de lei: hai să facem calculul
+### P13 — 199 de lei: hai să facem calculul
 
 **Marți, 2027-01-12** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Ofertă** · P1 · BOFU · stare `planificat`
 
@@ -1003,21 +1003,21 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Durată / volum:** 18–22 s
 
-**Hook pe ecran:** 299 de lei pentru toate pozele invitaților. Hai să facem calculul.
+**Hook pe ecran:** 199 de lei pentru toate pozele invitaților. Hai să facem calculul.
 
 **Hook spus:** Cât costă, de fapt? Hai să facem calculul.
 
 **Script (cadru cu cadru):**
 
-- 0–2 s: hook, «299 lei» în Plex Mono, accent.
-- 2–7 s: calcul scris de mână/animat: «120 de invitați → 299 ÷ 120 ≈ 2,5 lei de invitat».
-- 7–11 s: «200 de invitați → ≈ 1,5 lei de invitat».
-- 11–16 s: tabel: «3 luni păstrare: 299 lei · 6 luni: 348 lei · 12 luni: 398 lei». «Un singur preț. Fără abonament.»
+- 0–2 s: hook, «199 lei» în Plex Mono, accent.
+- 2–7 s: calcul scris de mână/animat: «120 de invitați → 199 ÷ 120 ≈ 1,7 lei de invitat».
+- 7–11 s: «200 de invitați → ≈ 1 leu de invitat».
+- 11–16 s: tabel: «1 lună păstrare: 199 lei · 3 luni: 248 lei · 6 luni: 298 lei». «Un singur preț. Fără abonament.»
 - 16–21 s: «Creezi evenimentul gratuit. Plătești doar când îl activezi.» + logo.
 
 **Descriere TikTok:**
 
-> Mai puțin de 3 lei de invitat. Creezi gratuit, plătești la activare.
+> Sub 2 lei de invitat, la o nuntă cu 120 de invitați. Creezi gratuit, plătești la activare.
 
 Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 
@@ -1025,11 +1025,11 @@ Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 
 > Cât costă Memories? Un singur preț, fără abonament:
 >
-> • 299 lei, cu păstrarea fișierelor 3 luni
-> • 348 lei, cu păstrare 6 luni
-> • 398 lei, cu păstrare 12 luni
+> • 199 lei, cu păstrarea fișierelor o lună
+> • 248 lei, cu păstrare 3 luni
+> • 298 lei, cu păstrare 6 luni
 >
-> La o nuntă cu 120 de invitați, înseamnă ≈ 2,5 lei de invitat. La 200 de invitați, ≈ 1,5 lei.
+> La o nuntă cu 120 de invitați, înseamnă ≈ 1,7 lei de invitat. La 200 de invitați, ≈ 1 leu.
 >
 > Creezi evenimentul gratuit și descarci codul QR; plătești doar când îl activezi. Link în bio.
 
@@ -1037,7 +1037,7 @@ Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodn
 
 **Descriere Facebook:**
 
-> Cât costă Memories? Un singur preț, fără abonament: 299 lei cu păstrare 3 luni, 348 lei cu 6 luni, 398 lei cu 12 luni. La 120 de invitați, ≈ 2,5 lei de invitat.
+> Cât costă Memories? Un singur preț, fără abonament: 199 lei cu păstrare o lună, 248 lei cu 3 luni, 298 lei cu 6 luni. La 120 de invitați, ≈ 1,7 lei de invitat.
 >
 > Creezi evenimentul gratuit; plătești doar când îl activezi: {{LINK}}
 
@@ -1064,6 +1064,8 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **KPI principal:** Clicuri pe link; evenimente create în 72 h
 
 **Test A/B:** Hook B: «Cât costă o poză pierdută de la nunta ta?»
+
+**Note:** Prețuri actualizate pe 2026-12-11, după confirmarea proprietarului (199 / 248 / 298 lei pentru 1 / 3 / 6 luni).
 
 <a id="p14"></a>
 
@@ -1883,7 +1885,7 @@ Hashtaguri: #teambuilding #PozeleInvitatilor
 
 <a id="p25"></a>
 
-### P25 — Ce se întâmplă cu pozele după 3 luni? (răspunsul sincer)
+### P25 — Ce se întâmplă cu pozele când expiră perioada aleasă? (răspunsul sincer)
 
 **Marți, 2027-02-09** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Încredere** · P1 · MOFU · stare `planificat`
 
@@ -1897,12 +1899,12 @@ Hashtaguri: #teambuilding #PozeleInvitatilor
 
 **Durată / volum:** 20–25 s
 
-**Hook pe ecran:** Ce se întâmplă cu pozele după 3 luni? Răspunsul sincer.
+**Hook pe ecran:** Ce se întâmplă cu pozele când expiră perioada? Răspunsul sincer.
 
 **Script (cadru cu cadru):**
 
 - 0–2 s: hook; calendar mono care avansează.
-- 2–8 s: «Le păstrăm cât alegi: 3, 6 sau 12 luni.»
+- 2–8 s: «Le păstrăm cât alegi: o lună, 3 sau 6 luni.»
 - 8–14 s: «Înainte de ștergere primești emailuri: cu 30 de zile, cu 7 zile și cu o zi înainte.» — trei plicuri.
 - 14–19 s: «Vrei mai mult? Prelungești oricând, plătind doar diferența.»
 - 19–24 s: «De ce le ștergem? Pentru că sunt ale tale, nu ale noastre. Le descarci și le păstrezi tu.» + logo.
@@ -1917,7 +1919,7 @@ Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 
 > Ce se întâmplă cu pozele după perioada aleasă?
 >
-> • Le păstrăm cât alegi: 3, 6 sau 12 luni.
+> • Le păstrăm cât alegi: o lună, 3 sau 6 luni.
 > • Primești emailuri de avertizare cu 30 de zile, 7 zile și o zi înainte de ștergere.
 > • Vrei mai mult timp? Prelungești oricând, plătind doar diferența.
 > • Le descarci oricând, cu originalele, într-o arhivă ZIP.
@@ -1928,7 +1930,7 @@ Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodn
 
 **Descriere Facebook:**
 
-> Ce se întâmplă cu pozele? Le păstrăm cât alegi (3, 6 sau 12 luni), primești emailuri cu 30, 7 și o zi înainte de ștergere, poți prelungi oricând plătind diferența și le descarci oricând, cu originalele.
+> Ce se întâmplă cu pozele? Le păstrăm cât alegi (o lună, 3 sau 6 luni), primești emailuri cu 30, 7 și o zi înainte de ștergere, poți prelungi oricând plătind diferența și le descarci oricând, cu originalele.
 >
 > {{LINK}}
 
@@ -1953,6 +1955,8 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **Fapte folosite (01 §3):** F9, F14, F15
 
 **KPI principal:** Salvări; scăderea întrebărilor despre păstrare
+
+**Note:** Opțiunile de păstrare actualizate pe 2026-12-11: o lună, 3 sau 6 luni. La pachetul de o lună, avertizarea „cu 30 de zile” pleacă imediat după activare (pragul e deja atins, `enqueue_retention_notices`); formularea „primești emailuri înainte de ștergere” rămâne adevărată, dar nu promite că primul email vine exact cu 30 de zile înainte la pachetul de o lună.
 
 <a id="p26"></a>
 

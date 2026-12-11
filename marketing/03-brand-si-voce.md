@@ -21,7 +21,7 @@ concret, puțin ironic cu haosul de după petrecere, niciodată condescendent cu
    „dumneavoastră” doar dacă interlocutorul o folosește primul.
 4. Propoziții scurte. Un verb pe propoziție când se poate. Fără jargon englezesc când există
    cuvânt românesc: „încarcă” (nu „uploadează”), „link” e acceptat, „QR” e acceptat.
-5. Numerele: „299 lei” (nu „299 RON”, nu „299lei”); „50 de fișiere”, „20 de invitați” (cu „de” de la
+5. Numerele: „199 lei” (nu „199 RON”, nu „199lei”); „50 de fișiere”, „20 de invitați” (cu „de” de la
    20 în sus); separatorul de mii e punctul: „1.800 de poze”.
 6. Emoji: maximum 2 pe descriere, niciodată în titlul pe ecran. Preferate: 📸 🤍 ✨ 📲 🥂.
    Evitate: 🔥 💯 😂 în exces, steaguri.

@@ -123,7 +123,7 @@ Linkuri UTM (pentru bio pe TikTok și Instagram, în ziua postării):
 5. Schimbă linkul din bio cu cel UTM al lui P03 la ora postării pe TikTok și pe Instagram.
 6. Trece în `calendar.json` `url_publicare` și starea `programat` / `publicat`.
 7. **Comentarii despre preț:** răspunde doar cu prețul verificat în aceeași zi în pagina de activare
-   (dependența din calendar). Prețurile din `01` §4 și cele din demo diferă, deci nu le cita din memorie.
+   (dependența din calendar). Tabelul din `01` §4 are prețurile confirmate pe 2026-12-11.
 
 ## Controlul calității (`06` §4)
 

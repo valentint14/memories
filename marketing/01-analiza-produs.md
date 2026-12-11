@@ -68,23 +68,27 @@ Coloana „Formulare sigură” e textul recomandat.
 | F25 | Interfața este doar în limba română | piața: România + diaspora vorbitoare de română | `lib/i18n` |
 | F26 | La evenimentele create self-service, încărcările rămân deschise până la data ștergerii (perioada aleasă) | „Invitații pot încărca și a doua zi, și săptămâna următoare.” | `activation.optionUntil` |
 
-## 4. Prețuri (valorile din seed — **verifică pe site în ziua publicării**)
+## 4. Prețuri (confirmate de proprietar pe 2026-12-11 — **verifică pe site în ziua publicării**)
 
 Administratorul poate schimba prețul și opțiunile oricând (`/admin/package`, `/admin/retention`).
 Agentul **nu publică niciun preț** fără să-l fi verificat în aceeași zi în pagina de activare a unui
 eveniment de test. Dacă diferă de tabel, actualizează tabelul și postările afectate.
 
+Seed-ul din repository (`supabase/seed.sql`) are alte valori (299 / 348 / 398 lei pentru 3 / 6 / 12 luni).
+Nu le folosi: prețurile de pe site, de mai jos, sunt cele valabile.
+
 | Opțiune | Preț | Calcul |
 | --- | --- | --- |
-| Pachet complet, păstrare **3 luni** (inclusă) | **299 lei** | preț de bază |
-| Păstrare **6 luni** | **348 lei** | 299 + 49 |
-| Păstrare **12 luni** | **398 lei** | 299 + 99 |
-| Prelungire ulterioară | diferența dintre opțiuni | ex. 3 → 12 luni: 99 lei |
+| Pachet complet, păstrare **1 lună** (inclusă) | **199 lei** | preț de bază |
+| Păstrare **3 luni** | **248 lei** | 199 + 49 |
+| Păstrare **6 luni** | **298 lei** | 199 + 99 |
+| Prelungire ulterioară | diferența dintre opțiuni | ex. 1 → 3 luni: 49 lei; 1 → 6 luni: 99 lei; 3 → 6 luni: 50 lei |
 
 Argumente de preț validate (calcule simple, adevărate):
 
-- 120 de invitați → **≈ 2,5 lei per invitat** (299 / 120).
-- 200 de invitați → **≈ 1,5 lei per invitat**.
+- 120 de invitați → **≈ 1,7 lei per invitat** (199 / 120 = 1,66); cu păstrare 3 luni, ≈ 2,1 lei (248 / 120).
+- 200 de invitați → **≈ 1 leu per invitat** (199 / 200 = 0,99).
+- De la 100 de invitați în sus, pachetul de bază costă **sub 2 lei de invitat** (199 / 100 = 1,99).
 - Un singur preț, fără abonament, fără costuri ascunse; prețul afișat la plată e cel plătit.
 
 Codurile de reducere nu pot coborî plata sub **3 lei**, deci „gratuit 100%” pentru influenceri se
