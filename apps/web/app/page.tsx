@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { SiteHeader } from "@/components/nav/SiteHeader";
 import { TurnstileField } from "@/components/security/TurnstileField";
 import { CreateEventForm } from "@/components/self-service/CreateEventForm";
+import { DemoVideo } from "@/components/self-service/DemoVideo";
 import { OrganizerCreateForm } from "@/components/self-service/OrganizerCreateForm";
 import { t } from "@/lib/i18n";
 import { currentLegalVersions } from "@/lib/legal";
@@ -47,14 +48,18 @@ export default async function HomePage() {
     <div className="flex flex-1 flex-col">
       <SiteHeader context="public" email={signedInEmail} />
 
-      {/* O singură coloană: prezentarea, formularul ca bandă pe toată lățimea, apoi pașii. */}
+      {/* Prezentarea (cu video-ul alături), formularul ca bandă pe toată lățimea, apoi pașii. */}
       <main id="continut" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10 sm:px-8 sm:py-14">
-        <div className="flex flex-col gap-6">
-          <p className={`${ui.kicker} text-accent`}>{t("home.title")}</p>
-          <h1 className="font-serif text-5xl leading-[1.03] tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            {t("home.headline")}
-          </h1>
-          <p className="max-w-2xl text-lg leading-relaxed">{t("home.intro")}</p>
+        {/* Pe ecrane late, prezentarea în stânga și video-ul în dreapta; pe telefon, video-ul vine după text. */}
+        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+          <div className="flex flex-col gap-6">
+            <p className={`${ui.kicker} text-accent`}>{t("home.title")}</p>
+            <h1 className="font-serif text-5xl leading-[1.03] tracking-tight text-balance sm:text-6xl xl:text-7xl">
+              {t("home.headline")}
+            </h1>
+            <p className="max-w-2xl text-lg leading-relaxed">{t("home.intro")}</p>
+          </div>
+          <DemoVideo />
         </div>
 
         {/* Formularul e o foaie ca oricare alta din aplicație: banda de titlu, apoi câmpurile. */}
