@@ -10,6 +10,11 @@ import { SheetActions } from "../ui/SheetActions";
 import { WithdrawalWaiver } from "../ui/WithdrawalWaiver";
 import { CheckIcon, CloseIcon } from "../ui/icons";
 
+/** Spațiul fix dintre sumă și monedă devine unul obișnuit: pe ecranele înguste, „RON” trece pe rândul următor. */
+function breakable(money: string): string {
+  return money.replace(/\u00a0/g, " ");
+}
+
 /**
  * Alegerea perioadei de păstrare și plata activării (003: FR-001, FR-002), cu un cod de reducere
  * opțional (005: FR-007). Formular nativ: fără JavaScript, „Aplică” trimite formularul la
@@ -31,29 +36,46 @@ export function PayActivationForm({ eventId, options }: { eventId: string; optio
     <form action={action} className={ui.sheetForm}>
       <input type="hidden" name="eventId" value={eventId} />
       <input type="hidden" name="purpose" value="activation" />
-      <fieldset className="flex flex-col">
-        <legend className={`${ui.label} mb-2 w-full border-b border-ink pb-2`}>{t("activation.chooseRetention")}</legend>
+      {/* Selectorul de perioade și, sub el, data opțiunii alese. Fără JavaScript: fiecare perioadă
+          și caseta ei stau într-un grup `contents`, iar caseta apare doar când radioul din grup e
+          bifat (`group-has-checked`); `order-1` o duce sub toate perioadele, pe un rând întreg. */}
+      <fieldset className="flex flex-wrap pt-px pl-px">
+        <legend className={`${ui.label} mb-3 w-full border-b border-ink pb-2`}>{t("activation.chooseRetention")}</legend>
         {shown.map((o) => (
-          <label key={o.id} className="flex min-h-12 cursor-pointer items-center gap-3 border-b border-rule py-2 last:border-b-0">
-            <input type="radio" name="optionId" value={o.id} defaultChecked={o.id === preselected} required className={ui.checkbox} />
-            <input type="hidden" name={`amount_${o.id}`} value={o.amountMinor} />
-            <span>
-              {t(o.included ? "activation.optionIncluded" : "activation.option", {
-                months: tp("plural.months", o.months),
-                price: formatMoney(o.amountMinor),
-                uploadDate: formatDate(o.uploadLastDay),
-                date: formatDate(o.purgeAt),
-              })}
+          <div key={o.id} className="group contents">
+            <label className="-mt-px -ml-px flex min-h-18 min-w-20 flex-1 cursor-pointer flex-col items-center justify-center border border-ink px-1 py-2 text-center has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
+              <input
+                type="radio"
+                name="optionId"
+                value={o.id}
+                defaultChecked={o.id === preselected}
+                required
+                aria-describedby={`option-${o.id}-until`}
+                className="sr-only"
+              />
+              <input type="hidden" name={`amount_${o.id}`} value={o.amountMinor} />
+              <span className="font-medium">
+                {tp("plural.months", o.months)}
+                {o.included && <span className="sr-only"> {t("activation.optionIncluded")}</span>}
+              </span>
+              <span className={`${ui.data} text-sm`}>{breakable(formatMoney(o.amountMinor))}</span>
               {o.discountMinor > 0 && (
                 <>
-                  {" "}
                   <span className="sr-only">({t("activation.discount.fullPrice")}</span>
-                  <s className={`${ui.data} text-ink-muted`}>{formatMoney(o.fullAmountMinor)}</s>
+                  <s className={`${ui.data} text-xs opacity-75`}>{breakable(formatMoney(o.fullAmountMinor))}</s>
                   <span className="sr-only">)</span>
                 </>
               )}
-            </span>
-          </label>
+            </label>
+            <div
+              id={`option-${o.id}-until`}
+              className="order-1 mt-3 hidden w-full rounded-xs border border-rule bg-paper px-4 py-3 group-has-checked:block"
+            >
+              <p className={ui.hint}>{t("activation.optionUntil")}</p>
+              <p className="font-serif text-2xl leading-tight">{formatDate(o.uploadLastDay)}</p>
+              {o.included && <p className={`${ui.hint} mt-1`}>{t("activation.optionIncludedNote")}</p>}
+            </div>
+          </div>
         ))}
       </fieldset>
 

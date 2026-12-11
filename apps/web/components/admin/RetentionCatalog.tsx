@@ -6,7 +6,7 @@ import { Button, Dialog, Heading, Modal, ModalOverlay } from "react-aria-compone
 import { deleteRetentionOption, upsertRetentionOption } from "@/lib/actions/admin";
 import { formatMoney, t, tp, type MessageKey } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
-import { PlusIcon } from "../ui/icons";
+import { ChevronRightIcon, PlusIcon } from "../ui/icons";
 
 export interface CatalogRow {
   id: string;
@@ -27,6 +27,9 @@ function toMinor(lei: string): number | null {
   return lei.trim() === "" || !Number.isFinite(value) || value < 0 ? null : Math.round(value * 100);
 }
 
+/** Eticheta de lângă perioadă, pe telefon („inclusă”, „inactivă”). */
+const tag = "rounded-xs border px-1.5 text-xs font-semibold tracking-[0.06em] uppercase";
+
 /** Coloanele tabelului, comune antetului și rândurilor (pe ecrane late). */
 const COLUMNS = "sm:grid sm:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)_4rem_6rem_minmax(0,1.2fr)] sm:items-center sm:gap-4";
 
@@ -35,7 +38,7 @@ const COLUMNS = "sm:grid sm:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)_4rem_6re
  * (pachet + supliment), activarea și câte evenimente o folosesc. „Salvează” apare doar după o
  * modificare, iar „Șterge” doar la o opțiune nefolosită (și care nu e cea inclusă în pachet); ștergerea
  * cere confirmare, iar dacă opțiunea a ajuns între timp folosită, fereastra oferă dezactivarea.
- * Pe telefon, rândul devine un bloc: perioada și cifrele sus, controalele dedesubt.
+ * Pe telefon, rândul doar se citește și deschide o fereastră de editare, cu câmpurile etichetate.
  */
 function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; basePriceMinor: number; included: boolean }) {
   const router = useRouter();
@@ -46,6 +49,7 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
   // Fereastra de ștergere: confirmarea, apoi (dacă opțiunea a ajuns între timp folosită) oferta de dezactivare.
   const [removal, setRemoval] = useState<"confirm" | "inUse" | null>(null);
   const [removalError, setRemovalError] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
   const period = tp("plural.months", option.months);
   const labelId = `option-${option.id}`;
   const surchargeMinor = toMinor(surcharge);
@@ -53,22 +57,68 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
   const price = surchargeMinor === null ? "—" : formatMoney(basePriceMinor + surchargeMinor);
   const events = option.usedBy === 0 ? t("admin.retentionPage.unused") : tp("plural.usedByEvents", option.usedBy);
 
-  return (
-    <div role="group" aria-labelledby={labelId} className={`flex flex-col gap-3 border-b border-rule px-4 py-3 last:border-b-0 ${COLUMNS}`}>
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="flex flex-col">
-          <span id={labelId} className="font-medium">
-            {period}
-          </span>
-          {included && <span className="text-xs text-ink-muted">{t("admin.retentionPage.included")}</span>}
-        </span>
-        {/* Pe telefon, prețul și evenimentele stau lângă perioadă; pe ecrane late au coloanele lor. */}
-        <span className={`${ui.data} text-right text-sm text-ink-muted sm:hidden`}>
-          {price} · {option.usedBy}
-        </span>
-      </div>
+  // Salvarea, comună rândului (ecrane late) și ferestrei de editare (telefon).
+  const save = () => {
+    startTransition(async () => {
+      const result = await upsertRetentionOption({
+        id: option.id,
+        months: option.months,
+        surchargeLei: surcharge.replace(",", "."),
+        active,
+      });
+      setMessage(result.ok ? { text: t("admin.retentionPage.saved"), ok: true } : { text: errorText(result), ok: false });
+      if (result.ok) {
+        setEditing(false);
+        router.refresh();
+      }
+    });
+  };
+  // Valorile salvate, la deschiderea și la închiderea fără salvare a ferestrei de editare.
+  const resetDraft = () => {
+    setSurcharge(String(option.surchargeMinor / 100));
+    setActive(option.active);
+    setMessage(null);
+  };
+  const deletable = option.usedBy === 0 && !included;
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:contents">
+  return (
+    <div role="group" aria-labelledby={labelId} className={`border-b border-rule last:border-b-0 sm:px-4 sm:py-3 ${COLUMNS}`}>
+      {/* Telefon: rândul doar se citește (perioada, prețul pentru organizator, suplimentul, folosirea);
+          atins, deschide fereastra de editare. */}
+      <Button
+        onPress={() => {
+          resetDraft();
+          setEditing(true);
+        }}
+        className={`flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left outline-none data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-ink data-hovered:bg-rule/30 sm:hidden ${option.active ? "" : "text-ink-muted"}`}
+      >
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="flex items-baseline justify-between gap-3">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-medium">{period}</span>
+              {included && <span className={`${tag} border-rule text-ink-muted`}>{t("admin.retentionPage.includedShort")}</span>}
+              {!option.active && <span className={`${tag} border-danger text-danger`}>{t("admin.retentionPage.inactive")}</span>}
+            </span>
+            <span className={`${ui.data} shrink-0 text-sm`}>{formatMoney(basePriceMinor + option.surchargeMinor)}</span>
+          </span>
+          <span className={ui.hint}>
+            {t("admin.retentionPage.rowSummary", {
+              surcharge: formatMoney(option.surchargeMinor),
+              events: option.usedBy === 0 ? t("admin.retentionPage.unusedShort") : tp("plural.events", option.usedBy),
+            })}
+          </span>
+        </span>
+        <ChevronRightIcon className="size-5 shrink-0 text-ink-muted" />
+      </Button>
+
+      {/* Ecrane late: rândul tabelului, cu suplimentul și activarea editabile pe loc. */}
+      <span className="hidden flex-col sm:flex">
+        <span id={labelId} className="font-medium">
+          {period}
+        </span>
+        {included && <span className="text-xs text-ink-muted">{t("admin.retentionPage.included")}</span>}
+      </span>
+      <div className="hidden sm:contents">
         <input
           type="number"
           min={0}
@@ -81,9 +131,9 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
             setSurcharge(e.target.value);
             setMessage(null);
           }}
-          className={`${ui.inputCompact} ${ui.data} w-28 sm:w-full`}
+          className={`${ui.inputCompact} ${ui.data} w-full`}
         />
-        <span className={`${ui.data} hidden text-sm sm:block`}>{price}</span>
+        <span className={`${ui.data} text-sm`}>{price}</span>
         <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm">
           <input
             type="checkbox"
@@ -94,35 +144,24 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
             }}
             className={ui.checkbox}
           />
-          <span className="sm:sr-only">{t("admin.retentionPage.active")}</span>
+          <span className="sr-only">{t("admin.retentionPage.active")}</span>
         </label>
-        <span className={`${ui.data} hidden text-sm sm:block`} title={events}>
+        <span className={`${ui.data} text-sm`} title={events}>
           {option.usedBy}
         </span>
         {/* Acțiunile rândului: mesajul după salvare, „Șterge” la o opțiune nefolosită, „Salvează” după o modificare. */}
-        <div className="ml-auto flex min-h-10 items-center gap-4 sm:ml-0 sm:flex-row-reverse">
+        <div className="flex min-h-10 flex-row-reverse items-center gap-4">
           {dirty && (
             <button
               type="button"
               disabled={pending || surchargeMinor === null}
-              onClick={() => {
-                startTransition(async () => {
-                  const result = await upsertRetentionOption({
-                    id: option.id,
-                    months: option.months,
-                    surchargeLei: surcharge.replace(",", "."),
-                    active,
-                  });
-                  setMessage(result.ok ? { text: t("admin.retentionPage.saved"), ok: true } : { text: errorText(result), ok: false });
-                  if (result.ok) router.refresh();
-                });
-              }}
+              onClick={save}
               className={`${ui.buttonSecondaryCompact} min-w-24 justify-center`}
             >
               {t("admin.retentionPage.save")}
             </button>
           )}
-          {!dirty && option.usedBy === 0 && !included && (
+          {!dirty && deletable && (
             <button
               type="button"
               disabled={pending}
@@ -135,13 +174,104 @@ function OptionRow({ option, basePriceMinor, included }: { option: CatalogRow; b
               {t("admin.retentionPage.delete")}
             </button>
           )}
-          {message !== null && (
+          {message !== null && !editing && (
             <p role="status" className={`text-sm ${message.ok ? "text-success" : "text-danger"}`}>
               {message.text}
             </p>
           )}
         </div>
       </div>
+
+      {/* Fereastra de editare (telefon): suplimentul, cu prețul pentru organizator calculat pe loc, și activarea. */}
+      <ModalOverlay
+        isOpen={editing}
+        isDismissable={!pending}
+        onOpenChange={(open) => {
+          if (!open) {
+            setEditing(false);
+            resetDraft();
+          }
+        }}
+        className={ui.overlay}
+      >
+        <Modal className={ui.dialog}>
+          <Dialog className="flex flex-col gap-5 outline-none">
+            <Heading slot="title" className={ui.dialogTitle}>
+              {t("admin.retentionPage.editTitle", { period })}
+            </Heading>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor={`surcharge-${option.id}`} className={ui.label}>
+                {t("admin.retentionPage.surcharge")}
+              </label>
+              <input
+                id={`surcharge-${option.id}`}
+                type="number"
+                min={0}
+                step="0.01"
+                inputMode="decimal"
+                aria-invalid={surchargeMinor === null}
+                aria-describedby={`surcharge-${option.id}-price`}
+                value={surcharge}
+                onChange={(e) => {
+                  setSurcharge(e.target.value);
+                  setMessage(null);
+                }}
+                className={`${ui.input} ${ui.data}`}
+              />
+              <p id={`surcharge-${option.id}-price`} className={ui.hint}>
+                {t("admin.retentionPage.priceFor", { price })} · {events}
+              </p>
+            </div>
+            <label className="flex min-h-12 cursor-pointer items-center gap-3">
+              <input
+                type="checkbox"
+                checked={active}
+                onChange={(e) => {
+                  setActive(e.target.checked);
+                  setMessage(null);
+                }}
+                className={ui.checkbox}
+              />
+              {t("admin.retentionPage.activeHint")}
+            </label>
+            {message !== null && !message.ok && (
+              <p role="alert" className={ui.fieldError}>
+                {message.text}
+              </p>
+            )}
+            {/* Pe telefon, butoanele stau unul sub altul: „Salvează” sus, „Șterge” jos. */}
+            <div className={ui.dialogActionsStacked}>
+              {deletable && (
+                <Button
+                  isDisabled={pending}
+                  onPress={() => {
+                    setEditing(false);
+                    resetDraft();
+                    setRemovalError(null);
+                    setRemoval("confirm");
+                  }}
+                  className={ui.buttonDanger}
+                >
+                  {t("admin.retentionPage.delete")}
+                </Button>
+              )}
+              <Button
+                isDisabled={pending}
+                onPress={() => {
+                  setEditing(false);
+                  resetDraft();
+                }}
+                className={ui.buttonSecondary}
+              >
+                {t("common.cancel")}
+              </Button>
+              <Button isDisabled={pending || surchargeMinor === null || !dirty} onPress={save} className={ui.buttonPrimary}>
+                {t("admin.retentionPage.save")}
+              </Button>
+            </div>
+          </Dialog>
+        </Modal>
+      </ModalOverlay>
 
       <ModalOverlay
         isOpen={removal !== null}
@@ -274,7 +404,11 @@ export function AddRetentionOption() {
                     e.preventDefault();
                     setError(null);
                     startTransition(async () => {
-                      const result = await upsertRetentionOption({ months, surchargeLei: surcharge.replace(",", "."), active: true });
+                      const result = await upsertRetentionOption({
+                        months,
+                        surchargeLei: surcharge.replace(",", "."),
+                        active: true,
+                      });
                       if (result.ok) {
                         setOpen(false);
                         router.refresh();
