@@ -17,6 +17,10 @@ const config: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "256kb" },
   },
+  // Video-ul de prezentare (public/demo) se schimbă rar: o zi în cache, apoi revalidare în fundal.
+  async headers() {
+    return [{ source: "/demo/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }];
+  },
 };
 
 export default config;
