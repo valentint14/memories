@@ -136,6 +136,15 @@ def postare_md(p: dict) -> str:
     if p.get("note"):
         r.append("")
         r.append(f"**Note:** {p['note']}")
+    if p.get("materiale_produse"):
+        m = p["materiale_produse"]
+        r.append("")
+        r.append(f"**Materiale produse:** [`{m['dosar']}`]({m['dosar'].removeprefix('marketing/')}) — fișa de publicare: [`README.md`]({m['fisa'].removeprefix('marketing/')})")
+        for pl in PLATFORME:
+            if m.get(pl):
+                r.append(f"- {NUME_PLATFORMA[pl]}: " + ", ".join(f"`{f}`" for f in m[pl]))
+        if m.get("de_facut_la_publicare"):
+            r.append("- De făcut la publicare: " + "; ".join(m["de_facut_la_publicare"]))
     r.append("")
     return "\n".join(r)
 

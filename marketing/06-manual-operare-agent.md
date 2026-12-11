@@ -45,6 +45,8 @@ planificat → in_productie → gata → programat → publicat
   cod negenerat). Agentul aplică fallback-ul din `note`/`dependente`, dacă există; altfel
   înlocuiește postarea cu una din **rezerva de postări** (§8) și o raportează.
 - După fiecare schimbare, agentul rulează `python3 marketing/tools/genereaza_calendar.py`.
+- La trecerea în `gata`, agentul adaugă `materiale_produse` (dosarul, fișa de publicare, fișierele pe
+  platformă, ce rămâne de făcut la publicare) — vezi P01 ca exemplu.
 - Câmpuri adăugate după publicare (agentul le adaugă în JSON): `url_publicare` (pe platformă),
   `metrici_24h`, `metrici_72h`, `metrici_7z`, `invatare` (o propoziție).
 

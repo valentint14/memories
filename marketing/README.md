@@ -39,7 +39,7 @@ Agentul nu inventează aceste valori; până sunt completate, postările care le
 
 | Variabilă | Exemplu | Folosită în |
 | --- | --- | --- |
-| `{{SITE_URL}}` | `https://memories.ro` | toate linkurile |
+| `{{SITE_URL}}` | **completat: `https://memories.avify.ro`** | toate linkurile |
 | `{{TIKTOK}}` / `{{INSTAGRAM}}` / `{{FACEBOOK}}` | `@memories.ro` | bio, mențiuni încrucișate |
 | `{{EMAIL_CONTACT}}` | adresa din subsolul site-ului | răspunsuri B2B |
 | `{{COD_SEZON}}` | `NUNTA27` | postările 33, 39 (generat în `/admin/discounts`) |

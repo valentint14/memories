@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!-- Animația postării P01, randată cadru cu cadru de render.mjs. Timpul se controlează din window.render(t). -->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root {
+    --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
+    --rule: #d6cebf; --accent: #b4441f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scena { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+  .abs { position: absolute; }
+
+  /* telefonul desenat: contur de cerneală, colțuri de 2 px, ecran cu pictograma unei poze */
+  .tel { position: absolute; border: 3px solid var(--ink); border-radius: 2px; background: var(--raised); }
+  .tel::before { content: ""; position: absolute; left: 30%; right: 30%; top: 6%; height: 3px; background: var(--ink); }
+  .tel .poza { position: absolute; left: 12%; right: 12%; top: 16%; bottom: 14%; background: var(--rule); overflow: hidden; }
+  .tel .poza::before { content: ""; position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); left: 14%; top: 14%; }
+  .tel .poza::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -30%; height: 70%; background: var(--paper); transform: rotate(-14deg); }
+  .inchis { background: var(--ink); color: var(--paper); }
+  .inchis .tel { border-color: var(--paper); background: var(--ink); }
+  .inchis .tel::before { background: var(--paper); }
+  .inchis .tel .poza { background: var(--muted); }
+  .inchis .tel .poza::before, .inchis .tel .poza::after { background: var(--ink); }
+
+  /* scena 1 */
+  #hook { left: 80px; top: 250px; width: 870px; font-size: 96px; line-height: 1.04; }
+  #contor { left: 80px; top: 690px; font-size: 30px; color: var(--muted); letter-spacing: 0.04em; }
+  #grila .tel { width: 34px; height: 58px; border-width: 2px; }
+  #grila .tel::before { height: 2px; }
+
+  /* scena 2 */
+  .ora { left: 80px; top: 250px; font-size: 44px; letter-spacing: 0.06em; }
+  .moment { left: 80px; top: 320px; width: 880px; font-size: 128px; line-height: 1; }
+  .nr { left: 80px; top: 1420px; font-size: 36px; letter-spacing: 0.04em; }
+
+  /* scena 3 */
+  #s3titlu { left: 80px; top: 230px; font-size: 80px; }
+  #ecran { left: 170px; top: 380px; width: 740px; height: 1120px; border: 4px solid var(--ink); border-radius: 2px; background: var(--paper); overflow: hidden; }
+  #antet { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: var(--ink); color: var(--paper); padding: 22px 36px; }
+  #antet b { display: block; font-weight: 600; font-size: 38px; }
+  #antet span { font-size: 22px; opacity: .75; }
+  .zi { position: absolute; left: 0; right: 0; text-align: center; font-size: 22px; letter-spacing: .12em; color: var(--muted); }
+  .bula { position: absolute; right: 32px; max-width: 600px; background: var(--raised); border: 2px solid var(--ink); border-radius: 2px; padding: 20px 24px 14px; font-size: 38px; line-height: 1.25; }
+  .bula small { display: block; text-align: right; margin-top: 8px; font-family: "IBM Plex Mono", monospace; font-size: 22px; color: var(--muted); }
+  #zero { left: 0; right: 0; top: 1540px; text-align: center; font-size: 40px; letter-spacing: .04em; }
+
+  /* scena 4 */
+  #s4a { left: 80px; top: 230px; font-size: 96px; line-height: 1.02; }
+  #s4b { left: 80px; top: 340px; width: 880px; font-size: 64px; line-height: 1.08; }
+  #carton { left: 250px; top: 560px; width: 580px; height: 850px; background: var(--raised); border: 3px solid var(--ink); border-radius: 2px; text-align: center; padding: 40px 50px; }
+  #carton .masa { font-size: 24px; letter-spacing: .14em; color: var(--muted); }
+  #carton .miri { font-size: 58px; margin-top: 14px; }
+  #qr { width: 400px; height: 400px; margin: 34px auto 0; }
+  #qr svg { width: 100%; height: 100%; shape-rendering: crispEdges; display: block; }
+  #carton .text { font-size: 30px; line-height: 1.3; margin-top: 30px; }
+  #carton .mic { font-size: 21px; letter-spacing: .08em; color: var(--muted); margin-top: 18px; }
+  #masa { transform-origin: left center; left: 80px; right: 140px; top: 1408px; height: 4px; background: var(--ink); }
+  #legenda { left: 0; right: 0; top: 1450px; text-align: center; font-size: 34px; letter-spacing: .04em; }
+
+  /* scena 5 */
+  #logo { left: 140px; top: 640px; width: 800px; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  #slogan { left: 0; right: 0; top: 900px; text-align: center; font-size: 72px; }
+  #url { left: 0; right: 0; top: 1040px; text-align: center; font-size: 40px; color: var(--muted); letter-spacing: .02em; }
+  #bio { left: 0; right: 0; top: 1130px; text-align: center; font-size: 32px; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<section class="scena" id="s1">
+  <h1 class="abs serif" id="hook">Pozele de la nunta ta sunt acum în <span class="accent">150</span> de telefoane.</h1>
+  <div class="abs mono" id="contor">TELEFOANE: 000</div>
+  <div id="grila"></div>
+</section>
+
+<section class="scena" id="s2"></section>
+
+<section class="scena" id="s3">
+  <h2 class="abs serif" id="s3titlu">A doua zi:</h2>
+  <div class="abs" id="ecran">
+    <div id="antet"><b>Poze nuntă</b><span class="mono">42 de membri</span></div>
+  </div>
+  <div class="abs mono" id="zero"><span class="accent">0</span> poze primite</div>
+</section>
+
+<section class="scena" id="s4">
+  <h2 class="abs serif" id="s4a">Un cod QR.</h2>
+  <p class="abs serif" id="s4b">Toate pozele, într-un singur loc.</p>
+  <div class="abs" id="masa"></div>
+  <div class="abs" id="carton">
+    <div class="mono masa">MASA 12</div>
+    <div class="serif miri">Ana &amp; Vlad</div>
+    <div id="qr">{{QR}}</div>
+    <div class="text">Scanează și adaugă<br>pozele tale de azi.</div>
+    <div class="mono mic">FĂRĂ APLICAȚIE · FĂRĂ CONT</div>
+  </div>
+  <div id="zbor"></div>
+  <div class="abs mono" id="legenda">150 de telefoane → <span class="accent">1 galerie</span></div>
+</section>
+
+<section class="scena" id="s5">
+  <div class="abs" id="logo">{{LOGO}}</div>
+  <p class="abs serif" id="slogan">Fără aplicație. Fără cont.</p>
+  <p class="abs mono" id="url">{{DOMENIU}}</p>
+  <p class="abs mono" id="bio">{{FINAL}}</p>
+</section>
+
+<script>
+const D = 16; // secunde
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+// pseudo-aleator determinist, ca fiecare randare să dea aceleași cadre
+const rnd = (i) => { const x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); };
+
+function tel(w, h) {
+  const el = document.createElement("div");
+  el.className = "tel";
+  el.style.width = w + "px"; el.style.height = h + "px";
+  el.innerHTML = '<div class="poza"></div>';
+  return el;
+}
+
+/* ---------- scena 1: grila de 150 de telefoane ---------- */
+const grila = document.getElementById("grila");
+const celule = [];
+for (let i = 0; i < 150; i++) {
+  const c = i % 15, r = Math.floor(i / 15);
+  const el = tel(34, 58);
+  el.style.left = (80 + c * 57.5) + "px";
+  el.style.top = (760 + r * 76) + "px";
+  grila.appendChild(el);
+  celule.push(el);
+}
+// ordinea de apariție: amestecată, ca telefoanele să se „aprindă” prin sală
+const ordine = celule.map((_, i) => i).sort((a, b) => rnd(a) - rnd(b));
+
+/* ---------- scena 2: cinci momente ---------- */
+const MOMENTE = [
+  { ora: "22:40", nume: "Hora.", n: 40, inchis: false },
+  { ora: "00:15", nume: "Tortul.", n: 60, inchis: true },
+  { ora: "00:30", nume: "Dansul mirilor.", n: 55, inchis: false },
+  { ora: "02:10", nume: "Masa 12.", n: 8, inchis: true },
+  { ora: "03:00", nume: "Ultimul dans.", n: 25, inchis: false },
+];
+const S2_START = 2.7, BEAT = 0.86;
+const s2 = document.getElementById("s2");
+const beaturi = MOMENTE.map((m, k) => {
+  const el = document.createElement("div");
+  el.className = "scena" + (m.inchis ? " inchis" : "");
+  el.style.background = m.inchis ? "var(--ink)" : "var(--paper)";
+  el.innerHTML = `<div class="abs mono ora accent">${m.ora}</div>
+    <div class="abs serif moment">${m.nume}</div>
+    <div class="abs mono nr">${m.n} DE TELEFOANE FILMEAZĂ</div>`;
+  const cate = Math.max(3, Math.min(13, Math.round(m.n / 4.5)));
+  const tels = [];
+  for (let i = 0; i < cate; i++) {
+    const w = 96 + rnd(k * 50 + i) * 34, h = w * 1.75;
+    const t = tel(w, h);
+    const x = 80 + (i + 0.5) * (860 / cate) - w / 2 + (rnd(k * 70 + i) - 0.5) * 30;
+    const y = 900 + rnd(k * 90 + i) * 260 - (i % 2) * 60;
+    t.style.left = x + "px"; t.style.top = y + "px";
+    t.dataset.rot = ((rnd(k * 30 + i) - 0.5) * 22).toFixed(1);
+    t.dataset.del = (i * (0.32 / cate)).toFixed(3);
+    el.appendChild(t);
+    tels.push(t);
+  }
+  s2.appendChild(el);
+  return { el, tels, ora: el.querySelector(".ora"), nume: el.querySelector(".moment") };
+});
+
+/* ---------- scena 3: grupul de mesaje ---------- */
+const ecran = document.getElementById("ecran");
+const MESAJE = [
+  { t: 7.35, zi: "DUMINICĂ", text: "Vă rog, trimiteți-ne pozele de aseară!", ora: "10:02" },
+  { t: 8.05, zi: "LUNI", text: "Are cineva filmarea de la horă?", ora: "19:47" },
+  { t: 8.75, zi: "MIERCURI", text: "Trimiteți și nouă, vă rog!", ora: "21:15" },
+];
+const bule = MESAJE.map((m, i) => {
+  const zi = document.createElement("div");
+  zi.className = "zi mono"; zi.textContent = m.zi; zi.style.top = (170 + i * 300) + "px";
+  const b = document.createElement("div");
+  b.className = "bula"; b.style.top = (220 + i * 300) + "px";
+  b.innerHTML = `${m.text}<small>${m.ora} · văzut de 42</small>`;
+  ecran.append(zi, b);
+  return { zi, b, t: m.t };
+});
+
+/* ---------- scena 4: telefoanele zboară spre cartonaș ---------- */
+const zbor = document.getElementById("zbor");
+const zboara = [];
+for (let i = 0; i < 26; i++) {
+  const t = tel(46, 80);
+  t.style.borderWidth = "2px";
+  const ang = rnd(i + 400) * Math.PI * 2;
+  const r = 820 + rnd(i + 500) * 200;
+  zboara.push({ el: t, x0: 540 + Math.cos(ang) * r, y0: 985 + Math.sin(ang) * r, del: 11.55 + i * 0.04 });
+  zbor.appendChild(t);
+}
+
+const scene = ["s1", "s2", "s3", "s4", "s5"].map((id) => document.getElementById(id));
+function arata(idx) { scene.forEach((s, i) => (s.style.display = i === idx ? "block" : "none")); }
+
+window.render = function (t, opt = {}) {
+  if (opt.coperta) {
+    // coperta: aceeași compoziție ca la 2,2 s, coborâtă în zona sigură 4:5 a grilei de profil
+    arata(0);
+    scene[0].style.transform = "translateY(120px)";
+    celule.forEach((c) => { c.style.opacity = 1; c.style.transform = "none"; });
+    ["grila", "hook", "contor"].forEach((id) => (document.getElementById(id).style.opacity = 1));
+    document.getElementById("contor").textContent = "TELEFOANE: 150";
+    return;
+  }
+  scene[0].style.transform = "";
+
+  if (t < S2_START) {
+    arata(0);
+    const p = prog(t, 0.25, 2.2);
+    const n = Math.round(easeInOut(p) * 150);
+    ordine.forEach((idx, k) => {
+      const vizibil = k < n;
+      celule[idx].style.opacity = vizibil ? 1 : 0.0;
+      celule[idx].style.transform = vizibil ? "none" : "translateY(10px)";
+    });
+    // ieșirea: grila se strânge spre ultimul cadru
+    const iesire = easeInOut(prog(t, 2.45, S2_START));
+    grila.style.opacity = 1 - iesire;
+    document.getElementById("contor").textContent = "TELEFOANE: " + String(n).padStart(3, "0");
+    document.getElementById("hook").style.opacity = 1 - iesire;
+    document.getElementById("contor").style.opacity = 1 - iesire;
+    return;
+  }
+
+  if (t < 7.0) {
+    arata(1);
+    const k = Math.min(4, Math.floor((t - S2_START) / BEAT));
+    const lt = t - S2_START - k * BEAT;
+    beaturi.forEach((b, i) => (b.el.style.display = i === k ? "block" : "none"));
+    const b = beaturi[k];
+    b.nume.style.transform = `translateY(${(1 - easeOut(prog(lt, 0, 0.25))) * 40}px)`;
+    b.nume.style.opacity = easeOut(prog(lt, 0, 0.18));
+    b.tels.forEach((tl) => {
+      const p = easeOut(prog(lt, +tl.dataset.del, +tl.dataset.del + 0.3));
+      tl.style.transform = `translateY(${(1 - p) * 420}px) rotate(${tl.dataset.rot}deg)`;
+    });
+    return;
+  }
+
+  if (t < 10.2) {
+    arata(2);
+    const intrare = easeOut(prog(t, 7.0, 7.3));
+    document.getElementById("ecran").style.transform = `translateY(${(1 - intrare) * 300}px)`;
+    document.getElementById("ecran").style.opacity = intrare;
+    document.getElementById("s3titlu").style.opacity = easeOut(prog(t, 7.0, 7.2));
+    bule.forEach(({ zi, b, t: tb }) => {
+      const p = easeOut(prog(t, tb, tb + 0.22));
+      zi.style.opacity = p;
+      b.style.opacity = p;
+      b.style.transform = `translateY(${(1 - p) * 30}px)`;
+    });
+    const z = easeOut(prog(t, 9.4, 9.65));
+    const zero = document.getElementById("zero");
+    zero.style.opacity = z;
+    zero.style.transform = `scale(${1.25 - 0.25 * z})`;
+    return;
+  }
+
+  if (t < 13.6) {
+    arata(3);
+    const a = easeOut(prog(t, 10.2, 10.45));
+    const s4a = document.getElementById("s4a");
+    s4a.style.opacity = a;
+    s4a.style.transform = `translateY(${(1 - a) * 30}px)`;
+    const bb = easeOut(prog(t, 10.75, 11.0));
+    const s4b = document.getElementById("s4b");
+    s4b.style.opacity = bb;
+    s4b.style.transform = `translateY(${(1 - bb) * 30}px)`;
+    const c = easeOut(prog(t, 10.25, 10.65));
+    const carton = document.getElementById("carton");
+    carton.style.transform = `translateY(${(1 - c) * 160}px)`;
+    carton.style.opacity = c;
+    document.getElementById("masa").style.transform = `scaleX(${easeOut(prog(t, 10.2, 10.6))})`;
+    zboara.forEach(({ el, x0, y0, del }) => {
+      const p = easeInOut(prog(t, del, del + 0.7));
+      const x = x0 + (540 - x0) * p - 23, y = y0 + (985 - y0) * p - 40;
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.style.opacity = p <= 0 || p >= 0.8 ? 0 : p < 0.55 ? 1 : 1 - (p - 0.55) / 0.25;
+      el.style.transform = `scale(${1 - 0.6 * p})`;
+    });
+    const l = easeOut(prog(t, 12.6, 12.9));
+    document.getElementById("legenda").style.opacity = l;
+    return;
+  }
+
+  arata(4);
+  const e = easeOut(prog(t, 13.6, 13.95));
+  document.getElementById("logo").style.opacity = e;
+  document.getElementById("logo").style.transform = `translateY(${(1 - e) * 24}px)`;
+  document.getElementById("slogan").style.opacity = easeOut(prog(t, 13.85, 14.15));
+  document.getElementById("url").style.opacity = easeOut(prog(t, 14.05, 14.35));
+  document.getElementById("bio").style.opacity = easeOut(prog(t, 14.2, 14.5));
+};
+window.DURATA = D;
+</script>
+</body>
+</html>

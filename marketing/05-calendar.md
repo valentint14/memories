@@ -56,7 +56,7 @@ Distribuția pe piloni: Idei pentru eveniment 10, Încredere 8, Divertisment 6, 
 
 ### P01 — Pozele nunții sunt în 150 de telefoane
 
-**Marți, 2026-12-15** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Problema** · P1 · TOFU · stare `planificat`
+**Marți, 2026-12-15** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Problema** · P1 · TOFU · stare `gata`
 
 **Obiectiv:** Prima postare: recunoașterea problemei și prezentarea brandului într-o frază.
 
@@ -132,6 +132,14 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **KPI principal:** Reținere la 3 s ≥ 60%; distribuiri
 
 **Test A/B:** Hook B: «Fotograful a prins 800 de poze. Invitații au prins 5.000. Unde sunt?»
+
+**Note:** Video realizat ca grafică animată în stilul „Foaie de contact” (fără filmări și fără AI): momentele de nuntă sunt redate prin telefoane desenate, iar grupul de mesaje printr-o interfață generică.
+
+**Materiale produse:** [`marketing/assets/2026-12-15_P01/`](assets/2026-12-15_P01/) — fișa de publicare: [`README.md`](assets/2026-12-15_P01/README.md)
+- TikTok: `P01_tiktok.mp4`, `P01_tiktok_coperta.jpg`
+- Instagram: `P01_reel.mp4`, `P01_reel_coperta.jpg`
+- Facebook: `P01_fb.mp4`, `P01_fb_coperta.jpg`
+- De făcut la publicare: sunet din biblioteca comercială, adăugat în aplicație; verificarea linkului din codul QR pe telefon
 
 <a id="p02"></a>
 
