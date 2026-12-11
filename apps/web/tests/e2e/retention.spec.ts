@@ -1,4 +1,4 @@
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { expect, test, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import { loginAsNewAdmin, loginWithMagicLink } from "./support/auth";
 import { createAdmin, createEvent, createOrganizer, serviceClient } from "./support/db";
 import { gotoHydrated, uniqueName, WITHDRAWAL_WAIVER } from "./support/page";
@@ -122,16 +122,28 @@ test("administratorul editează catalogul fără efect asupra evenimentelor exis
   try {
     await loginAsNewAdmin(admin, await createAdmin());
     await gotoHydrated(admin, "/admin/retention");
+    // Pe telefon, rândul doar se citește: câmpurile și „Șterge” sunt în fereastra de editare.
+    const narrow = (admin.viewportSize()?.width ?? 1280) < 640;
+    const editor = async (row: Locator, period: string): Promise<Locator> => {
+      if (!narrow) return row;
+      await row.getByRole("button", { name: new RegExp(`^${period}`) }).click();
+      return admin.getByRole("dialog", { name: `Opțiunea de ${period}` });
+    };
+
     const row = admin.getByRole("group", { name: "12 luni" });
-    await row.getByLabel("Supliment (lei)").fill("149");
-    await row.getByRole("button", { name: "Salvează" }).click();
-    await expect(row.getByText("Salvat")).toBeVisible();
+    const edit = await editor(row, "12 luni");
+    await edit.getByLabel("Supliment (lei)").fill("149");
+    await edit.getByRole("button", { name: "Salvează" }).click();
+    if (narrow) await expect(edit).toHaveCount(0);
+    else await expect(row.getByText("Salvat")).toBeVisible();
 
     const { data } = await serviceClient().from("events").select("final_price_minor").eq("id", existing.id).single();
     expect(data?.final_price_minor).toBe(39_800);
 
-    // O opțiune folosită de evenimente nu poate fi ștearsă: rândul nu are „Șterge”.
-    await expect(row.getByRole("button", { name: "Șterge" })).toHaveCount(0);
+    // O opțiune folosită de evenimente nu poate fi ștearsă: nici rândul, nici fereastra nu au „Șterge”.
+    const used = await editor(row, "12 luni");
+    await expect(used.getByRole("button", { name: "Șterge" })).toHaveCount(0);
+    if (narrow) await used.getByRole("button", { name: "Renunță" }).click();
     expect(await optionId(12)).toBeTruthy();
     // Prețul pentru organizator: pachetul + suplimentul nou.
     await expect(row).toContainText("448,00 RON");
@@ -145,7 +157,7 @@ test("administratorul editează catalogul fără efect asupra evenimentelor exis
     await dialog.getByRole("button", { name: "Adaugă" }).click();
     await expect(dialog).toHaveCount(0);
     const added = admin.getByRole("group", { name: `${months} de luni` });
-    await added.getByRole("button", { name: "Șterge" }).click();
+    await (await editor(added, `${months} de luni`)).getByRole("button", { name: "Șterge" }).click();
     const confirm = admin.getByRole("alertdialog");
     await expect(confirm).toContainText(`Ștergi opțiunea de ${months} de luni?`);
     await confirm.getByRole("button", { name: "Șterge" }).click();
@@ -158,14 +170,18 @@ test("administratorul editează catalogul fără efect asupra evenimentelor exis
     await dialog.getByLabel("Supliment (lei)").fill("20");
     await dialog.getByRole("button", { name: "Adaugă" }).click();
     const racedRow = admin.getByRole("group", { name: `${raced} de luni` });
-    await racedRow.getByRole("button", { name: "Șterge" }).click();
+    await (await editor(racedRow, `${raced} de luni`)).getByRole("button", { name: "Șterge" }).click();
     await createEvent({ organizerEmail: email, name: uniqueName("Cursa"), months: Number(raced) });
     await confirm.getByRole("button", { name: "Șterge" }).click();
     await expect(confirm).toContainText("Opțiunea nu poate fi ștearsă");
     await confirm.getByRole("button", { name: "Dezactivează" }).click();
     await expect(confirm).toHaveCount(0);
-    await expect(racedRow.getByRole("checkbox")).not.toBeChecked();
-    await expect(racedRow.getByRole("button", { name: "Salvează" })).toHaveCount(0);
+    if (narrow) {
+      await expect(racedRow).toContainText("Inactivă");
+    } else {
+      await expect(racedRow.getByRole("checkbox")).not.toBeChecked();
+      await expect(racedRow.getByRole("button", { name: "Salvează" })).toHaveCount(0);
+    }
   } finally {
     await adminContext.close();
   }
