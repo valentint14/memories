@@ -319,7 +319,7 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 ### P04 — POV: luni dimineață după nuntă
 
-**Marți, 2026-12-22** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Problema** · P1 · TOFU · stare `planificat`
+**Marți, 2026-12-22** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Problema** · P1 · TOFU · stare `gata`
 
 **Obiectiv:** Umor relatabil, distribuiri între logodnici și prietene.
 
@@ -382,11 +382,19 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 - Banca de filmări: cadru «pat + telefon»
 
-**Fapte folosite (01 §3):** F1, F2
+**Fapte folosite (01 §3):** F1, F2, F8
 
 **KPI principal:** Distribuiri / vizualizări ≥ 1%
 
 **Test A/B:** Hook B: «Grupul de WhatsApp «Poze nuntă» după 3 zile:»
+
+**Note:** Video realizat ca animație desenată în stilul „Foaie de contact” (fără filmare, fără persoane, fără AI), în locul cadrului cu actor: noptiera cu buchetul uscat, grupul „Poze nuntă”, zilele care trec, poza neclară de la unchiul Costel, cartonașul QR și galeria care se umple.
+
+**Materiale produse:** [`marketing/assets/2026-12-22_P04/`](assets/2026-12-22_P04/) — fișa de publicare: [`README.md`](assets/2026-12-22_P04/README.md)
+- TikTok: `P04_tiktok.mp4`, `P04_tiktok_coperta.jpg`
+- Instagram: `P04_reel.mp4`, `P04_reel_coperta.jpg`
+- Facebook: `P04_fb.mp4`, `P04_fb_coperta.jpg`
+- De făcut la publicare: sunet amuzant din biblioteca comercială, adăugat în aplicație; linkul UTM P04 în bio la ora postării
 
 <a id="p05"></a>
 
