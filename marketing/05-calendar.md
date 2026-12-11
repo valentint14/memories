@@ -145,7 +145,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 ### P02 — Cum funcționează, în 3 pași
 
-**Joi, 2026-12-17** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Produsul** · P1 · MOFU · stare `planificat`
+**Joi, 2026-12-17** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Produsul** · P1 · MOFU · stare `gata`
 
 **Obiectiv:** Demo clar al produsului; devine postare fixată (pin) pe TikTok și Instagram.
 
@@ -222,6 +222,14 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **KPI principal:** Vizionare completă ≥ 25%; clicuri pe link
 
 **Test A/B:** Hook B: «Un cod QR pe masă. Atât.»
+
+**Note:** Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (diferă de cele din seed, de verificat pe site), iar codul QR demonstrativ e pixelat.
+
+**Materiale produse:** [`marketing/assets/2026-12-17_P02/`](assets/2026-12-17_P02/) — fișa de publicare: [`README.md`](assets/2026-12-17_P02/README.md)
+- TikTok: `P02_tiktok.mp4`, `P02_tiktok_coperta.jpg`
+- Instagram: `P02_reel.mp4`, `P02_reel_coperta.jpg`
+- Facebook: `P02_fb.mp4`, `P02_fb_coperta.jpg`
+- De făcut la publicare: sunet din biblioteca comercială, adăugat în aplicație; opțional: voce peste imagine (proprietarul), după scriptul din fișă; fixarea (pin) postării pe TikTok și Instagram
 
 <a id="p03"></a>
 

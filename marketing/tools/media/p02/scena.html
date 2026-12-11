@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!-- Animația postării P02 („Cum funcționează, în 3 pași”), randată cadru cu cadru de render.mjs. -->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root { --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e; --rule: #d6cebf; --accent: #b4441f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  #tot { position: absolute; inset: 0; }
+  .abs { position: absolute; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+
+  /* indicatorul de pași, sus */
+  #pasi { left: 80px; top: 170px; font-size: 30px; letter-spacing: .08em; display: flex; gap: 22px; }
+  #pasi span { color: var(--rule); }
+  #pasi span.activ { color: var(--accent); }
+  #pasi span.trecut { color: var(--muted); }
+
+  #titlu { left: 80px; top: 232px; width: 880px; font-size: 76px; line-height: 1.06; }
+
+  /* fereastra în care rulează înregistrarea aplicației */
+  #fereastra { border: 3px solid var(--ink); border-radius: 2px; background: var(--raised); overflow: hidden; }
+  #fereastra img { display: block; width: 100%; height: 100%; }
+  #eticheta { width: 960px; font-size: 26px; letter-spacing: .08em; color: var(--muted); }
+
+  /* cadrul final */
+  #final { display: none; }
+  #logo { left: 140px; top: 640px; width: 800px; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  #slogan1 { left: 0; right: 0; top: 880px; text-align: center; font-size: 72px; }
+  #slogan2 { left: 0; right: 0; top: 970px; text-align: center; font-size: 72px; }
+  #url { left: 0; right: 0; top: 1110px; text-align: center; font-size: 40px; color: var(--muted); letter-spacing: .02em; }
+  #bio { left: 0; right: 0; top: 1200px; text-align: center; font-size: 32px; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<div id="tot">
+  <div id="scena">
+    <div class="abs mono" id="pasi"><span>01</span><span>02</span><span>03</span></div>
+    <h1 class="abs serif" id="titlu"></h1>
+    <div class="abs" id="fereastra"><img id="cadru" alt=""></div>
+    <div class="abs mono" id="eticheta"></div>
+  </div>
+  <div id="final">
+    <div class="abs" id="logo">{{LOGO}}</div>
+    <p class="abs serif" id="slogan1">Creezi gratuit.</p>
+    <p class="abs serif" id="slogan2">Plătești la activare.</p>
+    <p class="abs mono" id="url">{{DOMENIU}}</p>
+    <p class="abs mono" id="bio">{{FINAL}}</p>
+  </div>
+</div>
+<script>
+// Segmentele vin din render.mjs: { id, start, durata, cadre, inaltime, pas, titlu, eticheta }
+const SEG = {{SEGMENTE}};
+const FINAL_START = {{FINAL_START}};
+window.DURATA = {{DURATA}};
+const FPS = 30;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const CENTRU = 1000; // centrul vertical al ferestrei
+
+const $ = (id) => document.getElementById(id);
+const img = $("cadru");
+
+window.render = async function (t, opt = {}) {
+  $("tot").style.transform = opt.coperta ? "translateY(90px)" : "";
+  if (t >= FINAL_START) {
+    $("scena").style.display = "none";
+    $("final").style.display = "block";
+    const e = easeOut(prog(t, FINAL_START, FINAL_START + 0.35));
+    $("logo").style.opacity = e;
+    $("logo").style.transform = `translateY(${(1 - e) * 24}px)`;
+    $("slogan1").style.opacity = easeOut(prog(t, FINAL_START + 0.25, FINAL_START + 0.55));
+    $("slogan2").style.opacity = easeOut(prog(t, FINAL_START + 0.55, FINAL_START + 0.85));
+    $("url").style.opacity = easeOut(prog(t, FINAL_START + 0.8, FINAL_START + 1.1));
+    $("bio").style.opacity = easeOut(prog(t, FINAL_START + 0.95, FINAL_START + 1.25));
+    return;
+  }
+  $("scena").style.display = "block";
+  $("final").style.display = "none";
+
+  const s = SEG.find((x) => t >= x.start && t < x.start + x.durata) || SEG[SEG.length - 1];
+  const k = Math.min(s.cadre - 1, Math.max(0, Math.floor((t - s.start) * FPS)));
+  const src = `${s.id}/${String(k + 1).padStart(4, "0")}.jpg`;
+  if (!img.src.endsWith(src)) {
+    img.src = src;
+    await img.decode();
+  }
+  const f = $("fereastra");
+  f.style.height = s.inaltime + 6 + "px";
+  f.style.width = s.latime + 6 + "px";
+  f.style.left = 540 - (s.latime + 6) / 2 + "px";
+  f.style.top = CENTRU - (s.inaltime + 6) / 2 + "px";
+  // cadrul de deschidere (static) primește un zoom lent
+  img.style.transform = s.zoom ? `scale(${1 + 0.05 * prog(t, s.start, s.start + s.durata)})` : "";
+  const et = $("eticheta");
+  et.textContent = s.eticheta;
+  et.style.left = 540 - (s.latime + 6) / 2 + "px";
+  et.style.top = CENTRU + (s.inaltime + 6) / 2 + 26 + "px";
+
+  // indicatorul de pași
+  [...$("pasi").children].forEach((el, i) => {
+    el.className = i + 1 === s.pas ? "activ" : i + 1 < s.pas ? "trecut" : "";
+  });
+  $("pasi").style.opacity = s.pas === 0 ? 0 : 1;
+
+  // titlul: intră la începutul fiecărui pas (primul segment al pasului)
+  const t0 = SEG.find((x) => x.pas === s.pas).start;
+  const tit = $("titlu");
+  if (tit.dataset.pas !== String(s.pas)) {
+    tit.innerHTML = s.titlu;
+    tit.dataset.pas = String(s.pas);
+  }
+  const a = s.pas === 0 ? 1 : easeOut(prog(t, t0, t0 + 0.3));
+  tit.style.opacity = a;
+  tit.style.transform = `translateY(${(1 - a) * 26}px)`;
+};
+</script>
+</body>
+</html>

@@ -119,7 +119,7 @@
         "instagram": "19:30",
         "facebook": "20:00"
       },
-      "stare": "planificat",
+      "stare": "gata",
       "pilon": "PR",
       "persona": "P1",
       "etapa": "MOFU",
@@ -193,7 +193,30 @@
       ],
       "kpi_principal": "Vizionare completă ≥ 25%; clicuri pe link",
       "varianta_test": "Hook B: «Un cod QR pe masă. Atât.»",
-      "note": ""
+      "note": "Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (diferă de cele din seed, de verificat pe site), iar codul QR demonstrativ e pixelat.",
+      "materiale_produse": {
+        "dosar": "marketing/assets/2026-12-17_P02/",
+        "fisa": "marketing/assets/2026-12-17_P02/README.md",
+        "tiktok": [
+          "P02_tiktok.mp4",
+          "P02_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P02_reel.mp4",
+          "P02_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P02_fb.mp4",
+          "P02_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p02/",
+        "produs_la": "2026-12-11",
+        "de_facut_la_publicare": [
+          "sunet din biblioteca comercială, adăugat în aplicație",
+          "opțional: voce peste imagine (proprietarul), după scriptul din fișă",
+          "fixarea (pin) postării pe TikTok și Instagram"
+        ]
+      }
     },
     {
       "id": "P03",
