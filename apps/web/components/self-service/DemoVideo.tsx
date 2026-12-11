@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { t } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -8,21 +9,27 @@ const DEMO = "/demo/memories-demo";
 
 /**
  * Video-ul de prezentare de pe pagina principală. Până la apăsare se descarcă doar imaginea de
- * previzualizare (preload="none"), ca să nu încetinească pagina. Butonul e un link spre fișier:
- * fără JavaScript, browserul îl deschide în playerul lui; cu JavaScript, video-ul pornește pe loc,
- * cu sunet, iar controalele native apar doar de atunci.
+ * previzualizare, ca să nu încetinească pagina: sursele video apar abia la apăsare (Safari nu
+ * respectă întotdeauna preload="none"). Butonul e un link spre fișier: fără JavaScript, browserul
+ * îl deschide în playerul lui; cu JavaScript, video-ul pornește pe loc, cu sunet, iar controalele
+ * native apar doar de atunci.
  */
 export function DemoVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
 
-  useEffect(() => {
+  function start() {
+    // Sursele trebuie să fie în pagină înainte de play(), care rămâne în gestul utilizatorului (iOS).
+    flushSync(() => {
+      setStarted(true);
+    });
     const el = video.current;
-    if (!started || el === null) return;
+    if (el === null) return;
+    el.load();
     el.focus();
     // Dacă browserul refuză redarea, controalele native rămân la îndemână.
     el.play().catch(() => {});
-  }, [started]);
+  }
 
   return (
     <figure className="flex flex-col gap-3">
@@ -36,8 +43,8 @@ export function DemoVideo() {
           controls={started}
           aria-label={t("home.demo.video")}
         >
-          <source src={`${DEMO}-720.mp4`} type="video/mp4" media="(max-width: 639px)" />
-          <source src={`${DEMO}-1080.mp4`} type="video/mp4" />
+          {started && <source src={`${DEMO}-720.mp4`} type="video/mp4" media="(max-width: 639px)" />}
+          {started && <source src={`${DEMO}-1080.mp4`} type="video/mp4" />}
           <track kind="captions" src={`${DEMO}.ro.vtt`} srcLang="ro" label={t("home.demo.captions")} />
         </video>
         {!started && (
@@ -47,7 +54,7 @@ export function DemoVideo() {
               href={`${DEMO}-1080.mp4`}
               onClick={(e) => {
                 e.preventDefault();
-                setStarted(true);
+                start();
               }}
               className={ui.buttonSecondaryCompact}
             >

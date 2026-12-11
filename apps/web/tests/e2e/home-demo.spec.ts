@@ -22,6 +22,8 @@ test("video-ul de prezentare se descarcă doar la apăsare și pornește în pag
   await expect(page).toHaveURL("/");
   const video = page.getByLabel("Video: cum funcționează Memories");
   await expect(video).toHaveJSProperty("controls", true);
+  // Sursele apar abia acum: unele browsere (Safari) descarcă video-ul și cu preload="none".
+  await expect(video.locator("source")).toHaveCount(2);
   await expect(video.locator("track[kind=captions]")).toHaveAttribute("src", "/demo/memories-demo.ro.vtt");
 });
 
