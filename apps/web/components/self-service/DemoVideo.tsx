@@ -32,7 +32,7 @@ export function DemoVideo() {
   }
 
   return (
-    <figure className="flex flex-col gap-3">
+    <figure className="flex min-w-0 flex-col gap-3">
       <div className="relative aspect-video overflow-hidden rounded-xs border border-ink bg-ink">
         <video
           ref={video}

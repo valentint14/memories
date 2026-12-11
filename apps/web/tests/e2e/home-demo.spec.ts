@@ -27,6 +27,20 @@ test("video-ul de prezentare se descarcă doar la apăsare și pornește în pag
   await expect(video.locator("track[kind=captions]")).toHaveAttribute("src", "/demo/memories-demo.ro.vtt");
 });
 
+test("după rotirea telefonului în peisaj și înapoi, video-ul încape din nou în ecran", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "rotirea are sens doar pe telefon");
+  await gotoHydrated(page, "/");
+  await page.getByRole("link", { name: /^Vezi cum funcționează/ }).click();
+  const portrait = page.viewportSize() ?? { width: 390, height: 844 };
+
+  await page.setViewportSize({ width: portrait.height, height: portrait.width });
+  await page.setViewportSize(portrait);
+  // Nimic mai lat decât ecranul, iar video-ul se termină înaintea marginii din dreapta.
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(portrait.width);
+  const box = await page.getByLabel("Video: cum funcționează Memories").boundingBox();
+  expect((box?.x ?? 0) + (box?.width ?? Infinity)).toBeLessThanOrEqual(portrait.width);
+});
+
 test("fișierele video se servesc pe bucăți, cum le cere Safari", async ({ request }) => {
   for (const file of ["memories-demo-1080.mp4", "memories-demo-720.mp4"]) {
     const res = await request.get(`/demo/${file}`, { headers: { Range: "bytes=0-99" } });
