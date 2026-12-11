@@ -466,7 +466,7 @@
         "instagram": "11:30",
         "facebook": "12:00"
       },
-      "stare": "planificat",
+      "stare": "gata",
       "pilon": "DV",
       "persona": "P1",
       "etapa": "TOFU",
@@ -524,7 +524,28 @@
       "fapte_folosite": [],
       "kpi_principal": "Reacții și comentarii",
       "varianta_test": "",
-      "note": "Fără link și fără preț: zi de sărbătoare."
+      "note": "Fără link și fără preț: zi de sărbătoare. Video realizat ca animație desenată în stilul „Foaie de contact” (fără stock, fără AI, fără persoane reale): bradul, apoi trei „poze” care cad pe masă (bunica la colinde, verișorii sub masă, toată familia), apoi urarea. Un singur fișier pentru toate platformele.",
+      "materiale_produse": {
+        "dosar": "marketing/assets/2026-12-24_P05/",
+        "fisa": "marketing/assets/2026-12-24_P05/README.md",
+        "tiktok": [
+          "P05.mp4",
+          "P05_coperta.jpg"
+        ],
+        "instagram": [
+          "P05.mp4",
+          "P05_coperta.jpg"
+        ],
+        "facebook": [
+          "P05.mp4",
+          "P05_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p05/",
+        "produs_la": "2026-12-11",
+        "de_facut_la_publicare": [
+          "sunet liniștit (colind instrumental) din biblioteca comercială, adăugat în aplicație"
+        ]
+      }
     },
     {
       "id": "P06",

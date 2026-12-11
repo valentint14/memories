@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!--
+  Animația postării P05 (Crăciun), randată cadru cu cadru de render.mjs. Timpul se controlează din
+  window.render(t). Totul e desenat: fără stock, fără persoane reale, fără AI. Fără link și fără preț.
+-->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<style>
+  :root {
+    --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
+    --rule: #d6cebf; --accent: #b4441f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scena { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+  .abs { position: absolute; }
+  svg.linie { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* A — hook și bradul */
+  #hook { left: 80px; top: 250px; width: 860px; font-size: 94px; line-height: 1.04; }
+  #brad { left: 190px; top: 700px; width: 700px; height: 820px; }
+
+  /* B — pozele care cad pe masă, una peste alta */
+  #titlu { left: 80px; top: 250px; width: 860px; font-size: 100px; line-height: 1.02; }
+  .foto { position: absolute; left: 160px; top: 620px; width: 760px; background: var(--raised); border: 3px solid var(--ink); border-radius: 2px; padding: 22px 22px 0; transform-origin: 50% 60%; }
+  .foto .img { height: 640px; background: #ece5d8; }
+  .foto .img svg { width: 100%; height: 100%; display: block; }
+  .foto .jos { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 26px; letter-spacing: .06em; color: var(--muted); padding: 22px 4px 24px; }
+  .foto.sus .jos .ora { color: var(--accent); }
+
+  /* C — final */
+  #logo { left: 190px; top: 660px; width: 700px; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  #urare { left: 0; right: 0; top: 900px; text-align: center; font-size: 120px; line-height: 1; }
+  #urare svg { width: 0.62em; height: 0.56em; vertical-align: 0.02em; margin-left: 0.24em; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+  #pastrati { left: 0; right: 0; top: 1090px; text-align: center; font-size: 44px; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="scena" id="sA">
+  <h1 class="abs serif" id="hook">Cele mai frumoase poze de Crăciun nu le face fotograful.</h1>
+  <svg class="abs linie" id="brad" viewBox="0 0 700 820">
+    <!-- steaua: singurul accent al cadrului -->
+    <path d="M350 18 L366 62 L412 62 L375 90 L389 134 L350 107 L311 134 L325 90 L288 62 L334 62 Z" fill="#b4441f" stroke="#b4441f"/>
+    <path d="M350 140 L230 300 H290 L170 460 H250 L110 640 H590 L450 460 H530 L410 300 H470 Z" fill="#fbf8f2"/>
+    <rect x="320" y="640" width="60" height="70" fill="#fbf8f2"/>
+    <!-- ghirlanda -->
+    <path d="M262 280 Q350 320 440 270 M200 430 Q350 490 500 420 M150 600 Q350 660 560 590" stroke="#5e584e" stroke-width="3"/>
+    <g id="lumini"></g>
+    <!-- cadouri -->
+    <rect x="70" y="650" width="190" height="150" fill="#fbf8f2"/><path d="M165 650 V800 M70 712 H260 M165 650 q-40 -50 -64 -14 q20 18 64 14 q40 -50 64 -14 q-20 18 -64 14"/>
+    <rect x="470" y="690" width="150" height="110" fill="#fbf8f2"/><path d="M545 690 V800 M470 740 H620"/>
+    <rect x="610" y="730" width="80" height="70" fill="#fbf8f2"/><path d="M650 730 V800"/>
+  </svg>
+</section>
+
+<section class="scena" id="sB">
+  <h2 class="abs serif" id="titlu"></h2>
+  <div id="masa"></div>
+</section>
+
+<section class="scena" id="sC">
+  <div class="abs" id="logo">{{LOGO}}</div>
+  <p class="abs serif" id="urare">Crăciun fericit<svg viewBox="0 0 24 22"><path d="M12 20 C5 15 2 11.5 2 7.5 A4.8 4.8 0 0 1 12 5 A4.8 4.8 0 0 1 22 7.5 C22 11.5 19 15 12 20 Z"/></svg></p>
+  <p class="abs" id="pastrati">Păstrați toate pozele de azi.</p>
+</section>
+
+<script>
+const D = 11;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const $ = (id) => document.getElementById(id);
+const intra = (el, p, dy = 30) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+
+// luminile din brad, de-a lungul ghirlandelor
+const LUMINI = [[262,280],[300,296],[350,300],[400,290],[440,270],[200,430],[260,452],[320,462],[380,462],[440,450],[500,420],[150,600],[220,622],[290,634],[360,636],[430,628],[500,612],[560,590]];
+$("lumini").innerHTML = LUMINI.map(([x, y], i) => `<circle cx="${x}" cy="${y + 8}" r="11" data-i="${i}" fill="#fbf8f2"/>`).join("");
+const lumini = [...$("lumini").children];
+
+// trei „poze” desenate în linie: ce prind invitații, nu fotograful
+const om = (x, y, s = 1, extra = "") => `<g transform="translate(${x} ${y}) scale(${s})">
+  <circle cx="0" cy="0" r="46" fill="#fbf8f2"/><path d="M-80 150 Q-80 70 0 66 Q80 70 80 150" fill="#fbf8f2"/>
+  <circle cx="-15" cy="-6" r="3.5" fill="#1b1a17"/><circle cx="15" cy="-6" r="3.5" fill="#1b1a17"/><path d="M-14 14 Q0 26 14 14"/>${extra}</g>`;
+const nota = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="13" ry="9" transform="rotate(-20)" fill="#1b1a17"/><path d="M12 -4 V-62 Q30 -52 34 -34"/></g>`;
+const DESENE = [
+  // Bunica, la colinde: coc, ochelari, șal, note muzicale
+  `<svg class="linie" viewBox="0 0 716 640">
+    <g transform="translate(358 300) scale(1.9)">
+      <circle cx="0" cy="-58" r="20" fill="#fbf8f2"/>
+      <circle cx="0" cy="0" r="46" fill="#fbf8f2"/>
+      <circle cx="-16" cy="-4" r="11"/><circle cx="16" cy="-4" r="11"/><line x1="-5" y1="-4" x2="5" y2="-4"/>
+      <ellipse cx="0" cy="22" rx="10" ry="8" fill="#1b1a17"/>
+      <path d="M-86 150 Q-86 72 0 66 Q86 72 86 150" fill="#fbf8f2"/><path d="M-60 80 L0 128 L60 80 M0 128 V150"/>
+    </g>
+    ${nota(130, 210)}${nota(560, 160)}${nota(600, 330)}${nota(110, 420)}
+  </svg>`,
+  // Verișorii, sub masă: fața de masă și doi ochi curioși, plus o farfurie cu cozonac
+  `<svg class="linie" viewBox="0 0 716 640">
+    <path d="M40 150 H676 L700 430 Q640 450 600 430 Q560 410 520 430 Q480 450 440 430 Q400 410 360 430 Q320 450 280 430 Q240 410 200 430 Q160 450 120 430 Q80 410 16 430 Z" fill="#fbf8f2"/>
+    <path d="M200 130 H330 L318 150 H212 Z" fill="#fbf8f2"/><path d="M226 130 Q265 70 304 130" fill="#fbf8f2"/><path d="M240 112 Q265 104 290 112"/>
+    <path d="M470 150 V96 H510 V150 M478 96 Q490 70 502 96"/>
+    <path d="M150 640 V520 Q150 470 210 470 Q270 470 270 520 V640" fill="#fbf8f2"/>
+    <circle cx="190" cy="520" r="6" fill="#1b1a17"/><circle cx="232" cy="520" r="6" fill="#1b1a17"/><path d="M196 548 Q212 560 228 548"/>
+    <path d="M420 640 V540 Q420 494 474 494 Q528 494 528 540 V640" fill="#fbf8f2"/>
+    <circle cx="456" cy="540" r="6" fill="#1b1a17"/><circle cx="494" cy="540" r="6" fill="#1b1a17"/><path d="M462 566 Q476 576 490 566"/>
+    <path d="M20 640 H696" stroke="#5e584e" stroke-width="3"/>
+  </svg>`,
+  // Toată lumea, în aceeași poză: două rânduri, unul cu căciulă de Moș Crăciun
+  `<svg class="linie" viewBox="0 0 716 640">
+    ${om(150, 250, 0.95)}${om(290, 220, 1.0, '<path d="M-46 -20 Q-10 -110 60 -76 L46 -24 Z" fill="#fbf8f2"/><circle cx="64" cy="-78" r="12" fill="#fbf8f2"/><path d="M-50 -22 Q0 -36 50 -22" stroke-width="10" stroke="#d6cebf"/>')}${om(430, 230, 0.98)}${om(570, 256, 0.92)}
+    ${om(80, 420, 0.9)}${om(220, 400, 1.02)}${om(360, 410, 0.96)}${om(500, 396, 1.04)}${om(640, 424, 0.88)}
+  </svg>`,
+];
+const POZE = [
+  { titlu: "Bunica, la colinde.", ora: "24.12 · 19:40", cadru: "014", rot: -4, dx: -18 },
+  { titlu: "Verișorii, sub masă.", ora: "24.12 · 21:15", cadru: "027", rot: 3, dx: 16 },
+  { titlu: "Toată lumea, în aceeași poză.", ora: "24.12 · 22:30", cadru: "041", rot: -1.5, dx: 0 },
+];
+const B_START = 3.0, BEAT = 1.8;
+const fotos = POZE.map((p, i) => {
+  const el = document.createElement("div");
+  el.className = "foto";
+  el.innerHTML = `<div class="img">${DESENE[i]}</div><div class="jos"><span class="ora">${p.ora}</span><span>CADRUL ${p.cadru}</span></div>`;
+  $("masa").appendChild(el);
+  return el;
+});
+
+const scene = ["sA", "sB", "sC"].map($);
+const arata = (idx) => scene.forEach((s, i) => (s.style.display = i === idx ? "block" : "none"));
+
+function lumineaza(t) {
+  lumini.forEach((c, i) => c.setAttribute("fill", Math.floor(t * 4 + i * 0.7) % 3 === 0 ? "#1b1a17" : "#fbf8f2"));
+}
+
+window.render = function (t, opt = {}) {
+  if (opt.coperta) {
+    arata(0);
+    scene[0].style.transform = "translateY(90px)";
+    scene[0].style.opacity = 1;
+    intra($("hook"), 1); intra($("brad"), 1);
+    lumineaza(0.6);
+    return;
+  }
+  scene[0].style.transform = "";
+
+  if (t < B_START) {
+    arata(0);
+    intra($("hook"), 1); // vizibil din primul cadru
+    intra($("brad"), easeOut(prog(t, 0.1, 0.6)), 60);
+    lumineaza(t);
+    scene[0].style.opacity = 1 - easeInOut(prog(t, 2.7, B_START));
+    return;
+  }
+  scene[0].style.opacity = 1;
+
+  if (t < 8.4) {
+    arata(1);
+    const k = Math.min(2, Math.floor((t - B_START) / BEAT));
+    const lt = t - B_START - k * BEAT;
+    $("titlu").textContent = POZE[k].titlu;
+    intra($("titlu"), easeOut(prog(lt, 0, 0.25)), 30);
+    fotos.forEach((f, i) => {
+      if (i > k) { f.style.opacity = 0; return; }
+      const p = i === k ? easeOut(prog(lt, 0.05, 0.45)) : 1;
+      const s = 1.12 - 0.12 * p;
+      // pozele mai vechi rămân dedesubt, puțin împinse în jos
+      const jos = (k - i) * 26;
+      f.style.opacity = i === k ? Math.min(1, p * 1.6) : 1;
+      f.style.transform = `translate(${POZE[i].dx}px, ${(1 - p) * -120 + jos}px) rotate(${POZE[i].rot * p}deg) scale(${s})`;
+      f.classList.toggle("sus", i === k);
+      f.style.zIndex = i;
+    });
+    return;
+  }
+
+  arata(2);
+  intra($("logo"), easeOut(prog(t, 8.4, 8.75)), 24);
+  intra($("urare"), easeOut(prog(t, 8.65, 9.0)), 24);
+  $("pastrati").style.opacity = easeOut(prog(t, 8.95, 9.3));
+};
+window.DURATA = D;
+</script>
+</body>
+</html>

@@ -400,7 +400,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 ### P05 — Crăciun: momentele pe care le prind doar invitații
 
-**Joi, 2026-12-24** · TikTok 11:00 · Instagram 11:30 · Facebook 12:00 · pilon **Divertisment** · P1 · TOFU · stare `planificat`
+**Joi, 2026-12-24** · TikTok 11:00 · Instagram 11:30 · Facebook 12:00 · pilon **Divertisment** · P1 · TOFU · stare `gata`
 
 **Obiectiv:** Postare de sărbătoare, caldă, cu efort mic; construiește afinitatea cu brandul.
 
@@ -463,7 +463,13 @@ Hashtaguri: #CraciunFericit
 
 **KPI principal:** Reacții și comentarii
 
-**Note:** Fără link și fără preț: zi de sărbătoare.
+**Note:** Fără link și fără preț: zi de sărbătoare. Video realizat ca animație desenată în stilul „Foaie de contact” (fără stock, fără AI, fără persoane reale): bradul, apoi trei „poze” care cad pe masă (bunica la colinde, verișorii sub masă, toată familia), apoi urarea. Un singur fișier pentru toate platformele.
+
+**Materiale produse:** [`marketing/assets/2026-12-24_P05/`](assets/2026-12-24_P05/) — fișa de publicare: [`README.md`](assets/2026-12-24_P05/README.md)
+- TikTok: `P05.mp4`, `P05_coperta.jpg`
+- Instagram: `P05.mp4`, `P05_coperta.jpg`
+- Facebook: `P05.mp4`, `P05_coperta.jpg`
+- De făcut la publicare: sunet liniștit (colind instrumental) din biblioteca comercială, adăugat în aplicație
 
 <a id="p06"></a>
 
