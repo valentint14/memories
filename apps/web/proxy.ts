@@ -39,7 +39,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   response.headers.set("Permissions-Policy", "camera=(self), microphone=(), geolocation=()");
   const path = request.nextUrl.pathname;
   // Paginile de confirmare au tokenuri în URL (002, research R2): fără referrer și fără cache.
-  const hasTokenInUrl = path === "/auth/confirm" || path === "/auth/code";
+  // La fel pagina de oprire a mementourilor (FR-019d).
+  const hasTokenInUrl = path === "/auth/confirm" || path === "/auth/code" || path === "/reminders";
   response.headers.set(
     "Referrer-Policy",
     path.startsWith("/e/") || hasTokenInUrl ? "no-referrer" : "strict-origin-when-cross-origin",

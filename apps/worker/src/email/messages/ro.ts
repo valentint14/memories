@@ -39,6 +39,22 @@ export const ro = {
       `Pentru a-l păstra și a permite invitaților să încarce fișiere, activează-l plătind online pachetul complet (${price}) din pagina evenimentului.`,
     open: "Deschide pagina evenimentului",
   },
+  activationReminder: {
+    afterCreation: {
+      subject: (eventName: string) => `Evenimentul „${eventName}” așteaptă activarea`,
+      intro: (eventName: string, date: string) =>
+        `Ai creat evenimentul „${eventName}” pentru ${date}. Mai ai un singur pas: activarea.`,
+      why: "Codul QR al evenimentului funcționează doar după activare: atunci invitații îl scanează și încarcă pozele și filmările direct din telefon, fără aplicație și fără cont.",
+    },
+    beforeEvent: {
+      subject: (eventName: string, date: string) => `„${eventName}” e pe ${date}: activează-l la timp`,
+      intro: (eventName: string, date: string) => `Evenimentul „${eventName}” e pe ${date} și nu e încă activat.`,
+      why: `Fără activare, invitații care scanează codul QR nu pot încărca poze. După activare poți comanda și cartonașe tipărite cu codul QR, livrate prin curier în ${String(PRINT_DELIVERY_WORKING_DAYS)} zile lucrătoare de la plată, așa că merită să activezi din timp.`,
+    },
+    howTo: (price: string) => `Activarea se face din pagina evenimentului, plătind online pachetul complet (${price}).`,
+    open: "Activează evenimentul",
+    stop: "Nu mai vrei mementouri pentru acest eveniment? Le poți opri aici",
+  },
   paymentConfirmation: {
     subject: (eventName: string) => `Plata pentru „${eventName}” a fost primită`,
     introActivation: (eventName: string, amount: string, date: string) =>

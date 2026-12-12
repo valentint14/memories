@@ -5,7 +5,7 @@ import { adminClient, closePool, createTestEvent, organizerClient, randomEmail, 
 afterAll(closePool);
 
 const TERMS = "2026-12-12";
-const PRIVACY = "2026-12-12";
+const PRIVACY = "2026-12-13";
 
 async function queuedNotices(eventId: string): Promise<number> {
   const rows = await sql<{ n: string }>(

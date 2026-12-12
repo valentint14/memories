@@ -25,6 +25,13 @@ export function resetTransport(): void {
   transporter = undefined;
 }
 
-export async function sendMail(message: { to: string; subject: string; text: string; html: string }): Promise<void> {
+export async function sendMail(message: {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  /** Antete suplimentare, de ex. `List-Unsubscribe` pentru mementouri. */
+  headers?: Record<string, string>;
+}): Promise<void> {
   await transport().sendMail({ from: config.smtp.from, ...message });
 }

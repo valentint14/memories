@@ -221,6 +221,26 @@ export async function listStatusChanges(eventId: string): Promise<StatusChangeRo
   }));
 }
 
+export interface ActivationRemindersInfo {
+  reminders: { kind: "after_creation" | "before_event"; enqueuedAt: string; sentAt: string | null; failedAt: string | null }[];
+  stoppedAt: string | null;
+}
+
+/** Mementourile de activare ale unui eveniment și dacă organizatorul le-a oprit (002: FR-019a–FR-019d). */
+export async function listActivationReminders(eventId: string): Promise<ActivationRemindersInfo> {
+  const supabase = await requireAdmin();
+  const [reminders, link] = await Promise.all([
+    supabase.from("activation_reminders").select("kind, enqueued_at, sent_at, failed_at").eq("event_id", eventId).order("enqueued_at"),
+    supabase.from("activation_reminder_links").select("stopped_at").eq("event_id", eventId).maybeSingle(),
+  ]);
+  throwIfDbError(reminders.error);
+  throwIfDbError(link.error);
+  return {
+    reminders: (reminders.data ?? []).map((r) => ({ kind: r.kind, enqueuedAt: r.enqueued_at, sentAt: r.sent_at, failedAt: r.failed_at })),
+    stoppedAt: link.data?.stopped_at ?? null,
+  };
+}
+
 export interface AdminPaymentRow {
   id: string;
   purpose: "activation" | "retention_extension";

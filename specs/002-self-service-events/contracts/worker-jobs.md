@@ -47,6 +47,23 @@ numele și data evenimentului, emailul organizatorului, momentul cererii și lin
 Pragul nou `activation_7d`: emailul `stergere-neactivat` către organizator, cu data ștergerii,
 prețul pachetului și linkul către eveniment (FR-019).
 
+## `activation_reminder` (FR-019a–FR-019d)
+
+```json
+{ "type": "activation_reminder", "event_id": "uuid", "kind": "after_creation|before_event" }
+```
+
+Pus în coadă de `enqueue_activation_reminders()` (pg_cron, `25 * * * *`), care scrie rândul din
+`activation_reminders` (cheia `event_id, kind`: o singură dată) și linkul din
+`activation_reminder_links`.
+
+1. Ignoră mesajul dacă evenimentul nu mai e `awaiting_activation`, dacă mementourile au fost oprite
+   (`stopped_at`), dacă `sent_at` e setat sau dacă data evenimentului a sosit (ora României).
+2. Emailul `memento-activare` către organizator: numele și data evenimentului, prețul pachetului
+   complet, `{APP_URL}/events/{event_id}` și linkul de oprire `{APP_URL}/reminders?token=…`, și în
+   antetul `List-Unsubscribe`.
+3. După accept SMTP: `sent_at = now()`. La `read_ct > 5`: `failed_at = now()`.
+
 ## `delete_organizer_user` (existent)
 
 Folosit și pentru utilizatorii neconfirmați fără evenimente (R6) și pentru organizatorii

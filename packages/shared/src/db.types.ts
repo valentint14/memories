@@ -34,6 +34,78 @@ export type Database = {
   }
   public: {
     Tables: {
+      activation_reminder_links: {
+        Row: {
+          event_id: string
+          stopped_at: string | null
+          token: string
+        }
+        Insert: {
+          event_id: string
+          stopped_at?: string | null
+          token?: string
+        }
+        Update: {
+          event_id?: string
+          stopped_at?: string | null
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activation_reminder_links_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "activation_reminder_links_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "organizer_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      activation_reminders: {
+        Row: {
+          enqueued_at: string
+          event_id: string
+          failed_at: string | null
+          kind: Database["public"]["Enums"]["activation_reminder_kind"]
+          sent_at: string | null
+        }
+        Insert: {
+          enqueued_at?: string
+          event_id: string
+          failed_at?: string | null
+          kind: Database["public"]["Enums"]["activation_reminder_kind"]
+          sent_at?: string | null
+        }
+        Update: {
+          enqueued_at?: string
+          event_id?: string
+          failed_at?: string | null
+          kind?: Database["public"]["Enums"]["activation_reminder_kind"]
+          sent_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activation_reminders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "activation_reminders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "organizer_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       activation_requests: {
         Row: {
           event_id: string
@@ -1319,6 +1391,13 @@ export type Database = {
           upload_last_day: string
         }[]
       }
+      activation_reminders_preview: {
+        Args: { p_token: string }
+        Returns: {
+          event_name: string
+          stopped: boolean
+        }[]
+      }
       admin_discount_codes: {
         Args: never
         Returns: {
@@ -1503,6 +1582,10 @@ export type Database = {
         }[]
       }
       enqueue_activation_notices: { Args: { p_now?: string }; Returns: number }
+      enqueue_activation_reminders: {
+        Args: { p_now?: string }
+        Returns: number
+      }
       enqueue_retention_notices: { Args: { p_now?: string }; Returns: number }
       erase_print_shipping: { Args: { p_now?: string }; Returns: number }
       event_organizer_email: { Args: { p_event_id: string }; Returns: string }
@@ -1834,6 +1917,7 @@ export type Database = {
         Args: { p_display_name?: string; p_ip_hash: string; p_token: string }
         Returns: string
       }
+      stop_activation_reminders: { Args: { p_token: string }; Returns: boolean }
       suspend_event: {
         Args: { p_event_id: string; p_reason: string }
         Returns: undefined
@@ -1860,6 +1944,7 @@ export type Database = {
       }
     }
     Enums: {
+      activation_reminder_kind: "after_creation" | "before_event"
       archive_status: "pending" | "building" | "ready" | "failed" | "expired"
       auth_request_purpose: "create" | "login"
       auth_request_status: "pending" | "used" | "invalidated"
@@ -2026,6 +2111,7 @@ export const Constants = {
   },
   public: {
     Enums: {
+      activation_reminder_kind: ["after_creation", "before_event"],
       archive_status: ["pending", "building", "ready", "failed", "expired"],
       auth_request_purpose: ["create", "login"],
       auth_request_status: ["pending", "used", "invalidated"],

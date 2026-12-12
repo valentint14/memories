@@ -1,3 +1,4 @@
+import { activationReminder } from "./activation-reminder.ts";
 import { adminActivationNotice } from "./admin-activation-notice.ts";
 import { adminPaymentNotice } from "./admin-payment-notice.ts";
 import { authEmail } from "./auth-email.ts";
@@ -32,4 +33,5 @@ export const registry: Registry = {
   client_event_notice: clientEventNotice,
   admin_payment_notice: adminPaymentNotice,
   print_order_notice: printOrderNotice,
+  activation_reminder: activationReminder,
 };
