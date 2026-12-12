@@ -1005,7 +1005,7 @@
         "instagram": "19:30",
         "facebook": "20:00"
       },
-      "stare": "planificat",
+      "stare": "gata",
       "pilon": "PR",
       "persona": "P1",
       "etapa": "MOFU",
@@ -1016,23 +1016,23 @@
         "instagram": "Reel",
         "facebook": "Reel / video nativ"
       },
-      "durata": "20–25 s",
-      "hook_ecran": "Ce primești, de fapt, pentru pozele invitaților:",
+      "durata": "24 s",
+      "hook_ecran": "Ce primești, de fapt, pentru pozele invitaților: 5 lucruri.",
       "hook_voce": "Uite ce primești, concret.",
       "script": [
-        "0–2 s: hook pe hârtie, cu «5» în accent.",
-        "2–6 s: «01 Galerie live» — înregistrare: pozele apar singure, eticheta «Live».",
-        "6–10 s: «02 Originalele» — deschizi o poză, «Descarcă originalul».",
-        "10–14 s: «03 Tot dintr-un clic» — «Descarcă tot» → arhiva ZIP gata.",
-        "14–18 s: «04 Știi cine a trimis» — numele invitatului sub poză («Mătușa Lia»).",
-        "18–22 s: «05 Tu decizi» — selectezi și ștergi un fișier.",
-        "22–25 s: logo + «Link în bio»."
+        "0–2,4 s: hook pe hârtie, cu «5» în accent, + cuprinsul celor 5 puncte.",
+        "2,4–6,2 s: «01 Galerie live»: fișierele noi apar singure, banda «Live», numărul crește.",
+        "6,2–10 s: «02 Originalele»: vizualizatorul, «Descarcă originalul».",
+        "10–14 s: «03 Tot, într-o arhivă»: «Descarcă tot» → «Se pregătește arhiva…» → «Descarcă arhiva (147 de fișiere)».",
+        "14–18 s: «04 Știi cine a trimis»: invitatul scrie «Mătușa Lia» (opțional), numele apare sub poză.",
+        "18–21,6 s: «05 Tu decizi ce rămâne»: selectezi două fișiere și le ștergi definitiv.",
+        "21,6–24 s: logo + «Link în bio»."
       ],
       "slideuri": [],
       "descriere": {
-        "tiktok": "Live, originale, tot dintr-un clic. Salvează 📸",
-        "instagram": "Ce primești, concret, cu Memories:\n\n01 Galerie live: pozele apar în timp ce petrecerea e în toi.\n02 Originalele, la calitatea din telefon.\n03 Tot dintr-un clic, într-o arhivă ZIP.\n04 Știi cine a trimis fiecare poză (numele e opțional pentru invitați).\n05 Tu decizi ce păstrezi: ștergi orice fișier.\n\nLink în bio.",
-        "facebook": "Ce primești, concret: galerie live, originalele la calitatea din telefon, totul descărcat dintr-un clic într-o arhivă ZIP, numele celui care a trimis fiecare poză și controlul total asupra a ce păstrezi.\n\n{{LINK}}"
+        "tiktok": "Live, originale, tot într-o arhivă. Salvează 📸",
+        "instagram": "Ce primești, concret, cu Memories:\n\n01 Galerie live: pozele apar în timp ce petrecerea e în toi.\n02 Originalele, la calitatea din telefon.\n03 Tot, într-o singură arhivă ZIP.\n04 Știi cine a trimis fiecare poză (numele e opțional pentru invitați).\n05 Tu decizi ce păstrezi: ștergi orice fișier.\n\nLink în bio.",
+        "facebook": "Ce primești, concret: galerie live, originalele la calitatea din telefon, totul într-o singură arhivă ZIP, numele celui care a trimis fiecare poză și decizia ta asupra a ce păstrezi.\n\n{{LINK}}"
       },
       "hashtaguri": {
         "tiktok": [
@@ -1079,7 +1079,30 @@
       ],
       "kpi_principal": "Vizionare completă; vizite profil",
       "varianta_test": "Hook B: «Tot ce au filmat invitații, descărcat dintr-un singur clic.»",
-      "note": ""
+      "note": "Produs ca animație desenată după componentele reale ale galeriei (GalleryGrid, MediaViewer, ArchivePanel, ConfirmDeleteDialog), cu textele exacte din ro.ts, pentru că evenimentul de test nu există încă. Varianta filmată rămâne posibilă după ce există evenimentul de test (dependența). «Tot dintr-un clic» → «Tot, într-o arhivă»: arhiva are doi pași (Descarcă tot, apoi Descarcă arhiva).",
+      "materiale_produse": {
+        "dosar": "marketing/assets/2027-01-05_P10/",
+        "fisa": "marketing/assets/2027-01-05_P10/README.md",
+        "tiktok": [
+          "P10_tiktok.mp4",
+          "P10_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P10_reel.mp4",
+          "P10_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P10_fb.mp4",
+          "P10_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p10/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet ritmat din biblioteca comercială, cu beat la fiecare punct",
+          "opțional: voce peste imagine (proprietarul)",
+          "linkul UTM P10 în bio la ora postării"
+        ]
+      }
     },
     {
       "id": "P11",

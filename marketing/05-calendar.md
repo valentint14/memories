@@ -811,7 +811,7 @@ Hashtaguri: #logodna #nunta2027
 
 ### P10 — Ce primești, de fapt (tur de funcții)
 
-**Marți, 2027-01-05** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Produsul** · P1 · MOFU · stare `planificat`
+**Marți, 2027-01-05** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Produsul** · P1 · MOFU · stare `gata`
 
 **Obiectiv:** Arată valoarea concretă: live, originale, ZIP, ștergere, nume.
 
@@ -821,25 +821,25 @@ Hashtaguri: #logodna #nunta2027
 | Instagram | Reel |
 | Facebook | Reel / video nativ |
 
-**Durată / volum:** 20–25 s
+**Durată / volum:** 24 s
 
-**Hook pe ecran:** Ce primești, de fapt, pentru pozele invitaților:
+**Hook pe ecran:** Ce primești, de fapt, pentru pozele invitaților: 5 lucruri.
 
 **Hook spus:** Uite ce primești, concret.
 
 **Script (cadru cu cadru):**
 
-- 0–2 s: hook pe hârtie, cu «5» în accent.
-- 2–6 s: «01 Galerie live» — înregistrare: pozele apar singure, eticheta «Live».
-- 6–10 s: «02 Originalele» — deschizi o poză, «Descarcă originalul».
-- 10–14 s: «03 Tot dintr-un clic» — «Descarcă tot» → arhiva ZIP gata.
-- 14–18 s: «04 Știi cine a trimis» — numele invitatului sub poză («Mătușa Lia»).
-- 18–22 s: «05 Tu decizi» — selectezi și ștergi un fișier.
-- 22–25 s: logo + «Link în bio».
+- 0–2,4 s: hook pe hârtie, cu «5» în accent, + cuprinsul celor 5 puncte.
+- 2,4–6,2 s: «01 Galerie live»: fișierele noi apar singure, banda «Live», numărul crește.
+- 6,2–10 s: «02 Originalele»: vizualizatorul, «Descarcă originalul».
+- 10–14 s: «03 Tot, într-o arhivă»: «Descarcă tot» → «Se pregătește arhiva…» → «Descarcă arhiva (147 de fișiere)».
+- 14–18 s: «04 Știi cine a trimis»: invitatul scrie «Mătușa Lia» (opțional), numele apare sub poză.
+- 18–21,6 s: «05 Tu decizi ce rămâne»: selectezi două fișiere și le ștergi definitiv.
+- 21,6–24 s: logo + «Link în bio».
 
 **Descriere TikTok:**
 
-> Live, originale, tot dintr-un clic. Salvează 📸
+> Live, originale, tot într-o arhivă. Salvează 📸
 
 Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 
@@ -849,7 +849,7 @@ Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 >
 > 01 Galerie live: pozele apar în timp ce petrecerea e în toi.
 > 02 Originalele, la calitatea din telefon.
-> 03 Tot dintr-un clic, într-o arhivă ZIP.
+> 03 Tot, într-o singură arhivă ZIP.
 > 04 Știi cine a trimis fiecare poză (numele e opțional pentru invitați).
 > 05 Tu decizi ce păstrezi: ștergi orice fișier.
 >
@@ -859,7 +859,7 @@ Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodn
 
 **Descriere Facebook:**
 
-> Ce primești, concret: galerie live, originalele la calitatea din telefon, totul descărcat dintr-un clic într-o arhivă ZIP, numele celui care a trimis fiecare poză și controlul total asupra a ce păstrezi.
+> Ce primești, concret: galerie live, originalele la calitatea din telefon, totul într-o singură arhivă ZIP, numele celui care a trimis fiecare poză și decizia ta asupra a ce păstrezi.
 >
 > {{LINK}}
 
@@ -887,6 +887,14 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **KPI principal:** Vizionare completă; vizite profil
 
 **Test A/B:** Hook B: «Tot ce au filmat invitații, descărcat dintr-un singur clic.»
+
+**Note:** Produs ca animație desenată după componentele reale ale galeriei (GalleryGrid, MediaViewer, ArchivePanel, ConfirmDeleteDialog), cu textele exacte din ro.ts, pentru că evenimentul de test nu există încă. Varianta filmată rămâne posibilă după ce există evenimentul de test (dependența). «Tot dintr-un clic» → «Tot, într-o arhivă»: arhiva are doi pași (Descarcă tot, apoi Descarcă arhiva).
+
+**Materiale produse:** [`marketing/assets/2027-01-05_P10/`](assets/2027-01-05_P10/) — fișa de publicare: [`README.md`](assets/2027-01-05_P10/README.md)
+- TikTok: `P10_tiktok.mp4`, `P10_tiktok_coperta.jpg`
+- Instagram: `P10_reel.mp4`, `P10_reel_coperta.jpg`
+- Facebook: `P10_fb.mp4`, `P10_fb_coperta.jpg`
+- De făcut la publicare: sunet ritmat din biblioteca comercială, cu beat la fiecare punct; opțional: voce peste imagine (proprietarul); linkul UTM P10 în bio la ora postării
 
 <a id="p11"></a>
 
