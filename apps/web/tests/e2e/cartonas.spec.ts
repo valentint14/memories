@@ -67,7 +67,34 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
           .slice(0, 8)
           .map(({ e, right }) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 70) ?? ""} → ${String(right)}px`);
         const d = document.documentElement;
-        return { scrollWidth: d.scrollWidth <= vw ? "ok" : `${String(d.scrollWidth)} > ${String(vw)} (client ${String(d.clientWidth)}, inner ${String(window.innerWidth)})`, out };
+        if (d.scrollWidth <= vw) return { scrollWidth: "ok", out };
+        // conținut care iese din cutia lui (text, pseudo-elemente) nu apare în `out`: îl căutăm separat
+        const name = (e: Element) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 50) ?? ""}`;
+        const text: string[] = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n && text.length < 5; n = walker.nextNode()) {
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          const right = Math.round(range.getBoundingClientRect().right);
+          if (right > vw + 1) text.push(`"${(n.textContent ?? "").trim().slice(0, 40)}" în ${n.parentElement ? name(n.parentElement) : "?"} → ${String(right)}px`);
+        }
+        const wide = [...document.querySelectorAll("body *")]
+          .filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0)
+          .slice(0, 5)
+          .map((e) => `${name(e)} ${String(e.scrollWidth)}/${String(e.clientWidth)}`);
+        const box = document.querySelector<HTMLElement>("[data-testid=card-preview]")?.parentElement;
+        let withoutPreview = -1;
+        if (box) {
+          box.style.display = "none";
+          withoutPreview = d.scrollWidth;
+          box.style.display = "";
+        }
+        return {
+          scrollWidth: `${String(d.scrollWidth)} > ${String(vw)} (client ${String(d.clientWidth)}, inner ${String(window.innerWidth)}, fără previzualizare ${String(withoutPreview)})`,
+          out,
+          text,
+          wide,
+        };
       }, screenWidth),
     )
     .toEqual({ scrollWidth: "ok", out: [] });

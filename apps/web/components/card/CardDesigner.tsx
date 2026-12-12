@@ -264,7 +264,8 @@ export function CardDesigner({
           <div className="flex min-w-0 flex-col gap-2">
             <p className={ui.label}>{t("card.preview")}</p>
             <div ref={boxRef} className="w-full min-w-0">
-              <div className="mx-auto max-w-full overflow-hidden border border-rule" style={{ width: pw * MM * scale, height: ph * MM * scale }}>
+              {/* `relative` + `contain: paint`: foaia nescalată (în mm) nu lărgește pagina nici în Safari pe telefon. */}
+              <div className="relative mx-auto max-w-full overflow-hidden border border-rule [contain:paint]" style={{ width: pw * MM * scale, height: ph * MM * scale }}>
                 <div
                   ref={sheetRef}
                   data-testid="card-preview"
