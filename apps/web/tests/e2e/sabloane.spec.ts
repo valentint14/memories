@@ -38,6 +38,14 @@ test("editorul rulează sub CSP și pune codul QR încărcat pe cartonaș", asyn
 
   await expect(page.locator(".zonaQr svg")).toBeVisible();
   await expect(page.locator(".nume")).toHaveText("Revelion la Ana");
+  // jos: simbolul și adresa site-ului, mereu
+  await expect(page.locator(".subsol .web")).toHaveText("memories.avify.ro");
+  await expect(page.locator(".subsol .web svg")).toBeVisible();
+  // ilustrația urmează textul ales: Revelion → artificii; textul romantic cu inimi → inimi
+  await expect(page.locator(".motiv")).toHaveAttribute("data-motiv", "artificii");
+  await page.locator("#presetari").selectOption({ label: "Romantic: Fiecare poză a voastră e o amintire în plus pentru noi." });
+  await expect(page.locator(".motiv")).toHaveAttribute("data-motiv", "inimi");
+  await expect(page.locator(".motiv")).toBeVisible();
   expect(errors).toEqual([]);
 });
 

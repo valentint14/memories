@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y8QQhcJtPR78ebLCj8Uw1riCsiukcJhcEzL0K+NnHsQ='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q+CJFdYCsb/+n0v/+HVYWijvg6/HeonDtD4USGjLMm4='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartonaș cu cod QR · Memories</title>
 <!--
@@ -127,8 +127,13 @@
   .pasiMari { width: 100%; display: flex; flex-direction: column; gap: 2mm; text-align: left; }
   .pasiMari div { display: grid; grid-template-columns: 7mm 1fr; align-items: center; font-size: 12.5pt; line-height: 1.2; }
   .pasiMari span { font-family: "IBM Plex Mono", monospace; font-size: 10pt; border: 1.5pt solid var(--ink); width: 5.5mm; height: 5.5mm; display: flex; align-items: center; justify-content: center; }
-  .subsol { display: flex; align-items: center; justify-content: center; gap: 2mm; font-family: "IBM Plex Mono", monospace; font-size: 7pt; letter-spacing: .12em; color: var(--muted); }
-  .subsol svg { width: 4.5mm; height: 4.5mm; }
+  .spatiu { flex: 1 1 0; min-height: 0; width: 100%; position: relative; }
+  .motiv { position: absolute; display: block; }
+  .colt { position: absolute; display: block; }
+  .subsol { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; }
+  .subsol .web { display: flex; align-items: center; gap: 1.8mm; font-family: "IBM Plex Mono", monospace; font-size: 8.5pt; letter-spacing: .03em; color: var(--ink); }
+  .subsol .web svg { width: 4.8mm; height: 4.8mm; }
+  .subsol .fara { font-family: "IBM Plex Mono", monospace; font-size: 6.5pt; letter-spacing: .12em; color: var(--muted); }
 
   /* la desenarea PDF-ului, ștampila se măsoară dreaptă și se rotește pe pânză */
   .masurare .stampila { transform: none !important; }
@@ -209,9 +214,6 @@
         <label><input type="radio" name="fundal" value="hartie"><span>Crem</span></label>
       </div>
     </div>
-    <div class="camp">
-      <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="simbol"> Simbolul Memories în colț</label>
-    </div>
 
     <div class="camp">
       <button class="tipareste" id="descarca" style="width:100%">Descarcă PDF</button>
@@ -249,7 +251,8 @@ const PRESETARI = [
   ["Romantic", "Mulțumim că sunteți aici. Lăsați-ne și amintirile."],
 ];
 const STAMPILE = { amuzant: "POZE, VĂ ROG" };
-const stare = { varianta: "clasic", format: "a6", mod: "acasa", fundal: "alb", simbol: false, qr: null, gol: false };
+const stare = { varianta: "clasic", format: "a6", mod: "acasa", fundal: "alb", qr: null, gol: false };
+const DOMENIU = "memories.avify.ro";
 const $ = (id) => document.getElementById(id);
 
 $("presetari").innerHTML = PRESETARI.map(([g, t], i) => `<option value="${i}">${g}: ${t}</option>`).join("") + '<option value="-1">Textul meu…</option>';
@@ -268,7 +271,7 @@ function cartonasHtml(w, h) {
   const nume = esc($("nume").value.trim() || " ");
   const data = esc($("data").value.trim());
   const marimeNume = nume.length > 22 ? (mare ? 20 : 24) : mare ? 24 : 30;
-  const simbol = stare.simbol ? $("simbolSvg").innerHTML : "";
+  const simbol = $("simbolSvg").innerHTML;
   const mijloc = mare
     ? `<div class="pasiMari" style="margin-top:5mm">
          <div><span>1</span>Deschide camera telefonului.</div>
@@ -283,8 +286,129 @@ function cartonasHtml(w, h) {
     <div class="nume" style="font-size:${marimeNume}pt">${nume}</div>
     <div class="zonaQr" style="width:${qr}mm;height:${qr}mm;margin-top:5mm">${zona}</div>
     ${mijloc}
-    <div style="flex:1"></div>
-    <div class="subsol">${simbol}<span>FĂRĂ APLICAȚIE · FĂRĂ CONT</span></div>`;
+    <div class="spatiu">${motivSvg(motivAles(), v)}</div>
+    <div class="subsol"><div class="web">${simbol}<span>${DOMENIU}</span></div><div class="fara">FĂRĂ APLICAȚIE · FĂRĂ CONT</div></div>`;
+}
+
+// ---------- ilustrațiile: după variantă și după textul de sub cod ----------
+// Desen cu linie, în cerneala brandului (accentul rămâne doar pe dată și în simbol). Fiecare text din listă
+// are ilustrația lui; un text scris de mână primește una după cuvintele din el. Varianta schimbă stilul:
+// Clasic — ornament cu linii fine; Amuzant — ilustrația înclinată, cu confetti; Pentru invitații în vârstă —
+// pictograma telefonului care scanează codul, cu linie groasă.
+const CERNEALA = "#1b1a17";
+const MOTIV_PRESET = ["artificii", "aparat", "rame", "blit", "note", "pasi", "album", "verighete", "inimi", "lauri"];
+const LATI = new Set(["artificii", "note", "pasi", "lauri", "confetti"]);
+
+function motivAles() {
+  if (stare.varianta === "varstnici") return "telefon";
+  const t = $("text").value.trim();
+  const i = PRESETARI.findIndex(([, x]) => x === t);
+  if (i >= 0) return MOTIV_PRESET[i];
+  const m = t.toLowerCase();
+  if (/revelion|miezul nop|an(ul)? nou|artific/.test(m)) return "artificii";
+  if (/hor[aă]|dans|muzic|cânt|cant/.test(m)) return "note";
+  if (/nunt|miri|mire|verighet|cununi/.test(m)) return "verighete";
+  if (/iub|dragost|inim|romantic/.test(m)) return "inimi";
+  if (/album|amintir/.test(m)) return "album";
+  if (/foto|poz|moment|cadr/.test(m)) return "aparat";
+  return stare.varianta === "amuzant" ? "confetti" : "lauri";
+}
+
+const r2 = (n) => Math.round(n * 100) / 100;
+const linie = (x1, y1, x2, y2) => `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}"/>`;
+const inima = (cx, cy, s, plin) => `<path d="M${cx} ${r2(cy + s * 0.9)} C${r2(cx - s * 1.5)} ${r2(cy + s * 0.05)} ${r2(cx - s * 0.85)} ${r2(cy - s * 1.05)} ${cx} ${r2(cy - s * 0.35)} C${r2(cx + s * 0.85)} ${r2(cy - s * 1.05)} ${r2(cx + s * 1.5)} ${r2(cy + s * 0.05)} ${cx} ${r2(cy + s * 0.9)} Z"${plin ? ` fill="${CERNEALA}"` : ""}/>`;
+const scanteie = (cx, cy, s) => `<path fill="${CERNEALA}" stroke="none" d="M${cx} ${cy - s} Q${r2(cx + s * 0.14)} ${r2(cy - s * 0.14)} ${cx + s} ${cy} Q${r2(cx + s * 0.14)} ${r2(cy + s * 0.14)} ${cx} ${cy + s} Q${r2(cx - s * 0.14)} ${r2(cy + s * 0.14)} ${cx - s} ${cy} Q${r2(cx - s * 0.14)} ${r2(cy - s * 0.14)} ${cx} ${cy - s} Z"/>`;
+function explozie(cx, cy, r, n) {
+  let h = "";
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2 + 0.2;
+    h += linie(cx + Math.cos(a) * r * 0.38, cy + Math.sin(a) * r * 0.38, cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    h += `<circle cx="${r2(cx + Math.cos(a) * (r + 2.2))}" cy="${r2(cy + Math.sin(a) * (r + 2.2))}" r="0.7" fill="${CERNEALA}" stroke="none"/>`;
+  }
+  return h;
+}
+const aparat = (x, y) => `<rect x="${x}" y="${y + 4}" width="28" height="19" rx="2"/><path d="M${x + 6} ${y + 4} L${x + 8} ${y} H${x + 16} L${x + 18} ${y + 4}"/><circle cx="${x + 14}" cy="${y + 13.5}" r="6"/><circle cx="${x + 14}" cy="${y + 13.5}" r="2.4"/><rect x="${x + 22}" y="${y + 6.5}" width="3" height="2"/>`;
+const poza = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/><circle cx="${r2(x + w * 0.3)}" cy="${r2(y + h * 0.32)}" r="${r2(h * 0.12)}"/><path d="M${x} ${r2(y + h * 0.85)} L${r2(x + w * 0.4)} ${r2(y + h * 0.5)} L${r2(x + w * 0.62)} ${r2(y + h * 0.7)} L${r2(x + w * 0.78)} ${r2(y + h * 0.58)} L${x + w} ${r2(y + h * 0.82)}"/>`;
+function frunze(sx, sy, qx, qy, ex, ey, dir) {
+  // o ramură: tulpina curbă și frunze alternante, rare, ca să rămână ușoară la tipar
+  let h = `<path d="M${sx} ${sy} Q${qx} ${qy} ${ex} ${ey}"/>`;
+  for (let k = 1; k <= 5; k++) {
+    const t = k / 5.6, u = 1 - t;
+    const px = u * u * sx + 2 * u * t * qx + t * t * ex, py = u * u * sy + 2 * u * t * qy + t * t * ey;
+    const tx = 2 * u * (qx - sx) + 2 * t * (ex - qx), ty = 2 * u * (qy - sy) + 2 * t * (ey - qy);
+    const parte = k % 2 ? 1 : -1;
+    const ung = (Math.atan2(ty, tx) * 180) / Math.PI + parte * 38 * dir;
+    const d = 2.6, ox = px + Math.cos((ung * Math.PI) / 180) * d, oy = py + Math.sin((ung * Math.PI) / 180) * d;
+    h += `<ellipse cx="${r2(ox)}" cy="${r2(oy)}" rx="3.2" ry="1.3" transform="rotate(${r2(ung)} ${r2(ox)} ${r2(oy)})"/>`;
+  }
+  return h;
+}
+
+const DESENE = {
+  aparat: () => aparat(46, 6),
+  blit: () => aparat(42, 8) + linie(70, 12, 76, 6) + linie(72, 15, 80, 13) + linie(69, 9, 71, 2) + scanteie(82, 5, 3),
+  rame: () => `<g transform="rotate(-10 44 19)">${poza(34, 10, 20, 16)}</g><g transform="rotate(9 76 19)">${poza(66, 10, 20, 16)}</g><g fill="#fff">${poza(49, 7, 22, 18)}</g>`,
+  album: () => `<path d="M60 9 Q48 5 36 8 V30 Q48 27 60 31 Q72 27 84 30 V8 Q72 5 60 9 Z"/>${linie(60, 9, 60, 31)}${poza(40, 12, 15, 11)}${poza(65, 12, 15, 11)}`,
+  inimi: () => inima(55, 19, 8.5) + inima(67, 16, 6) + inima(46, 6.5, 2, true) + inima(77, 29, 2, true),
+  verighete: () => `<circle cx="54" cy="21" r="9"/><circle cx="66" cy="21" r="9"/><path d="M66 7 L69 10 L66 12.5 L63 10 Z"/>` + scanteie(77, 9, 2.6),
+  lauri: () => frunze(56, 30, 38, 30, 31, 8, 1) + frunze(64, 30, 82, 30, 89, 8, -1) + inima(60, 29.5, 2, true),
+  artificii: () => explozie(30, 16, 12, 12) + explozie(88, 13, 9.5, 10) + explozie(60, 26, 5.5, 8) + scanteie(58, 6, 2.4) + scanteie(108, 27, 2) + scanteie(12, 29, 1.8),
+  note: () => {
+    const nota = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="3.2" ry="2.3" transform="rotate(-20 ${x} ${y})" fill="${CERNEALA}"/>${linie(x + 2.9, y - 0.8, x + 2.9, y - 15)}`;
+    return nota(30, 27) + `<path d="M32.9 12 Q37 14 36 19"/>` + nota(54, 25) + nota(66, 23) + linie(56.9, 10, 68.9, 8) + linie(56.9, 12.6, 68.9, 10.6) + nota(90, 28) + `<path d="M92.9 13 Q97 15 96 20"/>` + `<path d="M10 32 Q22 28 34 32 T58 32 T82 32 T110 32" stroke-dasharray="1.5 2.5"/>`;
+  },
+  pasi: () => `<path d="M14 14 V9 H19 M27 9 H32 V14 M32 23 V28 H27 M19 28 H14 V23"/>${linie(19, 18.5, 27, 18.5)}<path d="M38 18.5 H48 M45 15.5 L48 18.5 L45 21.5"/>${poza(52, 10, 18, 16)}<path d="M74 18.5 H84 M81 15.5 L84 18.5 L81 21.5"/><circle cx="97" cy="18.5" r="8.5"/><path d="M92.5 18.8 L95.8 22 L101.8 15.2"/>`,
+  confetti: () => {
+    let h = "";
+    for (let k = 0; k < 16; k++) {
+      const x = 8 + k * 6.8 + ((k * 37) % 5), y = 6 + ((k * 53) % 24), a = (k * 47) % 180;
+      h += k % 3 === 0 ? `<rect x="${r2(x - 1.6)}" y="${r2(y - 0.8)}" width="3.2" height="1.6" transform="rotate(${a} ${r2(x)} ${r2(y)})" fill="${CERNEALA}" stroke="none"/>`
+        : k % 3 === 1 ? `<circle cx="${r2(x)}" cy="${r2(y)}" r="1.1"/>` : `<path d="M${r2(x - 2)} ${r2(y)} q1 -1.6 2 0 t2 0"/>`;
+    }
+    return h + scanteie(60, 18, 5);
+  },
+  telefon: () => `<rect x="30" y="3" width="17" height="30" rx="2.5"/>${linie(36, 6, 41, 6)}<path d="M33.5 13 V10.5 H36 M41 10.5 H43.5 V13 M43.5 24 V26.5 H41 M36 26.5 H33.5 V24"/><path d="M52 18 H66" stroke-dasharray="2 2"/><path d="M63 15 L66 18 L63 21"/><rect x="71" y="6" width="22" height="22"/><rect x="74" y="9" width="5" height="5"/><rect x="85" y="9" width="5" height="5"/><rect x="74" y="20" width="5" height="5"/><path d="M85 21 H90 V25 M87 23 H86"/>`,
+};
+
+function motivSvg(id, varianta) {
+  let corp = DESENE[id]();
+  if (!LATI.has(id) && varianta === "clasic") {
+    corp += linie(8, 18, 32, 18) + linie(88, 18, 112, 18) + `<path d="M35 18 L37.5 15.5 L40 18 L37.5 20.5 Z M80 18 L82.5 15.5 L85 18 L82.5 20.5 Z" fill="${CERNEALA}" stroke="none"/>`;
+  }
+  if (varianta === "amuzant" && id !== "confetti") {
+    corp = `<g transform="rotate(-6 60 18)">${corp}</g>`;
+    if (!LATI.has(id)) corp += [[12, 10], [22, 27], [30, 6], [92, 29], [100, 9], [110, 22]].map(([x, y], k) => k % 2 ? `<circle cx="${x}" cy="${y}" r="1.1" fill="${CERNEALA}" stroke="none"/>` : scanteie(x, y, 2.2)).join("");
+  }
+  const gros = varianta === "varstnici" ? 1.5 : 1;
+  return `<svg class="motiv" data-motiv="${id}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 36" fill="none" stroke="${CERNEALA}" stroke-width="${gros}" stroke-linecap="round" stroke-linejoin="round">${corp}</svg>`;
+}
+
+// Colțurile, după variantă: chenar dublu fin (Clasic), scântei (Amuzant), nimic la „în vârstă” (lizibilitate).
+function colturi(cx, cy, w, h) {
+  const v = stare.varianta;
+  if (v === "varstnici") return "";
+  const L = v === "clasic" ? 7 : 6, o = 3.2; // mm
+  const poz = [[cx + o, cy + o, 1, 1], [cx + w - o - L, cy + o, -1, 1], [cx + o, cy + h - o - L, 1, -1], [cx + w - o - L, cy + h - o - L, -1, -1]];
+  return poz.map(([x, y, sx, sy], k) => {
+    const g = `transform="translate(${sx < 0 ? 10 : 0} ${sy < 0 ? 10 : 0}) scale(${sx} ${sy})"`;
+    const desen = v === "clasic"
+      ? `<g ${g} fill="none" stroke="${CERNEALA}" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="${CERNEALA}" stroke="none"/></g>`
+      : scanteie(5, 5, k % 3 === 0 ? 4.6 : 3.4) + `<circle cx="${k % 2 ? 9 : 1.4}" cy="${k % 2 ? 1.6 : 9}" r="0.75" fill="${CERNEALA}"/>`;
+    return `<svg class="colt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" style="left:${x}mm;top:${y}mm;width:${L}mm;height:${L}mm">${desen}</svg>`;
+  }).join("");
+}
+
+// Ilustrația ocupă spațiul liber dintre text și subsol: maximum 20 mm, ascunsă dacă locul e prea mic.
+function potrivesteMotiv() {
+  const sp = $("foaie").querySelector(".spatiu"), m = sp && sp.querySelector(".motiv");
+  if (!m) return;
+  const mm = 96 / 25.4, r = sp.getBoundingClientRect();
+  const hDisp = r.height / mm - 3, wDisp = r.width / mm;
+  if (hDisp < 8) { m.style.display = "none"; return; }
+  const h = Math.min(20, hDisp), w = Math.min(wDisp, (h * 120) / 36);
+  const hr = (w * 36) / 120;
+  m.style.display = "block";
+  Object.assign(m.style, { width: w + "mm", height: hr + "mm", left: (wDisp - w) / 2 + "mm", top: (r.height / mm - hr) / 2 + "mm" });
 }
 
 function deseneaza() {
@@ -309,8 +433,10 @@ function deseneaza() {
   $("foaie").style.height = ph + "mm";
   $("foaie").innerHTML = `
     <div class="cartonas ${stare.fundal}" style="left:${bx}mm;top:${by}mm;width:${bw}mm;height:${bh}mm"></div>
+    ${colturi(cx, cy, w, h)}
     <div class="continut" style="left:${cx + sigur}mm;top:${cy + sigur}mm;width:${w - 2 * sigur}mm;height:${h - 2 * sigur}mm">${cartonasHtml(w, h)}</div>
     ${semne}`;
+  potrivesteMotiv();
   stare.pagina = [pw, ph];
   $("stilPagina").textContent = `@page { size: ${pw}mm ${ph}mm; margin: 0; }`;
   $("notaMod").textContent = tipografie
@@ -323,7 +449,6 @@ for (const grup of ["varianta", "format", "mod", "fundal"]) {
   $(grup).addEventListener("change", (e) => { stare[grup] = e.target.value; deseneaza(); });
 }
 for (const id of ["nume", "data", "text"]) $(id).addEventListener("input", deseneaza);
-$("simbol").addEventListener("change", (e) => { stare.simbol = e.target.checked; deseneaza(); });
 
 $("fisierQr").addEventListener("change", async (e) => {
   const f = e.target.files[0];
@@ -359,6 +484,7 @@ const DPI = 300;
 function svgCaImagine(svg, w, h) {
   const copie = svg.cloneNode(true);
   copie.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  copie.removeAttribute("style"); // mărimea de pe ecran (în mm) ar înlocui width/height de mai jos
   copie.setAttribute("width", String(Math.max(1, Math.round(w))));
   copie.setAttribute("height", String(Math.max(1, Math.round(h))));
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copie)], { type: "image/svg+xml" }));
@@ -524,6 +650,7 @@ window.seteaza = (o) => {
   deseneaza();
 };
 deseneaza();
+document.fonts.ready.then(deseneaza); // ilustrația se potrivește după ce textul are fonturile finale
 </script>
 </body>
 </html>

@@ -67,7 +67,8 @@ const linkEveniment = new URL(SITE.replace(/\/$/, "") + "/");
 Object.entries({ utm_source: "sablon", utm_medium: "referral", utm_campaign: "q1-2027-lansare", utm_content: "p07-sablon" })
   .forEach(([k, v]) => linkEveniment.searchParams.set(k, v));
 let html = readFileSync(join(AICI, "sablon-sursa.html"), "utf8")
-  .replace("{{FONTURI_CSS}}", css).replace("{{SIMBOL}}", simbol).replace("{{LINK_EVENIMENT}}", linkEveniment.toString());
+  .replace("{{FONTURI_CSS}}", css).replace("{{SIMBOL}}", simbol).replace("{{LINK_EVENIMENT}}", linkEveniment.toString())
+  .replace("{{DOMENIU}}", new URL(SITE).host);
 // CSP: doar scriptul propriu (după hash), fonturi și imagini din fișier, nicio conexiune în afară.
 const scripturi = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 if (scripturi.length !== 1) throw new Error(`Aștept un singur <script> inline, am găsit ${scripturi.length}`);
@@ -123,8 +124,10 @@ async function verifica(eticheta) {
       return b.bottom > c.bottom + 0.5 || b.top < c.top - 0.5 || b.left < c.left - 0.5 || b.right > c.right + 0.5;
     }).map((e) => e.className);
     const sub = document.querySelector(".subsol").getBoundingClientRect();
-    const ultim = [...document.querySelectorAll(".continut > *")].filter((e) => !e.classList.contains("subsol") && e.getAttribute("style") !== "flex:1").pop().getBoundingClientRect();
-    return { qr: +(q.width / mm).toFixed(1), iese, spatiu: +((sub.top - ultim.bottom) / mm).toFixed(1) };
+    const ultim = [...document.querySelectorAll(".continut > *")].filter((e) => !e.classList.contains("subsol") && !e.classList.contains("spatiu")).pop().getBoundingClientRect();
+    const m = document.querySelector(".motiv");
+    const motiv = m && m.style.display !== "none" ? `${m.dataset.motiv} ${(m.getBoundingClientRect().height / mm).toFixed(1)} mm` : "fără ilustrație";
+    return { qr: +(q.width / mm).toFixed(1), iese, spatiu: +((sub.top - ultim.bottom) / mm).toFixed(1), motiv };
   });
   if (r.iese.length || r.spatiu < 2) throw new Error(`${eticheta}: elemente în afara cartonașului (${r.iese}) sau înghesuite (spațiu ${r.spatiu} mm)`);
   if (r.qr < 40) throw new Error(`${eticheta}: zona QR are ${r.qr} mm (minimum 40)`);
@@ -134,11 +137,11 @@ async function verifica(eticheta) {
 // 2. PDF-urile de tipar, cu locul codului gol.
 for (const varianta of VARIANTE) {
   for (const format of ["a6", "10x15"]) {
-    await page.evaluate((o) => window.seteaza(o), { varianta, format, mod: "tipografie", fundal: "alb", simbol: false, qr: null, nume: "Numele evenimentului", data: "DATA", text: TEXT[varianta] });
+    await page.evaluate((o) => window.seteaza(o), { varianta, format, mod: "tipografie", fundal: "alb", qr: null, nume: "Numele evenimentului", data: "DATA", text: TEXT[varianta] });
     const r = await verifica(`${varianta} ${format}`);
     const nume = `cartonas-qr_${varianta}_${format}.pdf`;
     await page.pdf({ path: join(OUT, nume), preferCSSPageSize: true, printBackground: true });
-    console.log(nume, `· zona QR ${r.qr} mm`);
+    console.log(nume, `· zona QR ${r.qr} mm · ${r.motiv}`);
   }
 }
 
@@ -149,7 +152,7 @@ await mare.goto(pathToFileURL(fisierHtml).href);
 await mare.evaluate(() => document.fonts.ready);
 for (const varianta of VARIANTE) {
   const o = {
-    varianta, format: "a6", mod: "tipografie", fundal: "hartie", simbol: varianta === "clasic", qr: qrReal,
+    varianta, format: "a6", mod: "tipografie", fundal: "hartie", qr: qrReal,
     nume: "Revelion 2027", data: "31.12.2026",
     text: varianta === "clasic" ? "Scanează și adaugă pozele de la miezul nopții." : TEXT[varianta],
   };

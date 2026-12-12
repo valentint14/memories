@@ -57,9 +57,29 @@ Linkul „Creează evenimentul gratuit” din editor are `utm_source=sablon&utm_
    - mărimea: A6 sau 10×15 cm;
    - unde tipărești: acasă, pe A4, cu semne de tăiere, sau la tipografie, cu margine de 3 mm;
    - fundalul: alb sau crem;
-   - simbolul Memories în colț: opțional.
+   - jos apar mereu simbolul Memories și adresa site-ului;
+   - ilustrația se schimbă singură după textul ales și după variantă (vezi mai jos).
 5. „Descarcă PDF”: PDF-ul are exact mărimea aleasă (A4 cu semne de tăiere sau cartonașul cu margine de 3 mm) și se face în browser, fără să trimită codul QR undeva. Se tipărește cu **„Mărime reală / 100%”** (nu „Potrivește în pagină”), acasă sau la tipografie. Carton gros, 250–300 g/m².
 6. Înainte de petrecere, scanezi cartonașul tipărit cu două telefoane (un iPhone și un Android).
+
+**Ilustrațiile de pe cartonaș** (desen cu linie, în cerneală; accentul rămâne pe dată și în simbol):
+
+| Textul de sub cod | Ilustrația |
+| --- | --- |
+| Revelion: „…pozele de la miezul nopții.” | artificii |
+| Clasic: „Ai prins un moment frumos?…” | aparat foto |
+| Clasic: „Ajută-ne să păstrăm ziua de azi…” | trei poze |
+| Amuzant: „Fotograful nu le poate prinde pe toate…” | aparat foto cu bliț |
+| Amuzant: „Dacă ai filmat hora…” | note muzicale |
+| Scurt: „Scanează. Alege. Gata.” | cei trei pași, desenați |
+| Scurt: „Pozele tale, albumul nostru.” | album deschis |
+| Romantic: „Ziua noastră, prin ochii voștri.” | verighete |
+| Romantic: „Fiecare poză a voastră…” | inimi |
+| Romantic: „Mulțumim că sunteți aici…” | ramuri de lauri |
+| Text scris de client | după cuvintele din el (revelion, horă, nuntă, iubire, album, poze); altfel lauri (Clasic) sau confetti (Amuzant) |
+| Varianta „Pentru invitații în vârstă” | telefonul care scanează codul, cu linie groasă |
+
+Varianta schimbă stilul: la Clasic, ilustrația are linii fine de o parte și de alta, iar colțurile au chenar dublu; la Amuzant, e înclinată, cu confetti, iar în colțuri sunt scântei; la „în vârstă” nu există colțuri decorative.
 
 Codul QR al evenimentului se descarcă gratuit, dar invitații pot încărca doar după ce evenimentul e **activat** (`organizer.qrExplain`). La Revelion, activarea trebuie făcută înainte de 31 decembrie. De aceea textele de mai jos o spun.
 
@@ -181,7 +201,8 @@ Editorul merge cel mai bine pe calculator. Pe telefon funcționează, dar tipăr
 - [x] Șablon HTML editabil.
 - [x] Fundal alb sau hârtie `#f3eee4`.
 - [x] Zona QR: 50 mm (Clasic, Amuzant) și 54 mm (Pentru invitații în vârstă). Minimul e 40 mm. Chenar de 2 pt cerneală.
-- [x] Pașii scurți sub cod; „FĂRĂ APLICAȚIE · FĂRĂ CONT” jos; simbolul Memories opțional.
+- [x] Pașii scurți sub cod; jos simbolul Memories cu adresa site-ului și „FĂRĂ APLICAȚIE · FĂRĂ CONT”.
+- [x] Ilustrație după textul ales, în stilul variantei; ascunsă automat dacă nu are loc (minimum 8 mm).
 - [x] Trei variante, cu textele din P23.
 - [x] Nimic nu iese din cartonaș sau din zona sigură de 7 mm (verificat automat la fiecare construire).
 - [x] Cod QR încărcat în editor (SVG): se afișează curat, fără erori în consolă.

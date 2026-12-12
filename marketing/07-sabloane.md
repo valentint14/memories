@@ -75,7 +75,8 @@ Agentul îl produce în săptămâna 1 (dependență pentru postările 7 și 17)
 | Sus | numele evenimentului, Newsreader, 28–34 pt |
 | Mijloc | zonă pentru codul QR: minimum 40×40 mm, cu chenar de 2 pt cerneală, zonă liberă de 4 mm în jur |
 | Sub cod | textul ales (`P23`), Plex Sans 11–13 pt; plus pașii scurți: „Deschide camera → îndreaptă spre cod → apasă pe link” |
-| Jos | „Fără aplicație · fără cont”, Plex Mono 8 pt; simbolul Memories discret (opțional, ales de client) |
+| Jos | simbolul Memories + adresa site-ului (mereu), apoi „Fără aplicație · fără cont”, Plex Mono |
+| Ilustrație | desen cu linie, în cerneală, în spațiul liber dintre text și subsol (max. 20 mm): după textul ales (artificii, aparat foto, rame, note, inimi, verighete, lauri…), în stilul variantei; colțuri decorative la Clasic și Amuzant |
 | Variante | Clasic, Amuzant, Pentru invitații în vârstă (text mare, 3 pași numerotați) |
 | Test | fiecare variantă tipărită și scanată cu iPhone + Android înainte de publicare |
 
