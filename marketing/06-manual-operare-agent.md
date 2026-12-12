@@ -240,7 +240,7 @@ Rezerva inițială (de produs în săptămânile 1–3, din postările existente
 | Luni 14 dec. | Citește tot directorul; verifică accesul; verifică prețurile pe site; trimite proprietarului lista de variabile lipsă (README) și lista „Banca de filmări”; creează evenimentul de test |
 | Luni–marți | Faza 0 (`02` §5): conturi, bio, poze de profil, highlights; produce P01–P03 |
 | Marți 15 dec. | Publică P01; prima oră de interacțiune |
-| Miercuri | Produce rezerva (variantele B ale P01, P02); șablonul de cartonaș QR (`07` §3) |
+| Miercuri | Produce rezerva (variantele B ale P01, P02); testul cartonașului QR din aplicație (`07` §3) |
 | Joi 17 dec. | Publică P02; fixează-l (pin) |
 | Vineri | Produce P04–P06; raportul „punctele slabe de conversie” (`01` §7) pentru proprietar |
 | Duminică 20 dec. | Publică P03 |

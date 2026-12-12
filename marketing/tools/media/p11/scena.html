@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!--
+  Animația postării P11 („Cine vede pozele? Doar tu.”), randată cadru cu cadru de render.mjs.
+  Faptele și textele de pe ecranele desenate vin din aplicație (apps/web/lib/i18n/messages/ro.ts):
+  guest.privacyWho, guest.privacyLocation, guest.privacyProcessors, retention.notices, guest.filesList.
+-->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root {
+    --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
+    --rule: #d6cebf; --accent: #b4441f; --ok: #2f5d3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scena { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .abs { position: absolute; }
+  .poza { position: relative; overflow: hidden; background: var(--rule); }
+  .poza::before { content: ""; position: absolute; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); left: 16%; top: 14%; }
+  .poza::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -34%; height: 72%; background: var(--paper); transform: rotate(-12deg); }
+  .poza.t2 { background: #c9bfae; } .poza.t3 { background: #b9ae9b; } .poza.t4 { background: var(--muted); }
+  .poza.t4::before, .poza.t4::after { background: #8a8276; }
+  .titlu { left: 80px; top: 260px; width: 880px; font-size: 80px; line-height: 1.05; }
+  .sub { left: 80px; width: 860px; font-size: 40px; line-height: 1.3; color: var(--muted); }
+
+  /* 1 — mesajul și ștampila */
+  #cine { left: 80px; top: 246px; font-size: 26px; letter-spacing: .12em; color: var(--muted); }
+  #balon { left: 80px; top: 292px; width: 820px; background: var(--raised); border: 3px solid var(--ink); border-radius: 34px 34px 34px 6px; padding: 26px 40px 30px; font-size: 80px; line-height: 1.04; }
+  #foaie { left: 80px; top: 600px; width: 860px; background: var(--raised); border: 2px solid var(--rule); padding: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  #foaie .c .poza { aspect-ratio: 1; }
+  #foaie .c .eti { font-family: "IBM Plex Mono", monospace; font-size: 19px; color: var(--muted); margin-top: 8px; letter-spacing: .02em; }
+  #stampila { left: 540px; top: 960px; width: 0; height: 0; }
+  #stampila .s { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; border: 10px solid var(--accent); color: var(--accent); background: rgba(251, 248, 242, .88);
+    font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 150px; letter-spacing: .06em; line-height: 1; padding: 22px 40px 18px; }
+  #rasp { top: 1388px; }
+
+  /* 2 — două telefoane, fiecare cu fișierele lui */
+  .tel { top: 560px; width: 430px; height: 800px; border: 4px solid var(--ink); background: var(--paper); overflow: hidden; }
+  .tel::before { content: ""; position: absolute; left: 40%; right: 40%; top: 12px; height: 4px; background: var(--ink); }
+  #telA { left: 80px; } #telB { left: 570px; }
+  .tel .pg { position: absolute; inset: 0; padding: 46px 22px 0; }
+  .tel .data { font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: .12em; color: var(--muted); }
+  .tel .nume { font-family: "Newsreader", serif; font-size: 38px; line-height: 1.05; margin-top: 6px; }
+  .tel .fo { margin-top: 20px; border: 2px solid var(--rule); background: var(--raised); padding: 12px 14px 4px; }
+  .tel .cap { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: .1em; color: var(--muted); margin-bottom: 6px; }
+  .tel .rand { display: grid; grid-template-columns: 66px 1fr; gap: 14px; align-items: center; padding: 11px 0; border-top: 2px solid var(--rule); }
+  .tel .rand:first-of-type { border-top: 0; }
+  .tel .rand .poza { width: 66px; height: 66px; }
+  .tel .fis { font-family: "IBM Plex Mono", monospace; font-size: 20px; }
+  .tel .ok { font-size: 18px; color: var(--ok); font-weight: 600; margin-top: 2px; }
+  .tel .det { margin-top: 18px; border: 2px solid var(--rule); background: var(--raised); padding: 12px 14px; }
+  .tel .det .sum { font-size: 20px; font-weight: 600; display: flex; justify-content: space-between; }
+  .tel .det .txt { font-size: 20px; line-height: 1.4; margin-top: 8px; overflow: hidden; }
+  .tel .act { position: absolute; left: 0; right: 0; bottom: 0; border-top: 2px solid var(--rule); background: var(--paper); padding: 14px 22px 20px; }
+  .tel .btn { height: 64px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; background: var(--ink); color: var(--raised); }
+  .cui { top: 1386px; width: 430px; text-align: center; font-size: 26px; letter-spacing: .12em; color: var(--muted); }
+  #cuiA { left: 80px; } #cuiB { left: 570px; }
+
+  /* 3 — locația GPS */
+  #gpsSub { top: 450px; }
+  #foto { left: 140px; top: 580px; width: 800px; height: 460px; border: 3px solid var(--ink); background: #b9ae9b; }
+  #foto::before { width: 17%; left: 14%; top: 16%; background: var(--raised); }
+  #foto::after { left: -10%; right: -10%; bottom: -26%; height: 62%; background: #8f8574; transform: rotate(-7deg); }
+  #pinFoto { position: absolute; right: 26px; top: 22px; width: 96px; height: 96px; background: var(--raised); border: 3px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; }
+  #pinFoto svg { width: 58px; height: 58px; }
+  #meta { left: 140px; top: 1072px; width: 800px; background: var(--raised); border: 2px solid var(--rule); padding: 10px 30px; }
+  #meta .r { display: grid; grid-template-columns: 210px 1fr; gap: 18px; padding: 18px 0; border-top: 2px solid var(--rule); font-family: "IBM Plex Mono", monospace; font-size: 29px; align-items: center; }
+  #meta .r:first-child { border-top: 0; }
+  #meta .k { font-size: 22px; letter-spacing: .12em; color: var(--muted); }
+  #loc { position: relative; display: inline-block; }
+  #taie { position: absolute; left: -4px; top: 52%; height: 4px; background: var(--ink); width: 0; }
+  #elim { display: block; margin-top: 6px; font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 29px; opacity: 0; }
+
+  /* 4 — UE și ștergerea */
+  .bloc { left: 80px; width: 880px; display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: center; }
+  .bloc svg { width: 170px; height: 170px; }
+  .bloc .t { font-size: 66px; line-height: 1.06; }
+  #b1 { top: 360px; } #b2 { top: 780px; }
+  #avert { top: 1150px; }
+
+  /* 5 — final */
+  #logo { left: 140px; top: 600px; width: 800px; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  #url { left: 0; right: 0; top: 860px; text-align: center; font-size: 44px; letter-spacing: .02em; }
+  #bio { left: 0; right: 0; top: 950px; text-align: center; font-size: 32px; letter-spacing: .1em; }
+  #recap { left: 140px; right: 140px; top: 1110px; font-size: 30px; line-height: 1.75; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="scena" id="s1">
+  <div class="abs mono" id="cine">IOANA · ACUM</div>
+  <h1 class="abs serif" id="balon">Și cine îmi vede pozele?</h1>
+  <div class="abs" id="foaie"></div>
+  <div class="abs" id="stampila"><div class="s">DOAR TU</div></div>
+  <p class="abs sub" id="rasp">Pozele invitaților ajung doar la tine, organizatorul.</p>
+</section>
+
+<section class="scena" id="s2">
+  <h2 class="abs serif titlu" id="t2">Invitații nu văd pozele celorlalți.</h2>
+  <div class="abs tel" id="telA"></div>
+  <div class="abs tel" id="telB"></div>
+  <div class="abs mono cui" id="cuiA">TELEFONUL MARIEI</div>
+  <div class="abs mono cui" id="cuiB">TELEFONUL LUI ANDREI</div>
+</section>
+
+<section class="scena" id="s3">
+  <h2 class="abs serif titlu" id="t3">Ștergem automat locația GPS din poze.</h2>
+  <p class="abs sub" id="gpsSub">Înainte ca pozele să ajungă la tine.</p>
+  <div class="abs poza t3" id="foto">
+    <div id="pinFoto"><svg viewBox="0 0 100 100" fill="none" stroke="#1b1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 90 C50 90 20 58 20 38 A30 30 0 0 1 80 38 C80 58 50 90 50 90 Z"/><circle cx="50" cy="38" r="10"/><line id="pinTaie" x1="14" y1="14" x2="86" y2="86" stroke-dasharray="102" stroke-dashoffset="102"/></svg></div>
+  </div>
+  <div class="abs" id="meta">
+    <div class="r"><span class="k">FIȘIER</span><span>IMG_2041.HEIC</span></div>
+    <div class="r"><span class="k">FĂCUTĂ</span><span>12.06.2027 · 23:41</span></div>
+    <div class="r"><span class="k">LOCAȚIE</span><span><span id="loc">44.4355° N, 26.1025° E<i id="taie"></i></span><span id="elim" class="accent">eliminată automat</span></span></div>
+  </div>
+</section>
+
+<section class="scena" id="s4">
+  <div class="abs bloc" id="b1"><svg id="stele" viewBox="0 0 100 100"></svg><p class="t serif">Găzduit în Uniunea Europeană.</p></div>
+  <div class="abs bloc" id="b2"><svg viewBox="0 0 100 100" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="72" height="66"/><line x1="14" y1="38" x2="86" y2="38"/><line x1="32" y1="12" x2="32" y2="28"/><line x1="68" y1="12" x2="68" y2="28"/><path d="M38 52 L62 76 M62 52 L38 76"/></svg><p class="t serif">Se șterg automat la finalul perioadei alese de tine.</p></div>
+  <p class="abs sub" id="avert">Primești emailuri de avertizare cu 30 de zile, 7 zile și o zi înainte, ca să ai timp să descarci tot.</p>
+</section>
+
+<section class="scena" id="s5">
+  <div class="abs" id="logo">{{LOGO}}</div>
+  <p class="abs mono" id="url">{{DOMENIU}}</p>
+  <p class="abs mono" id="bio">{{FINAL}}</p>
+  <div class="abs" id="recap">
+    <div class="r">— Doar tu vezi galeria.</div>
+    <div class="r">— Fără locația GPS în fișiere.</div>
+    <div class="r">— Găzduit în UE, șters la timp.</div>
+  </div>
+</section>
+
+<script>
+const D = 19;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const $ = (id) => document.getElementById(id);
+const intra = (el, p, dy = 30) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+
+const T2 = 6.0, T3 = 10.0, T4 = 14.0, T5 = 16.8;
+
+// foaia de contact: 12 fișiere de la invitați
+const TONURI = ["", "t2", "t3", "t4", "t2", "", "t3", "t2", "", "t4", "t3", ""];
+const celule = TONURI.map((tn, i) => {
+  const el = document.createElement("div");
+  el.className = "c";
+  const nr = String(141 + i).padStart(4, "0");
+  const ora = `${22 + Math.floor((5 + i * 4) / 60)}:${String((5 + i * 4) % 60).padStart(2, "0")}`;
+  el.innerHTML = `<div class="poza ${tn}"></div><div class="eti">#${nr} · ${ora}</div>`;
+  $("foaie").appendChild(el);
+  return el;
+});
+
+// pagina invitatului (UploadClient + PrivacyNote), câte una pe telefon
+function telefon(id, fisiere) {
+  const randuri = fisiere.map(([f, tn]) => `<div class="rand"><div class="poza ${tn}"></div><div><div class="fis">${f}</div><div class="ok">Încărcat</div></div></div>`).join("");
+  $(id).innerHTML = `<div class="pg">
+    <div class="data">12.06.2027</div>
+    <div class="nume">Nunta Ioana &amp; Radu</div>
+    <div class="fo"><div class="cap"><span>FIȘIERELE TALE</span><span>${fisiere.length}</span></div>${randuri}</div>
+    <div class="det"><div class="sum"><span>Cum folosim datele tale</span><span class="sg">▾</span></div>
+      <div class="txt">Pozele și filmările pe care le încarci sunt văzute doar de organizatorul evenimentului. <span class="accent">Ceilalți invitați nu le pot vedea.</span></div></div>
+  </div><div class="act"><div class="btn">+ Alege poze și video</div></div>`;
+}
+telefon("telA", [["IMG_2041.HEIC", "t3"], ["IMG_2044.HEIC", "t2"]]);
+telefon("telB", [["VID_0118.MOV", "t4"], ["IMG_7730.JPG", ""], ["IMG_7734.JPG", "t2"]]);
+const texte = [...document.querySelectorAll(".tel .txt")];
+
+// cercul de 12 stele, desenat cu linie (fără culorile steagului)
+(function stele() {
+  const s = $("stele");
+  const stea = (cx, cy, r) => {
+    const p = [];
+    for (let k = 0; k < 10; k++) {
+      const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.42 : r;
+      p.push(`${(cx + rr * Math.cos(a)).toFixed(2)},${(cy + rr * Math.sin(a)).toFixed(2)}`);
+    }
+    return `<polygon points="${p.join(" ")}" fill="#1b1a17"/>`;
+  };
+  let h = "";
+  for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; h += stea(50 + 36 * Math.cos(a), 50 + 36 * Math.sin(a), 7.5); }
+  s.innerHTML = h;
+})();
+
+const scene = ["s1", "s2", "s3", "s4", "s5"].map($);
+const arata = (idx) => scene.forEach((s, i) => (s.style.display = i === idx ? "block" : "none"));
+
+function stampila(t) {
+  // cade de sus, mare, și se așază rotit, cu un mic recul
+  const p = prog(t, 2.0, 2.32);
+  const s = 2.1 - 1.1 * easeOut(p);
+  const recul = t > 2.32 ? Math.sin(prog(t, 2.32, 2.62) * Math.PI) * 0.035 : 0;
+  const el = document.querySelector("#stampila .s");
+  const w = el.offsetWidth, h = el.offsetHeight;
+  el.style.opacity = p > 0 ? Math.min(1, p * 3) : 0;
+  el.style.transform = `rotate(-9deg) scale(${s - recul}) translate(${-w / 2}px, ${-h / 2}px)`;
+}
+
+window.render = function (t, opt = {}) {
+  scene[0].style.transform = "";
+  if (opt.coperta) {
+    // coperta: mesajul + ștampila, coborâte în zona sigură 4:5 a grilei de profil
+    arata(0);
+    scene[0].style.transform = "translateY(60px)";
+    scene[0].style.opacity = 1;
+    ["cine", "balon", "foaie", "rasp"].forEach((id) => intra($(id), 1));
+    stampila(3);
+    return;
+  }
+
+  if (t < T2) {
+    arata(0);
+    intra($("cine"), 1); intra($("balon"), 1); // vizibile din primul cadru
+    intra($("foaie"), easeOut(prog(t, 0.9, 1.4)), 60);
+    stampila(t);
+    intra($("rasp"), easeOut(prog(t, 3.1, 3.4)));
+    scene[0].style.opacity = 1 - easeInOut(prog(t, T2 - 0.3, T2));
+    return;
+  }
+
+  if (t < T3) {
+    arata(1);
+    intra($("t2"), easeOut(prog(t, T2, T2 + 0.3)));
+    intra($("telA"), easeOut(prog(t, T2 + 0.2, T2 + 0.6)), 160);
+    intra($("telB"), easeOut(prog(t, T2 + 0.4, T2 + 0.8)), 160);
+    intra($("cuiA"), easeOut(prog(t, T2 + 0.7, T2 + 0.95)), 16);
+    intra($("cuiB"), easeOut(prog(t, T2 + 0.85, T2 + 1.1)), 16);
+    // „Cum folosim datele tale” se deschide pe ambele telefoane
+    const d = easeInOut(prog(t, T2 + 1.7, T2 + 2.2));
+    texte.forEach((x) => { x.style.height = d * x.scrollHeight + "px"; x.style.opacity = d; });
+    document.querySelectorAll(".tel .sg").forEach((x) => (x.style.transform = `rotate(${180 * d}deg)`));
+    return;
+  }
+
+  if (t < T4) {
+    arata(2);
+    intra($("t3"), easeOut(prog(t, T3, T3 + 0.3)));
+    intra($("gpsSub"), easeOut(prog(t, T3 + 0.3, T3 + 0.6)));
+    intra($("foto"), easeOut(prog(t, T3 + 0.2, T3 + 0.6)), 60);
+    intra($("meta"), easeOut(prog(t, T3 + 0.45, T3 + 0.85)), 60);
+    const x = easeInOut(prog(t, T3 + 1.6, T3 + 2.1));
+    $("taie").style.width = `calc(${x * 100}% + 8px)`;
+    $("taie").style.opacity = x > 0 ? 1 : 0;
+    $("loc").style.color = x >= 1 ? "var(--muted)" : "";
+    $("pinTaie").setAttribute("stroke-dashoffset", String(102 * (1 - x)));
+    intra($("elim"), easeOut(prog(t, T3 + 2.2, T3 + 2.45)), 14);
+    return;
+  }
+
+  if (t < T5) {
+    arata(3);
+    intra($("b1"), easeOut(prog(t, T4, T4 + 0.3)));
+    intra($("b2"), easeOut(prog(t, T4 + 0.7, T4 + 1.0)));
+    intra($("avert"), easeOut(prog(t, T4 + 1.4, T4 + 1.7)));
+    return;
+  }
+
+  arata(4);
+  intra($("logo"), easeOut(prog(t, T5, T5 + 0.35)), 24);
+  $("url").style.opacity = easeOut(prog(t, T5 + 0.25, T5 + 0.55));
+  $("bio").style.opacity = easeOut(prog(t, T5 + 0.4, T5 + 0.7));
+  [...$("recap").children].forEach((r, i) => intra(r, easeOut(prog(t, T5 + 0.7 + i * 0.2, T5 + 0.95 + i * 0.2)), 14));
+};
+window.DURATA = D;
+</script>
+</body>
+</html>

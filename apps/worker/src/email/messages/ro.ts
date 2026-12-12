@@ -2,6 +2,8 @@
  * Textele emailurilor în română (constituția VIII): șabloanele nu conțin texte, doar structură.
  * Un viitor `en.ts` trebuie să satisfacă `EmailMessages`.
  */
+import { PRINT_DELIVERY_WORKING_DAYS } from "@memories/shared";
+
 export const ro = {
   product: "Memories",
   greeting: "Bună ziua,",
@@ -58,6 +60,34 @@ export const ro = {
     termsLink: "Termeni și condiții",
     privacyLink: "Politica de confidențialitate",
     open: "Deschide evenimentul",
+  },
+  printOrder: {
+    subjectPaid: (eventName: string) => `Comanda de cartonașe pentru „${eventName}” a fost primită`,
+    subjectShipped: (eventName: string) => `Cartonașele pentru „${eventName}” au plecat spre tine`,
+    paid: (quantity: number, amount: string) =>
+      `Am primit comanda ta de ${String(quantity)} cartonașe cu codul QR al evenimentului și plata de ${amount}. Krafted by AVIFY le tipărește pe carton gros și ți le trimite prin curier la adresa de mai jos, în ${String(PRINT_DELIVERY_WORKING_DAYS)} zile lucrătoare de la plată.`,
+    shipped: "Cartonașele tale au plecat spre tine prin curier. Curierul te sună înainte de livrare.",
+    tracking: (awb: string) => `Numărul de urmărire (AWB): ${awb}`,
+    details: "Comanda",
+    format: "Mărimea",
+    background: "Fundal",
+    quantity: "Cartonașe",
+    shipTo: "Livrare la",
+    receipt: "Chitanța plății vine separat, pe email, de la procesatorul de plăți Stripe.",
+    open: "Deschide pagina cartonașului",
+    adminSubject: (kind: "paid" | "refund_due" | "dispute", eventName: string) =>
+      kind === "paid" ? `Comandă Krafted de tipărit: ${eventName}` : `Comandă Krafted de verificat: ${eventName}`,
+    adminIntro: {
+      paid: `O comandă nouă de cartonașe a fost plătită. Descarcă PDF-ul de tipar din administrare, tipărește, împachetează și trimite, apoi marchează comanda ca expediată. Clientului i-am promis livrarea în ${String(PRINT_DELIVERY_WORKING_DAYS)} zile lucrătoare de la plată.`,
+      refund_due:
+        "A sosit plata unei comenzi de cartonașe care nu mai poate fi preluată (evenimentul are deja o comandă plătită, nu mai e activ sau a fost șters). Rambursează plata din contul Stripe.",
+      dispute: "Organizatorul a contestat la bancă plata unei comenzi de cartonașe. Răspunde contestației din contul Stripe.",
+    },
+    phone: "Telefon",
+    organizer: "Organizator",
+    amount: "Suma",
+    reference: "Referința Stripe",
+    adminOpen: "Deschide comenzile în administrare",
   },
   adminPaymentNotice: {
     subject: (eventName: string) => `Plată de verificat: ${eventName}`,

@@ -47,7 +47,7 @@ profesional separat (spațiu de închiriat/domiciliere), ca adresa afișată să
 6. **Consumatori (ANPC)**: informațiile obligatorii sunt în termeni și în subsol (identitate, contact,
    retragere, SAL). Verifică periodic linkul către ANPC/SAL; platforma europeană ODR s-a închis în 2025.
 7. **GDPR**: operatorul este PFA-ul. Ține o evidență simplă a prelucrărilor (ce date, de ce, cât timp,
-   la ce procesator: Supabase, Oracle Cloud, Resend, Stripe, Cloudflare, Sentry) și acorduri de
+   la ce procesator: Supabase, Oracle Cloud, Brevo, Stripe, Cloudflare, Sentry) și acorduri de
    prelucrare (DPA) cu procesatorii, de obicei acceptate din panoul fiecărui furnizor.
 8. **Răspundere**: un PFA răspunde cu tot patrimoniul personal. Clauza de limitare din termeni (secțiunea
    10) ajută doar în limitele legii; pentru un risc mai mare, ia în calcul o asigurare sau o societate

@@ -45,7 +45,6 @@ Agentul nu inventează aceste valori; până sunt completate, postările care le
 | `{{COD_SEZON}}` | `NUNTA27` | postările 33, 39 (generat în `/admin/discounts`) |
 | `{{COD_TIKTOK}}`, `{{COD_INSTAGRAM}}`, `{{COD_FACEBOOK}}` | `TT10`, `IG10`, `FB10` | atribuirea pe platformă |
 | `{{POVESTE_FONDATOR}}` | 3–5 propoziții, de la proprietar | postarea 16 |
-| `{{LINK_SABLON}}` | **completat: `https://memories.avify.ro/sabloane`** (activ după deploy; fișierele în `apps/web/public/sabloane/`) | postarea 7 (răspunsul la «QR»), postarea 17 |
 | `{{BUGET_LUNAR_RECLAME}}` | `0` / `2000` / `5000` lei | [`02-strategie.md`](02-strategie.md#7-reclame-plătite) |
 
 ## Rezumatul planului într-un paragraf

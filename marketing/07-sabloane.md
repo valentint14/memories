@@ -23,13 +23,21 @@ Prețurile se verifică pe site înainte de folosire.
 | Aveți în engleză? | „Momentan pagina e în română, dar e foarte simplă: un buton pentru poze. Am notat cererea.” |
 | Se poate plăti prin transfer / cu factură pe firmă? | „Pentru firme creăm noi evenimentul și emitem factură. Scrie-ne în privat sau la {{EMAIL_CONTACT}}.” |
 | E scump. | „Înțelegem. La o nuntă cu 120 de invitați înseamnă cam 1,7 lei de invitat, pentru toate pozele lor, la calitate originală, într-un singur loc. Și creezi evenimentul gratuit, ca să vezi cum arată înainte să plătești.” |
+| Aveți un șablon de cartonaș pentru QR? | „Cartonașul vine cu evenimentul activ: codul QR e deja pus, alegi varianta și textul, descarci PDF-ul și îl tipărești acasă. Sau ți-l trimitem noi, prin Krafted by AVIFY. Până la activare, codul QR simplu (PNG sau SVG) îl descarci gratuit.” |
+| Îmi faceți voi cartonașele? | „Da, prin Krafted by AVIFY: le tipărim pe carton gros și ți le trimitem prin curier, în România. Plătești 30 de lei transport și împachetat; în pachet sunt incluse 50 de cartonașe (1 lună), 75 (3 luni) sau 100 (6 luni). Fiecare în plus costă 1 leu, iar fundalul crem 0,50 lei în plus pe cartonaș. Ajung la tine în 5 zile lucrătoare de la plată. Comanzi din pagina evenimentului, după activare.” (prețurile din `01` §4, verificate pe site) |
+| Ce mărimi au cartonașele? | „A6 (105×148 mm) sau 7×9 cm, cu fundal alb sau crem.” |
 | Am o problemă cu plata / evenimentul / vreau rambursare | „Ne pare rău pentru neplăcere. Îți scriem chiar acum în privat, ca să rezolvăm.” → **escaladare imediată** |
 
 **Răspunsul automat la „QR”** (comentariu → mesaj privat, unde platforma permite automatizarea; altfel manual):
 
-> Salut! 🤍 Uite șablonul de cartonaș pentru codul QR: {{LINK_SABLON}}
-> Pași: 1) creezi evenimentul pe {{SITE_URL}} (gratuit), 2) descarci codul QR în SVG, 3) îl pui în
-> șablon, 4) tipărești pe carton gros și testezi cu două telefoane. Spor la pregătiri!
+> Salut! 🤍 Cartonașul cu codul QR îl primești gata făcut, cu evenimentul tău: 1) creezi evenimentul
+> pe {{SITE_URL}} (gratuit), 2) îl activezi, 3) în pagina evenimentului apeși „Fă cartonașul pentru
+> mese”, alegi varianta și textul. Apoi descarci PDF-ul și îl tipărești acasă, pe carton gros, sau
+> ți-l trimitem noi, prin Krafted by AVIFY (30 de lei transport și împachetat, cartonașele din
+> pachet incluse, livrare în 5 zile lucrătoare). Spor la pregătiri!
+
+Nu mai există un șablon gratuit, public: cartonașul se face doar pentru evenimentele activate
+(`01` §3, F27). Dacă cineva vrea doar codul, îl descarcă gratuit din pagina evenimentului (F16).
 
 ## 2. Prompturi pentru imagini și video generate cu AI
 
@@ -64,20 +72,28 @@ Vertical 9:16, macro of white snowdrops emerging from melting snow, soft morning
 gently touching in soft focus background, warm and tender mood, no text
 ```
 
-## 3. Șablonul de cartonaș QR
+## 3. Cartonașul cu cod QR (în aplicație)
 
-Agentul îl produce în săptămâna 1 (dependență pentru postările 7 și 17).
+Nu mai e un fișier de trimis: e pagina **„Cartonașul cu cod QR”** din aplicație
+(`/events/{id}/cartonas`), deschisă doar pentru evenimentele **activate** (plătite), din foaia
+„Cartonașul pentru mese” a evenimentului. Codul QR al evenimentului e pus automat. De acolo
+organizatorul descarcă PDF-ul (gratuit) sau comandă cartonașele prin **Krafted by AVIFY** (prețuri
+în `01` §4). Fosta pagină publică `/sabloane` duce acum la autentificare.
+
+Sursa desenului: `apps/web/lib/card/layout.ts` + `card.css` (aceleași și în video-ul P07, prin
+`marketing/tools/media/p07/render.mjs`).
 
 | Element | Specificație |
 | --- | --- |
-| Formate | A6 (105×148 mm) și 10×15 cm, vertical; PDF de tipar (cu margine de 3 mm) + șablon Canva/HTML editabil |
-| Fundal | hârtie `#f3eee4` sau alb (pentru imprimante de acasă) |
-| Sus | numele evenimentului, Newsreader, 28–34 pt |
-| Mijloc | zonă pentru codul QR: minimum 40×40 mm, cu chenar de 2 pt cerneală, zonă liberă de 4 mm în jur |
-| Sub cod | textul ales (`P23`), Plex Sans 11–13 pt; plus pașii scurți: „Deschide camera → îndreaptă spre cod → apasă pe link” |
-| Jos | „Fără aplicație · fără cont”, Plex Mono 8 pt; simbolul Memories discret (opțional, ales de client) |
+| Formate | A6 (105×148 mm) și 7×9 cm, vertical; PDF „acasă” (pe A4, cu semne de tăiere) sau „la tipografie” (cu margine de 3 mm) |
+| Fundal | alb sau hârtie `#f3eee4` (crem); la Krafted, crem costă 0,50 lei în plus pe cartonaș |
+| Sus | data (opțional) și numele evenimentului, Newsreader |
+| Mijloc | codul QR al evenimentului: 50 mm la A6 (54 mm la „în vârstă”), 40 mm la 7×9; chenar de 2 pt cerneală, cu zona liberă a codului |
+| Sub cod | textul ales (`P23`) sau unul scris de organizator; la A6, și pașii scurți: „Deschide camera → îndreaptă spre cod → apasă pe link” |
+| Jos | simbolul Memories + adresa site-ului (mereu); la A6 și „Fără aplicație · fără cont”, Plex Mono |
+| Ilustrație | desen cu linie, în cerneală, în spațiul liber (max. 20 mm, 12 mm la 7×9): după textul ales, în stilul variantei; ascunsă dacă nu are loc |
 | Variante | Clasic, Amuzant, Pentru invitații în vârstă (text mare, 3 pași numerotați) |
-| Test | fiecare variantă tipărită și scanată cu iPhone + Android înainte de publicare |
+| Test | înainte de postările care îl arată: un cartonaș din fiecare format, tipărit la „100%” și scanat cu iPhone + Android |
 
 ## 4. Text alternativ (IG/FB)
 

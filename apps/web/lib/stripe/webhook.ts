@@ -16,6 +16,17 @@ export interface WebhookDb {
   registerDispute: (paymentIntentId: string) => Promise<string>;
   /** Suma cumulată rambursată (004); efectul îl decide baza de date. */
   registerRefund: (paymentIntentId: string, refundedMinor: number, refundedAt: string) => Promise<string>;
+  /** Comenzile de cartonașe Krafted (006): aceleași evenimente Stripe, alt tabel. */
+  completePrintOrder: (sessionId: string, paymentIntentId: string, billing: Billing) => Promise<string>;
+  failPrintOrder: (sessionId: string) => Promise<void>;
+  expirePrintOrder: (sessionId: string) => Promise<void>;
+  registerPrintDispute: (paymentIntentId: string) => Promise<string>;
+  registerPrintRefund: (paymentIntentId: string, refundedMinor: number, refundedAt: string) => Promise<string>;
+}
+
+/** Sesiunea unei comenzi Krafted (006), după metadatele puse la creare. */
+function isPrintOrder(session: Stripe.Checkout.Session): boolean {
+  return session.metadata?.purpose === "print_order" && session.metadata.print_order_id !== undefined;
 }
 
 export interface WebhookDeps {
@@ -43,28 +54,36 @@ export async function handleStripeEvent(event: Stripe.Event, db: WebhookDb): Pro
     case "checkout.session.async_payment_succeeded": {
       const session = event.data.object;
       // Metodele întârziate trimit întâi `completed` cu `unpaid`; plata vine cu evenimentul următor.
-      if (session.payment_status !== "paid" || session.metadata?.payment_id === undefined) return "ignored";
+      if (session.payment_status !== "paid") return "ignored";
       const intent = paymentIntentId(session.payment_intent);
       if (intent === null) return "ignored";
+      if (isPrintOrder(session)) return db.completePrintOrder(session.id, intent, billingFromSession(session));
+      if (session.metadata?.payment_id === undefined) return "ignored";
       return db.completePayment(session.id, intent, billingFromSession(session));
     }
     case "checkout.session.async_payment_failed":
-      await db.failPayment(event.data.object.id);
+      if (isPrintOrder(event.data.object)) await db.failPrintOrder(event.data.object.id);
+      else await db.failPayment(event.data.object.id);
       return "failed";
     case "checkout.session.expired":
-      await db.expirePayment(event.data.object.id);
+      if (isPrintOrder(event.data.object)) await db.expirePrintOrder(event.data.object.id);
+      else await db.expirePayment(event.data.object.id);
       return "expired";
     case "charge.dispute.created": {
       const intent = paymentIntentId(event.data.object.payment_intent);
       if (intent === null) return "ignored";
-      return db.registerDispute(intent);
+      // Intenția e fie a unei plăți de eveniment, fie a unei comenzi Krafted; cealaltă funcție o ignoră.
+      const outcome = await db.registerDispute(intent);
+      return outcome === "ignored" ? db.registerPrintDispute(intent) : outcome;
     }
     case "charge.refunded": {
       // `amount_refunded` e cumulat: procesarea nu depinde de ordinea sau de repetarea anunțurilor (004, R1).
       const charge = event.data.object;
       const intent = paymentIntentId(charge.payment_intent);
       if (intent === null || charge.currency !== "ron") return "ignored";
-      return db.registerRefund(intent, charge.amount_refunded, new Date(event.created * 1000).toISOString());
+      const at = new Date(event.created * 1000).toISOString();
+      const outcome = await db.registerRefund(intent, charge.amount_refunded, at);
+      return outcome === "ignored" ? db.registerPrintRefund(intent, charge.amount_refunded, at) : outcome;
     }
     default:
       return "ignored";

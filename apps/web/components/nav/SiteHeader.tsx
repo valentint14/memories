@@ -18,6 +18,7 @@ const LINKS: Record<Exclude<NavContext, "public">, { href: string; key: MessageK
     { href: "/admin/retention", key: "admin.retention" },
     { href: "/admin/package", key: "admin.package.nav" },
     { href: "/admin/discounts", key: "admin.discounts.nav" },
+    { href: "/admin/print-orders", key: "admin.print.nav" },
   ],
 };
 

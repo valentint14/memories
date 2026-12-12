@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <!--
-  Animația postării P07 („Revelion: pune codul QR pe masă”), randată cadru cu cadru de render.mjs.
+  Animația postării P07 („Revelion: cartonașul cu cod QR, inclus”), randată cadru cu cadru de render.mjs.
   Desenată (fără filmare și fără AI). Textele de pe ecranul telefonului sunt cele reale ale aplicației
-  (apps/web/lib/i18n/messages/ro.ts: home.*, code.*, organizer.qrPng/qrSvg/qrExplain), iar cartonașul
-  e varianta „Clasic” a șablonului din assets/2026-12-29_P07/sablon.
+  (apps/web/lib/i18n/messages/ro.ts: payment.received, card.*), iar cartonașul e chiar cel din
+  aplicație: HTML-ul lui vine din apps/web/lib/card/layout.ts, cu stilurile din card.css (vezi render.mjs).
   Toate codurile QR din video sunt același cod real: linkul UTM al postării pe platforma respectivă.
 -->
 <link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
@@ -15,9 +15,14 @@
 <link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
 <link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
 <style>
+{{CARD_CSS}}
+</style>
+<style>
   :root {
     --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
     --rule: #d6cebf; --accent: #b4441f; --ok: #2f5d3a;
+    /* fonturile cartonașului (în aplicație vin din next/font) */
+    --font-newsreader: "Newsreader"; --font-plex-sans: "IBM Plex Sans"; --font-plex-mono: "IBM Plex Mono";
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
@@ -28,6 +33,11 @@
   .accent { color: var(--accent); }
   .muted { color: var(--muted); }
   .abs { position: absolute; }
+
+  /* cartonașul real (layout.ts, A6 de tipografie, fără marginea de tăiere de 3 mm), scalat unde e nevoie */
+  .real { position: absolute; left: 0; top: 0; width: 105mm; height: 148mm; overflow: hidden; transform-origin: 0 0; }
+  .real > .cq-foaie { left: -3mm; top: -3mm; width: 111mm; height: 154mm; }
+  .umbra { box-shadow: 0 0 0 2px var(--rule); }
 
   /* masa de Revelion (fundal comun pentru hook și pentru cadrul „pe masă”) */
   #masa { position: absolute; inset: 0; display: none; }
@@ -41,18 +51,10 @@
   #suport::before { content: ""; position: absolute; left: 92px; right: 92px; top: -10px; height: 10px; background: var(--ink); }
   #pozMasa { position: absolute; left: 350px; top: 844px; width: 380px; height: 536px; z-index: 3; }
 
-  /* cartonașul (varianta Clasic a șablonului), desenat la 520 × 733 px și scalat unde e nevoie */
-  .carton { position: absolute; left: 0; top: 0; width: 520px; height: 733px; background: #fff; border: 2px solid var(--rule); text-align: center; transform-origin: 0 0; }
-  .carton .data { position: absolute; left: 0; right: 0; top: 74px; font-family: "IBM Plex Mono", monospace; font-size: 19px; letter-spacing: .22em; color: var(--accent); }
-  .carton .nume { position: absolute; left: 30px; right: 30px; top: 104px; font-size: 62px; line-height: 1.05; }
-  .carton .zona { position: absolute; left: 108px; top: 186px; width: 304px; height: 304px; border: 4px solid var(--ink); background: #fff; padding: 24px; }
-  .carton .zona svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
-  .carton .zona.goala { border-style: dashed; border-color: var(--rule); }
-  .carton .text { position: absolute; left: 34px; right: 34px; top: 510px; font-size: 25px; line-height: 1.3; }
-  .carton .pasii { position: absolute; left: 20px; right: 20px; top: 590px; font-size: 15px; color: var(--muted); }
-  .carton .subsol { position: absolute; left: 0; right: 0; bottom: 46px; font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .2em; color: var(--muted); }
+  /* cartonașul alb din hook (încă fără cod), desenat la 520 × 733 px și scalat */
+  .carton { position: absolute; left: 0; top: 0; width: 520px; height: 733px; background: #fff; border: 2px solid var(--rule); transform-origin: 0 0; }
+  .carton .zona { position: absolute; left: 108px; top: 186px; width: 304px; height: 304px; border: 4px dashed var(--rule); }
   .carton .linie { position: absolute; left: 50%; height: 16px; background: var(--rule); transform: translateX(-50%); }
-  .carton.gol .nume, .carton.gol .text, .carton.gol .pasii, .carton.gol .data { display: none; }
 
   /* A — hook */
   #hook1 { left: 80px; top: 250px; width: 920px; font-size: 98px; line-height: 1.04; }
@@ -60,7 +62,7 @@
 
   /* comun pașilor */
   #pas { left: 80px; top: 250px; font-size: 34px; letter-spacing: .08em; }
-  #pasTitlu { left: 80px; top: 302px; width: 900px; font-size: 68px; line-height: 1.06; }
+  #pasTitlu { left: 80px; top: 302px; width: 920px; font-size: 68px; line-height: 1.06; }
 
   /* B — telefonul */
   #telefon { left: 250px; top: 560px; width: 580px; height: 960px; border: 4px solid var(--ink); border-radius: 2px; background: var(--paper); overflow: hidden; }
@@ -69,51 +71,51 @@
   .apasa { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 4px solid var(--ink); border-radius: 50%; opacity: 0; z-index: 6; }
   .ecran .cap1 { font-size: 17px; letter-spacing: .12em; color: var(--muted); }
   .ecran .titlu { font-size: 46px; line-height: 1.05; margin-top: 8px; }
-  .ecran .intro { font-size: 21px; line-height: 1.38; color: var(--muted); margin-top: 12px; }
-  .foaie { margin-top: 24px; border: 2px solid var(--rule); background: var(--raised); padding: 18px 20px; }
-  .foaie .cap { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: .1em; color: var(--muted); margin-bottom: 12px; }
-  .foaie label { display: block; font-size: 21px; font-weight: 600; margin-top: 14px; }
-  .foaie label:first-of-type { margin-top: 0; }
-  .camp { height: 56px; border: 2px solid var(--ink); background: #fff; margin-top: 8px; padding: 0 14px; display: flex; align-items: center; font-size: 23px; }
-  .camp.activ { outline: 3px solid var(--rule); }
-  .camp .cursor { width: 2px; height: 28px; background: var(--ink); margin-left: 2px; }
-  .camp.cod { font-family: "IBM Plex Mono", monospace; font-size: 34px; letter-spacing: .5em; }
-  .bifat { display: flex; gap: 12px; align-items: center; font-size: 19px; margin-top: 16px; }
-  .bifat i { width: 26px; height: 26px; border: 2px solid var(--ink); position: relative; flex: none; }
-  .bifat i.da::after { content: ""; position: absolute; left: 7px; top: 1px; width: 7px; height: 14px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
-  .actiuni { position: absolute; left: 0; right: 0; bottom: 0; border-top: 2px solid var(--rule); background: var(--paper); padding: 18px 34px 30px; display: flex; flex-direction: column; gap: 12px; }
+  .banda { margin-top: 22px; border: 2px solid var(--rule); border-left: 6px solid var(--ok); background: var(--raised); padding: 14px 18px; font-size: 19px; line-height: 1.4; }
+  .foaie { margin-top: 20px; border: 2px solid var(--rule); background: var(--raised); }
+  .foaie .cap { font-size: 16px; font-weight: 600; letter-spacing: .06em; color: var(--muted); border-bottom: 2px solid var(--rule); padding: 14px 18px; }
+  .foaie .corp { padding: 16px 18px 20px; }
+  .foaie p { font-size: 20px; line-height: 1.42; }
   .buton { height: 74px; display: flex; align-items: center; justify-content: center; font-size: 25px; font-weight: 600; border-radius: 2px; background: var(--ink); color: var(--raised); }
   .buton.contur { height: 64px; background: transparent; color: var(--ink); border: 2px solid var(--ink); font-size: 23px; }
-  #qrTel { width: 286px; height: 286px; margin: 4px auto 0; background: #fff; padding: 22px; border: 2px solid var(--ink); }
-  #qrTel svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
-  #explica { font-size: 17px; line-height: 1.4; color: var(--muted); margin-top: 14px; }
-  #descarcat { position: absolute; left: 24px; right: 24px; top: 40px; height: 70px; background: var(--ink); color: var(--raised); display: flex; align-items: center; gap: 14px; padding: 0 20px; font-size: 21px; z-index: 4; opacity: 0; }
+  .foaie .buton { margin-top: 16px; }
+  .actiuni { position: absolute; left: 0; right: 0; bottom: 0; border-top: 2px solid var(--rule); background: var(--paper); padding: 16px 34px 28px; display: flex; flex-direction: column; gap: 10px; }
+  .actiuni .eticheta { font-size: 15px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin-top: 4px; }
+  #varianteTel { display: flex; gap: 8px; margin-top: 18px; }
+  #varianteTel span { border: 2px solid var(--rule); padding: 7px 12px; font-size: 17px; color: var(--muted); white-space: nowrap; }
+  #varianteTel span.sel { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  #previz { position: relative; margin-top: 16px; height: 410px; border: 2px solid var(--rule); background: var(--raised); }
+  #pozTel { position: absolute; left: 121px; top: 12px; width: 270px; height: 381px; }
+  #descarcat { position: absolute; left: 20px; right: 20px; top: 40px; height: 70px; background: var(--ink); color: var(--raised); display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 19px; z-index: 4; opacity: 0; white-space: nowrap; }
   #descarcat .sag { width: 22px; height: 26px; position: relative; flex: none; }
   #descarcat .sag::before { content: ""; position: absolute; left: 9px; top: 0; width: 4px; height: 18px; background: var(--raised); }
   #descarcat .sag::after { content: ""; position: absolute; left: 3px; top: 8px; width: 12px; height: 12px; border: solid var(--raised); border-width: 0 4px 4px 0; transform: rotate(45deg); }
-  #descarcat .ok { margin-left: auto; font-family: "IBM Plex Sans", sans-serif; font-size: 19px; color: var(--rule); }
+  #descarcat .mono { font-size: 16px; }
 
-  /* C1 — șablonul */
-  #variante { left: 80px; top: 470px; display: flex; gap: 12px; }
-  #variante span { border: 2px solid var(--rule); padding: 10px 18px; font-size: 24px; color: var(--muted); }
-  #variante span.sel { border-color: var(--ink); color: var(--ink); font-weight: 600; }
-  #pozSablon { position: absolute; left: 280px; top: 590px; width: 520px; height: 733px; }
-  #formate { left: 0; right: 0; top: 1362px; text-align: center; font-size: 26px; letter-spacing: .14em; color: var(--muted); }
-  #zbor { position: absolute; width: 304px; height: 304px; background: #fff; border: 4px solid var(--ink); padding: 24px; z-index: 5; }
-  #zbor svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
-
-  /* C2 — imprimanta și tăierea */
+  /* C1 — imprimanta și tăierea */
   #imprimanta { left: 150px; top: 486px; width: 780px; height: 196px; }
   #iesire { position: absolute; left: 162px; top: 664px; width: 756px; height: 1300px; overflow: hidden; }
-  #foaieA4 { position: absolute; left: 0; top: 0; width: 756px; height: 1069px; background: #fff; border: 2px solid var(--rule); }
-  #pozTipar { position: absolute; left: 189px; top: 268px; width: 378px; height: 533px; }
-  .semn { position: absolute; background: var(--ink); }
+  #foaieA4 { position: absolute; left: 0; top: 0; width: 756px; height: 1069px; background: #fff; border: 2px solid var(--rule); overflow: hidden; }
+  #foaieA4 > .cq-foaie { width: 210mm; height: 297mm; transform-origin: 0 0; background: transparent; left: -2px; top: -2px; }
   #taiere { position: absolute; left: 187px; top: 266px; width: 382px; height: 537px; border: 3px dashed var(--ink); opacity: 0; }
   #foarfeca { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; opacity: 0; z-index: 3; }
 
+  /* C2 — cutia Krafted */
+  #cutie { position: absolute; inset: 0; }
+  #cutieSpate { position: absolute; left: 272px; top: 1010px; width: 536px; height: 60px; background: var(--rule); border: 4px solid var(--ink); border-bottom: 0; }
+  #teanc { position: absolute; inset: 0; }
+  #cutieFata { position: absolute; left: 250px; top: 1060px; width: 580px; height: 380px; background: var(--raised); border: 4px solid var(--ink); z-index: 3; }
+  #banda { position: absolute; left: 250px; top: 0; width: 72px; height: 96px; background: var(--rule); }
+  #capac { position: absolute; left: 238px; top: 1000px; width: 604px; height: 70px; background: var(--raised); border: 4px solid var(--ink); z-index: 4; opacity: 0; }
+  #capac::after { content: ""; position: absolute; left: 262px; top: 0; width: 72px; bottom: 0; background: var(--rule); }
+  #eticheta { position: absolute; left: 70px; right: 70px; top: 170px; border: 3px solid var(--ink); padding: 18px 0 16px; text-align: center; background: #fff; opacity: 0; }
+  #eticheta .k { font-size: 30px; letter-spacing: .1em; white-space: nowrap; }
+  #eticheta .s { font-size: 17px; letter-spacing: .14em; color: var(--muted); margin-top: 8px; }
+  .viteza { position: absolute; height: 5px; background: var(--ink); opacity: 0; }
+
   /* D — final */
-  #cta1 { left: 80px; top: 270px; width: 920px; font-size: 92px; line-height: 1.04; }
-  #cta2 { left: 80px; top: 486px; width: 920px; font-size: 58px; line-height: 1.12; color: var(--muted); }
+  #cta1 { left: 80px; top: 290px; width: 920px; font-size: 88px; line-height: 1.04; }
+  #cta2 { left: 80px; top: 402px; width: 920px; font-size: 54px; line-height: 1.16; color: var(--muted); }
   #logo { left: 200px; top: 820px; width: 680px; }
   #logo svg { width: 100%; height: auto; display: block; }
   #url { left: 0; right: 0; top: 1050px; text-align: center; font-size: 44px; letter-spacing: .02em; }
@@ -121,15 +123,14 @@
 </style>
 </head>
 <body>
-<template id="tplCarton">
-  <div class="carton">
-    <div class="data">31.12.2026</div>
-    <div class="nume serif">Revelion 2027</div>
-    <div class="zona"></div>
-    <div class="text">Scanează și adaugă pozele<br>de la miezul nopții.</div>
-    <div class="pasii">Deschide camera → îndreaptă spre cod → apasă pe link</div>
-    <div class="subsol">FĂRĂ APLICAȚIE · FĂRĂ CONT</div>
-  </div>
+<template id="tplGol">
+  <div class="carton"><div class="zona"></div></div>
+</template>
+<template id="tplReal">
+  <div class="real"><div class="cq-foaie">{{CARD_A6}}</div></div>
+</template>
+<template id="tplA4">
+  <div class="cq-foaie">{{CARD_A4}}</div>
 </template>
 <div id="qrSursa" style="display:none">{{QR}}</div>
 
@@ -153,60 +154,40 @@
   <p class="abs serif" id="hook2">Pune asta pe masă.</p>
 </section>
 
-<div class="abs mono" id="pas" style="display:none">PASUL <span id="pasNr">1</span> / 3</div>
+<div class="abs mono" id="pas" style="display:none"></div>
 <h2 class="abs serif" id="pasTitlu" style="display:none"></h2>
 
 <section class="scena" id="sB">
   <div class="abs" id="telefon">
     <div class="ecran" id="e1">
-      <div class="cap1 mono">EVENIMENT NOU</div>
-      <div class="titlu serif">Creează-ți evenimentul</div>
-      <div class="foaie">
-        <label>Adresa de email</label>
-        <div class="camp" id="campEmail">tu@exemplu.ro</div>
-        <label>Numele evenimentului</label>
-        <div class="camp" id="campNume"><span id="numeText"></span><span class="cursor" id="cursor"></span></div>
-        <label>Data evenimentului</label>
-        <div class="camp" id="campData"><span id="dataText"></span></div>
-        <div class="bifat"><i id="bifa"></i><span>Accept termenii și politica de confidențialitate</span></div>
-      </div>
-      <div class="actiuni"><div class="buton">Creează evenimentul</div></div>
-    </div>
-    <div class="ecran" id="e2">
-      <div class="titlu serif">Verifică-ți emailul</div>
-      <div class="intro">Ți-am trimis un email cu un cod de 6 cifre și un link.</div>
-      <div class="foaie">
-        <label>Codul din email</label>
-        <div class="camp cod" id="campCod"></div>
-      </div>
-      <div class="actiuni"><div class="buton">Confirmă</div></div>
-    </div>
-    <div class="ecran" id="e3">
       <div class="cap1 mono">31.12.2026</div>
       <div class="titlu serif">Revelion 2027</div>
+      <div class="banda">Plată primită pe 29 decembrie 2026, 16:10. Chitanța a fost trimisă pe email.</div>
       <div class="foaie">
-        <div class="cap"><span>CODUL QR</span></div>
-        <div id="qrTel"></div>
-        <div id="explica">Tipărește codul QR pentru mese sau trimite linkul invitaților. Rămân aceleași și după activare.</div>
+        <div class="cap">CARTONAȘUL PENTRU MESE</div>
+        <div class="corp">
+          <p>Cartonașul gata de tipărit, cu codul QR al evenimentului: îl descarci și îl tipărești acasă sau <span style="white-space:nowrap">ți-l</span> trimitem noi, prin Krafted by AVIFY.</p>
+          <div class="buton contur" id="btnCartonas">Fă cartonașul pentru mese</div>
+        </div>
       </div>
+    </div>
+    <div class="ecran" id="e2">
+      <div class="cap1 mono">REVELION 2027</div>
+      <div class="titlu serif">Cartonașul cu cod QR</div>
+      <div id="varianteTel"><span class="sel">Clasic</span><span>Amuzant</span><span>Pentru invitații în vârstă</span></div>
+      <div id="previz"><div id="pozTel"></div></div>
       <div class="actiuni">
-        <div class="buton">Descarcă codul QR (PNG)</div>
-        <div class="buton contur">Descarcă codul QR (SVG)</div>
+        <div class="buton" id="btnPdf">Descarcă PDF</div>
+        <div class="eticheta">ȚI-L FACEM NOI · KRAFTED BY AVIFY</div>
+        <div class="buton contur">Plătește și comandă</div>
       </div>
-      <div id="descarcat"><span class="sag"></span><span class="mono">qr-3f9a1c07.png</span><span class="ok">Descărcat</span></div>
+      <div id="descarcat"><span class="sag"></span><span>Gata:</span><span class="mono">cartonas-qr_revelion-2027_a6_a4.pdf</span></div>
     </div>
     <div class="apasa" id="deget"></div>
   </div>
 </section>
 
 <section class="scena" id="sC1">
-  <div class="abs" id="variante"><span class="sel">Clasic</span><span>Amuzant</span><span>Pentru invitații în vârstă</span></div>
-  <div id="pozSablon"></div>
-  <p class="abs mono" id="formate">A6 · 10×15 CM · PDF</p>
-  <div id="zbor"></div>
-</section>
-
-<section class="scena" id="sC2">
   <svg class="abs" id="imprimanta" viewBox="0 0 780 196" fill="none" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round">
     <path d="M120 4 H660 V58" fill="#fbf8f2"/><path d="M120 58 V4"/>
     <rect x="4" y="58" width="772" height="120" fill="#fbf8f2"/>
@@ -216,8 +197,6 @@
   </svg>
   <div id="iesire">
     <div id="foaieA4">
-      <div id="pozTipar"></div>
-      <div id="semne"></div>
       <div id="taiere"></div>
       <svg id="foarfeca" viewBox="0 0 64 64" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round">
         <circle cx="14" cy="18" r="9" fill="#fff"/><circle cx="14" cy="46" r="9" fill="#fff"/>
@@ -227,51 +206,89 @@
   </div>
 </section>
 
+<section class="scena" id="sC2">
+  <div id="cutie">
+    <div id="cutieSpate"></div>
+    <div id="teanc"></div>
+    <div id="cutieFata">
+      <div id="banda"></div>
+      <div id="eticheta"><div class="k mono">KRAFTED BY AVIFY</div><div class="s mono">CARTONAȘE CU COD QR</div></div>
+    </div>
+    <div id="capac"></div>
+    <div class="viteza" style="left:120px;top:1150px;width:90px"></div>
+    <div class="viteza" style="left:70px;top:1230px;width:140px"></div>
+    <div class="viteza" style="left:130px;top:1310px;width:80px"></div>
+  </div>
+</section>
+
 <section class="scena" id="sD">
-  <h2 class="abs serif" id="cta1">Scrie <span class="accent">«QR»</span> în comentarii</h2>
-  <p class="abs serif" id="cta2">și îți trimitem șablonul gratuit.</p>
+  <h2 class="abs serif" id="cta1">Cu evenimentul <span class="accent">activ</span>,</h2>
+  <p class="abs serif" id="cta2">primești cartonașul gata de tipărit, sau <span style="white-space:nowrap">ți-l</span> trimitem noi prin Krafted by AVIFY.</p>
   <div class="abs" id="logo">{{LOGO}}</div>
   <p class="abs mono" id="url">{{DOMENIU}}</p>
   <p class="abs mono" id="bio">{{FINAL}}</p>
 </section>
 
 <script>
-const D = 17;
+const D = 18;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const prog = (t, a, b) => clamp((t - a) / (b - a));
 const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeIn = (x) => x * x * x;
 const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const rnd = (i) => { const x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); };
 const $ = (id) => document.getElementById(id);
 const intra = (el, p, dy = 30) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
-const QR = $("qrSursa").innerHTML;
+const MM = 96 / 25.4;
 
-// faze: A hook · B creezi evenimentul · C1 șablonul · C2 tipărești și tai · C3 pe masă · D final
-const T_B = 2.4, T_C1 = 7.4, T_C2 = 9.6, T_C3 = 12.4, T_D = 13.8;
+// faze: A hook · B cartonașul din aplicație · C1 acasă: tipărești și tai · C2 sau prin Krafted · C3 pe masă · D final
+const T_B = 2.4, T_C1 = 7.6, T_C2 = 10.4, T_C3 = 13.0, T_D = 14.4;
 
-function carton(gazda, latime, { cuQr = true, gol = false } = {}) {
-  const el = $("tplCarton").content.firstElementChild.cloneNode(true);
+function cartonGol(gazda, latime) {
+  const el = $("tplGol").content.firstElementChild.cloneNode(true);
   el.style.transform = `scale(${latime / 520})`;
-  if (gol) {
-    el.classList.add("gol");
-    el.querySelector(".zona").classList.add("goala");
-    // rânduri de completat, ca pe un cartonaș încă alb
-    [[130, 240], [540, 330], [580, 220]].forEach(([y, w]) => {
-      const l = document.createElement("div");
-      l.className = "linie"; l.style.top = y + "px"; l.style.width = w + "px";
-      el.appendChild(l);
-    });
-  }
-  if (cuQr) el.querySelector(".zona").innerHTML = QR;
+  // rânduri de completat, ca pe un cartonaș încă alb
+  [[96, 240], [140, 300], [540, 330], [580, 220]].forEach(([y, w]) => {
+    const l = document.createElement("div");
+    l.className = "linie"; l.style.top = y + "px"; l.style.width = w + "px";
+    el.appendChild(l);
+  });
   gazda.appendChild(el);
   return el;
 }
-const cartonGol = carton($("pozMasa"), 380, { cuQr: false, gol: true });
-const cartonPlin = carton($("pozMasa"), 380);
-const cartonSablon = carton($("pozSablon"), 520, { cuQr: false });
-carton($("pozTipar"), 378);
-$("qrTel").innerHTML = QR;
-$("zbor").innerHTML = QR;
+function cartonReal(gazda, latime) {
+  const el = $("tplReal").content.firstElementChild.cloneNode(true);
+  el.style.transform = `scale(${latime / (105 * MM)})`;
+  gazda.appendChild(el);
+  return el;
+}
+// fitMotif din apps/web/lib/card/pdf.ts: ilustrația ocupă spațiul rămas (cel mult 20 mm), altfel se ascunde
+function fitMotif(root) {
+  const space = root.querySelector(".cq-spatiu");
+  const motif = space && space.querySelector(".cq-motiv");
+  if (!space || !motif) return;
+  const r = space.getBoundingClientRect();
+  const scale = root.getBoundingClientRect().width / root.offsetWidth || 1;
+  const hAvail = r.height / scale / MM - 3;
+  const wAvail = r.width / scale / MM;
+  if (hAvail < 8) { motif.style.display = "none"; return; }
+  const h = Math.min(root.classList.contains("cq-mic") ? 12 : 20, hAvail);
+  const w = Math.min(wAvail, (h * 120) / 36);
+  const hr = (w * 36) / 120;
+  Object.assign(motif.style, {
+    display: "block", width: w + "mm", height: hr + "mm",
+    left: (wAvail - w) / 2 + "mm", top: (r.height / scale / MM - hr) / 2 + "mm",
+  });
+}
+
+const gol = cartonGol($("pozMasa"), 380);
+const plin = cartonReal($("pozMasa"), 380);
+cartonReal($("pozTel"), 270);
+const a4 = $("tplA4").content.firstElementChild.cloneNode(true);
+a4.style.transform = `scale(${756 / (210 * MM)})`;
+$("foaieA4").prepend(a4);
+const teanc = Array.from({ length: 5 }, () => cartonReal($("teanc"), 300));
+teanc.forEach((c) => c.classList.add("umbra"));
 
 // confeti: mici bucăți de hârtie, în tonurile hârtiei (accentul rămâne pentru text)
 const CULORI = ["#1b1a17", "#5e584e", "#d6cebf"];
@@ -286,35 +303,34 @@ const confeti = Array.from({ length: 34 }, (_, i) => {
   return { el, x, y, r: rnd(i + 200) * 180, v: 14 + rnd(i + 300) * 24 };
 });
 
-// semne de tăiere în colțurile cartonașului de pe foaia A4
-const [cx0, cy0, cw, ch] = [189, 268, 378, 533];
-[[cx0, cy0], [cx0 + cw, cy0], [cx0, cy0 + ch], [cx0 + cw, cy0 + ch]].forEach(([x, y]) => {
-  const sx = x === cx0 ? -1 : 1, sy = y === cy0 ? -1 : 1;
-  const o = document.createElement("div"); o.className = "semn";
-  Object.assign(o.style, { left: (sx < 0 ? x - 46 : x + 14) + "px", top: y - 1 + "px", width: "32px", height: "2px" });
-  const v = document.createElement("div"); v.className = "semn";
-  Object.assign(v.style, { left: x - 1 + "px", top: (sy < 0 ? y - 46 : y + 14) + "px", width: "2px", height: "32px" });
-  $("semne").append(o, v);
-});
+const [cx0, cy0, cw, ch] = [189, 268, 378, 533]; // cartonașul pe foaia A4 (52,5 / 74,5 mm, scalat)
 
 const scene = { sA: $("sA"), sB: $("sB"), sC1: $("sC1"), sC2: $("sC2"), sD: $("sD") };
 function arata(id, cuMasa = false) {
   Object.entries(scene).forEach(([k, s]) => (s.style.display = k === id ? "block" : "none"));
   $("masa").style.display = cuMasa ? "block" : "none";
 }
-function titlu(nr, text, a) {
+let t0 = 0;
+function titlu(eticheta, text, a) {
   const vizibil = text !== null;
-  $("pas").style.display = vizibil && nr ? "block" : "none";
+  $("pas").style.display = vizibil && eticheta ? "block" : "none";
   $("pasTitlu").style.display = vizibil ? "block" : "none";
   if (!vizibil) return;
-  $("pasNr").textContent = nr;
+  $("pas").textContent = eticheta;
   $("pasTitlu").textContent = text;
   intra($("pasTitlu"), easeOut(prog(t0, a, a + 0.25)));
   intra($("pas"), easeOut(prog(t0, a, a + 0.2)), 16);
 }
-let t0 = 0;
 
-function masa(t, plin) {
+/** Pregătirea, după încărcarea fonturilor: ilustrațiile cartonașelor se potrivesc în spațiul lor. */
+window.pregateste = function () {
+  const ascunse = [...Object.values(scene), $("masa"), $("e1"), $("e2")];
+  ascunse.forEach((e) => (e.style.display = "block"));
+  document.querySelectorAll(".cq-foaie").forEach(fitMotif);
+  ascunse.forEach((e) => (e.style.display = ""));
+};
+
+function masa(t, cuCod) {
   confeti.forEach((c, i) => {
     c.el.style.left = c.x + "px";
     c.el.style.top = c.y + ((t * c.v) % 60) + "px";
@@ -322,17 +338,19 @@ function masa(t, plin) {
   });
   ["confetiuri", "pahar1", "pahar2", "fata", "suport"].forEach((id) => ($(id).style.opacity = 1));
   $("pozMasa").style.transform = "";
-  cartonGol.style.display = plin ? "none" : "block";
-  cartonPlin.style.display = plin ? "block" : "none";
+  gol.style.display = cuCod ? "none" : "block";
+  plin.style.display = cuCod ? "block" : "none";
 }
 
-const ATINGERI = [[3.2, 290, 400], [4.05, 46, 572], [4.25, 290, 880], [5.15, 290, 880], [6.45, 290, 788]];
+// atingeri pe ecran: [momentul, elementul atins]
+const ATINGERI = [[3.85, "btnCartonas"], [6.35, "btnPdf"]];
 function deget(t) {
   const d = $("deget");
   const a = ATINGERI.find(([ta]) => t >= ta && t < ta + 0.4);
   if (!a) { d.style.opacity = 0; return; }
   const p = prog(t, a[0], a[0] + 0.4);
-  d.style.left = a[1] + "px"; d.style.top = a[2] + "px";
+  const tel = $("telefon").getBoundingClientRect(), r = $(a[1]).getBoundingClientRect();
+  d.style.left = r.left - tel.left + r.width / 2 + "px"; d.style.top = r.top - tel.top + r.height / 2 + "px";
   d.style.opacity = 1 - p;
   d.style.transform = `scale(${0.6 + 0.7 * p})`;
 }
@@ -342,7 +360,7 @@ window.render = function (t, opt = {}) {
   document.body.style.transform = "";
   if (opt.coperta) {
     // coperta: hook-ul și masa, coborâte în zona sigură 4:5 a grilei de profil
-    arata("sA", true); titlu(0, null);
+    arata("sA", true); titlu("", null);
     masa(0.6, false);
     intra($("hook1"), 1); intra($("hook2"), 1);
     document.body.style.transform = "translateY(96px)";
@@ -350,7 +368,7 @@ window.render = function (t, opt = {}) {
   }
 
   if (t < T_B) {
-    arata("sA", true); titlu(0, null);
+    arata("sA", true); titlu("", null);
     masa(t, false);
     intra($("hook1"), 1); // vizibil din primul cadru
     intra($("hook2"), easeOut(prog(t, 0.8, 1.1)));
@@ -361,55 +379,34 @@ window.render = function (t, opt = {}) {
   scene.sA.style.opacity = 1; $("masa").style.opacity = 1;
 
   if (t < T_C1) {
-    arata("sB"); titlu(1, "Creezi evenimentul și descarci codul QR.", T_B);
+    arata("sB"); titlu("PASUL 1 / 2", "Activezi evenimentul și deschizi cartonașul.", T_B);
     intra($("telefon"), easeOut(prog(t, T_B, T_B + 0.35)), 200);
-    const k = t < 4.5 ? 0 : t < 5.4 ? 1 : 2;
-    ["e1", "e2", "e3"].forEach((id, i) => ($(id).style.display = i === k ? "block" : "none"));
+    const k = t < 4.3 ? 0 : 1;
+    $("e1").style.display = k === 0 ? "block" : "none";
+    $("e2").style.display = k === 1 ? "block" : "none";
     deget(t);
-    if (k === 0) {
-      const nume = "Revelion 2027";
-      const n = Math.round(prog(t, 3.35, 3.85) * nume.length);
-      $("numeText").textContent = nume.slice(0, n);
-      $("campNume").classList.toggle("activ", t >= 3.2 && t < 3.95);
-      $("cursor").style.display = t >= 3.2 && t < 3.95 && Math.floor(t * 4) % 2 === 0 ? "block" : "none";
-      $("dataText").textContent = t >= 3.9 ? "31.12.2026" : "";
-      $("bifa").classList.toggle("da", t >= 4.1);
+    if (k === 1) {
+      // cartonașul apare deja cu codul evenimentului și cu numele lui
+      const p = easeOut(prog(t, 4.3, 4.75));
+      $("pozTel").style.opacity = p;
+      $("pozTel").style.transform = `scale(${0.92 + 0.08 * p})`;
+      intra($("descarcat"), easeOut(prog(t, 6.65, 6.85)), -20);
     }
-    if (k === 1) $("campCod").textContent = "481207".slice(0, Math.round(prog(t, 4.6, 5.05) * 6));
-    if (k === 2) intra($("descarcat"), easeOut(prog(t, 6.75, 6.95)), -20);
     return;
   }
 
   if (t < T_C2) {
-    arata("sC1"); titlu(2, "Îl pui în șablonul de cartonaș.", T_C1);
-    intra($("pozSablon"), easeOut(prog(t, T_C1, T_C1 + 0.3)), 60);
-    intra($("variante"), easeOut(prog(t, T_C1 + 0.1, T_C1 + 0.35)), 16);
-    $("formate").style.opacity = easeOut(prog(t, 8.7, 9.0));
-    // codul QR descărcat zboară în zona lui din cartonaș
-    const z = cartonSablon.querySelector(".zona");
-    const r = z.getBoundingClientRect();
-    const p = easeInOut(prog(t, 7.75, 8.45));
-    const [x0, y0, s0] = [850, 560, 0.42];
-    $("zbor").style.left = r.left + "px"; $("zbor").style.top = r.top + "px";
-    $("zbor").style.transform = `translate(${(x0 - r.left) * (1 - p)}px, ${(y0 - r.top) * (1 - p)}px) scale(${s0 + (1 - s0) * p})`;
-    $("zbor").style.transformOrigin = "0 0";
-    $("zbor").style.opacity = prog(t, 7.6, 7.75);
-    z.classList.toggle("goala", p < 1);
-    return;
-  }
-
-  if (t < T_C3) {
-    arata("sC2"); titlu(3, "Îl tipărești acasă și îl tai.", T_C2);
+    arata("sC1"); titlu("PASUL 2 / 2", "Îl tipărești acasă și îl tai.", T_C1);
     // foaia iese din imprimantă în trepte mici, ca la o imprimantă reală
-    const p = prog(t, 9.85, 11.0);
+    const p = prog(t, 7.85, 9.0);
     const trepte = Math.floor(p * 24) / 24;
     const h = 1069;
     $("foaieA4").style.transform = `translateY(${-h + h * easeOut(trepte)}px)`;
-    $("imprimanta").style.opacity = 1 - easeOut(prog(t, 11.9, 12.3));
-    $("imprimanta").style.transform = `translateY(${-60 * easeOut(prog(t, 11.9, 12.3))}px)`;
+    $("imprimanta").style.opacity = 1 - easeOut(prog(t, 9.9, 10.3));
+    $("imprimanta").style.transform = `translateY(${-60 * easeOut(prog(t, 9.9, 10.3))}px)`;
     // tăierea pe linia punctată
-    const pt = prog(t, 11.1, 11.85);
-    $("taiere").style.opacity = prog(t, 11.0, 11.15) * (1 - prog(t, 11.95, 12.2));
+    const pt = prog(t, 9.1, 9.85);
+    $("taiere").style.opacity = prog(t, 9.0, 9.15) * (1 - prog(t, 9.95, 10.2));
     const f = $("foarfeca");
     f.style.opacity = pt > 0 && pt < 1 ? 1 : 0;
     const per = 2 * (cw + ch), d = pt * per;
@@ -420,17 +417,45 @@ window.render = function (t, opt = {}) {
     else { fx = cx0; fy = cy0 + ch - (d - 2 * cw - ch); rot = 270; }
     f.style.left = fx + "px"; f.style.top = fy + "px"; f.style.transform = `rotate(${rot}deg)`;
     // după tăiere rămâne doar cartonașul
-    const rest = 1 - easeOut(prog(t, 11.9, 12.3));
+    const rest = 1 - easeOut(prog(t, 9.9, 10.3));
     $("foaieA4").style.background = `rgba(255,255,255,${rest})`;
     $("foaieA4").style.borderColor = `rgba(214,206,191,${rest})`;
-    $("semne").style.opacity = rest;
+    a4.querySelectorAll(".cq-taiere").forEach((m) => (m.style.opacity = rest));
+    return;
+  }
+
+  if (t < T_C3) {
+    arata("sC2"); titlu("SAU", "Ți-l trimitem noi, prin Krafted by AVIFY.", T_C2);
+    // cutia deschisă intră de jos
+    const pi = easeOut(prog(t, T_C2, T_C2 + 0.3));
+    // teancul de cartonașe cade în cutie, unul câte unul
+    teanc.forEach((c, i) => {
+      const a = 10.7 + i * 0.11;
+      const p = easeIn(prog(t, a, a + 0.32));
+      const yFinal = 1012 - i * 7, y0 = 560;
+      c.style.left = 390 + (i % 2 ? 6 : -6) + "px";
+      c.style.top = y0 + (yFinal - y0) * p + "px";
+      c.style.opacity = prog(t, a - 0.12, a);
+    });
+    // capacul se închide, apoi apare eticheta
+    const pc = easeOut(prog(t, 11.65, 11.95));
+    $("capac").style.opacity = prog(t, 11.6, 11.7);
+    $("capac").style.transform = `translateY(${-260 * (1 - pc)}px)`;
+    const pe = easeOut(prog(t, 12.0, 12.25));
+    $("eticheta").style.opacity = pe;
+    $("eticheta").style.transform = `scale(${1.15 - 0.15 * pe})`;
+    // pleacă spre tine
+    const pm = easeIn(prog(t, 12.55, 13.0));
+    $("cutie").style.transform = `translate(${pm * 900}px, ${(1 - pi) * 260}px)`;
+    $("cutie").style.opacity = pi;
+    document.querySelectorAll(".viteza").forEach((v) => (v.style.opacity = pm > 0.02 ? 1 - pm * 0.6 : 0));
     return;
   }
 
   if (t < T_D) {
-    arata(null, true); titlu(0, "Gata de miezul nopții.", T_C3);
+    arata(null, true); titlu("", "Gata de miezul nopții.", T_C3);
     masa(t, true);
-    // cartonașul tăiat urcă pe suport (aceeași mărime ca pe foaie)
+    // cartonașul urcă pe suport
     const p = easeOut(prog(t, T_C3, T_C3 + 0.4));
     $("pozMasa").style.transform = `translateY(${88 * (1 - p)}px)`;
     ["confetiuri", "pahar1", "pahar2", "fata", "suport"].forEach((id) => ($(id).style.opacity = easeOut(prog(t, T_C3 + 0.1, T_C3 + 0.45))));
@@ -438,12 +463,12 @@ window.render = function (t, opt = {}) {
   }
   $("pozMasa").style.transform = "";
 
-  arata("sD"); titlu(0, null);
+  arata("sD"); titlu("", null);
   intra($("cta1"), easeOut(prog(t, T_D, T_D + 0.3)));
   intra($("cta2"), easeOut(prog(t, T_D + 0.35, T_D + 0.65)));
-  intra($("logo"), easeOut(prog(t, T_D + 0.9, T_D + 1.25)), 24);
-  $("url").style.opacity = easeOut(prog(t, T_D + 1.15, T_D + 1.45));
-  $("bio").style.opacity = easeOut(prog(t, T_D + 1.3, T_D + 1.6));
+  intra($("logo"), easeOut(prog(t, T_D + 1.1, T_D + 1.45)), 24);
+  $("url").style.opacity = easeOut(prog(t, T_D + 1.35, T_D + 1.65));
+  $("bio").style.opacity = easeOut(prog(t, T_D + 1.5, T_D + 1.8));
 };
 window.DURATA = D;
 </script>
