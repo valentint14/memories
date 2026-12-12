@@ -53,19 +53,24 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
   const preview = page.getByTestId("card-preview");
   // codul QR al evenimentului e deja pe cartonaș, cu numele lui
   await expect(preview.locator(".cq-zonaQr svg")).toBeVisible();
-  // previzualizarea se micșorează după ecran: pagina nu se lărgește (pe telefon); dacă se lărgește,
-  // mesajul numește elementele care ies din ecran
+  // previzualizarea se micșorează după ecran: pagina nu se lărgește (pe telefon). Lățimea se compară
+  // cu ecranul emulat, nu cu `clientWidth`: Safari pe telefon lărgește fereastra după conținut. Dacă
+  // pagina se lărgește, mesajul numește elementele care ies din ecran.
+  const screenWidth = page.viewportSize()?.width ?? 0;
   await expect
     .poll(() =>
-      page.evaluate(() =>
-        [...document.querySelectorAll("body *")]
-          .filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && !e.closest("[data-testid=card-preview]"))
-          .slice(0, 5)
-          .map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 60) ?? ""} → ${String(Math.round(e.getBoundingClientRect().right))}px`),
-      ),
+      page.evaluate((vw) => {
+        const out = [...document.querySelectorAll("body *")]
+          .map((e) => ({ e, right: Math.round(e.getBoundingClientRect().right) }))
+          .filter(({ right }) => right > vw + 1)
+          .sort((a, b) => b.right - a.right)
+          .slice(0, 8)
+          .map(({ e, right }) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 70) ?? ""} → ${String(right)}px`);
+        const d = document.documentElement;
+        return { scrollWidth: d.scrollWidth <= vw ? "ok" : `${String(d.scrollWidth)} > ${String(vw)} (client ${String(d.clientWidth)}, inner ${String(window.innerWidth)})`, out };
+      }, screenWidth),
     )
-    .toEqual([]);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    .toEqual({ scrollWidth: "ok", out: [] });
   await expect(preview.locator(".cq-nume")).toHaveText("Revelion la Ana");
   await expect(preview.locator(".cq-web")).toHaveText(new URL(process.env.APP_URL ?? "http://localhost:3000").host);
   await expect(preview.locator(".cq-motiv")).toHaveAttribute("data-motiv", "aparat");
