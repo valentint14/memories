@@ -17,6 +17,8 @@ export default tseslint.config(
       "supabase/**/*.sql",
       // Rulează în runtime-ul k6 (globale __ENV/__VU, module k6/*), nu în Node.
       "tests/load/**",
+      // Uneltele de marketing (randarea materialelor pentru rețele sociale), în afara aplicației.
+      "marketing/**",
     ],
   },
   js.configs.recommended,

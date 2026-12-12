@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!--
+  Animația postării P04 („POV: luni dimineață după nuntă”), randată cadru cu cadru de render.mjs.
+  Timpul se controlează din window.render(t). Totul e desenat: fără filmare, fără persoane, fără AI.
+-->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root {
+    --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
+    --rule: #d6cebf; --accent: #b4441f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scena { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .abs { position: absolute; }
+
+  /* o „poză” desenată: soare și deal, ca pictograma de poză din aplicație */
+  .poza { position: relative; overflow: hidden; background: var(--rule); }
+  .poza::before { content: ""; position: absolute; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); left: 16%; top: 14%; }
+  .poza::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -34%; height: 72%; background: var(--paper); transform: rotate(-12deg); }
+  .poza.t2 { background: #c9bfae; } .poza.t3 { background: #b9ae9b; } .poza.t4 { background: var(--muted); }
+  .poza.t4::before, .poza.t4::after { background: #8a8276; }
+
+  /* A — hook */
+  #hook { left: 80px; top: 250px; width: 860px; font-size: 94px; line-height: 1.04; }
+  #desen { left: 80px; top: 740px; width: 900px; height: 760px; }
+
+  /* B — grupul */
+  #bTitlu { left: 80px; top: 236px; font-size: 80px; }
+  #ecran { left: 170px; top: 380px; width: 740px; height: 1120px; border: 4px solid var(--ink); border-radius: 2px; background: var(--paper); overflow: hidden; }
+  #antet { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: var(--ink); color: var(--paper); padding: 22px 36px; }
+  #antet b { display: block; font-weight: 600; font-size: 38px; }
+  #antet span { font-size: 22px; opacity: .75; }
+  .zi { position: absolute; left: 0; right: 0; text-align: center; font-size: 22px; letter-spacing: .12em; color: var(--muted); }
+  .bula { position: absolute; background: var(--raised); border: 2px solid var(--ink); border-radius: 2px; padding: 20px 24px 14px; font-size: 38px; line-height: 1.25; }
+  .inima { width: 0.9em; height: 0.82em; vertical-align: -0.06em; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+  .bula small { display: block; text-align: right; margin-top: 8px; font-family: "IBM Plex Mono", monospace; font-size: 22px; color: var(--muted); }
+  #bMesaj { right: 32px; top: 220px; max-width: 600px; }
+  #camp { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 104px; border: 2px solid var(--ink); border-radius: 2px; background: var(--raised); padding: 0 24px; display: flex; align-items: center; font-size: 36px; }
+  #camp .gol { color: var(--muted); }
+  #cursor { display: inline-block; width: 3px; height: 44px; background: var(--ink); margin-left: 3px; vertical-align: middle; }
+
+  /* C — zilele */
+  #ziua { left: 80px; top: 236px; font-size: 150px; line-height: 1; }
+  #contor { left: 80px; top: 430px; font-size: 40px; letter-spacing: .04em; }
+  #cMesaj { right: 140px; top: 560px; max-width: 640px; font-size: 34px; }
+  #costel { left: 80px; top: 830px; width: 700px; padding: 22px 24px 18px; }
+  #costel b { display: block; font-weight: 600; font-size: 32px; margin-bottom: 14px; }
+  #costel .foto { width: 100%; height: 430px; overflow: hidden; background: #b9ae9b; }
+  #costel .neclar { width: 100%; height: 100%; filter: blur(14px); transform: scale(1.12) rotate(-4deg); }
+  #costel .tort { position: absolute; left: 34%; top: 36%; width: 34%; height: 44%; background: var(--raised); border: 6px solid var(--muted); }
+  #costel .tort::before { content: ""; position: absolute; left: -18%; right: -18%; top: 48%; height: 6px; background: var(--muted); }
+  #costel small { display: flex; justify-content: space-between; margin-top: 12px; font-family: "IBM Plex Mono", monospace; font-size: 22px; color: var(--muted); }
+
+  /* D — cartonașul QR */
+  #dA { left: 80px; top: 230px; font-size: 80px; line-height: 1.02; }
+  #dB { left: 80px; top: 330px; width: 880px; font-size: 100px; line-height: 1.02; }
+  #carton { left: 250px; top: 560px; width: 580px; height: 850px; background: var(--raised); border: 3px solid var(--ink); border-radius: 2px; text-align: center; padding: 40px 50px; }
+  #carton .masa { font-size: 24px; letter-spacing: .14em; color: var(--muted); }
+  #carton .miri { font-size: 58px; margin-top: 14px; }
+  #qr { width: 400px; height: 400px; margin: 34px auto 0; }
+  #qr svg { width: 100%; height: 100%; shape-rendering: crispEdges; display: block; }
+  #carton .text { font-size: 30px; line-height: 1.3; margin-top: 30px; }
+  #carton .mic { font-size: 21px; letter-spacing: .08em; color: var(--muted); margin-top: 18px; }
+  #masa { transform-origin: left center; left: 80px; right: 140px; top: 1408px; height: 4px; background: var(--ink); }
+
+  /* E — galeria */
+  #eTitlu { left: 80px; top: 236px; width: 860px; font-size: 80px; line-height: 1.04; }
+  #galerie { left: 80px; top: 520px; width: 860px; height: 980px; background: var(--raised); border: 3px solid var(--ink); border-radius: 2px; padding: 26px 24px; }
+  #galerie .cap { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 20px; border-bottom: 2px solid var(--rule); margin-bottom: 22px; }
+  #galerie .cap b { font-weight: 600; font-size: 36px; }
+  #galerie .cap span { font-size: 28px; letter-spacing: .04em; }
+  #grila { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  #grila .poza { aspect-ratio: 1; }
+
+  /* F — final */
+  #logo { left: 140px; top: 600px; width: 800px; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  #slogan { left: 0; right: 0; top: 860px; text-align: center; font-size: 72px; }
+  #url { left: 0; right: 0; top: 1000px; text-align: center; font-size: 40px; color: var(--muted); letter-spacing: .02em; }
+  #bio { left: 0; right: 0; top: 1090px; text-align: center; font-size: 32px; letter-spacing: .1em; }
+  #trimite { left: 120px; right: 120px; top: 1290px; text-align: center; font-size: 36px; line-height: 1.3; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="scena" id="sA">
+  <h1 class="abs serif" id="hook">POV: ești mireasa și e <span class="accent">luni dimineață</span> după nuntă.</h1>
+  <svg class="abs" id="desen" viewBox="0 0 900 760" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- noptiera -->
+    <line x1="90" y1="400" x2="830" y2="400" stroke-width="7"/>
+    <path d="M130 404 V760 M790 404 V760"/>
+    <line x1="130" y1="560" x2="790" y2="560"/>
+    <circle cx="460" cy="482" r="9" fill="#1b1a17"/>
+    <!-- vaza cu buchetul uscat -->
+    <path d="M222 396 Q206 330 226 262 H294 Q314 330 298 396 Z" fill="#fbf8f2"/>
+    <line x1="218" y1="262" x2="302" y2="262"/>
+    <g id="buchet">
+      <path d="M252 262 Q236 170 186 120"/><circle cx="180" cy="112" r="15" fill="#f3eee4"/>
+      <path d="M258 262 Q252 150 236 70"/><circle cx="234" cy="60" r="17" fill="#f3eee4"/>
+      <path d="M262 262 Q272 150 300 82"/><circle cx="304" cy="72" r="14" fill="#f3eee4"/>
+      <path d="M266 262 Q300 190 352 160 Q372 152 380 176"/><circle cx="382" cy="190" r="13" fill="#f3eee4"/>
+      <path d="M254 262 Q214 214 150 210 Q128 212 128 236"/><circle cx="130" cy="250" r="12" fill="#f3eee4"/>
+      <path d="M260 262 Q268 200 330 128"/><circle cx="336" cy="120" r="9" fill="#f3eee4"/>
+      <path d="M246 290 q-24 14 -10 30 q14 -8 20 -26 q16 18 30 8 q-12 -18 -30 -14"/>
+    </g>
+    <!-- petale căzute -->
+    <ellipse cx="350" cy="392" rx="12" ry="5"/><ellipse cx="392" cy="394" rx="9" ry="4" transform="rotate(14 392 394)"/><ellipse cx="160" cy="393" rx="10" ry="4"/>
+    <!-- telefonul sprijinit de perete, cu ecranul aprins -->
+    <g id="telefon">
+      <rect x="470" y="150" width="140" height="246" rx="3" fill="#fbf8f2"/>
+      <line x1="522" y1="166" x2="558" y2="166"/>
+      <text x="540" y="236" text-anchor="middle" font-family="IBM Plex Mono" font-size="34" fill="#1b1a17" stroke="none">08:12</text>
+      <text x="540" y="262" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" fill="#5e584e" stroke="none" letter-spacing="1">LUNI</text>
+      <rect x="486" y="290" width="108" height="56" rx="2" fill="#f3eee4" stroke-width="2.5"/>
+      <text x="540" y="314" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#1b1a17" stroke="none">Poze nuntă</text>
+      <text x="540" y="334" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#5e584e" stroke="none">0 mesaje noi</text>
+    </g>
+    <g id="vibratie" stroke-width="4"><path d="M448 220 q-12 20 0 40 M432 210 q-18 30 0 60 M632 220 q12 20 0 40 M648 210 q18 30 0 60"/></g>
+    <!-- cana de cafea -->
+    <path d="M680 300 H760 V372 Q760 396 736 396 H704 Q680 396 680 372 Z" fill="#fbf8f2"/>
+    <path d="M760 318 q34 0 34 26 q0 24 -34 24"/>
+    <path d="M704 280 q-10 -16 0 -32 M728 284 q-10 -18 0 -36" stroke-width="3" stroke="#5e584e"/>
+  </svg>
+</section>
+
+<section class="scena" id="sB">
+  <h2 class="abs serif" id="bTitlu">Luni, 08:14.</h2>
+  <div class="abs" id="ecran">
+    <div id="antet"><b>Poze nuntă</b><span class="mono">86 de membri</span></div>
+    <div class="zi mono" style="top:170px">LUNI</div>
+    <div class="bula" id="bMesaj">Vă rog, trimiteți-ne pozele <svg class="inima" viewBox="0 0 24 22"><path d="M12 20 C5 15 2 11.5 2 7.5 A4.8 4.8 0 0 1 12 5 A4.8 4.8 0 0 1 22 7.5 C22 11.5 19 15 12 20 Z"/></svg><small>08:14 · văzut de 86</small></div>
+    <div id="camp"><span id="tastat"></span><span id="cursor"></span></div>
+  </div>
+</section>
+
+<section class="scena" id="sC">
+  <div class="abs serif" id="ziua">Marți.</div>
+  <div class="abs mono" id="contor">POZE PRIMITE: <span class="accent" id="nrPoze">0</span></div>
+  <div class="abs bula" id="cMesaj">Vă rog, trimiteți-ne pozele <svg class="inima" viewBox="0 0 24 22"><path d="M12 20 C5 15 2 11.5 2 7.5 A4.8 4.8 0 0 1 12 5 A4.8 4.8 0 0 1 22 7.5 C22 11.5 19 15 12 20 Z"/></svg><small>LUNI 08:14 · văzut de 86</small></div>
+  <div class="abs bula" id="costel">
+    <b>Unchiul Costel</b>
+    <div class="foto"><div class="neclar poza t3"><div class="tort"></div></div></div>
+    <small><span>(e tortul. probabil.)</span><span>JOI 23:51</span></small>
+  </div>
+</section>
+
+<section class="scena" id="sD">
+  <h2 class="abs serif" id="dA">Data viitoare:</h2>
+  <p class="abs serif" id="dB"><span class="accent">un cod QR</span> pe masă.</p>
+  <div class="abs" id="masa"></div>
+  <div class="abs" id="carton">
+    <div class="mono masa">MASA 7</div>
+    <div class="serif miri">Ioana &amp; Radu</div>
+    <div id="qr">{{QR}}</div>
+    <div class="text">Scanează și adaugă<br>pozele tale de azi.</div>
+    <div class="mono mic">FĂRĂ APLICAȚIE · FĂRĂ CONT</div>
+  </div>
+</section>
+
+<section class="scena" id="sE">
+  <h2 class="abs serif" id="eTitlu">Și pozele vin singure, în seara nunții.</h2>
+  <div class="abs" id="galerie">
+    <div class="cap"><b>Ioana &amp; Radu</b><span class="mono">FIȘIERE: <span class="accent" id="nrFisiere">000</span></span></div>
+    <div id="grila"></div>
+  </div>
+</section>
+
+<section class="scena" id="sF">
+  <div class="abs" id="logo">{{LOGO}}</div>
+  <p class="abs serif" id="slogan">Fără aplicație. Fără cont.</p>
+  <p class="abs mono" id="url">{{DOMENIU}}</p>
+  <p class="abs mono" id="bio">{{FINAL}}</p>
+  <p class="abs" id="trimite">Trimite-i asta cuiva care se mărită anul ăsta.</p>
+</section>
+
+<script>
+const D = 14; // secunde
+const T = { B: 2.4, C: 5.2, D: 8.2, E: 10.6, F: 12.3 };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const rnd = (i) => { const x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); };
+const $ = (id) => document.getElementById(id);
+const intra = (el, p, dy = 30) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+
+// inima e desenată (emoji-ul 🤍 nu se vede pe hârtie); apare după ultimul caracter
+const MESAJ = Array.from("Vă rog, trimiteți-ne pozele ");
+const INIMA = `<svg class="inima" viewBox="0 0 24 22"><path d="M12 20 C5 15 2 11.5 2 7.5 A4.8 4.8 0 0 1 12 5 A4.8 4.8 0 0 1 22 7.5 C22 11.5 19 15 12 20 Z"/></svg>`;
+
+// galeria: 25 de miniaturi, în tonuri diferite
+const grila = $("grila");
+const mini = Array.from({ length: 25 }, (_, i) => {
+  const el = document.createElement("div");
+  el.className = "poza " + ["", "t2", "t3", "", "t2", "t4"][Math.floor(rnd(i + 7) * 6)];
+  grila.appendChild(el);
+  return el;
+});
+const ordine = mini.map((_, i) => i).sort((a, b) => rnd(a + 100) - rnd(b + 100));
+
+const scene = ["sA", "sB", "sC", "sD", "sE", "sF"].map($);
+const arata = (idx) => scene.forEach((s, i) => (s.style.display = i === idx ? "block" : "none"));
+
+window.render = function (t, opt = {}) {
+  if (opt.coperta) {
+    // coperta: hook-ul complet, coborât în zona sigură 4:5 a grilei de profil
+    arata(0);
+    scene[0].style.transform = "translateY(90px)";
+    intra($("hook"), 1); intra($("desen"), 1);
+    $("vibratie").style.opacity = 0;
+    return;
+  }
+  scene[0].style.transform = "";
+
+  if (t < T.B) {
+    arata(0);
+    intra($("hook"), 1); // vizibil din primul cadru (reținerea la 3 s)
+    intra($("desen"), easeOut(prog(t, 0.15, 0.55)), 60);
+    // telefonul vibrează o dată (notificarea grupului), apoi nimic
+    const v = prog(t, 1.1, 1.7);
+    $("vibratie").style.opacity = v > 0 && v < 1 ? 1 : 0;
+    $("telefon").style.transform = v > 0 && v < 1 ? `translateX(${Math.sin(v * 40) * 4}px)` : "none";
+    const iesire = easeInOut(prog(t, 2.15, T.B));
+    scene[0].style.opacity = 1 - iesire;
+    return;
+  }
+  scene[0].style.opacity = 1;
+
+  if (t < T.C) {
+    arata(1);
+    const e = easeOut(prog(t, T.B, T.B + 0.3));
+    $("ecran").style.transform = `translateY(${(1 - e) * 300}px)`;
+    $("ecran").style.opacity = e;
+    intra($("bTitlu"), easeOut(prog(t, T.B, T.B + 0.25)));
+    // tastează 2,8–4,2 s, trimite la 4,35 s
+    const n = Math.round(prog(t, 2.8, 4.2) * MESAJ.length);
+    const trimis = t >= 4.35;
+    $("tastat").innerHTML = trimis ? "" : MESAJ.slice(0, n).join("") + (n === MESAJ.length && t > 4.25 ? INIMA : "");
+    $("tastat").className = "";
+    if (trimis || n === 0) { $("tastat").textContent = "Scrie un mesaj"; $("tastat").className = "gol"; }
+    const scrie = n > 0 && n < MESAJ.length && !trimis;
+    $("cursor").style.order = $("tastat").className === "gol" ? -1 : 1;
+    $("cursor").style.display = scrie || Math.floor(t * 3) % 2 === 0 ? "inline-block" : "none";
+    const b = easeOut(prog(t, 4.35, 4.55));
+    intra($("bMesaj"), b);
+    $("bMesaj").querySelector("small").style.opacity = easeOut(prog(t, 4.7, 4.9));
+    return;
+  }
+
+  if (t < T.D) {
+    arata(2);
+    const zile = [["Marți.", T.C], ["Miercuri.", T.C + 0.6], ["Joi.", T.C + 1.2]];
+    const k = zile.filter(([, a]) => t >= a).length - 1;
+    $("ziua").textContent = zile[k][0];
+    intra($("ziua"), easeOut(prog(t, zile[k][1], zile[k][1] + 0.18)), 40);
+    intra($("contor"), easeOut(prog(t, T.C, T.C + 0.2)), 0);
+    intra($("cMesaj"), easeOut(prog(t, T.C, T.C + 0.2)), 0);
+    const c = easeOut(prog(t, T.C + 1.5, T.C + 1.8));
+    intra($("costel"), c, 80);
+    $("nrPoze").textContent = t >= T.C + 1.65 ? "1" : "0";
+    return;
+  }
+
+  if (t < T.E) {
+    arata(3);
+    intra($("dA"), easeOut(prog(t, T.D, T.D + 0.25)));
+    intra($("dB"), easeOut(prog(t, T.D + 0.35, T.D + 0.6)));
+    const c = easeOut(prog(t, T.D + 0.1, T.D + 0.5));
+    intra($("carton"), c, 160);
+    $("masa").style.transform = `scaleX(${easeOut(prog(t, T.D, T.D + 0.4))})`;
+    return;
+  }
+
+  if (t < T.F) {
+    arata(4);
+    intra($("eTitlu"), easeOut(prog(t, T.E, T.E + 0.25)));
+    intra($("galerie"), easeOut(prog(t, T.E, T.E + 0.3)), 120);
+    const p = easeInOut(prog(t, T.E + 0.25, T.F - 0.35));
+    const vizibile = Math.round(p * mini.length);
+    ordine.forEach((idx, k) => { mini[idx].style.opacity = k < vizibile ? 1 : 0; });
+    $("nrFisiere").textContent = String(Math.round(p * 412)).padStart(3, "0");
+    return;
+  }
+
+  arata(5);
+  const e = easeOut(prog(t, T.F, T.F + 0.35));
+  intra($("logo"), e, 24);
+  $("slogan").style.opacity = easeOut(prog(t, T.F + 0.25, T.F + 0.55));
+  $("url").style.opacity = easeOut(prog(t, T.F + 0.45, T.F + 0.75));
+  $("bio").style.opacity = easeOut(prog(t, T.F + 0.6, T.F + 0.9));
+  $("trimite").style.opacity = easeOut(prog(t, T.F + 0.75, T.F + 1.05));
+};
+window.DURATA = D;
+</script>
+</body>
+</html>

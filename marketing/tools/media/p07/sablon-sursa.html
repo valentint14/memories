@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartonaș cu cod QR · Memories</title>
+<!--
+  Șablonul gratuit de cartonaș QR (marketing/07-sabloane.md §3). Fișier unic, funcționează fără internet:
+  fonturile și simbolul sunt incluse. Sursa e în marketing/tools/media/p07/; fișierul final îl scrie
+  construieste.mjs. Nimic nu pleacă din browser: codul QR încărcat rămâne pe calculatorul tău.
+  Pe site e servit din apps/web/public/sabloane/ (tot de construieste.mjs, cu --public); politica CSP
+  e în fișier (meta, cu hash-ul scriptului), ca să fie aceeași online și offline.
+-->
+<style>
+{{FONTURI_CSS}}
+  :root { --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e; --rule: #d6cebf; --accent: #b4441f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); background: var(--paper); }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+
+  /* ---------- ecranul de editare ---------- */
+  .aplicatie { display: grid; grid-template-columns: 380px 1fr; min-height: 100vh; }
+  .panou { background: var(--raised); border-right: 2px solid var(--rule); padding: 28px 26px 40px; display: flex; flex-direction: column; gap: 18px; }
+  .panou h1 { font-family: "Newsreader", serif; font-weight: 400; font-size: 30px; line-height: 1.1; }
+  .panou .intro { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .panou .intro a { color: var(--ink); text-underline-offset: 2px; }
+  .camp label, .camp .eticheta { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .camp input[type=text], .camp select, .camp textarea { width: 100%; font: inherit; font-size: 15px; padding: 9px 10px; border: 2px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); }
+  .camp textarea { resize: vertical; min-height: 64px; }
+  .camp .nota { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+  .optiuni { display: flex; gap: 6px; flex-wrap: wrap; }
+  .optiuni label { font-weight: 400; font-size: 14px; border: 2px solid var(--rule); border-radius: 2px; padding: 6px 10px; cursor: pointer; margin: 0; }
+  .optiuni input { position: absolute; opacity: 0; pointer-events: none; }
+  .optiuni input:checked + span { font-weight: 600; }
+  .optiuni label:has(input:checked) { border-color: var(--ink); background: #fff; }
+  .incarca { display: block; border: 2px dashed var(--ink); border-radius: 2px; padding: 14px; text-align: center; cursor: pointer; font-size: 14px; background: #fff; }
+  .incarca.are { border-style: solid; }
+  .incarca input { display: none; }
+  .tipareste { font: inherit; font-weight: 600; font-size: 16px; padding: 14px; border: 0; border-radius: 2px; background: var(--ink); color: var(--raised); cursor: pointer; }
+  .pasi { font-size: 13px; line-height: 1.55; color: var(--muted); border-top: 2px solid var(--rule); padding-top: 16px; }
+  .pasi b { color: var(--ink); }
+  .scena { display: flex; align-items: center; justify-content: center; padding: 40px; }
+  .scena .foaie { box-shadow: 0 1px 0 var(--rule), 0 18px 40px rgba(27, 26, 23, .12); }
+
+  /* ---------- pagina tipărită ---------- */
+  .foaie { position: relative; background: #fff; }
+  .cartonas { position: absolute; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cartonas.hartie { background: var(--paper); }
+  .cartonas.alb { background: #fff; }
+  .taiere { position: absolute; background: #1b1a17; }
+  .continut { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .data { font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .14em; color: var(--accent); }
+  .nume { font-family: "Newsreader", serif; font-size: 30pt; line-height: 1.02; letter-spacing: -0.01em; margin-top: 1.5mm; overflow-wrap: anywhere; }
+  .stampila { font-family: "IBM Plex Mono", monospace; font-size: 7.5pt; letter-spacing: .14em; border: 1.5pt solid var(--ink); padding: 1mm 2.2mm; margin: 1.2mm 0 2.5mm; transform: rotate(-3deg); }
+  .zonaQr { background: #fff; border: 2pt solid var(--ink); margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .zonaQr img, .zonaQr svg { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .zonaQr .gol { font-family: "IBM Plex Mono", monospace; font-size: 7pt; letter-spacing: .08em; color: var(--muted); padding: 4mm; line-height: 1.5; }
+  .text { font-size: 12pt; line-height: 1.3; overflow-wrap: anywhere; }
+  .indicatii { font-size: 8.5pt; color: var(--muted); line-height: 1.35; }
+  .pasiMari { width: 100%; display: flex; flex-direction: column; gap: 2mm; text-align: left; }
+  .pasiMari div { display: grid; grid-template-columns: 7mm 1fr; align-items: center; font-size: 12.5pt; line-height: 1.2; }
+  .pasiMari span { font-family: "IBM Plex Mono", monospace; font-size: 10pt; border: 1.5pt solid var(--ink); width: 5.5mm; height: 5.5mm; display: flex; align-items: center; justify-content: center; }
+  .subsol { display: flex; align-items: center; justify-content: center; gap: 2mm; font-family: "IBM Plex Mono", monospace; font-size: 7pt; letter-spacing: .12em; color: var(--muted); }
+  .subsol svg { width: 4.5mm; height: 4.5mm; }
+
+  @media print {
+    body { background: #fff; }
+    .panou { display: none; }
+    .aplicatie { display: block; }
+    .scena { padding: 0; display: block; }
+    .scena .foaie { box-shadow: none; }
+  }
+  @media (max-width: 860px) {
+    .aplicatie { grid-template-columns: 1fr; }
+    .panou { border-right: 0; border-bottom: 2px solid var(--rule); }
+    .scena { overflow: auto; justify-content: flex-start; }
+  }
+</style>
+<style id="stilPagina"></style>
+</head>
+<body>
+<div class="aplicatie">
+  <aside class="panou">
+    <h1>Cartonașul cu cod QR</h1>
+    <p class="intro">Pune codul QR al evenimentului tău pe masă, ca invitații să încarce pozele din telefon, fără aplicație și fără cont.</p>
+    <p class="intro">Nu ai încă un cod? <a href="{{LINK_EVENIMENT}}" target="_blank" rel="noopener">Creează evenimentul gratuit</a>, apoi descarcă codul din pagina evenimentului.</p>
+
+    <div class="camp">
+      <span class="eticheta">1. Codul QR al evenimentului</span>
+      <label class="incarca" id="zonaIncarca">
+        <input type="file" id="fisierQr" accept=".svg,.png,image/svg+xml,image/png">
+        <span id="textIncarca">Alege fișierul descărcat din eveniment<br><small>„Descarcă codul QR (SVG)” e cel mai clar la tipar</small></span>
+      </label>
+    </div>
+
+    <div class="camp">
+      <label for="nume">2. Numele evenimentului</label>
+      <input type="text" id="nume" maxlength="40" value="Revelion 2027">
+    </div>
+    <div class="camp">
+      <label for="data">Data (opțional)</label>
+      <input type="text" id="data" maxlength="24" value="31.12.2026">
+    </div>
+
+    <div class="camp">
+      <span class="eticheta">3. Varianta</span>
+      <div class="optiuni" id="varianta">
+        <label><input type="radio" name="varianta" value="clasic" checked><span>Clasic</span></label>
+        <label><input type="radio" name="varianta" value="amuzant"><span>Amuzant</span></label>
+        <label><input type="radio" name="varianta" value="varstnici"><span>Pentru invitații în vârstă</span></label>
+      </div>
+    </div>
+
+    <div class="camp" id="campText">
+      <label for="text">Textul de sub cod</label>
+      <select id="presetari"></select>
+      <textarea id="text" maxlength="110" style="margin-top:8px"></textarea>
+    </div>
+
+    <div class="camp">
+      <span class="eticheta">4. Mărimea</span>
+      <div class="optiuni" id="format">
+        <label><input type="radio" name="format" value="a6" checked><span>A6 · 105×148 mm</span></label>
+        <label><input type="radio" name="format" value="10x15"><span>10×15 cm</span></label>
+      </div>
+    </div>
+    <div class="camp">
+      <span class="eticheta">Unde tipărești</span>
+      <div class="optiuni" id="mod">
+        <label><input type="radio" name="mod" value="acasa" checked><span>Acasă, pe A4</span></label>
+        <label><input type="radio" name="mod" value="tipografie"><span>La tipografie</span></label>
+      </div>
+      <p class="nota" id="notaMod"></p>
+    </div>
+    <div class="camp">
+      <span class="eticheta">Fundal</span>
+      <div class="optiuni" id="fundal">
+        <label><input type="radio" name="fundal" value="alb" checked><span>Alb</span></label>
+        <label><input type="radio" name="fundal" value="hartie"><span>Crem</span></label>
+      </div>
+    </div>
+    <div class="camp">
+      <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="simbol"> Simbolul Memories în colț</label>
+    </div>
+
+    <button class="tipareste" id="tipareste">Tipărește</button>
+    <div class="pasi">
+      <b>Înainte de petrecere:</b> tipărește un cartonaș pe carton gros (250–300 g) și scanează-l cu două telefoane diferite (iPhone și Android). Dacă se deschide pagina evenimentului, tipărește-le pe toate.<br><br>
+      La tipar, alege <b>„Mărime reală / 100%”</b>, nu „Potrivește în pagină”, ca dimensiunile să rămână exacte.
+    </div>
+  </aside>
+
+  <main class="scena"><div class="foaie" id="foaie"></div></main>
+</div>
+
+<template id="simbolSvg">{{SIMBOL}}</template>
+
+<script>
+const FORMATE = { a6: [105, 148], "10x15": [100, 150] };
+const BLEED = 3, A4 = [210, 297];
+const PRESETARI = [
+  ["Revelion", "Scanează și adaugă pozele de la miezul nopții."],
+  ["Clasic", "Ai prins un moment frumos? Scanează și trimite-ni-l."],
+  ["Clasic", "Ajută-ne să păstrăm ziua de azi: scanează și încarcă pozele tale."],
+  ["Amuzant", "Fotograful nu le poate prinde pe toate. Tu da."],
+  ["Amuzant", "Dacă ai filmat hora, te iubim. Scanează."],
+  ["Scurt", "Scanează. Alege. Gata."],
+  ["Scurt", "Pozele tale, albumul nostru."],
+  ["Romantic", "Ziua noastră, prin ochii voștri."],
+  ["Romantic", "Fiecare poză a voastră e o amintire în plus pentru noi."],
+  ["Romantic", "Mulțumim că sunteți aici. Lăsați-ne și amintirile."],
+];
+const STAMPILE = { amuzant: "POZE, VĂ ROG" };
+const stare = { varianta: "clasic", format: "a6", mod: "acasa", fundal: "alb", simbol: false, qr: null, gol: false };
+const $ = (id) => document.getElementById(id);
+
+$("presetari").innerHTML = PRESETARI.map(([g, t], i) => `<option value="${i}">${g}: ${t}</option>`).join("") + '<option value="-1">Textul meu…</option>';
+$("text").value = PRESETARI[0][1];
+$("presetari").addEventListener("change", () => { const i = +$("presetari").value; if (i >= 0) $("text").value = PRESETARI[i][1]; deseneaza(); });
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function cartonasHtml(w, h) {
+  const v = stare.varianta;
+  const mare = v === "varstnici";
+  const qr = mare ? Math.min(54, w - 40) : Math.min(50, w - 44); // mm, peste minimul de 40 mm
+  const zona = stare.qr
+    ? stare.qr
+    : `<div class="gol">CODUL QR AICI<br>min. 40 × 40 mm<br>(îl descarci din eveniment)</div>`;
+  const nume = esc($("nume").value.trim() || " ");
+  const data = esc($("data").value.trim());
+  const marimeNume = nume.length > 22 ? (mare ? 20 : 24) : mare ? 24 : 30;
+  const simbol = stare.simbol ? $("simbolSvg").innerHTML : "";
+  const mijloc = mare
+    ? `<div class="pasiMari" style="margin-top:5mm">
+         <div><span>1</span>Deschide camera telefonului.</div>
+         <div><span>2</span>Îndreaptă-l spre pătrățel.</div>
+         <div><span>3</span>Apasă pe link și alege pozele.</div>
+       </div>`
+    : `<p class="text" style="margin-top:5mm">${esc($("text").value.trim())}</p>
+       <p class="indicatii" style="margin-top:2.5mm">Deschide camera → îndreaptă spre cod → apasă pe link</p>`;
+  return `
+    ${STAMPILE[v] ? `<div class="stampila">${STAMPILE[v]}</div>` : ""}
+    ${data ? `<div class="data">${data.toUpperCase()}</div>` : ""}
+    <div class="nume" style="font-size:${marimeNume}pt">${nume}</div>
+    <div class="zonaQr" style="width:${qr}mm;height:${qr}mm;margin-top:5mm">${zona}</div>
+    ${mijloc}
+    <div style="flex:1"></div>
+    <div class="subsol">${simbol}<span>FĂRĂ APLICAȚIE · FĂRĂ CONT</span></div>`;
+}
+
+function deseneaza() {
+  const [w, h] = FORMATE[stare.format];
+  const tipografie = stare.mod === "tipografie";
+  const [pw, ph] = tipografie ? [w + 2 * BLEED, h + 2 * BLEED] : A4;
+  const x = tipografie ? 0 : (pw - w) / 2, y = tipografie ? 0 : (ph - h) / 2;
+  const bx = tipografie ? 0 : x, by = tipografie ? 0 : y;
+  const bw = tipografie ? pw : w, bh = tipografie ? ph : h;
+  const cx = x + (tipografie ? BLEED : 0), cy = y + (tipografie ? BLEED : 0);
+  const sigur = 7; // mm de la marginea de tăiere până la text
+  let semne = "";
+  if (!tipografie) {
+    // semne de tăiere în colțuri, la 3 mm de cartonaș
+    const L = 6, o = 3, g = 0.25;
+    for (const [px, sx] of [[x, -1], [x + w, 1]]) for (const [py, sy] of [[y, -1], [y + h, 1]]) {
+      semne += `<div class="taiere" style="left:${sx < 0 ? px - o - L : px + o}mm;top:${py - g / 2}mm;width:${L}mm;height:${g}mm"></div>`;
+      semne += `<div class="taiere" style="left:${px - g / 2}mm;top:${sy < 0 ? py - o - L : py + o}mm;width:${g}mm;height:${L}mm"></div>`;
+    }
+  }
+  $("foaie").style.width = pw + "mm";
+  $("foaie").style.height = ph + "mm";
+  $("foaie").innerHTML = `
+    <div class="cartonas ${stare.fundal}" style="left:${bx}mm;top:${by}mm;width:${bw}mm;height:${bh}mm"></div>
+    <div class="continut" style="left:${cx + sigur}mm;top:${cy + sigur}mm;width:${w - 2 * sigur}mm;height:${h - 2 * sigur}mm">${cartonasHtml(w, h)}</div>
+    ${semne}`;
+  $("stilPagina").textContent = `@page { size: ${pw}mm ${ph}mm; margin: 0; }`;
+  $("notaMod").textContent = tipografie
+    ? `Pagina are ${pw} × ${ph} mm: cartonașul plus 3 mm margine de tăiere (bleed) pe fiecare latură.`
+    : "Cartonașul e centrat pe o foaie A4, cu semne de tăiere în colțuri.";
+  $("campText").style.display = stare.varianta === "varstnici" ? "none" : "block";
+}
+
+for (const grup of ["varianta", "format", "mod", "fundal"]) {
+  $(grup).addEventListener("change", (e) => { stare[grup] = e.target.value; deseneaza(); });
+}
+for (const id of ["nume", "data", "text"]) $(id).addEventListener("input", deseneaza);
+$("simbol").addEventListener("change", (e) => { stare.simbol = e.target.checked; deseneaza(); });
+
+$("fisierQr").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (f.type === "image/svg+xml" || f.name.toLowerCase().endsWith(".svg")) {
+    const doc = new DOMParser().parseFromString(await f.text(), "image/svg+xml");
+    const svg = doc.querySelector("svg");
+    if (!svg) { alert("Fișierul nu pare să fie un cod QR în format SVG."); return; }
+    // doar desen: fără scripturi, conținut străin, stiluri, legături sau atribute de eveniment (on…)
+    doc.querySelectorAll("script, foreignObject, style, iframe, a, use, image, animate, set").forEach((n) => n.remove());
+    for (const el of [svg, ...svg.querySelectorAll("*")]) {
+      for (const at of [...el.attributes]) {
+        if (/^on/i.test(at.name) || /href$/i.test(at.name)) el.removeAttribute(at.name);
+      }
+    }
+    svg.setAttribute("shape-rendering", "crispEdges");
+    svg.removeAttribute("width"); svg.removeAttribute("height");
+    stare.qr = new XMLSerializer().serializeToString(svg);
+  } else {
+    const url = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f); });
+    stare.qr = `<img src="${url}" alt="Codul QR al evenimentului">`;
+  }
+  $("zonaIncarca").classList.add("are");
+  $("textIncarca").innerHTML = `Încărcat: <b>${esc(f.name)}</b><br><small>Alege alt fișier, dacă vrei</small>`;
+  deseneaza();
+});
+
+$("tipareste").addEventListener("click", () => {
+  if (!stare.qr && !confirm("Nu ai încărcat încă codul QR. Tipărești totuși cartonașul cu locul gol?")) return;
+  window.print();
+});
+
+// Pentru generarea automată a PDF-urilor și a previzualizărilor (construieste.mjs).
+window.seteaza = (o) => {
+  Object.assign(stare, o);
+  if (o.nume !== undefined) $("nume").value = o.nume;
+  if (o.data !== undefined) $("data").value = o.data;
+  if (o.text !== undefined) $("text").value = o.text;
+  deseneaza();
+};
+deseneaza();
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!--
+  Caruselul postării P03 (Revelion), randat de render.mjs. Un slide pe captură:
+  window.arata(n, format), format = "f45" (1080×1350, Instagram și Facebook) sau "f916" (1080×1920, TikTok).
+-->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root {
+    --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
+    --rule: #d6cebf; --accent: #b4441f; --ok: #2f5d3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  body.f45 { height: 1350px; }
+  body.f916 { height: 1920px; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+  .muted { color: var(--muted); }
+
+  /* zona sigură: 4:5 are margini egale; pe TikTok textul stă între y 250 și 1540, iar în dreapta lasă 140 px */
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; }
+  .slide.activ { display: flex; }
+  .f45 .slide { padding: 92px 96px 92px 96px; }
+  .f916 .slide { padding: 250px 156px 400px 96px; }
+
+  .antet { font-size: 32px; letter-spacing: 0.06em; display: flex; gap: 28px; align-items: baseline; }
+  .antet .ce { color: var(--muted); text-transform: uppercase; }
+  h1 { font-size: 68px; line-height: 1.08; margin-top: 34px; }
+  .text { font-size: 38px; line-height: 1.34; margin-top: 26px; }
+  .vis { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; margin-top: 40px; min-height: 0; }
+
+  .card { background: var(--raised); border: 2px solid var(--rule); border-radius: 2px; }
+  .buton { background: var(--ink); color: var(--raised); font-weight: 600; text-align: center; border-radius: 2px; }
+  .buton.contur { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+
+  /* miniaturile din foaia de contact */
+  .miniatura { display: flex; flex-direction: column; gap: 10px; }
+  .miniatura .cadru { aspect-ratio: 1; background: var(--raised); border: 2px solid var(--rule); display: flex; align-items: center; justify-content: center; }
+  .miniatura svg { width: 64%; height: 64%; }
+  .miniatura .ora.accent { color: var(--accent); }
+  .miniatura .ora { font-family: "IBM Plex Mono", monospace; font-size: 24px; color: var(--muted); }
+
+  /* 1 — copertă */
+  #s1 h1 { font-size: 104px; line-height: 1.02; margin-top: 40px; }
+  #s1 .text { font-size: 40px; }
+  #s1 .grila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 22px; width: 100%; align-self: end; }
+  #s1 .grila .miniatura:nth-child(n+9) { display: none; }
+  .nb { white-space: nowrap; }
+  #s1 .jos { display: flex; justify-content: space-between; font-size: 28px; letter-spacing: 0.08em; color: var(--muted); margin-top: 34px; }
+  #s1 .vis { align-items: flex-end; }
+
+  /* 2 — grupul */
+  .grup { width: 100%; max-width: 820px; padding: 34px 38px 38px; }
+  .grup .cap { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--rule); padding-bottom: 20px; margin-bottom: 26px; }
+  .grup .cap b { font-weight: 600; font-size: 38px; }
+  .grup .cap span { font-size: 26px; }
+  .mesaj { background: var(--paper); border: 2px solid var(--rule); border-radius: 2px; padding: 18px 22px 14px; margin-bottom: 18px; max-width: 86%; }
+  .mesaj p { font-size: 36px; line-height: 1.3; }
+  .mesaj .cand { font-size: 24px; color: var(--muted); margin-top: 8px; letter-spacing: 0.04em; }
+  .grup .citit { font-size: 24px; letter-spacing: 0.06em; text-align: right; margin-top: 4px; }
+
+  /* 3 — formular */
+  .formular { width: 100%; max-width: 760px; padding: 34px 38px 38px; }
+  .formular h2 { font-size: 46px; margin-bottom: 26px; }
+  .camp { margin-bottom: 24px; }
+  .camp label { display: block; font-size: 26px; font-weight: 600; margin-bottom: 10px; }
+  .camp .valoare { font-size: 32px; border: 2px solid var(--ink); border-radius: 2px; padding: 14px 18px; background: #fff; }
+  .formular .buton { font-size: 30px; padding: 20px; margin-top: 8px; }
+  .descarcari { margin-top: 26px; padding-top: 24px; border-top: 2px solid var(--rule); display: flex; flex-direction: column; gap: 14px; }
+  .descarcari .eticheta { font-size: 22px; letter-spacing: 0.06em; color: var(--muted); }
+  .descarcari .buton { font-size: 26px; padding: 14px; margin: 0; }
+
+  /* 4 — cartonașul QR și linkul pe grup */
+  .doua { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; width: 100%; align-items: start; }
+  .doua .eticheta { font-size: 24px; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 14px; }
+  .cartonas { padding: 26px 20px 22px; text-align: center; border: 2px solid var(--ink); }
+  .cartonas .data { font-size: 22px; letter-spacing: 0.1em; color: var(--muted); }
+  .cartonas .nume { font-size: 42px; margin-top: 6px; line-height: 1.05; }
+  .cartonas #qr { width: 92%; aspect-ratio: 1; margin: 20px auto 16px; background: #fff; padding: 14px; }
+  .cartonas #qr svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+  .cartonas .indemn { font-size: 25px; line-height: 1.3; }
+  .bula { padding: 16px; }
+  .bula .previzualizare { background: var(--paper); border-left: 6px solid var(--ink); padding: 16px 18px; }
+  .bula .previzualizare b { display: block; font-size: 29px; font-weight: 600; }
+  .bula .previzualizare p { font-size: 24px; line-height: 1.32; margin-top: 8px; color: var(--muted); }
+  .bula .previzualizare .dom { font-size: 22px; margin-top: 10px; color: var(--muted); }
+  .bula .mesajul { font-size: 29px; line-height: 1.3; margin-top: 16px; }
+  .bula .mesajul .lnk { text-decoration: underline; }
+  .bula .cand { font-size: 21px; color: var(--muted); text-align: right; margin-top: 8px; letter-spacing: 0.04em; }
+
+  /* 5 — telefonul invitatului și galeria */
+  .incarcare { display: grid; grid-template-columns: 330px 1fr; gap: 36px; width: 100%; align-items: center; }
+  .telefon { border: 3px solid var(--ink); border-radius: 2px; background: var(--raised); padding: 40px 20px 22px; position: relative; aspect-ratio: 0.56; }
+  .telefon::before { content: ""; position: absolute; left: 36%; right: 36%; top: 16px; height: 3px; background: var(--ink); }
+  .telefon .nume { font-size: 30px; line-height: 1.05; }
+  .telefon .intro { font-size: 16px; line-height: 1.35; color: var(--muted); margin-top: 8px; }
+  .telefon .buton { font-size: 19px; padding: 12px 6px; margin-top: 16px; }
+  .telefon .buton.contur { margin-top: 10px; }
+  .telefon .lista { margin-top: 18px; border-top: 2px solid var(--rule); padding-top: 12px; }
+  .telefon .lista .eticheta { font-size: 14px; letter-spacing: 0.08em; color: var(--muted); }
+  .telefon .rand { display: flex; justify-content: space-between; font-size: 15px; margin-top: 9px; gap: 6px; }
+  .ok { color: var(--ok); }
+  .galerie .ceas { font-size: 120px; line-height: 1; }
+  .galerie .eticheta { font-size: 24px; letter-spacing: 0.08em; color: var(--muted); margin-top: 24px; }
+  .galerie .rand { border-top: 2px solid var(--rule); padding: 16px 0; }
+  .galerie .rand:last-child { border-bottom: 2px solid var(--rule); }
+  .galerie .rand .cine { font-size: 28px; font-weight: 600; }
+  .galerie .rand .ce { font-size: 23px; margin-top: 4px; display: flex; justify-content: space-between; gap: 12px; }
+
+  /* 6 — arhiva */
+  .arhiva { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 30px; }
+  .arhiva .card { padding: 34px 38px 38px; }
+  .arhiva h2 { font-size: 46px; }
+  .arhiva .card p { font-size: 29px; line-height: 1.38; color: var(--muted); margin-top: 14px; }
+  .arhiva .buton { font-size: 30px; padding: 20px; margin-top: 26px; }
+  .arhiva .banda { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .arhiva .banda .ora { font-size: 21px; }
+
+  /* 7 — final */
+  #s7 { align-items: center; text-align: center; }
+  #s7 .centru { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #s7 #logo { width: 560px; }
+  #s7 #logo svg { width: 100%; height: auto; display: block; }
+  #s7 h1 { font-size: 72px; margin-top: 70px; }
+  #s7 .text { margin-top: 22px; max-width: 760px; }
+  #s7 .dom { font-size: 40px; margin-top: 60px; }
+  #s7 .stampila { border: 2px solid var(--ink); padding: 14px 26px; font-size: 30px; letter-spacing: 0.12em; margin-top: 30px; }
+  #s7 .salveaza { font-size: 26px; letter-spacing: 0.08em; color: var(--muted); }
+</style>
+</head>
+<body class="f45">
+
+<section class="slide" id="s1">
+  <div class="antet mono"><span>01 / 07</span></div>
+  <h1 class="serif">Revelion 2027: toate pozele, <span class="nb">într-un</span> singur loc.</h1>
+  <p class="text">Cum le strângi fără grup de WhatsApp. În&nbsp;3&nbsp;pași.</p>
+  <div class="vis"><div class="grila" id="grila"></div></div>
+  <div class="jos mono"><span>SALVEAZĂ PENTRU 31.12</span><span>GLISEAZĂ →</span></div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="antet mono"><span><span class="accent">02</span> / 07</span><span class="ce">Problema</span></div>
+  <h1 class="serif">20&nbsp;de prieteni. 20&nbsp;de telefoane. 0&nbsp;poze trimise pe&nbsp;2&nbsp;ianuarie.</h1>
+  <p class="text">La miezul nopții toată lumea a filmat. Pozele au rămas în telefoane.</p>
+  <div class="vis">
+    <div class="grup card">
+      <div class="cap"><b>Revelion la Andrei</b><span class="mono muted">20 DE MEMBRI</span></div>
+      <div class="mesaj"><p>Trimiteți pozele de aseară, vă rog!</p><div class="cand mono">1 IAN., 11:02</div></div>
+      <div class="mesaj"><p>Cine are filmarea de la artificii?</p><div class="cand mono">1 IAN., 16:40</div></div>
+      <div class="mesaj"><p>Mai trimite cineva ceva?</p><div class="cand mono">2 IAN., 19:15</div></div>
+      <div class="citit mono muted">VĂZUT DE 19 · 0 POZE</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="antet mono"><span><span class="accent">03</span> / 07</span><span class="ce">Pasul 1</span></div>
+  <h1 class="serif">Creezi evenimentul și descarci codul QR.</h1>
+  <p class="text">Un nume și data: 31.12. Fără parolă: primești un&nbsp;cod pe&nbsp;email.</p>
+  <div class="vis">
+    <div class="formular card">
+      <h2 class="serif">Eveniment nou</h2>
+      <div class="camp"><label>Numele evenimentului</label><div class="valoare">Revelion la Andrei</div></div>
+      <div class="camp"><label>Data evenimentului</label><div class="valoare mono">31.12.2026</div></div>
+      <div class="buton">Creează evenimentul</div>
+      <div class="descarcari">
+        <div class="eticheta mono">APOI, PE PAGINA EVENIMENTULUI</div>
+        <div class="buton contur">Descarcă codul QR (PNG)</div>
+        <div class="buton contur">Descarcă codul QR (SVG)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="antet mono"><span><span class="accent">04</span> / 07</span><span class="ce">Pasul 2</span></div>
+  <h1 class="serif">Pui codul pe masă, pe ușa frigiderului sau trimiți linkul pe&nbsp;grup.</h1>
+  <div class="vis">
+    <div class="doua">
+      <div>
+        <div class="eticheta mono">PE MASĂ</div>
+        <div class="cartonas card">
+          <div class="data mono">31.12.2026</div>
+          <div class="nume serif">Revelion la Andrei</div>
+          <div id="qr">{{QR}}</div>
+          <div class="indemn">Scanează codul<br>și trimite-ne pozele</div>
+        </div>
+      </div>
+      <div>
+        <div class="eticheta mono">PE GRUP</div>
+        <div class="bula card">
+          <div class="previzualizare">
+            <b>Încarcă poze la eveniment</b>
+            <p>Adaugă pozele și filmările tale de la eveniment. Nu ai nevoie de cont sau de aplicație.</p>
+            <div class="dom mono">{{DOMENIU}}</div>
+          </div>
+          <div class="mesajul">Aici puneți pozele de diseară, toți în același loc: <span class="lnk">{{DOMENIU}}/e/…</span></div>
+          <div class="cand mono">31 DEC., 18:30</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="antet mono"><span><span class="accent">05</span> / 07</span><span class="ce">Pasul 3</span></div>
+  <h1 class="serif">La miezul nopții toată lumea filmează. Toți încarcă în același&nbsp;loc.</h1>
+  <p class="text">Din browser, fără aplicație și fără cont.</p>
+  <div class="vis">
+    <div class="incarcare">
+      <div class="telefon">
+        <div class="nume serif">Revelion la Andrei</div>
+        <div class="intro">Adaugă pozele și filmările tale de la eveniment. Nu ai nevoie de cont sau de aplicație.</div>
+        <div class="buton">Alege poze și video</div>
+        <div class="buton contur">Fă o poză</div>
+        <div class="lista">
+          <div class="eticheta mono">FIȘIERELE TALE</div>
+          <div class="rand"><span class="mono">artificii.mov</span><span class="ok">Încărcat</span></div>
+          <div class="rand"><span class="mono">IMG_2041.HEIC</span><span class="ok">Încărcat</span></div>
+          <div class="rand"><span class="mono">IMG_2042.HEIC</span><span class="muted">64%</span></div>
+        </div>
+      </div>
+      <div class="galerie">
+        <div class="ceas mono">00:00</div>
+        <div class="eticheta mono">ÎN GALERIA TA, LIVE</div>
+        <div class="rand"><div class="cine">Vlad</div><div class="ce"><span class="mono muted">artificii.mov</span><span class="mono muted">00:01</span></div></div>
+        <div class="rand"><div class="cine">Ioana</div><div class="ce"><span class="mono muted">IMG_2041.HEIC</span><span class="mono muted">00:02</span></div></div>
+        <div class="rand"><div class="cine">Mătușa Lia</div><div class="ce"><span class="mono muted">toast.mov</span><span class="mono muted">00:04</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="antet mono"><span><span class="accent">06</span> / 07</span><span class="ce">Pe 1 ianuarie</span></div>
+  <h1 class="serif">Descarci tot, <span class="nb">într-o</span> singură arhivă ZIP. Cu originalele.</h1>
+  <p class="text">Cine <span class="nb">n-a</span> apucat aseară poate încărca și a&nbsp;doua&nbsp;zi.</p>
+  <div class="vis">
+    <div class="arhiva">
+      <div class="card">
+        <h2 class="serif">Descarcă toate fișierele</h2>
+        <p>Pregătim o arhivă ZIP cu originalele tuturor fișierelor din galerie.</p>
+        <div class="buton">Descarcă arhiva (186 de fișiere)</div>
+      </div>
+      <div class="banda" id="banda"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s7">
+  <div class="centru">
+    <div id="logo">{{LOGO}}</div>
+    <h1 class="serif">Creezi gratuit și descarci codul QR.</h1>
+    <p class="text">Plătești doar când îl activezi, înainte de petrecere.</p>
+    <div class="dom mono">{{DOMENIU}}</div>
+    <div class="stampila mono">{{FINAL}}</div>
+  </div>
+  <div class="salveaza mono">07 / 07 · SALVEAZĂ PENTRU PETRECEREA TA</div>
+</section>
+
+<script>
+  // Desene în linie, cerneală pe hârtie, ca pictogramele aplicației (viewBox 100×100).
+  const S = 'fill="none" stroke="#1b1a17" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+  const raze = (cx, cy, r1, r2, n, rot = 0) => Array.from({ length: n }, (_, i) => {
+    const a = rot + (i / n) * Math.PI * 2;
+    return `<line x1="${cx + r1 * Math.cos(a)}" y1="${cy + r1 * Math.sin(a)}" x2="${cx + r2 * Math.cos(a)}" y2="${cy + r2 * Math.sin(a)}"/>`;
+  }).join("");
+  const MOTIVE = {
+    artificii: `<g ${S}>${raze(50, 46, 10, 34, 12)}${raze(50, 46, 38, 40, 12)}<line x1="50" y1="96" x2="50" y2="78" stroke-dasharray="3 6"/></g>`,
+    pahare: `<g ${S}><g transform="rotate(-12 34 56)"><path d="M18 30 H46 Q46 52 32 56 Q18 52 18 30 Z"/><line x1="32" y1="56" x2="32" y2="80"/><line x1="22" y1="80" x2="42" y2="80"/></g><g transform="rotate(12 66 56)"><path d="M54 30 H82 Q82 52 68 56 Q54 52 54 30 Z"/><line x1="68" y1="56" x2="68" y2="80"/><line x1="58" y1="80" x2="78" y2="80"/></g>${raze(50, 18, 5, 12, 5, -Math.PI)}</g>`,
+    ceas: `<g ${S}><circle cx="50" cy="50" r="36"/><line x1="50" y1="50" x2="50" y2="22"/><line x1="50" y1="50" x2="50" y2="30" stroke-width="5"/>${raze(50, 50, 30, 34, 12)}</g>`,
+    confetti: `<g ${S}>${[[20,24,30],[44,16,-40],[70,26,60],[30,50,-20],[58,46,35],[82,52,-55],[18,76,50],[46,74,-30],[72,80,20]].map(([x,y,r]) => `<line x1="${x-6}" y1="${y}" x2="${x+6}" y2="${y}" transform="rotate(${r} ${x} ${y})"/>`).join("")}<path d="M10 92 Q30 80 44 92 T80 90"/></g>`,
+    telefon: `<g ${S}><rect x="32" y="14" width="36" height="66" rx="2"/><line x1="44" y1="20" x2="56" y2="20"/>${raze(50, 48, 4, 13, 8)}<path d="M40 92 Q50 84 60 92"/></g>`,
+    scanteie: `<g ${S}><line x1="26" y1="86" x2="56" y2="42"/>${raze(60, 36, 6, 22, 10, 0.3)}</g>`,
+  };
+  const desen = (m) => `<svg viewBox="0 0 100 100">${MOTIVE[m]}</svg>`;
+  const miniatura = (m, eticheta, accent) =>
+    `<div class="miniatura"><div class="cadru">${desen(m)}</div><div class="ora${accent ? " accent" : ""}">${eticheta}</div></div>`;
+
+  // Copertă: o foaie de contact a nopții; 00:00 e singurul accent al slide-ului.
+  const NOAPTE = [
+    ["pahare", "23:41"], ["telefon", "23:56"], ["scanteie", "23:59"], ["ceas", "00:00", true],
+    ["artificii", "00:01"], ["confetti", "00:04"], ["pahare", "00:17"], ["telefon", "01:32"],
+    ["scanteie", "02:05"], ["artificii", "02:40"], ["confetti", "03:12"], ["telefon", "04:20"],
+  ];
+  document.getElementById("grila").innerHTML = NOAPTE.map(([m, e, a]) => miniatura(m, e, a)).join("");
+  const BANDA = [["artificii", "001"], ["pahare", "002"], ["telefon", "003"], ["confetti", "004"], ["scanteie", "005"], ["ceas", "… 186"]];
+  document.getElementById("banda").innerHTML = BANDA.map(([m, e]) => miniatura(m, e)).join("");
+
+  window.arata = (n, format) => {
+    document.body.className = format;
+    document.querySelectorAll(".slide").forEach((s) => s.classList.toggle("activ", s.id === "s" + n));
+  };
+  // Verificare de așezare: nimic nu iese din slide-ul activ (render.mjs oprește randarea dacă iese).
+  window.depasiri = () => {
+    const s = document.querySelector(".slide.activ");
+    const r = s.getBoundingClientRect();
+    const st = getComputedStyle(s);
+    const lim = { st: r.left + parseFloat(st.paddingLeft) - 1, dr: r.right - parseFloat(st.paddingRight) + 1, sus: r.top + parseFloat(st.paddingTop) - 1, jos: r.bottom - parseFloat(st.paddingBottom) + 1 };
+    const rele = [];
+    s.querySelectorAll("*").forEach((el) => {
+      if (el.closest("svg") && el.tagName !== "svg") return;
+      const b = el.getBoundingClientRect();
+      if (b.width === 0 || getComputedStyle(el).display === "none") return;
+      if (b.left < lim.st || b.right > lim.dr || b.top < lim.sus || b.bottom > lim.jos)
+        rele.push(`${el.tagName.toLowerCase()}.${el.className || ""} [${Math.round(b.left)},${Math.round(b.top)},${Math.round(b.right)},${Math.round(b.bottom)}]`);
+    });
+    return rele;
+  };
+</script>
+</body>
+</html>

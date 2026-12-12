@@ -1,0 +1,3429 @@
+{
+  "versiune": "2026-12-11",
+  "fus_orar": "Europe/Bucharest",
+  "postari": [
+    {
+      "id": "P01",
+      "numar": 1,
+      "saptamana": 1,
+      "faza": "lansare",
+      "data": "2026-12-15",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "gata",
+      "pilon": "PB",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "Pozele nunții sunt în 150 de telefoane",
+      "obiectiv": "Prima postare: recunoașterea problemei și prezentarea brandului într-o frază.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "14–18 s",
+      "hook_ecran": "Pozele de la nunta ta sunt acum în 150 de telefoane.",
+      "hook_voce": "Știi unde sunt pozele de la nunta ta? În 150 de telefoane.",
+      "script": [
+        "0–2 s: cadru apropiat, mână care ține un telefon la o masă de nuntă (lumină caldă). Text: hook-ul pe ecran.",
+        "2–6 s: montaj rapid, 5 cadre de 0,8 s: telefoane ridicate la hora, la tort, la dans. Text mono: «01 … 150».",
+        "6–9 s: ecran de telefon cu grupul de WhatsApp «Poze nuntă 🤍» și 3 mesaje «Trimiteți și nouă!» fără răspuns.",
+        "9–13 s: tranziție pe hârtie #f3eee4: cod QR pe un cartonaș de masă. Text: «Un cod QR. Toate pozele, într-un singur loc.»",
+        "13–16 s: logo + «Fără aplicație. Fără cont.» + URL în Plex Mono."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Toate pozele invitaților, într-un singur loc. Fără aplicație, fără cont 📸",
+        "instagram": "Fotograful prinde momentele mari. Invitații prind tot restul: mesele, hora, dansul de la 3 dimineața, culisele.\n\nProblema? Pozele lor rămân în 150 de telefoane și într-un grup de WhatsApp în care nimeni nu mai trimite nimic după a doua zi.\n\nMemories le adună pe toate: invitații scanează un cod QR de pe masă și încarcă direct din telefon, fără aplicație și fără cont. Tu le vezi, le descarci și le păstrezi.\n\nSalvează postarea pentru nunta ta 🤍",
+        "facebook": "Fotograful prinde momentele mari. Invitații prind tot restul — dar pozele lor rămân în 150 de telefoane.\n\nCu Memories, invitații scanează un cod QR de pe masă și încarcă pozele și filmările direct din telefon, fără aplicație și fără cont. Tu le vezi pe toate, într-un singur loc.\n\nVezi cum funcționează: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Salvează pentru nunta ta",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p01",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p01",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p01"
+      },
+      "materiale": [
+        "B-roll mese de nuntă / telefoane ridicate (banca de filmări sau stock licențiat)",
+        "Captură WhatsApp simulată (nume fictive)",
+        "Cartonaș QR tipărit, filmat pe masă",
+        "Logo: brand/memories-logo.svg"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F1",
+        "F2"
+      ],
+      "kpi_principal": "Reținere la 3 s ≥ 60%; distribuiri",
+      "varianta_test": "Hook B: «Fotograful a prins 800 de poze. Invitații au prins 5.000. Unde sunt?»",
+      "note": "Video realizat ca grafică animată în stilul „Foaie de contact” (fără filmări și fără AI): momentele de nuntă sunt redate prin telefoane desenate, iar grupul de mesaje printr-o interfață generică.",
+      "materiale_produse": {
+        "dosar": "memories-media/2026-12-15_P01/",
+        "fisa": "marketing/assets/2026-12-15_P01/README.md",
+        "tiktok": [
+          "P01_tiktok.mp4",
+          "P01_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P01_reel.mp4",
+          "P01_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P01_fb.mp4",
+          "P01_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p01/",
+        "produs_la": "2026-12-11",
+        "de_facut_la_publicare": [
+          "sunet din biblioteca comercială, adăugat în aplicație",
+          "verificarea linkului din codul QR pe telefon"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "numar": 2,
+      "saptamana": 1,
+      "faza": "lansare",
+      "data": "2026-12-17",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "gata",
+      "pilon": "PR",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Cum funcționează, în 3 pași",
+      "obiectiv": "Demo clar al produsului; devine postare fixată (pin) pe TikTok și Instagram.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "25–30 s",
+      "hook_ecran": "Cum strângi toate pozele invitaților în 3 pași.",
+      "hook_voce": "Trei pași și ai toate pozele invitaților.",
+      "script": [
+        "0–2 s: hook pe ecran, peste cadrul cu cartonașul QR.",
+        "2–9 s: «01» (accent) — înregistrare de ecran: creezi evenimentul (email, nume, dată) și descarci codul QR. Voce: «Creezi evenimentul și descarci codul QR pentru mese.»",
+        "9–18 s: «02» — telefon care scanează codul, se deschide pagina, «Alege poze și video», bara de încărcare ajunge la «Încărcat». Voce: «Invitații scanează și încarcă din browser. Fără cont, fără instalare.»",
+        "18–26 s: «03» — galeria organizatorului: pozele apar live, apoi «Descarcă tot». Voce: «Tu vezi totul pe măsură ce vine și descarci originalele.»",
+        "26–30 s: logo + «Creezi gratuit. Plătești la activare.»"
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "1. Creezi evenimentul. 2. Invitații scanează. 3. Tu ai toate pozele. Atât 📲",
+        "instagram": "Cum funcționează Memories, în 3 pași:\n\n01 — Creezi evenimentul și descarci codul QR pentru mese.\n02 — Invitații îl scanează și încarcă pozele și filmările din browser. Fără cont, fără aplicație.\n03 — Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.\n\nCreezi evenimentul gratuit și descarci codul QR; plătești doar când îl activezi. Link în bio.",
+        "facebook": "Cum funcționează Memories, în 3 pași:\n\n01 — Creezi evenimentul și descarci codul QR pentru mese.\n02 — Invitații îl scanează și încarcă pozele și filmările din browser. Fără cont, fără aplicație.\n03 — Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.\n\nCreezi evenimentul gratuit; plătești doar când îl activezi: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p02",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p02",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p02"
+      },
+      "materiale": [
+        "Video demo: apps/web/public/demo/memories-demo-1080.mp4 (reîncadrat 9:16)",
+        "Înregistrări de ecran noi din evenimentul de test (telefon real)",
+        "Voce: proprietar sau voce sintetică"
+      ],
+      "dependente": [
+        "Eveniment de test activ, cu fișiere de test"
+      ],
+      "fapte_folosite": [
+        "F1",
+        "F2",
+        "F8",
+        "F9",
+        "F10",
+        "F16"
+      ],
+      "kpi_principal": "Vizionare completă ≥ 25%; clicuri pe link",
+      "varianta_test": "Hook B: «Un cod QR pe masă. Atât.»",
+      "note": "Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (diferă de cele din seed, de verificat pe site), iar codul QR demonstrativ e pixelat.",
+      "materiale_produse": {
+        "dosar": "memories-media/2026-12-17_P02/",
+        "fisa": "marketing/assets/2026-12-17_P02/README.md",
+        "tiktok": [
+          "P02_tiktok.mp4",
+          "P02_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P02_reel.mp4",
+          "P02_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P02_fb.mp4",
+          "P02_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p02/",
+        "produs_la": "2026-12-11",
+        "de_facut_la_publicare": [
+          "sunet din biblioteca comercială, adăugat în aplicație",
+          "opțional: voce peste imagine (proprietarul), după scriptul din fișă",
+          "fixarea (pin) postării pe TikTok și Instagram"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "numar": 3,
+      "saptamana": 1,
+      "faza": "lansare",
+      "data": "2026-12-20",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "gata",
+      "pilon": "ID",
+      "persona": "P3",
+      "etapa": "TOFU",
+      "titlu": "Revelion și petreceri de sărbători: toate pozele într-un loc",
+      "obiectiv": "Prinde contextul sezonier; public P3/P4; prima postare salvabilă.",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "7 slide-uri",
+      "hook_ecran": "Petrecerea de Revelion: cum strângi toate pozele (fără grup de WhatsApp).",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — Titlu: «Revelion 2027: toate pozele, într-un singur loc» (Newsreader) + «01/07» mono.",
+        "2 — «Problema»: 20 de prieteni, 20 de telefoane, 0 poze trimise pe 2 ianuarie.",
+        "3 — «Pasul 1»: creezi evenimentul (nume + dată 31.12) și descarci codul QR.",
+        "4 — «Pasul 2»: pui codul pe masă, pe ușa frigiderului sau îl trimiți pe grup ca link.",
+        "5 — «Pasul 3»: la miezul nopții toată lumea filmează; toți încarcă în același loc, fără aplicație.",
+        "6 — «Pe 1 ianuarie»: descarci tot într-o arhivă ZIP, cu originalele.",
+        "7 — CTA: «Creezi gratuit și descarci codul QR. Plătești doar când îl activezi, înainte de petrecere.» + logo + «Link în bio»."
+      ],
+      "descriere": {
+        "tiktok": "Revelionul se termină, pozele rămân. Toate, într-un loc 🥂",
+        "instagram": "Revelion cu prietenii, cu familia sau la birou: la miezul nopții toată lumea filmează. Pe 2 ianuarie, nimeni nu mai trimite nimic.\n\nAnul ăsta, pune un cod QR pe masă. Invitații scanează și încarcă direct din telefon, fără aplicație și fără cont. Tu descarci tot, cu originalele, a doua zi.\n\nSalvează pentru petrecerea ta 🥂",
+        "facebook": "Revelion cu prietenii sau cu familia? La miezul nopții toată lumea filmează, iar pe 2 ianuarie nimeni nu mai trimite nimic.\n\nPune un cod QR pe masă: invitații scanează și încarcă direct din telefon, fără aplicație și fără cont. Tu descarci tot, cu originalele.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#revelion",
+          "#revelion2027",
+          "#petrecere",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#revelion",
+          "#revelion2027",
+          "#petrecere",
+          "#craciun",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#revelion",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Salvează pentru petrecerea ta",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p03",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p03",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p03"
+      },
+      "materiale": [
+        "7 slide-uri în șablonul carusel (03 §6)",
+        "Captură cu codul QR al evenimentului de test",
+        "Text alternativ pentru fiecare slide"
+      ],
+      "dependente": [
+        "Prețul activării verificat în ziua publicării (pentru răspunsurile din comentarii)"
+      ],
+      "fapte_folosite": [
+        "F1",
+        "F2",
+        "F7",
+        "F8",
+        "F9",
+        "F16",
+        "F19",
+        "F21",
+        "F24",
+        "F26"
+      ],
+      "kpi_principal": "Salvări / acoperire ≥ 2%",
+      "varianta_test": "",
+      "note": "Carusel desenat în stilul „Foaie de contact” (fără fotografii și fără AI), cu textele reale ale interfeței. Slide-ul 7 corectat: invitații pot încărca doar după activare, deci „activezi când vrei” era înșelător.",
+      "materiale_produse": {
+        "dosar": "memories-media/2026-12-20_P03/",
+        "fisa": "marketing/assets/2026-12-20_P03/README.md",
+        "tiktok": [
+          "P03_tiktok_01.jpg",
+          "P03_tiktok_02.jpg",
+          "P03_tiktok_03.jpg",
+          "P03_tiktok_04.jpg",
+          "P03_tiktok_05.jpg",
+          "P03_tiktok_06.jpg",
+          "P03_tiktok_07.jpg"
+        ],
+        "instagram": [
+          "P03_ig_01.jpg",
+          "P03_ig_02.jpg",
+          "P03_ig_03.jpg",
+          "P03_ig_04.jpg",
+          "P03_ig_05.jpg",
+          "P03_ig_06.jpg",
+          "P03_ig_07.jpg"
+        ],
+        "facebook": [
+          "P03_fb_01.jpg",
+          "P03_fb_02.jpg",
+          "P03_fb_03.jpg",
+          "P03_fb_04.jpg",
+          "P03_fb_05.jpg",
+          "P03_fb_06.jpg",
+          "P03_fb_07.jpg"
+        ],
+        "sursa": "marketing/tools/media/p03/",
+        "produs_la": "2026-12-11",
+        "de_facut_la_publicare": [
+          "sunet din TikTok Commercial Music Library (mod foto)",
+          "textul alternativ pe fiecare imagine (IG, FB), din fișă",
+          "linkul UTM P03 în bio la ora postării",
+          "prețul verificat în ziua publicării, pentru comentarii"
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "numar": 4,
+      "saptamana": 2,
+      "faza": "lansare",
+      "data": "2026-12-22",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "gata",
+      "pilon": "PB",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "POV: luni dimineață după nuntă",
+      "obiectiv": "Umor relatabil, distribuiri între logodnici și prietene.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "10–14 s",
+      "hook_ecran": "POV: ești mireasa și e luni dimineață după nuntă.",
+      "hook_voce": "",
+      "script": [
+        "0–2 s: persoană (sau doar mâini) în pat, cu telefonul, buchet uscat pe noptieră. Text: hook-ul.",
+        "2–5 s: tastează pe grup: «Vă rog, trimiteți-ne pozele 🤍».",
+        "5–8 s: accelerat: «Marți. Miercuri. Joi.» — 0 răspunsuri. O singură poză, neclară, de la unchiul Costel.",
+        "8–11 s: privire spre cameră. Text: «Data viitoare: un cod QR pe masă.»",
+        "11–13 s: cadru final cu galeria plină în Memories + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Cine a trecut prin asta? 🙋‍♀️ #dupanunta",
+        "instagram": "Luni dimineață după nuntă: «Vă rog, trimiteți-ne pozele 🤍». Joi: o poză neclară de la unchiul Costel.\n\nDacă vă mai așteaptă nunta: un cod QR pe masă și pozele vin singure, în seara nunții. Fără aplicație, fără cont.\n\nTrimite-i asta cuiva care se mărită anul ăsta 🤍",
+        "facebook": "Luni dimineață după nuntă: «Vă rog, trimiteți-ne pozele». Joi: o singură poză, neclară.\n\nCu un cod QR pe masă, pozele invitaților vin singure, în seara nunții. Fără aplicație, fără cont: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#dupanunta",
+          "#weddingtok",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Trimite-i asta cuiva care se mărită anul ăsta",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p04",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p04",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p04"
+      },
+      "materiale": [
+        "Filmare cu actor/proprietar (acord scris) sau doar mâini + telefon",
+        "Sunet comercial amuzant din Commercial Music Library"
+      ],
+      "dependente": [
+        "Banca de filmări: cadru «pat + telefon»"
+      ],
+      "fapte_folosite": [
+        "F1",
+        "F2",
+        "F8"
+      ],
+      "kpi_principal": "Distribuiri / vizualizări ≥ 1%",
+      "varianta_test": "Hook B: «Grupul de WhatsApp «Poze nuntă» după 3 zile:»",
+      "note": "Video realizat ca animație desenată în stilul „Foaie de contact” (fără filmare, fără persoane, fără AI), în locul cadrului cu actor: noptiera cu buchetul uscat, grupul „Poze nuntă”, zilele care trec, poza neclară de la unchiul Costel, cartonașul QR și galeria care se umple.",
+      "materiale_produse": {
+        "dosar": "memories-media/2026-12-22_P04/",
+        "fisa": "marketing/assets/2026-12-22_P04/README.md",
+        "tiktok": [
+          "P04_tiktok.mp4",
+          "P04_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P04_reel.mp4",
+          "P04_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P04_fb.mp4",
+          "P04_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p04/",
+        "produs_la": "2026-12-11",
+        "de_facut_la_publicare": [
+          "sunet amuzant din biblioteca comercială, adăugat în aplicație",
+          "linkul UTM P04 în bio la ora postării"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "numar": 5,
+      "saptamana": 2,
+      "faza": "lansare",
+      "data": "2026-12-24",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "11:00",
+        "instagram": "11:30",
+        "facebook": "12:00"
+      },
+      "stare": "gata",
+      "pilon": "DV",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "Crăciun: momentele pe care le prind doar invitații",
+      "obiectiv": "Postare de sărbătoare, caldă, cu efort mic; construiește afinitatea cu brandul.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "10–12 s",
+      "hook_ecran": "Cele mai frumoase poze de Crăciun nu le face fotograful.",
+      "hook_voce": "",
+      "script": [
+        "0–3 s: cadre calde: mâini care împachetează, lumini, copil la brad (stock licențiat sau AI etichetat). Text: hook-ul.",
+        "3–8 s: 3 texte succesive, Newsreader: «Bunica, la colinde.» «Verișorii, sub masă.» «Toată lumea, în aceeași poză.»",
+        "8–11 s: «Crăciun fericit, de la Memories 🤍» + logo pe hârtie."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Crăciun fericit 🤍 Păstrați toate pozele de azi.",
+        "instagram": "Cele mai frumoase poze de Crăciun le face cine e acolo: bunica la colinde, verișorii sub masă, toată familia în aceeași poză.\n\nCrăciun fericit, de la noi, pentru voi și pentru toate amintirile de azi 🤍",
+        "facebook": "Cele mai frumoase poze de Crăciun le face cine e acolo: bunica la colinde, verișorii sub masă, toată familia în aceeași poză.\n\nCrăciun fericit 🤍"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#craciun",
+          "#craciunfericit",
+          "#familie",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#craciun",
+          "#craciunfericit",
+          "#familie",
+          "#amintiri",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#CraciunFericit"
+        ]
+      },
+      "cta": "Fără CTA de vânzare",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p05",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p05",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p05"
+      },
+      "materiale": [
+        "Stock licențiat sau imagini AI (etichetate) cu Crăciun în familie",
+        "Sunet comercial liniștit"
+      ],
+      "dependente": [],
+      "fapte_folosite": [],
+      "kpi_principal": "Reacții și comentarii",
+      "varianta_test": "",
+      "note": "Fără link și fără preț: zi de sărbătoare. Video realizat ca animație desenată în stilul „Foaie de contact” (fără stock, fără AI, fără persoane reale): bradul, apoi trei „poze” care cad pe masă (bunica la colinde, verișorii sub masă, toată familia), apoi urarea. Un singur fișier pentru toate platformele.",
+      "materiale_produse": {
+        "dosar": "memories-media/2026-12-24_P05/",
+        "fisa": "marketing/assets/2026-12-24_P05/README.md",
+        "tiktok": [
+          "P05.mp4",
+          "P05_coperta.jpg"
+        ],
+        "instagram": [
+          "P05.mp4",
+          "P05_coperta.jpg"
+        ],
+        "facebook": [
+          "P05.mp4",
+          "P05_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p05/",
+        "produs_la": "2026-12-11",
+        "de_facut_la_publicare": [
+          "sunet liniștit (colind instrumental) din biblioteca comercială, adăugat în aplicație"
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "numar": 6,
+      "saptamana": 2,
+      "faza": "lansare",
+      "data": "2026-12-27",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "gata",
+      "pilon": "IN",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Nici bunica nu are nevoie de aplicație (pas cu pas)",
+      "obiectiv": "Elimină obiecția nr. 1: «invitații mei nu se descurcă».",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "20–25 s",
+      "hook_ecran": "«Invitații mei nu sunt tehnici.» Uite tot ce au de făcut:",
+      "hook_voce": "Cât de greu e pentru un invitat? Uite tot drumul.",
+      "script": [
+        "0–2 s: hook + cronometru mono în colț, pornit de la 00:00.",
+        "2–15 s: într-un singur cadru continuu, mâna unei persoane în vârstă (acord scris) sau mâna proprietarului: camera telefonului → scanează QR → se deschide pagina → «Alege poze și video» → alege 3 poze → «Încărcat ✓». Cronometrul rulează real.",
+        "15–19 s: cronometrul se oprește la {{TIMP_MASURAT}}. Text: «Fără cont. Fără aplicație. Fără parole.»",
+        "19–23 s: «Merge pe iPhone și pe Android, în browser.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Patru pași. Fără aplicație, fără cont 📲",
+        "instagram": "«Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.\n\nTot drumul unui invitat: deschide camera, atinge linkul, alege pozele. Gata, se încarcă singure. Fără aplicație de instalat, fără cont, fără parole. Merge direct din browserul telefonului, pe iPhone sau pe Android.\n\nTrimite-i asta cuiva care se îngrijorează pentru invitații mai în vârstă 🤍",
+        "facebook": "«Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.\n\nCamera, linkul, pozele. Atât. Fără aplicație, fără cont, fără parole, direct din browserul telefonului.\n\nÎncearcă: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Trimite-i cuiva care se îngrijorează",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p06",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p06",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p06"
+      },
+      "materiale": [
+        "Filmare continuă, fără tăieturi, pe telefon real, în evenimentul de test",
+        "Cronometru suprapus în montaj, sincron cu filmarea"
+      ],
+      "dependente": [
+        "Varianta cronometrată (postare separată, ulterioară): filmare continuă reală în evenimentul de test și {{TIMP_MASURAT}} măsurat de om; peste 30 s → hook «Am încercat cu bunica.» fără cronometru",
+        "Acord scris dacă apare o persoană în varianta filmată"
+      ],
+      "fapte_folosite": [
+        "F1",
+        "F2",
+        "F3",
+        "F21"
+      ],
+      "kpi_principal": "Comentarii (obiecții) + salvări",
+      "varianta_test": "Hook B: «Patru pași. Atât face un invitat.»",
+      "note": "Produs fără cronometru: timpul real nu e măsurat încă, iar un timp inventat ar fi o afirmație falsă. Animație desenată a celor patru pași reali (camera → linkul → alegerea pozelor → încărcare automată, verificată în UploadClient.tsx), cu textele exacte ale paginii invitatului.",
+      "materiale_produse": {
+        "dosar": "memories-media/2026-12-27_P06/",
+        "fisa": "marketing/assets/2026-12-27_P06/README.md",
+        "tiktok": [
+          "P06_tiktok.mp4",
+          "P06_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P06_reel.mp4",
+          "P06_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P06_fb.mp4",
+          "P06_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p06/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet ritmat din biblioteca comercială, adăugat în aplicație",
+          "opțional: voce peste imagine (proprietarul), după fișă",
+          "linkul UTM P06 în bio la ora postării"
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "numar": 7,
+      "saptamana": 3,
+      "faza": "lansare",
+      "data": "2026-12-29",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "blocat",
+      "pilon": "ID",
+      "persona": "P3",
+      "etapa": "MOFU",
+      "titlu": "Revelion: pune codul QR pe masă (șablon gratuit)",
+      "obiectiv": "Lead magnet: șablonul de cartonaș QR; comentarii «QR».",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "17 s",
+      "hook_ecran": "Revelion în 2 zile? Pune asta pe masă.",
+      "hook_voce": "Ai petrecere de Revelion? Pune asta pe masă.",
+      "script": [
+        "0–2,4 s: hook + masă de Revelion desenată, cu un cartonaș alb (locul codului gol).",
+        "2,4–7,4 s: PASUL 1 / 3: pe telefon, textele reale: creezi evenimentul «Revelion 2027», codul din email, «Descarcă codul QR (PNG)».",
+        "7,4–9,6 s: PASUL 2 / 3: codul intră în șablonul de cartonaș (varianta Clasic).",
+        "9,6–12,4 s: PASUL 3 / 3: foaia A4 iese din imprimantă, tăiere pe linia punctată.",
+        "12,4–13,8 s: «Gata de miezul nopții.» Cartonașul pe masă.",
+        "13,8–17 s: «Scrie «QR» în comentarii și îți trimitem șablonul gratuit.» + logo, site, LINK ÎN BIO / DESCRIERE."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Scrie «QR» și îți trimitem șablonul de cartonaș 🥂",
+        "instagram": "Petrecere de Revelion? Cartonașul cu cod QR pe masă, în trei pași:\n\n1. Creezi evenimentul și descarci codul QR.\n2. Îl pui în șablonul nostru de cartonaș.\n3. Îl tipărești acasă.\n\nInvitații scanează și încarcă pozele de la miezul nopții direct din telefon, fără aplicație și fără cont. Codul îl descarci gratuit; ca invitații să poată încărca, activezi evenimentul înainte de petrecere.\n\nScrie «QR» în comentarii și îți trimitem șablonul gratuit 🥂",
+        "facebook": "Petrecere de Revelion? Cartonașul cu cod QR, în trei pași: creezi evenimentul și descarci codul, îl pui în șablon, îl tipărești.\n\nScrie «QR» în comentarii și îți trimitem șablonul gratuit. Evenimentul îl creezi gratuit aici și îl activezi înainte de petrecere, ca invitații să poată încărca: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#revelion",
+          "#revelion2027",
+          "#petrecere",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#revelion",
+          "#revelion2027",
+          "#petrecere",
+          "#craciun",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#revelion",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Scrie «QR» în comentarii",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p07",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p07",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p07"
+      },
+      "materiale": [
+        "Șablon de cartonaș QR (A6 și 10×15 cm) în paleta brandului, PDF + Canva — vezi 07 §3",
+        "Filmare: tipărire și tăiere cartonaș"
+      ],
+      "dependente": [
+        "{{LINK_SABLON}} = https://memories.avify.ro/sabloane (fișierele în apps/web/public/sabloane/); BLOCANT până la deploy: adresa trebuie să se deschidă pe site",
+        "Testul fizic al șablonului: fiecare variantă tipărită la 100% și scanată cu iPhone + Android (07 §3); de făcut de om",
+        "Răspunsul automat în DM pregătit (07 §1), cu https://memories.avify.ro/sabloane"
+      ],
+      "fapte_folosite": [
+        "F1",
+        "F2",
+        "F16"
+      ],
+      "kpi_principal": "Comentarii «QR»",
+      "varianta_test": "",
+      "note": "Materialele sunt produse și verificate; postarea e «blocat» doar din cauza dependențelor (deploy-ul site-ului cu șablonul la /sabloane + testul fizic de tipar). Trece în «gata» când ambele sunt rezolvate. Hook-ul a fost îndulcit: «Fă asta în 2 minute» → «Pune asta pe masă» (timpul nu e măsurat). Textele spun că invitații pot încărca doar după activarea evenimentului (organizer.qrExplain). Dacă linkul nu e gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8) și se mută după publicarea șablonului.",
+      "materiale_produse": {
+        "dosar": "memories-media/2026-12-29_P07/",
+        "fisa": "marketing/assets/2026-12-29_P07/README.md",
+        "tiktok": [
+          "P07_tiktok.mp4",
+          "P07_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P07_reel.mp4",
+          "P07_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P07_fb.mp4",
+          "P07_fb_coperta.jpg"
+        ],
+        "sablon": [
+          "sablon/sablon-cartonas-qr.html",
+          "sablon/cartonas-qr_{clasic,amuzant,varstnici}_{a6,10x15}.pdf",
+          "sablon/previzualizare_{clasic,amuzant,varstnici}.png",
+          "pe site: apps/web/public/sabloane/ → /sabloane"
+        ],
+        "sursa": "marketing/tools/media/p07/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "BLOCANT: site-ul publicat cu /sabloane (verificat în browser) și testul fizic de tipar bifat",
+          "răspunsul automat la «QR» configurat (sau mesaje trimise manual în seara de 29)",
+          "sunet festiv din biblioteca comercială, adăugat în aplicație",
+          "linkul UTM P07 în bio la ora postării"
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "numar": 8,
+      "saptamana": 3,
+      "faza": "lansare",
+      "data": "2026-12-31",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "11:00",
+        "instagram": "11:30",
+        "facebook": "12:00"
+      },
+      "stare": "gata",
+      "pilon": "DV",
+      "persona": "P3",
+      "etapa": "TOFU",
+      "titlu": "Ultima zi din an: câte poze faci azi?",
+      "obiectiv": "Postare de sărbătoare, ușoară; amintire pentru cei care fac petrecere diseară.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "10 s",
+      "hook_ecran": "Câte poze o să faci în seara asta?",
+      "hook_voce": "",
+      "script": [
+        "0–3,3 s: «Câte poze o să faci în seara asta?» + contor mono 0 → 1.240, foaie de contact care se umple, artificii desenate.",
+        "3,3–6,6 s: «Și câte o să mai găsești pe 2 ianuarie?» Contorul cade la 12 (accent), miniaturile devin rame goale.",
+        "6,6–10 s: pahare care se ciocnesc, «La mulți ani!» + «Un cod QR pe masă și pozele invitaților ajung la tine.» + logo și domeniu."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "La mulți ani! 🥂 Câte poze ai făcut tu azi?",
+        "instagram": "În seara asta faci sute de poze. Pe 2 ianuarie o să le cauți prin toate conversațiile și grupurile.\n\nLa mulți ani, de la Memories! 🥂 Dacă mai ai o petrecere diseară, un cod QR pe masă adună pozele invitaților într-un singur loc. Evenimentul îl creezi gratuit și îl activezi înainte de petrecere; linkul e în bio.",
+        "facebook": "La mulți ani! 🥂 Ai petrecere diseară? Un cod QR pe masă și pozele invitaților ajung la tine, într-un singur loc. Evenimentul îl creezi gratuit și îl activezi înainte de petrecere: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#revelion",
+          "#revelion2027",
+          "#petrecere",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#revelion",
+          "#revelion2027",
+          "#petrecere",
+          "#craciun",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#revelion",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "La mulți ani",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p08",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p08",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p08"
+      },
+      "materiale": [
+        "Animație contor (After Effects/CapCut)",
+        "Fundal artificii (stock licențiat)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2",
+        "F16"
+      ],
+      "kpi_principal": "Vizualizări",
+      "varianta_test": "",
+      "note": "Artificii desenate în locul stock-ului licențiat. Contorul (1.240 → 12) e ilustrativ, prezentat ca întrebare. Finalul «le păstrezi pe toate» → «pozele invitaților ajung la tine» (invitații aleg ce încarcă); scos «15 conversații» și «rezolvă tot». Textele amintesc activarea înainte de petrecere.",
+      "materiale_produse": {
+        "dosar": "memories-media/2026-12-31_P08/",
+        "fisa": "marketing/assets/2026-12-31_P08/README.md",
+        "tiktok": [
+          "P08.mp4",
+          "P08_coperta.jpg"
+        ],
+        "instagram": [
+          "P08.mp4",
+          "P08_coperta.jpg"
+        ],
+        "facebook": [
+          "P08.mp4",
+          "P08_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p08/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet festiv din biblioteca comercială, cu clinchet la 7,1 s",
+          "linkul UTM P08 în bio la ora postării"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "numar": 9,
+      "saptamana": 3,
+      "faza": "lansare",
+      "data": "2027-01-03",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "gata",
+      "pilon": "ID",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "V-ați logodit de sărbători? Primii 5 pași",
+      "obiectiv": "Prinde vârful de logodne (Crăciun–Revelion); construiește publicul P1 principal.",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "8 slide-uri",
+      "hook_ecran": "V-ați logodit de sărbători? Felicitări. Primii 5 pași.",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — «V-ați logodit de sărbători?» / «Felicitări! Primii 5 pași, în ordinea care vă scutește de stres.» + fișa celor 5 pași, de bifat.",
+        "2 — «01 Bucurați-vă o săptămână. Serios. Nimic nu arde.» + săptămâna fără liste.",
+        "3 — «02 Bugetul, înainte de orice: cât puneți voi, cât ajută familiile, rezerva.» + fișă de completat.",
+        "4 — «03 Schița listei de invitați: numărul decide locația, nu invers.» + fișă de completat.",
+        "5 — «04 Data și locația, împreună: 2–3 date posibile, întrebate la toate locațiile.» + calendar.",
+        "6 — «05 Fotograful și videograful: cei buni se rezervă primii.» + listă de sunat.",
+        "7 — «Bonus: pozele invitaților. Creezi evenimentul gratuit, cu data nunții, și descarci codul QR pentru invitații. Plătiți doar când îl activați, înainte de nuntă.» + invitație cu cod QR real.",
+        "8 — CTA: «Salvează lista și trimite-o partenerului.» + recapitulare + logo."
+      ],
+      "descriere": {
+        "tiktok": "Salvează lista și trimite-o partenerului 💍",
+        "instagram": "V-ați logodit de sărbători? Felicitări 🤍\n\nPrimii pași, în ordinea care vă scutește de stres:\n01 Bucurați-vă o săptămână.\n02 Bugetul.\n03 Schița listei de invitați.\n04 Data și locația.\n05 Fotograful și videograful.\n\nȘi un bonus mic: codul QR pentru pozele invitaților îl puteți avea de pe acum, gratuit, ca să-l puneți direct pe invitații. Plătiți doar când activați evenimentul, înainte de nuntă.\n\nSalvează lista și trimite-o partenerului 💍",
+        "facebook": "V-ați logodit de sărbători? Felicitări! Primii 5 pași: bucurați-vă o săptămână, bugetul, schița listei de invitați, data și locația, fotograful și videograful.\n\nBonus: codul QR pentru pozele invitaților îl puteți crea de pe acum, gratuit, și îl puneți direct pe invitații. Plătiți doar când activați evenimentul, înainte de nuntă: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#logodna",
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#logodna",
+          "#nunta2027"
+        ]
+      },
+      "cta": "Salvează lista și trimite-o partenerului",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p09",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p09",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p09"
+      },
+      "materiale": [
+        "8 slide-uri carusel (03 §6)",
+        "Pictograme linie (inel, calendar, listă, cameră)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2",
+        "F16",
+        "F17"
+      ],
+      "kpi_principal": "Salvări + distribuiri ≥ 3% din acoperire",
+      "varianta_test": "",
+      "note": "Evenimentul neactivat se șterge la 30 de zile după data lui: dacă cineva întreabă, explică faptul că îl activează oricând înainte de nuntă. Produs ca fișe de completat (buget, invitați, calendar, furnizori). Fără 🤍 pe slide-uri (invizibil pe fundal deschis); fără termene de rezervare inventate. Verificat în cod: data poate fi până la 2 ani înainte (validation.dateRange), iar codul QR rămâne același după activare (organizer.qrExplain).",
+      "materiale_produse": {
+        "dosar": "memories-media/2027-01-03_P09/",
+        "fisa": "marketing/assets/2027-01-03_P09/README.md",
+        "tiktok": [
+          "P09_tiktok_01.jpg",
+          "P09_tiktok_02.jpg",
+          "P09_tiktok_03.jpg",
+          "P09_tiktok_04.jpg",
+          "P09_tiktok_05.jpg",
+          "P09_tiktok_06.jpg",
+          "P09_tiktok_07.jpg",
+          "P09_tiktok_08.jpg"
+        ],
+        "instagram": [
+          "P09_ig_01.jpg",
+          "P09_ig_02.jpg",
+          "P09_ig_03.jpg",
+          "P09_ig_04.jpg",
+          "P09_ig_05.jpg",
+          "P09_ig_06.jpg",
+          "P09_ig_07.jpg",
+          "P09_ig_08.jpg"
+        ],
+        "facebook": [
+          "P09_fb_01.jpg",
+          "P09_fb_02.jpg",
+          "P09_fb_03.jpg",
+          "P09_fb_04.jpg",
+          "P09_fb_05.jpg",
+          "P09_fb_06.jpg",
+          "P09_fb_07.jpg",
+          "P09_fb_08.jpg"
+        ],
+        "sursa": "marketing/tools/media/p09/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet cald din biblioteca comercială (TikTok)",
+          "text alternativ pe fiecare imagine (IG, FB), din fișă",
+          "linkul UTM P09 în bio la ora postării"
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "numar": 10,
+      "saptamana": 4,
+      "faza": "lansare",
+      "data": "2027-01-05",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "gata",
+      "pilon": "PR",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Ce primești, de fapt (tur de funcții)",
+      "obiectiv": "Arată valoarea concretă: live, originale, ZIP, ștergere, nume.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "24 s",
+      "hook_ecran": "Ce primești, de fapt, pentru pozele invitaților: 5 lucruri.",
+      "hook_voce": "Uite ce primești, concret.",
+      "script": [
+        "0–2,4 s: hook pe hârtie, cu «5» în accent, + cuprinsul celor 5 puncte.",
+        "2,4–6,2 s: «01 Galerie live»: fișierele noi apar singure, banda «Live», numărul crește.",
+        "6,2–10 s: «02 Originalele»: vizualizatorul, «Descarcă originalul».",
+        "10–14 s: «03 Tot, într-o arhivă»: «Descarcă tot» → «Se pregătește arhiva…» → «Descarcă arhiva (147 de fișiere)».",
+        "14–18 s: «04 Știi cine a trimis»: invitatul scrie «Mătușa Lia» (opțional), numele apare sub poză.",
+        "18–21,6 s: «05 Tu decizi ce rămâne»: selectezi două fișiere și le ștergi definitiv.",
+        "21,6–24 s: logo + «Link în bio»."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Live, originale, tot într-o arhivă. Salvează 📸",
+        "instagram": "Ce primești, concret, cu Memories:\n\n01 Galerie live: pozele apar în timp ce petrecerea e în toi.\n02 Originalele, la calitatea din telefon.\n03 Tot, într-o singură arhivă ZIP.\n04 Știi cine a trimis fiecare poză (numele e opțional pentru invitați).\n05 Tu decizi ce păstrezi: ștergi orice fișier.\n\nLink în bio.",
+        "facebook": "Ce primești, concret: galerie live, originalele la calitatea din telefon, totul într-o singură arhivă ZIP, numele celui care a trimis fiecare poză și decizia ta asupra a ce păstrezi.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p10",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p10",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p10"
+      },
+      "materiale": [
+        "Înregistrări de ecran din galeria evenimentului de test (desktop + telefon)",
+        "Nume fictive de invitați"
+      ],
+      "dependente": [
+        "Evenimentul de test cu 30–60 de fișiere de test (poze proprii sau stock licențiat, fără oameni recognoscibili fără acord)"
+      ],
+      "fapte_folosite": [
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F21"
+      ],
+      "kpi_principal": "Vizionare completă; vizite profil",
+      "varianta_test": "Hook B: «Tot ce au filmat invitații, descărcat dintr-un singur clic.»",
+      "note": "Produs ca animație desenată după componentele reale ale galeriei (GalleryGrid, MediaViewer, ArchivePanel, ConfirmDeleteDialog), cu textele exacte din ro.ts, pentru că evenimentul de test nu există încă. Varianta filmată rămâne posibilă după ce există evenimentul de test (dependența). «Tot dintr-un clic» → «Tot, într-o arhivă»: arhiva are doi pași (Descarcă tot, apoi Descarcă arhiva).",
+      "materiale_produse": {
+        "dosar": "memories-media/2027-01-05_P10/",
+        "fisa": "marketing/assets/2027-01-05_P10/README.md",
+        "tiktok": [
+          "P10_tiktok.mp4",
+          "P10_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P10_reel.mp4",
+          "P10_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P10_fb.mp4",
+          "P10_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p10/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet ritmat din biblioteca comercială, cu beat la fiecare punct",
+          "opțional: voce peste imagine (proprietarul)",
+          "linkul UTM P10 în bio la ora postării"
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "numar": 11,
+      "saptamana": 4,
+      "faza": "lansare",
+      "data": "2027-01-07",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "IN",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Cine vede pozele? Doar tu.",
+      "obiectiv": "Încredere: confidențialitate, GPS, UE, invitații nu văd pozele altora.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "15–20 s",
+      "hook_ecran": "«Și cine îmi vede pozele?»",
+      "hook_voce": "Cine vede pozele invitaților tăi? Doar tu.",
+      "script": [
+        "0–2 s: hook, întrebarea scrisă ca un mesaj primit.",
+        "2–6 s: ștampila «DOAR TU» se pune peste o foaie de contact cu miniaturi.",
+        "6–10 s: «Invitații nu văd pozele celorlalți.» — ecranul invitatului, doar cu propriile fișiere.",
+        "10–14 s: «Ștergem automat locația GPS din poze.» — pictogramă pin tăiat.",
+        "14–18 s: «Găzduit în Uniunea Europeană. Șters automat la data aleasă de tine.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Pozele le vezi doar tu. Atât de simplu 🔒",
+        "instagram": "«Și cine îmi vede pozele?» Doar tu.\n\n• Invitații nu văd pozele celorlalți.\n• Ștergem automat locația GPS din fișiere.\n• Totul e găzduit în Uniunea Europeană.\n• Fișierele se șterg automat la data aleasă de tine, iar înainte primești emailuri de avertizare.\n\nVrei să le dai și altora pozele? Descarci arhiva și o trimiți cui vrei.",
+        "facebook": "«Și cine îmi vede pozele?» Doar tu. Invitații nu văd pozele celorlalți, locația GPS se șterge automat, totul e găzduit în UE și se șterge la data aleasă de tine.\n\nDetalii: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p11",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p11",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p11"
+      },
+      "materiale": [
+        "Animație ștampilă",
+        "Captură pagina invitatului (eveniment de test)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F11",
+        "F12",
+        "F13",
+        "F14"
+      ],
+      "kpi_principal": "Salvări; scăderea întrebărilor despre confidențialitate în comentarii",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P12",
+      "numar": 12,
+      "saptamana": 4,
+      "faza": "lansare",
+      "data": "2027-01-10",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "PB",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "Fotograful vs. invitații (nu e o competiție)",
+      "obiectiv": "Poziționare: completăm fotograful; deschide ușa spre parteneriate cu fotografii.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "15–18 s",
+      "hook_ecran": "Fotograful a prins 800 de poze. Invitații au prins 5.000.",
+      "hook_voce": "",
+      "script": [
+        "0–3 s: ecran împărțit: stânga «Fotograful», dreapta «Invitații». Hook-ul pe ecran.",
+        "3–9 s: stânga: cadru elegant (dansul mirilor). Dreapta: același moment din 6 unghiuri de telefon, rapid.",
+        "9–13 s: «Fotograful prinde momentele mari. Invitații prind tot restul.»",
+        "13–17 s: «Ai nevoie de amândoi. Pe invitați îi aduni cu un cod QR.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Ai nevoie de amândoi 🤍 Etichetează fotograful tău.",
+        "instagram": "Fotograful prinde momentele mari, cu lumina perfectă. Invitații prind tot restul: masa 12 la 2 noaptea, bunicii la horă, culisele, lacrimile de la ceremonie din rândul 3.\n\nNu e o competiție: ai nevoie de amândoi. Pe fotograf îl rezervi. Pe invitați îi aduni cu un cod QR.\n\nEtichetează fotograful vostru 🤍",
+        "facebook": "Fotograful prinde momentele mari. Invitații prind tot restul. Ai nevoie de amândoi — iar pe invitați îi aduni cu un cod QR: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#fotografnunta",
+          "#mireasa",
+          "#weddingtok",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta2027",
+          "#fotografnunta",
+          "#mireasa",
+          "#organizarenunta",
+          "#weddingphotography",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Etichetează fotograful vostru",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p12",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p12",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-lansare&utm_content=p12"
+      },
+      "materiale": [
+        "Cadre de nuntă: unul «profesional» (stock licențiat) + 6 «de telefon» (banca de filmări / stock)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2"
+      ],
+      "kpi_principal": "Etichetări de fotografi (semnal B2B); distribuiri",
+      "varianta_test": "Hook B: «Dansul de la 3 dimineața nu l-a filmat fotograful.»",
+      "note": "Cifrele 800/5.000 sunt ilustrative: textul de pe ecran nu le prezintă ca statistică. Dacă cineva întreabă, spune că e un exemplu."
+    },
+    {
+      "id": "P13",
+      "numar": 13,
+      "saptamana": 5,
+      "faza": "educatie",
+      "data": "2027-01-12",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "OF",
+      "persona": "P1",
+      "etapa": "BOFU",
+      "titlu": "199 de lei: hai să facem calculul",
+      "obiectiv": "Transparență de preț; devine postare fixată; primul test de reclamă.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "18–22 s",
+      "hook_ecran": "199 de lei pentru toate pozele invitaților. Hai să facem calculul.",
+      "hook_voce": "Cât costă, de fapt? Hai să facem calculul.",
+      "script": [
+        "0–2 s: hook, «199 lei» în Plex Mono, accent.",
+        "2–7 s: calcul scris de mână/animat: «120 de invitați → 199 ÷ 120 ≈ 1,7 lei de invitat».",
+        "7–11 s: «200 de invitați → ≈ 1 leu de invitat».",
+        "11–16 s: tabel: «1 lună păstrare: 199 lei · 3 luni: 248 lei · 6 luni: 298 lei». «Un singur preț. Fără abonament.»",
+        "16–21 s: «Creezi evenimentul gratuit. Plătești doar când îl activezi.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Sub 2 lei de invitat, la o nuntă cu 120 de invitați. Creezi gratuit, plătești la activare.",
+        "instagram": "Cât costă Memories? Un singur preț, fără abonament:\n\n• 199 lei, cu păstrarea fișierelor o lună\n• 248 lei, cu păstrare 3 luni\n• 298 lei, cu păstrare 6 luni\n\nLa o nuntă cu 120 de invitați, înseamnă ≈ 1,7 lei de invitat. La 200 de invitați, ≈ 1 leu.\n\nCreezi evenimentul gratuit și descarci codul QR; plătești doar când îl activezi. Link în bio.",
+        "facebook": "Cât costă Memories? Un singur preț, fără abonament: 199 lei cu păstrare o lună, 248 lei cu 3 luni, 298 lei cu 6 luni. La 120 de invitați, ≈ 1,7 lei de invitat.\n\nCreezi evenimentul gratuit; plătești doar când îl activezi: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Creezi gratuit — link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p13",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p13",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p13"
+      },
+      "materiale": [
+        "Animație de calcul în paleta brandului"
+      ],
+      "dependente": [
+        "Prețurile verificate pe site în ziua publicării (01 §4); dacă diferă, actualizează toate cifrele"
+      ],
+      "fapte_folosite": [
+        "F15",
+        "F16"
+      ],
+      "kpi_principal": "Clicuri pe link; evenimente create în 72 h",
+      "varianta_test": "Hook B: «Cât costă o poză pierdută de la nunta ta?»",
+      "note": "Prețuri actualizate pe 2026-12-11, după confirmarea proprietarului (199 / 248 / 298 lei pentru 1 / 3 / 6 luni)."
+    },
+    {
+      "id": "P14",
+      "numar": 14,
+      "saptamana": 5,
+      "faza": "educatie",
+      "data": "2027-01-14",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "IN",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Întrebarea săptămânii #1: invitații văd pozele celorlalți?",
+      "obiectiv": "Prima din seria «Întrebarea săptămânii»; răspuns sincer la așteptarea de album comun.",
+      "format": {
+        "tiktok": "Răspuns video la comentariu (9:16)",
+        "instagram": "Reel cu comentariul pe ecran",
+        "facebook": "Video nativ + comentariul citat"
+      },
+      "durata": "18–25 s",
+      "hook_ecran": "«Invitații pot vedea pozele celorlalți?»",
+      "hook_voce": "Ne-ați întrebat dacă invitații văd pozele celorlalți. Răspunsul sincer:",
+      "script": [
+        "0–2 s: comentariul real (sau cea mai frecventă întrebare din DM, fără numele persoanei) ca autocolant pe ecran.",
+        "2–8 s: «Nu. Pozele le vezi doar tu, organizatorul.» — ecranul invitatului cu propriile fișiere.",
+        "8–15 s: «De ce? Pentru că la o nuntă se filmează și lucruri pe care nu le vrei pe un album public.»",
+        "15–22 s: «Vrei să le dai tuturor? Descarci arhiva ZIP și o trimiți cui vrei.» — «Descarcă tot».",
+        "22–25 s: «Întreabă-ne orice în comentarii.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Răspunsul sincer 👇 Întreabă-ne orice.",
+        "instagram": "Întrebarea săptămânii: «Invitații pot vedea pozele celorlalți?»\n\nNu. Pozele le vezi doar tu, organizatorul. La o nuntă se filmează și lucruri pe care nu le vrei pe un album public, așa că tu decizi ce dai mai departe.\n\nVrei să le dai tuturor? Descarci arhiva ZIP cu originalele și o trimiți cui vrei.\n\nCe altă întrebare ai? Scrie-o în comentarii și îți răspundem în video.",
+        "facebook": "Întrebarea săptămânii: «Invitații pot vedea pozele celorlalți?» Nu: le vezi doar tu și decizi ce dai mai departe. Dacă vrei să le trimiți tuturor, descarci arhiva ZIP și o trimiți cui vrei.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Întreabă-ne orice în comentarii",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p14",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p14",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p14"
+      },
+      "materiale": [
+        "Comentariu real (dacă există) sau întrebarea formulată de brand",
+        "Capturi: pagina invitatului, butonul «Descarcă tot»"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F9",
+        "F11"
+      ],
+      "kpi_principal": "Comentarii cu întrebări noi (material pentru seria următoare)",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P15",
+      "numar": 15,
+      "saptamana": 5,
+      "faza": "educatie",
+      "data": "2027-01-17",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "ID",
+      "persona": "P2",
+      "etapa": "TOFU",
+      "titlu": "Botez: 5 cadre pe care nu le prinde nimeni (decât invitații)",
+      "obiectiv": "Deschide publicul P2 (părinți), mai ales pe Facebook și Instagram.",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "7 slide-uri",
+      "hook_ecran": "5 cadre de la botez pe care nu le prinde nimeni. În afară de invitați.",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — Titlu + «01/07».",
+        "2 — «01 Nașa, în mașină, cu bebelușul adormit.»",
+        "3 — «02 Bunicii, în primul rând, în biserică.»",
+        "4 — «03 Verișorii care se joacă sub masă.»",
+        "5 — «04 Tata, la 23:00, cu bebelușul în brațe pe ringul de dans.»",
+        "6 — «05 Masa voastră, din unghiul invitaților.»",
+        "7 — «Voi stați cu bebelușul. Invitații fac pozele. Un cod QR pe masă și le găsiți pe toate a doua zi.» + CTA + logo."
+      ],
+      "descriere": {
+        "tiktok": "Voi stați cu bebelușul. Invitații fac pozele 🤍",
+        "instagram": "La botez, voi stați cu bebelușul. Pozele le fac alții: nașa în mașină, bunicii în biserică, tata pe ringul de dans la 23:00.\n\nUn cod QR pe masă și le găsiți pe toate a doua zi, într-un singur loc, fără să le cereți cuiva. Fără aplicație și fără cont pentru invitați.\n\nSalvează pentru botezul vostru 🤍",
+        "facebook": "La botez, voi stați cu bebelușul. Pozele le fac invitații: nașa, bunicii, verișorii. Un cod QR pe masă și le găsiți pe toate a doua zi, într-un singur loc.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#botez",
+          "#botez2027",
+          "#mamica",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#botez",
+          "#botez2027",
+          "#bebelus",
+          "#nasi",
+          "#mamica",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#botez",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Salvează pentru botezul vostru",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p15",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p15",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p15"
+      },
+      "materiale": [
+        "Ilustrații sau fotografii stock licențiate (fără copii reali identificabili fără acord)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F1",
+        "F2"
+      ],
+      "kpi_principal": "Acoperire Facebook; salvări IG",
+      "varianta_test": "",
+      "note": "Imagini cu copii: doar stock licențiat sau ilustrații. Niciodată copii reali fără acordul ambilor părinți."
+    },
+    {
+      "id": "P16",
+      "numar": 16,
+      "saptamana": 6,
+      "faza": "educatie",
+      "data": "2027-01-19",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "PV",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "De ce am făcut Memories (povestea fondatorului)",
+      "obiectiv": "Umanizează brandul; crește încrederea și urmăritorii.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "30–45 s",
+      "hook_ecran": "De ce am făcut Memories:",
+      "hook_voce": "{{POVESTE_FONDATOR}} — prima propoziție",
+      "script": [
+        "0–3 s: proprietarul la birou sau la o masă (sau mâini + voce), hook pe ecran.",
+        "3–25 s: {{POVESTE_FONDATOR}}, spusă în 3–5 propoziții, cu B-roll din aplicație și de la evenimente.",
+        "25–38 s: «Așa că am făcut ceva simplu: un cod QR, fără aplicație și fără cont, iar pozele le vezi doar tu.»",
+        "38–45 s: «Dacă ai un eveniment anul ăsta, aș vrea să-l încerci.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Povestea din spatele unui cod QR 🤍",
+        "instagram": "{{POVESTE_FONDATOR}}\n\nAșa a apărut Memories: un cod QR pe masă, fără aplicație și fără cont pentru invitați, iar pozele le vede doar organizatorul.\n\nDacă ai un eveniment anul acesta, ne-ar bucura să-l încerci.",
+        "facebook": "{{POVESTE_FONDATOR}}\n\nAșa a apărut Memories: un cod QR pe masă, fără aplicație și fără cont. {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#antreprenor",
+          "#startupromania",
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#antreprenor",
+          "#startupromania",
+          "#nunta2027",
+          "#povesteanoastra",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Urmărește-ne",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p16",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p16",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p16"
+      },
+      "materiale": [
+        "Filmare cu proprietarul (preferabil) sau voce + B-roll"
+      ],
+      "dependente": [
+        "{{POVESTE_FONDATOR}} de la proprietar — postarea e blocată până atunci; fallback: mută postarea 18 aici și pe aceasta în săptămâna următoare",
+        "Aprobarea textului final de către proprietar [APROBARE OM]"
+      ],
+      "fapte_folosite": [
+        "F1",
+        "F11"
+      ],
+      "kpi_principal": "Urmăritori noi; comentarii",
+      "varianta_test": "",
+      "note": "Agentul nu inventează nicio poveste. Doar textul primit de la proprietar."
+    },
+    {
+      "id": "P17",
+      "numar": 17,
+      "saptamana": 6,
+      "faza": "educatie",
+      "data": "2027-01-21",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "ID",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Tutorial: cum tipărești cartonașele cu QR",
+      "obiectiv": "Utilitate practică; distribuie șablonul; arată fluxul real.",
+      "format": {
+        "tiktok": "Tutorial ecran 9:16 cu voce",
+        "instagram": "Reel (tutorial)",
+        "facebook": "Video nativ (tutorial)"
+      },
+      "durata": "35–50 s",
+      "hook_ecran": "Cartonașe cu cod QR pentru mese, tipărite acasă. Tutorial.",
+      "hook_voce": "Îți arăt cum faci cartonașele cu QR pentru mese, acasă, în cinci minute.",
+      "script": [
+        "0–3 s: rezultatul final: 3 cartonașe pe masă. Hook.",
+        "3–12 s: ecran: în evenimentul tău, «Descarcă codul QR (SVG)» — «SVG-ul rămâne clar la orice mărime».",
+        "12–25 s: în șablon: înlocuiești codul, scrii numele evenimentului și textul (ex. «Scanează și adaugă pozele tale de azi»).",
+        "25–35 s: tipărire pe carton 250–300 g, tăiere, suport sau ramă.",
+        "35–42 s: test obligatoriu: scanezi cartonașul tipărit cu două telefoane diferite.",
+        "42–50 s: «Șablonul: scrie «QR» în comentarii.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Șablonul gratuit: scrie «QR» în comentarii ✂️",
+        "instagram": "Cartonașe cu cod QR pentru mese, făcute acasă:\n\n1. Descarci codul QR în SVG (rămâne clar la orice mărime).\n2. Îl pui în șablonul nostru, cu numele evenimentului.\n3. Tipărești pe carton de 250–300 g și tai.\n4. Testezi cartonașul tipărit cu două telefoane diferite.\n\nCodul QR rămâne același și după activare, deci îl poți tipări din timp. Scrie «QR» și îți trimitem șablonul ✂️",
+        "facebook": "Cartonașe cu cod QR pentru mese, tipărite acasă: descarci codul în SVG, îl pui în șablon, tipărești pe carton gros și testezi cu două telefoane. Codul rămâne același și după activare.\n\nScrie «QR» pentru șablon. Creezi evenimentul aici: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#diy",
+          "#papetarienunta",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta2027",
+          "#diynunta",
+          "#papetarienunta",
+          "#decornunta",
+          "#organizarenunta",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Scrie «QR» în comentarii",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p17",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p17",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p17"
+      },
+      "materiale": [
+        "Înregistrare de ecran: descărcarea SVG",
+        "Șablonul de cartonaș (07 §3)",
+        "Filmare: tipărire, tăiere, scanare cu 2 telefoane"
+      ],
+      "dependente": [
+        "Șablonul de cartonaș publicat: https://memories.avify.ro/sabloane (produs la P07; activ după deploy)"
+      ],
+      "fapte_folosite": [
+        "F2",
+        "F16"
+      ],
+      "kpi_principal": "Comentarii «QR»; salvări",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P18",
+      "numar": 18,
+      "saptamana": 6,
+      "faza": "educatie",
+      "data": "2027-01-24",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "DV",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "Unirea face… albumul (24 ianuarie)",
+      "obiectiv": "Joc de cuvinte de Ziua Unirii; distribuiri ușoare.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "8–10 s",
+      "hook_ecran": "Unirea face… albumul.",
+      "hook_voce": "",
+      "script": [
+        "0–3 s: 20 de miniaturi de poze împrăștiate pe ecran (foaie de contact dezordonată).",
+        "3–6 s: se adună, una câte una, într-o grilă perfectă de foaie de contact. Text: «Unirea face… albumul.»",
+        "6–9 s: «La mulți ani, România! 🇷🇴 Toate pozele invitaților, într-un singur loc.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Unirea face… albumul 😄 La mulți ani, România!",
+        "instagram": "Unirea face puterea. Și albumul 😄\n\nLa mulți ani de Ziua Unirii Principatelor! Toate pozele invitaților, într-un singur loc.",
+        "facebook": "Unirea face puterea. Și albumul 😄 La mulți ani de Ziua Unirii Principatelor!"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#24ianuarie",
+          "#ziuaunirii",
+          "#romania",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#24ianuarie",
+          "#ziuaunirii",
+          "#romania",
+          "#amintiri",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#24ianuarie"
+        ]
+      },
+      "cta": "Fără CTA de vânzare",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p18",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p18",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p18"
+      },
+      "materiale": [
+        "Animație foaie de contact (miniaturi abstracte/stock)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [],
+      "kpi_principal": "Distribuiri",
+      "varianta_test": "",
+      "note": "Fallback pentru postarea 16 dacă povestea fondatorului nu e gata: aceasta se mută pe 19 ianuarie."
+    },
+    {
+      "id": "P19",
+      "numar": 19,
+      "saptamana": 7,
+      "faza": "educatie",
+      "data": "2027-01-26",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "PB",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "5 lucruri pe care mirii le regretă după nuntă",
+      "obiectiv": "Format listă cu vizionare completă mare; Memories e doar unul din cele 5 puncte.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "25–30 s",
+      "hook_ecran": "5 lucruri pe care mirii le regretă după nuntă. Ultimul e cel mai des.",
+      "hook_voce": "",
+      "script": [
+        "0–2 s: hook; contor mono «5».",
+        "2–7 s: «05 Că n-au mâncat nimic la propria nuntă.»",
+        "7–12 s: «04 Că n-au stat 5 minute doar ei doi.»",
+        "12–17 s: «03 Că n-au avut videograf.»",
+        "17–22 s: «02 Că au stat prea mult la poze de grup.»",
+        "22–28 s: «01 Că n-au pozele invitaților. Și nu le mai primesc niciodată.» — cartonaș QR + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Tu care ai regreta cel mai mult? 👇",
+        "instagram": "Cele mai frecvente regrete după nuntă, din ce ne povestesc cuplurile:\n\n05 N-am mâncat nimic.\n04 N-am stat 5 minute doar noi doi.\n03 N-am avut videograf.\n02 Prea mult timp la pozele de grup.\n01 N-avem pozele invitaților.\n\nPrimele patru le rezolvi cu un program bun. Pe ultimul, cu un cod QR pe masă. Care dintre ele ți se pare cel mai greu de evitat?",
+        "facebook": "Cele mai frecvente regrete după nuntă: n-am mâncat, n-am stat 5 minute doar noi doi, n-am avut videograf, prea mult timp la poze de grup și... n-avem pozele invitaților.\n\nPe ultimul îl rezolvi cu un cod QR pe masă: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Scrie-ne în comentarii",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p19",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p19",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p19"
+      },
+      "materiale": [
+        "B-roll nuntă (banca de filmări / stock)",
+        "Contor animat"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2"
+      ],
+      "kpi_principal": "Vizionare completă ≥ 30%; comentarii",
+      "varianta_test": "Hook B: «Lucrul pe care toți mirii îl regretă și nimeni nu-l spune înainte.»",
+      "note": "Nu se prezintă drept studiu sau statistică. Formularea «din ce ne povestesc cuplurile» se folosește doar după ce există conversații reale; altfel: «cele mai frecvente regrete de pe forumurile de mirese»."
+    },
+    {
+      "id": "P20",
+      "numar": 20,
+      "saptamana": 7,
+      "faza": "educatie",
+      "data": "2027-01-28",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "IN",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Grup de WhatsApp vs. link de Drive vs. cod QR",
+      "obiectiv": "Comparație corectă; arată diferențiatorii fără a numi produse comerciale.",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "6 slide-uri",
+      "hook_ecran": "Grup de WhatsApp, link de Drive sau cod QR? Comparație sinceră.",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — Titlu + trei pictograme.",
+        "2 — «Grupul de WhatsApp: ușor de pornit. Dar ai nevoie de numărul fiecăruia, pozele se pierd printre mesaje și ajung de obicei comprimate.»",
+        "3 — «Linkul de Drive: păstrează calitatea. Dar mulți invitați nu știu unde să apese sau li se cere cont.»",
+        "4 — «Codul QR Memories: scanezi și încarci din browser. Fără cont, fără aplicație, cu originalele.»",
+        "5 — Tabel cu 5 rânduri (fără numere de telefon · fără cont · originale · într-un singur loc · ștergere automată), bife ✓ / — pentru fiecare variantă.",
+        "6 — «Alege ce ți se potrivește. Dacă vrei simplu pentru invitați, link în bio.» + logo."
+      ],
+      "descriere": {
+        "tiktok": "Comparație sinceră. Tu ce ai folosi?",
+        "instagram": "Trei feluri de a strânge pozele invitaților, cu bune și rele:\n\n• Grupul de WhatsApp — ușor de pornit, dar ai nevoie de numărul fiecăruia, pozele se pierd printre mesaje și ajung de obicei comprimate.\n• Linkul de Drive — păstrează calitatea, dar mulți invitați se încurcă sau li se cere cont.\n• Codul QR — scanezi și încarci din browser, fără cont și fără aplicație, cu originalele.\n\nTu ce ai folosit la ultimul eveniment?",
+        "facebook": "Grup de WhatsApp, link de Drive sau cod QR? Fiecare are bune și rele: WhatsApp e ușor, dar comprimă de obicei pozele și le pierzi printre mesaje; Drive păstrează calitatea, dar invitații se încurcă; un cod QR e scanat și gata, cu originalele.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Spune-ne ce ai folosit",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p20",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p20",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p20"
+      },
+      "materiale": [
+        "6 slide-uri carusel",
+        "Tabel comparativ în paleta brandului"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F1",
+        "F7",
+        "F14"
+      ],
+      "kpi_principal": "Salvări; comentarii",
+      "varianta_test": "",
+      "note": "Nu se numesc mărci comerciale de aplicații de poze pentru evenimente. WhatsApp și Drive apar doar ca categorii generice de folosire; formularea «de obicei comprimate» e obligatorie (WhatsApp are opțiune HD)."
+    },
+    {
+      "id": "P21",
+      "numar": 21,
+      "saptamana": 7,
+      "faza": "educatie",
+      "data": "2027-01-31",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "ID",
+      "persona": "P3",
+      "etapa": "TOFU",
+      "titlu": "Majorat: 6 idei ca toată lumea să-ți trimită pozele",
+      "obiectiv": "Public P3 (majorate, aniversări); idei amuzante de afișare a codului.",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "8 slide-uri",
+      "hook_ecran": "Organizezi un majorat? 6 idei ca toată lumea să trimită pozele.",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — Titlu + «01/08».",
+        "2 — «01 Codul QR pe paharele de shot (autocolant).»",
+        "3 — «02 Pe un panou mare la intrare: «Scanează și trimite».»",
+        "4 — «03 Pe meniul de băuturi.»",
+        "5 — «04 Pe ecran, între videoclipuri, la DJ.»",
+        "6 — «05 Provocarea: cea mai amuzantă poză până la miezul nopții câștigă un tort mic.»",
+        "7 — «06 Linkul pe grupul invitaților, a doua zi dimineață.»",
+        "8 — CTA + logo."
+      ],
+      "descriere": {
+        "tiktok": "A 5-a e preferata noastră 🎂",
+        "instagram": "Majorat, aniversare sau banchet? 6 idei ca toată lumea să trimită pozele:\n\n01 Codul QR pe paharele de shot.\n02 Un panou la intrare.\n03 Pe meniul de băuturi.\n04 Pe ecran, la DJ.\n05 Provocarea: cea mai amuzantă poză câștigă un tort mic.\n06 Linkul pe grup, a doua zi dimineață.\n\nInvitații scanează și încarcă din browser, fără aplicație. Salvează pentru petrecerea ta 🎂",
+        "facebook": "Organizezi un majorat? Pune codul QR pe pahare, pe meniu sau la DJ, și toată lumea își încarcă pozele din telefon, fără aplicație. Tu le ai pe toate a doua zi.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#majorat",
+          "#aniversare",
+          "#petrecere",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#majorat",
+          "#aniversare",
+          "#petrecere",
+          "#banchet",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#majorat",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Salvează pentru petrecerea ta",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p21",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p21",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p21"
+      },
+      "materiale": [
+        "8 slide-uri carusel cu mockup-uri (pahar, panou, meniu)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F1",
+        "F2"
+      ],
+      "kpi_principal": "Salvări; acoperire Facebook (părinți)",
+      "varianta_test": "",
+      "note": "Ideea 05 (concursul) e o sugestie pentru organizator, nu un concurs organizat de Memories."
+    },
+    {
+      "id": "P22",
+      "numar": 22,
+      "saptamana": 8,
+      "faza": "educatie",
+      "data": "2027-02-02",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "PR",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Galeria live: pozele apar în timp ce petrecerea e în toi",
+      "obiectiv": "Momentul «wow» al produsului; candidat pentru reclamă.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "15–20 s",
+      "hook_ecran": "Uite cum apar pozele în timp ce petrecerea e în toi.",
+      "hook_voce": "",
+      "script": [
+        "0–2 s: hook; două dispozitive în cadru: un telefon (invitatul) și un laptop/tabletă (organizatorul), galeria goală.",
+        "2–10 s: pe telefon se încarcă 3 poze; pe laptop apar, una câte una, cu eticheta «Live» și mesajul «3 fișiere noi în galerie».",
+        "10–15 s: al doilea telefon trimite un video; apare și el.",
+        "15–19 s: «Fără refresh. Fără să ceri nimic nimănui.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Fără refresh. Apare singur ✨",
+        "instagram": "Invitatul încarcă. Tu vezi poza apărând în galerie, câteva secunde mai târziu, fără să reîncarci pagina.\n\nPerfect ca să vezi încă din seara nunții ce au prins invitații (și cine a filmat hora din mijlocul ringului) ✨",
+        "facebook": "Invitatul încarcă, tu vezi poza apărând în galerie câteva secunde mai târziu, fără să reîncarci pagina. Încă din seara evenimentului.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p22",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p22",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p22"
+      },
+      "materiale": [
+        "Filmare reală cu două dispozitive, un singur cadru, eveniment de test",
+        "Fișiere de test"
+      ],
+      "dependente": [
+        "Evenimentul de test activ"
+      ],
+      "fapte_folosite": [
+        "F8"
+      ],
+      "kpi_principal": "Vizionare completă; candidat pentru Spark Ads",
+      "varianta_test": "",
+      "note": "Fără afirmații de genul «instant» sau «în 1 secundă»: arătăm timpul real din filmare."
+    },
+    {
+      "id": "P23",
+      "numar": 23,
+      "saptamana": 8,
+      "faza": "educatie",
+      "data": "2027-02-04",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "ID",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "10 texte pentru cartonașul cu QR",
+      "obiectiv": "Conținut foarte salvabil; consolidează autoritatea.",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "7 slide-uri",
+      "hook_ecran": "10 texte pentru cartonașul cu QR de la nuntă. Salvează-l.",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — Titlu + «10».",
+        "2 — «Clasice»: «Ai prins un moment frumos? Scanează și trimite-ni-l.» / «Ajută-ne să păstrăm ziua de azi: scanează și încarcă pozele tale.»",
+        "3 — «Amuzante»: «Fotograful nu le poate prinde pe toate. Tu da.» / «Dacă ai filmat hora, te iubim. Scanează.»",
+        "4 — «Scurte»: «Scanează. Alege. Gata.» / «Pozele tale, albumul nostru.»",
+        "5 — «Pentru invitații mai în vârstă»: «Deschide camera telefonului, îndreaptă-l spre pătrățel și apasă pe link.»",
+        "6 — «Romantice»: «Ziua noastră, prin ochii voștri.» / «Fiecare poză a voastră e o amintire în plus pentru noi.» / «Mulțumim că sunteți aici. Lăsați-ne și amintirile.»",
+        "7 — CTA: «Care e preferatul tău? Și creează-ți codul QR gratuit — link în bio.» + logo."
+      ],
+      "descriere": {
+        "tiktok": "Care e preferatul tău? 1–10 👇",
+        "instagram": "10 texte pentru cartonașul cu QR, de la clasic la amuzant. Salvează postarea și alege-l pe cel care vă seamănă.\n\nPreferatul nostru: «Ziua noastră, prin ochii voștri.»\n\nCare e preferatul tău? 👇",
+        "facebook": "10 texte pentru cartonașul cu QR de la nuntă, de la «Scanează. Alege. Gata.» la «Ziua noastră, prin ochii voștri.» Care e preferatul vostru?\n\nCodul QR îl creezi gratuit aici: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#papetarienunta",
+          "#mireasa",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta2027",
+          "#papetarienunta",
+          "#decornunta",
+          "#mireasa",
+          "#organizarenunta",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Salvează-l",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p23",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p23",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p23"
+      },
+      "materiale": [
+        "7 slide-uri carusel, tipografie Newsreader"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F16"
+      ],
+      "kpi_principal": "Salvări ≥ 4% din acoperire",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P24",
+      "numar": 24,
+      "saptamana": 8,
+      "faza": "educatie",
+      "data": "2027-02-07",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "ID",
+      "persona": "P4",
+      "etapa": "MOFU",
+      "titlu": "Team building și conferințe: pozele colegilor într-un loc",
+      "obiectiv": "Deschide canalul B2B corporate; DM-uri de la HR/office manageri.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "15–20 s",
+      "hook_ecran": "Team building-ul s-a terminat. Pozele sunt în 60 de telefoane.",
+      "hook_voce": "",
+      "script": [
+        "0–3 s: hook; B-roll de birou/team building (stock licențiat).",
+        "3–8 s: «Fără grup de WhatsApp cu toată firma. Fără conturi noi.»",
+        "8–13 s: «Un cod QR pe ecran sau în email. Colegii încarcă din browser.»",
+        "13–18 s: «Pentru firme: creăm noi evenimentul, cu factură. Scrie-ne.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "HR, asta e pentru voi 📩",
+        "instagram": "Team building, petrecerea de firmă sau conferința s-au terminat, iar pozele sunt în 60 de telefoane.\n\nUn cod QR pe ecran sau într-un email, și colegii încarcă din browser, fără conturi noi și fără grup de WhatsApp cu toată firma. Pozele le vede doar organizatorul și sunt găzduite în UE.\n\nPentru firme creăm noi evenimentul, cu prețul stabilit în scris și factură. Scrie-ne în mesaj privat 📩",
+        "facebook": "Pentru firme: team building, conferință sau petrecere de firmă? Un cod QR pe ecran și colegii încarcă pozele din browser, fără conturi noi. Creăm noi evenimentul, cu prețul stabilit în scris și factură. Scrie-ne în mesaj privat sau la {{EMAIL_CONTACT}}.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#teambuilding",
+          "#corporate",
+          "#hr",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#teambuilding",
+          "#evenimentcorporate",
+          "#petrecereadefirma",
+          "#hr",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#teambuilding",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Scrie-ne în mesaj privat",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p24",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p24",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p24"
+      },
+      "materiale": [
+        "B-roll corporate (stock licențiat)"
+      ],
+      "dependente": [
+        "{{EMAIL_CONTACT}} completat"
+      ],
+      "fapte_folosite": [
+        "F1",
+        "F2",
+        "F11",
+        "F13"
+      ],
+      "kpi_principal": "Mesaje B2B",
+      "varianta_test": "",
+      "note": "Cererile B2B se escaladează la proprietar (06 §5); agentul nu negociază prețul."
+    },
+    {
+      "id": "P25",
+      "numar": 25,
+      "saptamana": 9,
+      "faza": "educatie",
+      "data": "2027-02-09",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "IN",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Ce se întâmplă cu pozele când expiră perioada aleasă? (răspunsul sincer)",
+      "obiectiv": "Explică păstrarea, avertizările, prelungirea; elimină teama de pierdere.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "20–25 s",
+      "hook_ecran": "Ce se întâmplă cu pozele când expiră perioada? Răspunsul sincer.",
+      "hook_voce": "",
+      "script": [
+        "0–2 s: hook; calendar mono care avansează.",
+        "2–8 s: «Le păstrăm cât alegi: o lună, 3 sau 6 luni.»",
+        "8–14 s: «Înainte de ștergere primești emailuri: cu 30 de zile, cu 7 zile și cu o zi înainte.» — trei plicuri.",
+        "14–19 s: «Vrei mai mult? Prelungești oricând, plătind doar diferența.»",
+        "19–24 s: «De ce le ștergem? Pentru că sunt ale tale, nu ale noastre. Le descarci și le păstrezi tu.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Sunt ale tale, nu ale noastre 🤍",
+        "instagram": "Ce se întâmplă cu pozele după perioada aleasă?\n\n• Le păstrăm cât alegi: o lună, 3 sau 6 luni.\n• Primești emailuri de avertizare cu 30 de zile, 7 zile și o zi înainte de ștergere.\n• Vrei mai mult timp? Prelungești oricând, plătind doar diferența.\n• Le descarci oricând, cu originalele, într-o arhivă ZIP.\n\nLe ștergem automat pentru că sunt ale tale, nu ale noastre.",
+        "facebook": "Ce se întâmplă cu pozele? Le păstrăm cât alegi (o lună, 3 sau 6 luni), primești emailuri cu 30, 7 și o zi înainte de ștergere, poți prelungi oricând plătind diferența și le descarci oricând, cu originalele.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p25",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p25",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p25"
+      },
+      "materiale": [
+        "Animație calendar + plicuri"
+      ],
+      "dependente": [
+        "Opțiunile de păstrare verificate pe site în ziua publicării"
+      ],
+      "fapte_folosite": [
+        "F9",
+        "F14",
+        "F15"
+      ],
+      "kpi_principal": "Salvări; scăderea întrebărilor despre păstrare",
+      "varianta_test": "",
+      "note": "Opțiunile de păstrare actualizate pe 2026-12-11: o lună, 3 sau 6 luni. La pachetul de o lună, avertizarea „cu 30 de zile” pleacă imediat după activare (pragul e deja atins, `enqueue_retention_notices`); formularea „primești emailuri înainte de ștergere” rămâne adevărată, dar nu promite că primul email vine exact cu 30 de zile înainte la pachetul de o lună."
+    },
+    {
+      "id": "P26",
+      "numar": 26,
+      "saptamana": 9,
+      "faza": "educatie",
+      "data": "2027-02-11",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "PV",
+      "persona": "P5",
+      "etapa": "MOFU",
+      "titlu": "Program pentru parteneri: wedding planneri, fotografi, locații",
+      "obiectiv": "Lansează canalul B2B de parteneri.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "20–25 s",
+      "hook_ecran": "Ești wedding planner, fotograf sau ai o locație de evenimente?",
+      "hook_voce": "Lucrezi cu miri? Avem ceva pentru tine.",
+      "script": [
+        "0–3 s: hook pe hârtie, trei pictograme (agendă, cameră, clădire).",
+        "3–10 s: «Mirii tăi te întreabă mereu: «Cum strângem pozele invitaților?»»",
+        "10–17 s: «Oferă-le un cod QR gata făcut și un cod de reducere personal, pentru clienții tăi.»",
+        "17–23 s: «Scrie-ne «PARTENER» în mesaj privat.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Parteneri: scrie-ne «PARTENER» în mesaj 🤝",
+        "instagram": "Lucrezi cu miri — ca wedding planner, fotograf, videograf, DJ, papetărie sau locație de evenimente?\n\nMirii te întreabă oricum cum să strângă pozele invitaților. Oferă-le un răspuns gata făcut: Memories, cu un cod de reducere personal pentru clienții tăi.\n\nScrie-ne «PARTENER» în mesaj privat și îți trimitem detaliile 🤝",
+        "facebook": "Ești wedding planner, fotograf, DJ sau ai o locație de evenimente? Oferă-le mirilor tăi pozele invitaților cu Memories, cu un cod de reducere personal pentru clienții tăi. Scrie-ne «PARTENER» în mesaj privat sau la {{EMAIL_CONTACT}}."
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#weddingplanner",
+          "#fotografnunta",
+          "#locatienunta",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#weddingplanner",
+          "#fotografnunta",
+          "#locatienunta",
+          "#organizareevenimente",
+          "#nunta2027",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#weddingplanner",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Scrie «PARTENER» în mesaj privat",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p26",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p26",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p26"
+      },
+      "materiale": [
+        "Pictograme linie",
+        "Mesaj automat pregătit (07 §6)"
+      ],
+      "dependente": [
+        "Condițiile programului de parteneri aprobate de proprietar [APROBARE OM] (procentul reducerii, comision da/nu)"
+      ],
+      "fapte_folosite": [
+        "F22"
+      ],
+      "kpi_principal": "Mesaje «PARTENER»",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P27",
+      "numar": 27,
+      "saptamana": 9,
+      "faza": "educatie",
+      "data": "2027-02-14",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "DV",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "Valentine's Day: cererea de azi, nunta de la anul",
+      "obiectiv": "Prinde logodnele de Valentine's; CTA blând: creezi evenimentul de acum.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "12–15 s",
+      "hook_ecran": "Dacă azi a zis «da», ține minte asta pentru nuntă:",
+      "hook_voce": "",
+      "script": [
+        "0–3 s: mână cu inel nou (stock licențiat / AI etichetat), hook-ul.",
+        "3–8 s: «Fotograful îl rezervi primul. Pozele invitaților le rezolvi într-un minut.»",
+        "8–12 s: «Creezi evenimentul gratuit și ai codul QR gata pentru invitații.»",
+        "12–15 s: «Felicitări 🤍» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Felicitări tuturor logodnicilor de azi 💍",
+        "instagram": "Felicitări tuturor celor care au spus azi «da» 💍\n\nUn sfat de la noi: fotograful îl rezervați primul. Pozele invitaților le rezolvați într-un minut: creați evenimentul gratuit și aveți codul QR gata de pus pe invitații. Plătiți doar când îl activați.\n\nEtichetează pe cineva care s-a logodit azi 🤍",
+        "facebook": "Felicitări tuturor celor care s-au logodit azi! Codul QR pentru pozele invitaților îl creați gratuit, ca să-l puneți direct pe invitații: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#valentinesday",
+          "#logodna",
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#valentinesday",
+          "#logodna",
+          "#cerereincasatorie",
+          "#nunta2027",
+          "#mireasa",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#logodna"
+        ]
+      },
+      "cta": "Etichetează pe cineva care s-a logodit azi",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p27",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p27",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p27"
+      },
+      "materiale": [
+        "B-roll inel / mâini (stock licențiat sau AI etichetat)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2",
+        "F16"
+      ],
+      "kpi_principal": "Etichetări; urmăritori noi",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P28",
+      "numar": 28,
+      "saptamana": 10,
+      "faza": "conversie",
+      "data": "2027-02-16",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "PR",
+      "persona": "P1",
+      "etapa": "BOFU",
+      "titlu": "Am creat un eveniment în mai puțin de un minut (cu cronometru)",
+      "obiectiv": "Prima postare a fazei de conversie; scade efortul perceput; candidat de reclamă.",
+      "format": {
+        "tiktok": "Tutorial ecran 9:16 cu voce",
+        "instagram": "Reel (tutorial)",
+        "facebook": "Video nativ (tutorial)"
+      },
+      "durata": "25–40 s",
+      "hook_ecran": "Am creat evenimentul de nuntă în {{TIMP_CREARE}}. Cu cronometru.",
+      "hook_voce": "Cât durează să-ți creezi evenimentul? Cronometrăm.",
+      "script": [
+        "0–2 s: hook; cronometru mono pornit.",
+        "2–20 s: înregistrare de ecran continuă pe telefon: pagina principală → email, nume «Nunta Ana & Vlad», dată → acceptare termeni → «Creează evenimentul» → cod din email → evenimentul în «Evenimentele mele».",
+        "20–26 s: «Descarcă codul QR (PNG)» — cronometrul se oprește la {{TIMP_CREARE}}.",
+        "26–34 s: «Gratuit până aici. Plătești doar când îl activezi, cu cardul.» + «Cod {{COD_PLATFORMA}}: −10% până pe 31 martie».",
+        "34–38 s: logo + «Link în bio»."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Cronometrat 🕐 Cod {{COD_PLATFORMA}}: −10% la activare.",
+        "instagram": "Am cronometrat crearea unui eveniment, de la pagina principală până la codul QR descărcat: {{TIMP_CREARE}}.\n\nFără parole (primești un cod pe email), fără nimic de instalat. Până aici e gratuit; plătești doar când activezi evenimentul, cu cardul.\n\nCu codul {{COD_PLATFORMA}} ai 10% reducere la activare, până pe 31 martie. Link în bio.",
+        "facebook": "Cât durează să creezi evenimentul? Am cronometrat: {{TIMP_CREARE}}, de la pagina principală până la codul QR. Gratuit până aici; plătești doar la activare. Cu codul {{COD_PLATFORMA}} ai 10% reducere, până pe 31 martie.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Creezi gratuit — link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p28",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p28",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p28"
+      },
+      "materiale": [
+        "Înregistrare de ecran continuă, pe telefon, fără tăieturi",
+        "Adresă de email de test (nu personală)"
+      ],
+      "dependente": [
+        "{{TIMP_CREARE}} măsurat real; dacă depășește 90 s, hook: «Am creat evenimentul de nuntă. Uite cât de simplu.»",
+        "Codurile per platformă generate [APROBARE OM]"
+      ],
+      "fapte_folosite": [
+        "F16",
+        "F18",
+        "F19",
+        "F22"
+      ],
+      "kpi_principal": "Evenimente create în 72 h; utilizări cod",
+      "varianta_test": "Hook B: «Creezi evenimentul gratuit azi. Plătești doar când îl activezi.»",
+      "note": ""
+    },
+    {
+      "id": "P29",
+      "numar": 29,
+      "saptamana": 10,
+      "faza": "conversie",
+      "data": "2027-02-18",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "PV",
+      "persona": "P1",
+      "etapa": "BOFU",
+      "titlu": "Povestea primului client (sau: o nuntă, în cifre)",
+      "obiectiv": "Prima dovadă socială reală.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "20–30 s",
+      "hook_ecran": "Varianta A: «{{NUME_CLIENT}} au primit {{NR_FISIERE}} de poze de la invitați.» / Varianta B: «O nuntă cu 120 de invitați. Ce se întâmplă cu un cod QR pe masă:»",
+      "hook_voce": "",
+      "script": [
+        "Varianta A (client real, acord scris): 0–3 s hook; 3–18 s citatul clientului pe ecran + 5–8 cadre alese de client din galeria lor; 18–25 s cifrele reale (fișiere, invitați care au încărcat) din eveniment; 25–30 s logo.",
+        "Varianta B (fără client încă): 0–3 s hook; 3–20 s simulare animată, marcată pe ecran «Exemplu»: masa 1…15, cartonașe QR, contor de fișiere care crește în timpul serii (ora 18:00 → 02:00); 20–26 s «A doua zi: descarci tot, într-o arhivă.»; 26–30 s logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "A: Mulțumim, {{NUME_CLIENT}} 🤍 / B: O seară, toate pozele.",
+        "instagram": "Varianta A: {{CITAT_CLIENT}}\n\nMulțumim, {{NUME_CLIENT}}, că ne-ați lăsat să fim parte din ziua voastră 🤍\n\nVarianta B: Cum arată o nuntă cu un cod QR pe fiecare masă: pozele vin pe parcursul serii, de la ceremonie până la ultimul dans, iar a doua zi le descarci pe toate, într-o arhivă. (Exemplu ilustrativ.)",
+        "facebook": "Varianta A: {{CITAT_CLIENT}} — {{NUME_CLIENT}} 🤍 {{LINK}}\n\nVarianta B: Cum arată o nuntă cu un cod QR pe fiecare masă: pozele vin toată seara, iar a doua zi le descarci pe toate. (Exemplu ilustrativ.) {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p29",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p29",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p29"
+      },
+      "materiale": [
+        "A: acord scris al clientului pentru citat, nume și fiecare imagine + acordul persoanelor recognoscibile",
+        "B: animație cu eticheta «Exemplu»"
+      ],
+      "dependente": [
+        "Varianta A doar cu acord scris [APROBARE OM]; altfel varianta B"
+      ],
+      "fapte_folosite": [
+        "F8",
+        "F9"
+      ],
+      "kpi_principal": "Clicuri pe link; comentarii",
+      "varianta_test": "",
+      "note": "Niciodată testimoniale inventate sau cifre prezentate ca reale când sunt ilustrative."
+    },
+    {
+      "id": "P30",
+      "numar": 30,
+      "saptamana": 10,
+      "faza": "conversie",
+      "data": "2027-02-21",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "IN",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Întrebarea săptămânii #2: merge cu iPhone? Și video 4K?",
+      "obiectiv": "Elimină obiecțiile tehnice (HEIC, video mare, semnal slab).",
+      "format": {
+        "tiktok": "Răspuns video la comentariu (9:16)",
+        "instagram": "Reel cu comentariul pe ecran",
+        "facebook": "Video nativ + comentariul citat"
+      },
+      "durata": "18–22 s",
+      "hook_ecran": "«Merge cu pozele de pe iPhone? Și cu filmările lungi?»",
+      "hook_voce": "",
+      "script": [
+        "0–2 s: comentariul pe ecran.",
+        "2–7 s: «Da: poze de pe iPhone (HEIC) și Android, JPEG, PNG, WebP.»",
+        "7–12 s: «Filmări MP4 și MOV, de până la 1 GB fiecare.»",
+        "12–17 s: «Semnal slab în sală? Încărcarea se pune pe pauză și se reia singură, cât pagina rămâne deschisă.»",
+        "17–21 s: «Altă întrebare? Scrie-o în comentarii.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Da, și cu filmările de pe iPhone 📱",
+        "instagram": "Întrebarea săptămânii: «Merge cu pozele de pe iPhone? Și cu filmările lungi?»\n\n• Poze: HEIC (iPhone), JPEG, PNG, WebP.\n• Video: MP4 și MOV, de până la 1 GB fiecare.\n• Semnal slab? Încărcarea se pune pe pauză și se reia singură, cât pagina rămâne deschisă.\n• Tu descarci originalele.\n\nAltă întrebare? Scrie-o în comentarii.",
+        "facebook": "Merge cu pozele de pe iPhone? Da: HEIC, JPEG, PNG, WebP, plus filmări MP4 și MOV de până la 1 GB fiecare. Iar dacă semnalul e slab, încărcarea se reia singură.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Scrie-ne în comentarii",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p30",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p30",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p30"
+      },
+      "materiale": [
+        "Captură: banda «Uploadul e în pauză din cauza rețelei…» în evenimentul de test (mod avion)"
+      ],
+      "dependente": [
+        "Limitele pachetului verificate pe pagina de activare"
+      ],
+      "fapte_folosite": [
+        "F3",
+        "F4",
+        "F7",
+        "F20"
+      ],
+      "kpi_principal": "Salvări; comentarii",
+      "varianta_test": "",
+      "note": "Nu spune «4K» pe ecran ca garanție; rezoluția nu contează, contează mărimea fișierului (max. 1 GB). Hook-ul cu «4K» din titlu rămâne doar ca întrebare a publicului."
+    },
+    {
+      "id": "P31",
+      "numar": 31,
+      "saptamana": 11,
+      "faza": "conversie",
+      "data": "2027-02-23",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "DV",
+      "persona": "P1",
+      "etapa": "TOFU",
+      "titlu": "Dragobetele (24 februarie): iubirea, în variantă românească",
+      "obiectiv": "Context cultural românesc, emoțional, ușor de distribuit.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "10–12 s",
+      "hook_ecran": "Mâine e Dragobetele. Cine vă face pozele?",
+      "hook_voce": "",
+      "script": [
+        "0–3 s: ghiocei, două mâini (stock licențiat / AI etichetat), hook-ul.",
+        "3–8 s: «Valentine's are trandafiri. Dragobetele are ghiocei. Nunțile românești au 200 de invitați cu telefoane.»",
+        "8–12 s: «Toate pozele lor, într-un singur loc 🤍» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Dragobetele sărută fetele 🌼 Și nunțile au 200 de fotografi.",
+        "instagram": "Mâine e Dragobetele 🌼 Sărbătoarea noastră a iubirii, cu ghiocei în loc de trandafiri.\n\nIar nunțile românești au ceva ce nu are nimeni: 200 de invitați cu telefoane. Toate pozele lor pot ajunge într-un singur loc.",
+        "facebook": "Mâine e Dragobetele 🌼 Iar nunțile românești au 200 de invitați cu telefoane. Toate pozele lor, într-un singur loc: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#dragobete",
+          "#iubire",
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#dragobete",
+          "#iubire",
+          "#traditii",
+          "#nunta2027",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#Dragobete"
+        ]
+      },
+      "cta": "Trimite-i persoanei tale",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p31",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p31",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p31"
+      },
+      "materiale": [
+        "B-roll ghiocei (stock licențiat)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2"
+      ],
+      "kpi_principal": "Distribuiri",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P32",
+      "numar": 32,
+      "saptamana": 11,
+      "faza": "conversie",
+      "data": "2027-02-25",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "ID",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "6 locuri unde să pui codul QR la nuntă",
+      "obiectiv": "Conținut salvabil; inspirație practică cu mockup-uri.",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "8 slide-uri",
+      "hook_ecran": "6 locuri unde să pui codul QR la nuntă (al 4-lea e cel mai bun).",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — Titlu + «01/08».",
+        "2 — «01 Pe fiecare masă, lângă numărul mesei.»",
+        "3 — «02 Pe meniu, în colțul de jos.»",
+        "4 — «03 Pe invitație sau pe cartonașul de confirmare.»",
+        "5 — «04 Pe ecranul din sală, după dansul mirilor — cel mai bun moment: toată lumea tocmai a filmat.»",
+        "6 — «05 La photo corner / oglinda de selfie.»",
+        "7 — «06 Pe mesajul de mulțumire de a doua zi, ca link.»",
+        "8 — CTA: «Codul e același oriunde îl pui. Îl creezi gratuit — link în bio.» + logo."
+      ],
+      "descriere": {
+        "tiktok": "Al 4-lea e cel mai bun. Salvează 📌",
+        "instagram": "Unde pui codul QR ca invitații chiar să-l folosească:\n\n01 Pe fiecare masă, lângă numărul mesei.\n02 Pe meniu.\n03 Pe invitație.\n04 Pe ecranul din sală, imediat după dansul mirilor — toată lumea tocmai a filmat.\n05 La photo corner.\n06 În mesajul de mulțumire de a doua zi, ca link.\n\nE același cod peste tot și rămâne același și după activare. Salvează 📌",
+        "facebook": "6 locuri pentru codul QR la nuntă: pe mese, pe meniu, pe invitație, pe ecranul din sală după dansul mirilor, la photo corner și în mesajul de mulțumire de a doua zi. Același cod, peste tot.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#decornunta",
+          "#mireasa",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta2027",
+          "#decornunta",
+          "#papetarienunta",
+          "#organizarenunta",
+          "#mireasa",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Salvează",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p32",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p32",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p32"
+      },
+      "materiale": [
+        "8 slide-uri cu mockup-uri (masă, meniu, invitație, ecran, oglindă, telefon)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2",
+        "F24"
+      ],
+      "kpi_principal": "Salvări ≥ 4% din acoperire",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P33",
+      "numar": 33,
+      "saptamana": 11,
+      "faza": "conversie",
+      "data": "2027-02-28",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "OF",
+      "persona": "P1",
+      "etapa": "BOFU",
+      "titlu": "Sezonul nunților 2027: cod de reducere până pe 31 martie",
+      "obiectiv": "Ofertă cu termen; vârful de conversie al trimestrului.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "12–15 s",
+      "hook_ecran": "Nunta ta e în 2027? Ai 10% reducere până pe 31 martie.",
+      "hook_voce": "",
+      "script": [
+        "0–2 s: hook; codul {{COD_SEZON}} mare, Plex Mono, accent.",
+        "2–7 s: recapitulare în 3 cadre rapide: scanează → încarcă → descarci tot.",
+        "7–11 s: «Creezi evenimentul gratuit. Aplici codul la activare.»",
+        "11–14 s: «Valabil până pe 31 martie 2027.» + logo + «Link în bio»."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Cod {{COD_SEZON}}: −10% la activare, până pe 31 martie 💍",
+        "instagram": "Pentru toate nunțile din 2027: 10% reducere la activarea Memories cu codul {{COD_SEZON}}, valabil până pe 31 martie 2027.\n\nCreezi evenimentul gratuit, descarci codul QR pentru mese și aplici codul de reducere la plată. Evenimentul se activează imediat.\n\nLink în bio 💍",
+        "facebook": "Pentru nunțile din 2027: 10% reducere la activarea Memories cu codul {{COD_SEZON}}, până pe 31 martie 2027. Creezi evenimentul gratuit și aplici codul la plată.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Aplică codul la activare",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p33",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p33",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p33"
+      },
+      "materiale": [
+        "Tăieturi din postările 2 și 22"
+      ],
+      "dependente": [
+        "{{COD_SEZON}} generat în /admin/discounts (campanie, 10%, valabil până pe 31.03.2027) [APROBARE OM]"
+      ],
+      "fapte_folosite": [
+        "F16",
+        "F18",
+        "F22"
+      ],
+      "kpi_principal": "Utilizări {{COD_SEZON}}; evenimente activate",
+      "varianta_test": "",
+      "note": "Condițiile ofertei (procent, dată) trebuie să fie identice în postare și în cod. Dacă proprietarul alege alt procent, se actualizează postările 33 și 39."
+    },
+    {
+      "id": "P34",
+      "numar": 34,
+      "saptamana": 12,
+      "faza": "conversie",
+      "data": "2027-03-02",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "ID",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "1 martie: checklist-ul de martie pentru nunțile de vară",
+      "obiectiv": "Context Mărțișor; checklist salvabil care include Memories ca un pas.",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "7 slide-uri",
+      "hook_ecran": "Nunta e vara asta? Checklist-ul de martie.",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — «Mărțișor fericit 🤍 Nunta e vara asta? Ce rezolvi în martie.»",
+        "2 — «01 Confirmi meniul și degustarea.»",
+        "3 — «02 Comanzi invitațiile (și pui codul QR pe ele).»",
+        "4 — «03 Alegi verighetele.»",
+        "5 — «04 Faci lista de playlist cu DJ-ul.»",
+        "6 — «05 Rezervi cazarea pentru invitații din alte orașe.»",
+        "7 — CTA: «Codul QR îl creezi gratuit acum; îl activezi înainte de nuntă.» + logo."
+      ],
+      "descriere": {
+        "tiktok": "Mărțișor fericit 🤍 Salvează checklist-ul.",
+        "instagram": "Mărțișor fericit 🤍\n\nDacă nunta e vara asta, martie e luna în care rezolvi:\n01 Meniul și degustarea.\n02 Invitațiile (cu codul QR pe ele).\n03 Verighetele.\n04 Playlistul cu DJ-ul.\n05 Cazarea invitaților din alte orașe.\n\nCodul QR îl creezi gratuit acum și îl activezi înainte de nuntă. Salvează lista.",
+        "facebook": "Mărțișor fericit! Nunta e vara asta? În martie rezolvi meniul, invitațiile (cu codul QR pe ele), verighetele, playlistul și cazarea invitaților. Codul QR îl creezi gratuit acum: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#martisor",
+          "#nunta2027",
+          "#mireasa",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#martisor",
+          "#nunta2027",
+          "#organizarenunta",
+          "#mireasa",
+          "#checklistnunta",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027"
+        ]
+      },
+      "cta": "Salvează lista",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p34",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p34",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p34"
+      },
+      "materiale": [
+        "7 slide-uri; motiv grafic șnur alb-roșu discret (doar ca accent)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2",
+        "F16"
+      ],
+      "kpi_principal": "Salvări",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P35",
+      "numar": 35,
+      "saptamana": 12,
+      "faza": "conversie",
+      "data": "2027-03-04",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "PV",
+      "persona": "P1",
+      "etapa": "BOFU",
+      "titlu": "Reacția: mireasa vede pentru prima dată pozele invitaților",
+      "obiectiv": "Emoție reală; cel mai puternic material de reclamă al trimestrului.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "20–30 s",
+      "hook_ecran": "Prima dată când vede pozele invitaților de la nunta ei:",
+      "hook_voce": "",
+      "script": [
+        "Varianta A (client real sau influencer, acord scris): 0–3 s hook; 3–20 s fața/mâinile clientei derulând galeria, reacții spontane, 3–4 poze alese de ea; 20–26 s citatul ei pe ecran; 26–30 s logo.",
+        "Varianta B (fără reacție reală): răspuns video la cel mai bun comentariu al lunii + recapitularea celor 3 pași; nu se simulează reacții cu actori prezentați ca clienți."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "A: Momentul ăsta 🥹 / B: Răspundem la întrebarea voastră 👇",
+        "instagram": "Varianta A: {{CITAT_CLIENT}}\n\nMulțumim, {{NUME_CLIENT}}, că ne-ai lăsat să filmăm momentul 🤍\n\nVarianta B: text adaptat comentariului ales.",
+        "facebook": "Varianta A: {{CITAT_CLIENT}} — {{NUME_CLIENT}} 🤍 {{LINK}}\n\nVarianta B: text adaptat comentariului ales. {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p35",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p35",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p35"
+      },
+      "materiale": [
+        "A: filmare de la client/influencer + acorduri scrise",
+        "B: comentariul ales"
+      ],
+      "dependente": [
+        "Varianta A doar cu acord scris [APROBARE OM]"
+      ],
+      "fapte_folosite": [
+        "F8",
+        "F9"
+      ],
+      "kpi_principal": "Distribuiri; candidat Spark Ads / reclamă Meta",
+      "varianta_test": "",
+      "note": "Dacă e o colaborare cu influencer: marcaj «Parteneriat plătit» / «#reclamă»."
+    },
+    {
+      "id": "P36",
+      "numar": 36,
+      "saptamana": 12,
+      "faza": "conversie",
+      "data": "2027-03-07",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "DV",
+      "persona": "P2",
+      "etapa": "TOFU",
+      "titlu": "8 Martie: pentru mamele care organizează tot",
+      "obiectiv": "Emoție pentru P2/P3 (mame), mai ales pe Facebook.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "12–15 s",
+      "hook_ecran": "Pentru mama care organizează tot și nu apare în nicio poză.",
+      "hook_voce": "",
+      "script": [
+        "0–3 s: mâini de mamă care aranjează o masă de botez (stock licențiat), hook-ul.",
+        "3–9 s: «La botez, la majorat, la nuntă: ea organizează, ea servește, ea face pozele. Și nu apare în niciuna.»",
+        "9–13 s: «Anul ăsta, pozele le fac invitații. Ea apare în toate.» + «La mulți ani, de 8 Martie 🌷»",
+        "13–15 s: logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Etichetează o mamă care merită să apară în poze 🌷",
+        "instagram": "Pentru mama care organizează tot: botezul, majoratul, nunta. Ea aranjează, ea servește, ea face pozele. Și nu apare în niciuna.\n\nLa mulți ani, de 8 Martie 🌷 Etichetează o mamă care merită să apară în poze.",
+        "facebook": "Pentru mama care organizează tot și nu apare în nicio poză: la mulți ani, de 8 Martie 🌷 La următoarea petrecere, pozele le fac invitații: {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#8martie",
+          "#mama",
+          "#botez",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#8martie",
+          "#ziuamamei",
+          "#mama",
+          "#botez",
+          "#familie",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#8Martie"
+        ]
+      },
+      "cta": "Etichetează o mamă",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p36",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p36",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p36"
+      },
+      "materiale": [
+        "B-roll stock licențiat"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F2"
+      ],
+      "kpi_principal": "Distribuiri și etichetări pe Facebook",
+      "varianta_test": "",
+      "note": ""
+    },
+    {
+      "id": "P37",
+      "numar": 37,
+      "saptamana": 13,
+      "faza": "conversie",
+      "data": "2027-03-09",
+      "zi": "Marți",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "IN",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Mit: «Invitații mei nu sunt tehnici»",
+      "obiectiv": "Reia obiecția nr. 1 în faza de conversie, cu pașii exacți pentru invitați.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "15–20 s",
+      "hook_ecran": "Mit: «Invitații mei nu sunt tehnici.»",
+      "hook_voce": "",
+      "script": [
+        "0–2 s: ștampila «MIT» peste hook.",
+        "2–12 s: pașii, mari, pe ecran, cu filmarea telefonului: «1. Deschide camera.» «2. Îndreaptă-o spre pătrățel.» «3. Apasă pe link.» «4. Alege poze.»",
+        "12–16 s: «Fără cont. Fără aplicație. Fără parole. iPhone sau Android.»",
+        "16–19 s: «Pune pașii ăștia și pe cartonaș.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "4 pași. Atât. Pune-i și pe cartonaș 📲",
+        "instagram": "Mit: «Invitații mei nu sunt tehnici.»\n\nNici nu trebuie să fie:\n1. Deschid camera telefonului.\n2. O îndreaptă spre codul QR.\n3. Apasă pe link.\n4. Aleg pozele.\n\nFără cont, fără aplicație, fără parole, pe orice telefon. Pune pașii ăștia și pe cartonaș, pentru invitații mai în vârstă.",
+        "facebook": "«Invitații mei nu sunt tehnici.» Nici nu trebuie: deschid camera, o îndreaptă spre codul QR, apasă pe link și aleg pozele. Fără cont, fără aplicație.\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Pune pașii pe cartonaș",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p37",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p37",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p37"
+      },
+      "materiale": [
+        "Filmare: telefon scanând cartonașul (banca de filmări)"
+      ],
+      "dependente": [],
+      "fapte_folosite": [
+        "F1",
+        "F2",
+        "F19"
+      ],
+      "kpi_principal": "Salvări; distribuiri",
+      "varianta_test": "Hook B: ««Încă o aplicație de instalat?» Nu. Zero.»",
+      "note": ""
+    },
+    {
+      "id": "P38",
+      "numar": 38,
+      "saptamana": 13,
+      "faza": "conversie",
+      "data": "2027-03-11",
+      "zi": "Joi",
+      "ore": {
+        "tiktok": "19:00",
+        "instagram": "19:30",
+        "facebook": "20:00"
+      },
+      "stare": "planificat",
+      "pilon": "IN",
+      "persona": "P1",
+      "etapa": "MOFU",
+      "titlu": "Cele mai frecvente 5 întrebări + anunț LIVE",
+      "obiectiv": "Recapitulare FAQ; anunță o sesiune live de întrebări (duminică).",
+      "format": {
+        "tiktok": "Mod foto (carusel vertical 9:16)",
+        "instagram": "Carusel 4:5",
+        "facebook": "Album 4:5"
+      },
+      "durata": "7 slide-uri",
+      "hook_ecran": "Cele 5 întrebări pe care ni le-ați pus cel mai des.",
+      "hook_voce": "",
+      "script": [],
+      "slideuri": [
+        "1 — Titlu + «5».",
+        "2–6 — câte o întrebare/răspuns: cele mai frecvente 5 din registrul de comentarii (06 §5), răspunsuri doar din 01 §3.",
+        "7 — «Mai ai întrebări? Live duminică, {{ORA_LIVE}}, pe TikTok și Instagram.» + logo."
+      ],
+      "descriere": {
+        "tiktok": "Live duminică, {{ORA_LIVE}}. Adu-ți întrebările 🎙️",
+        "instagram": "Cele 5 întrebări pe care ni le-ați pus cel mai des, cu răspunsurile pe scurt. Și pentru tot restul: live duminică, la {{ORA_LIVE}}, aici pe Instagram și pe TikTok 🎙️",
+        "facebook": "Cele 5 întrebări pe care ni le-ați pus cel mai des, cu răspunsurile pe scurt. Mai ai una? Scrie-o în comentarii. {{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Vino la live",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p38",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p38",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p38"
+      },
+      "materiale": [
+        "Întrebările din registrul de comentarii",
+        "7 slide-uri"
+      ],
+      "dependente": [
+        "Proprietarul confirmă că poate ține live-ul [APROBARE OM]; altfel slide-ul 7 devine «Scrie-ne în comentarii»"
+      ],
+      "fapte_folosite": [
+        "din registru, doar F1–F26"
+      ],
+      "kpi_principal": "Participanți la live; salvări",
+      "varianta_test": "",
+      "note": "Live-ul îl ține proprietarul (agentul pregătește lista de întrebări și răspunsuri). TikTok Live cere un număr minim de urmăritori: verifică eligibilitatea; dacă nu, live doar pe Instagram."
+    },
+    {
+      "id": "P39",
+      "numar": 39,
+      "saptamana": 13,
+      "faza": "conversie",
+      "data": "2027-03-14",
+      "zi": "Duminică",
+      "ore": {
+        "tiktok": "20:00",
+        "instagram": "20:30",
+        "facebook": "11:00"
+      },
+      "stare": "planificat",
+      "pilon": "OF",
+      "persona": "P1",
+      "etapa": "BOFU",
+      "titlu": "Ziua de după: descarci tot într-o arhivă (+ ultimele 2 săptămâni de reducere)",
+      "obiectiv": "Închide trimestrul: beneficiul final + termenul ofertei.",
+      "format": {
+        "tiktok": "Video 9:16",
+        "instagram": "Reel",
+        "facebook": "Reel / video nativ"
+      },
+      "durata": "15–18 s",
+      "hook_ecran": "A doua zi după nuntă, cu Memories:",
+      "hook_voce": "",
+      "script": [
+        "0–3 s: dimineață, cafea, laptop deschis (banca de filmări), hook-ul.",
+        "3–9 s: înregistrare: galeria plină → «Descarcă tot» → «Descarcă arhiva» → folderul cu originalele.",
+        "9–13 s: «Fără să ceri nimic nimănui. Toate, cu originalele.»",
+        "13–17 s: «Cod {{COD_SEZON}}: −10% până pe 31 martie.» + logo."
+      ],
+      "slideuri": [],
+      "descriere": {
+        "tiktok": "Duminică dimineață, cafea și toate pozele 🤍 Cod {{COD_SEZON}} până pe 31 martie.",
+        "instagram": "A doua zi după nuntă: cafea, laptop și toate pozele invitaților, descărcate dintr-un clic, cu originalele. Fără niciun «Trimiteți-ne și nouă».\n\nMai sunt două săptămâni pentru reducerea de 10% cu codul {{COD_SEZON}} (până pe 31 martie 2027). Link în bio 🤍",
+        "facebook": "A doua zi după nuntă: toate pozele invitaților, descărcate dintr-un clic, cu originalele. Mai sunt două săptămâni pentru 10% reducere cu codul {{COD_SEZON}} (până pe 31 martie 2027).\n\n{{LINK}}"
+      },
+      "hashtaguri": {
+        "tiktok": [
+          "#nunta2027",
+          "#mireasa",
+          "#weddingtok",
+          "#nuntaromaneasca",
+          "#PozeleInvitatilor"
+        ],
+        "instagram": [
+          "#nunta",
+          "#nunta2027",
+          "#mireasa",
+          "#organizarenunta",
+          "#nuntaromaneasca",
+          "#logodna",
+          "#PozeleInvitatilor",
+          "#MemoriesRO"
+        ],
+        "facebook": [
+          "#nunta2027",
+          "#PozeleInvitatilor"
+        ]
+      },
+      "cta": "Creezi gratuit — link în bio",
+      "linkuri": {
+        "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p39",
+        "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p39",
+        "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p39"
+      },
+      "materiale": [
+        "Banca de filmări: «dimineața de după» (cafea, laptop)",
+        "Înregistrare de ecran: arhiva ZIP"
+      ],
+      "dependente": [
+        "{{COD_SEZON}} activ"
+      ],
+      "fapte_folosite": [
+        "F7",
+        "F9",
+        "F22"
+      ],
+      "kpi_principal": "Utilizări {{COD_SEZON}}; evenimente activate",
+      "varianta_test": "",
+      "note": ""
+    }
+  ]
+}

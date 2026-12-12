@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!--
+  Animația postării P10 („Ce primești, de fapt”), randată cadru cu cadru de render.mjs.
+  Galeria organizatorului, desenată după componentele reale (apps/web/components/gallery: GalleryGrid,
+  MediaViewer, ArchivePanel, ConfirmDeleteDialog), cu textele exacte din apps/web/lib/i18n/messages/ro.ts.
+  Accentele din interiorul galeriei („LIVE”, numerele cadrelor) sunt cele ale aplicației.
+-->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root {
+    --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
+    --rule: #d6cebf; --accent: #b4441f; --danger: #9c2b1c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scena { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .abs { position: absolute; }
+  .kicker { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* A — hook */
+  #hook1 { left: 80px; top: 250px; width: 920px; font-size: 94px; line-height: 1.04; }
+  #hook2 { left: 80px; top: 556px; width: 920px; font-size: 94px; line-height: 1.04; }
+  #cuprins { left: 80px; top: 790px; width: 920px; }
+  #cuprins .r { display: flex; gap: 28px; align-items: baseline; border-top: 2px solid var(--rule); padding: 24px 0; font-size: 44px; }
+  #cuprins .r:last-child { border-bottom: 2px solid var(--rule); }
+  #cuprins .r .n { font-family: "IBM Plex Mono", monospace; font-size: 32px; color: var(--muted); width: 60px; }
+
+  /* B — antetul fiecărui punct */
+  #nr { left: 80px; top: 250px; font-size: 34px; letter-spacing: .08em; }
+  #titlu { left: 80px; top: 298px; width: 920px; font-size: 88px; line-height: 1.02; }
+  #sub { left: 80px; top: 404px; width: 920px; font-size: 36px; line-height: 1.34; color: var(--muted); }
+  #panou { left: 80px; top: 580px; width: 920px; height: 930px; }
+  .strat { position: absolute; inset: 0; display: none; }
+
+  /* galeria (GalleryGrid) */
+  .foaie { position: absolute; inset: 0; border: 2px solid var(--rule); background: var(--raised); border-radius: 2px; overflow: hidden; }
+  .banda { height: 84px; border-bottom: 2px solid var(--rule); display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-size: 22px; }
+  .live { display: flex; align-items: center; gap: 16px; }
+  .live .k { color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .live .k i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: block; }
+  .live .h { color: var(--muted); font-size: 22px; }
+  .banda .tot { color: var(--muted); }
+  .banda .sel { color: var(--ink); }
+  .banda .act { display: flex; gap: 24px; align-items: center; }
+  .banda .anul { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .banda .sterge { background: var(--danger); color: #fff; font-weight: 600; padding: 10px 18px; border-radius: 2px; }
+  .grila { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; padding: 24px; }
+  .el { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .el .ram { position: relative; aspect-ratio: 1; background: var(--rule); overflow: hidden; }
+  .el .ram::before { content: ""; position: absolute; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); left: 16%; top: 14%; }
+  .el .ram::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -34%; height: 72%; background: var(--paper); transform: rotate(-12deg); }
+  .el .ram.t2 { background: #c9bfae; } .el .ram.t3 { background: #b9ae9b; } .el .ram.t4 { background: var(--muted); }
+  .el .ram.t4::before, .el .ram.t4::after { background: #8a8276; }
+  .el.ales .ram { outline: 4px solid var(--ink); outline-offset: 4px; }
+  .el .tag { position: absolute; left: 10px; bottom: 10px; z-index: 2; background: var(--ink); color: var(--raised); font-size: 15px; padding: 3px 8px; }
+  .el .bif { position: absolute; right: 8px; top: 8px; z-index: 2; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 2px; background: rgba(251,248,242,.9); }
+  .el.ales .bif { background: var(--ink); }
+  .el.ales .bif::after { content: ""; position: absolute; left: 10px; top: 3px; width: 8px; height: 16px; border: solid var(--raised); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .el .eti { display: flex; gap: 6px; align-items: baseline; font-size: 17px; white-space: nowrap; }
+  #grila2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #grila2 .el .eti { font-size: 21px; gap: 8px; }
+  .el .eti .n { font-family: "IBM Plex Mono", monospace; color: var(--accent); }
+  .el .eti .cine { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .el .eti .ora { font-family: "IBM Plex Mono", monospace; color: var(--muted); }
+  .el.evid .eti .cine { font-weight: 600; }
+  .el.evid .ram { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+  /* vizualizatorul (MediaViewer) */
+  #viz { background: var(--ink); color: var(--raised); }
+  #viz .cap { display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; }
+  #viz .stg { display: flex; gap: 18px; align-items: baseline; }
+  #viz .stg .n, #viz .stg .ora { font-family: "IBM Plex Mono", monospace; font-size: 22px; color: rgba(251,248,242,.7); }
+  #viz .stg .cine { font-family: "Newsreader", serif; font-size: 40px; }
+  #viz .dr { display: flex; gap: 12px; }
+  #viz .desc { background: var(--raised); color: var(--ink); font-weight: 600; font-size: 22px; padding: 16px 22px; border-radius: 2px; }
+  #viz .inchide { width: 58px; height: 58px; border: 2px solid rgba(251,248,242,.4); border-radius: 2px; position: relative; }
+  #viz .inchide::before, #viz .inchide::after { content: ""; position: absolute; left: 14px; right: 14px; top: 26px; height: 3px; background: var(--raised); transform: rotate(45deg); }
+  #viz .inchide::after { transform: rotate(-45deg); }
+  #viz .imagine { position: absolute; left: 60px; right: 60px; top: 130px; bottom: 60px; background: #8a8276; overflow: hidden; }
+  #viz .imagine::before { content: ""; position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #b9ae9b; left: 18%; top: 14%; }
+  #viz .imagine::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -30%; height: 62%; background: #b9ae9b; transform: rotate(-10deg); }
+  #descarcat { position: absolute; left: 60px; right: 60px; bottom: 80px; height: 80px; background: var(--raised); color: var(--ink); display: flex; align-items: center; gap: 16px; padding: 0 24px; font-size: 26px; z-index: 3; opacity: 0; }
+  #descarcat .sag { width: 24px; height: 28px; position: relative; flex: none; }
+  #descarcat .sag::before { content: ""; position: absolute; left: 10px; top: 0; width: 4px; height: 20px; background: var(--ink); }
+  #descarcat .sag::after { content: ""; position: absolute; left: 4px; top: 9px; width: 12px; height: 12px; border: solid var(--ink); border-width: 0 4px 4px 0; transform: rotate(45deg); }
+
+  /* arhiva (ArchivePanel) */
+  .fisa { position: absolute; left: 0; right: 0; top: 60px; border: 2px solid var(--rule); background: var(--raised); padding: 44px 46px 50px; }
+  .fisa h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 54px; }
+  .fisa p { font-size: 30px; line-height: 1.45; margin-top: 18px; }
+  .fisa .buton { margin-top: 34px; height: 92px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 600; background: var(--ink); color: var(--raised); border-radius: 2px; }
+  .fisa .buton.contur { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+  .fisa .pregatire { font-size: 28px; color: var(--muted); margin-top: 30px; display: flex; gap: 16px; align-items: center; }
+  .fisa .roata { width: 30px; height: 30px; border: 4px solid var(--rule); border-top-color: var(--ink); border-radius: 50%; flex: none; }
+  .zip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 36px; }
+  .zip i { aspect-ratio: 1; background: var(--rule); display: block; }
+  .zip i:nth-child(3n) { background: #c9bfae; } .zip i:nth-child(5n) { background: #b9ae9b; }
+
+  /* invitatul își scrie numele (pagina de încărcare) */
+  #numeInv { position: absolute; left: 0; right: 0; top: 0; border: 2px solid var(--rule); background: var(--raised); padding: 26px 30px; }
+  #numeInv .c { font-family: "IBM Plex Mono", monospace; font-size: 20px; letter-spacing: .1em; color: var(--muted); }
+  #numeInv label { display: block; font-size: 26px; font-weight: 600; margin-top: 12px; }
+  #numeInv .camp { height: 66px; border: 2px solid var(--ink); background: #fff; margin-top: 10px; display: flex; align-items: center; padding: 0 18px; font-size: 30px; }
+  #numeInv .cursor { width: 2px; height: 34px; background: var(--ink); margin-left: 2px; }
+  #numeInv .hint { font-size: 21px; color: var(--muted); margin-top: 10px; }
+  #galMica { position: absolute; left: 0; right: 0; top: 300px; bottom: 0; }
+
+  /* dialogul de ștergere (ConfirmDeleteDialog) */
+  #umbra { position: absolute; inset: 0; background: rgba(27,26,23,.45); z-index: 4; display: none; }
+  #dialog { position: absolute; left: 60px; right: 60px; top: 230px; background: var(--raised); border: 2px solid var(--ink); padding: 40px 42px; z-index: 5; display: none; }
+  #dialog h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 46px; }
+  #dialog p { font-size: 25px; line-height: 1.45; margin-top: 16px; color: var(--muted); }
+  #dialog .b { display: flex; justify-content: flex-end; gap: 16px; margin-top: 32px; }
+  #dialog .b span { font-size: 25px; font-weight: 600; padding: 16px 24px; border-radius: 2px; border: 2px solid var(--ink); }
+  #dialog .b .def { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+  .apasa { position: absolute; width: 84px; height: 84px; margin: -42px 0 0 -42px; border: 4px solid var(--ink); border-radius: 50%; opacity: 0; z-index: 8; }
+  #viz ~ .apasa { border-color: var(--ink); }
+
+  /* C — final */
+  #logo { left: 200px; top: 640px; width: 680px; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  #recap { left: 0; right: 0; top: 880px; text-align: center; font-size: 30px; letter-spacing: .1em; color: var(--muted); }
+  #url { left: 0; right: 0; top: 1010px; text-align: center; font-size: 44px; }
+  #bio { left: 0; right: 0; top: 1096px; text-align: center; }
+  #bio span { display: inline-block; border: 2px solid var(--ink); padding: 14px 26px; font-size: 32px; letter-spacing: .12em; }
+</style>
+</head>
+<body>
+<section class="scena" id="sA">
+  <h1 class="abs serif" id="hook1">Ce primești, de fapt, pentru pozele invitaților:</h1>
+  <p class="abs serif" id="hook2"><span class="accent">5</span> lucruri.</p>
+  <div class="abs" id="cuprins">
+    <div class="r"><span class="n">01</span><span>Galerie live</span></div>
+    <div class="r"><span class="n">02</span><span>Originalele</span></div>
+    <div class="r"><span class="n">03</span><span>Tot, într-o arhivă</span></div>
+    <div class="r"><span class="n">04</span><span>Știi cine a trimis</span></div>
+    <div class="r"><span class="n">05</span><span>Tu decizi ce rămâne</span></div>
+  </div>
+</section>
+
+<section class="scena" id="sB">
+  <div class="abs mono" id="nr"><span id="nrN">01</span> / 05</div>
+  <h2 class="abs serif" id="titlu"></h2>
+  <p class="abs" id="sub"></p>
+  <div class="abs" id="panou">
+    <!-- 01 și 05: galeria -->
+    <div class="strat" id="lGal"><div class="foaie"><div class="banda" id="banda"></div><div class="grila" id="grila"></div></div>
+      <div id="umbra"></div>
+      <div id="dialog">
+        <h3>Ștergi definitiv 2 fișiere?</h3>
+        <p>Ștergerea este ireversibilă: fișierele, miniaturile și versiunile de redare dispar definitiv, iar linkurile trimise anterior nu vor mai funcționa.</p>
+        <div class="b"><span>Renunță</span><span class="def">Șterge definitiv</span></div>
+      </div>
+    </div>
+    <!-- 02: vizualizatorul -->
+    <div class="strat" id="lViz"><div class="foaie" id="viz">
+      <div class="cap">
+        <div class="stg"><span class="n">#0147</span><span class="cine">Mătușa Lia</span><span class="ora">23:14</span></div>
+        <div class="dr"><span class="desc">Descarcă originalul</span><span class="inchide"></span></div>
+      </div>
+      <div class="imagine"></div>
+      <div id="descarcat"><span class="sag"></span><span>Originalul s-a descărcat</span></div>
+    </div></div>
+    <!-- 03: arhiva -->
+    <div class="strat" id="lArh">
+      <div class="fisa">
+        <h3>Descarcă toate fișierele</h3>
+        <p>Pregătim o arhivă ZIP cu originalele tuturor fișierelor din galerie. Fișierele încă în procesare nu sunt incluse.</p>
+        <div class="buton" id="arhBtn">Descarcă tot</div>
+        <div class="pregatire" id="arhPrep"><span class="roata" id="roata"></span><span>Se pregătește arhiva… Te anunțăm aici când e gata; poți rămâne pe pagină.</span></div>
+        <div class="zip" id="zip"></div>
+      </div>
+    </div>
+    <!-- 04: numele -->
+    <div class="strat" id="lNume">
+      <div id="numeInv">
+        <div class="c">PE TELEFONUL INVITATULUI · CINE TRIMITE</div>
+        <label>Numele tău (opțional)</label>
+        <div class="camp"><span id="numeText"></span><span class="cursor" id="cursor"></span></div>
+        <div class="hint">Organizatorul îl vede lângă pozele și filmările tale.</div>
+      </div>
+      <div id="galMica"><div class="foaie"><div class="banda" id="banda2"></div><div class="grila" id="grila2"></div></div></div>
+    </div>
+    <div class="apasa" id="deget"></div>
+  </div>
+</section>
+
+<section class="scena" id="sC">
+  <div class="abs" id="logo">{{LOGO}}</div>
+  <p class="abs mono" id="recap">LIVE · ORIGINALE · ZIP · NUME · ȘTERGERE</p>
+  <p class="abs mono" id="url">{{DOMENIU}}</p>
+  <p class="abs mono" id="bio"><span>{{FINAL}}</span></p>
+</section>
+
+<script>
+const D = 24;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const rnd = (i) => { const x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); };
+const $ = (id) => document.getElementById(id);
+const intra = (el, p, dy = 30) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+
+// pluralul real al aplicației (plural.files): 1 fișier, 2–19 fișiere, 20+ „de fișiere”
+const fisiere = (n) => (n === 1 ? "1 fișier" : n % 100 >= 1 && n % 100 <= 19 ? `${n} fișiere` : `${n} de fișiere`);
+
+const PUNCTE = [
+  { a: 2.4, titlu: "Galerie live", sub: "Pozele apar singure, în timp ce petrecerea e în toi." },
+  { a: 6.2, titlu: "Originalele", sub: "Deschizi orice poză și descarci originalul, la calitatea din telefon." },
+  { a: 10.0, titlu: "Tot, într-o arhivă", sub: "Ceri arhiva și o descarci: toate originalele, într-un singur fișier ZIP." },
+  { a: 14.0, titlu: "Știi cine a trimis", sub: "Numele apare lângă fiecare poză. Pentru invitați e opțional." },
+  { a: 18.0, titlu: "Tu decizi ce rămâne", sub: "Selectezi ce nu vrei și ștergi definitiv." },
+];
+const T_C = 21.6;
+
+// fișierele galeriei: numărul cadrului decide tonul, numele, ora și dacă e video (determinist)
+const NUME = ["Ioana", "Vlad", "Andrei", null, "Bianca", "Radu", "Elena", "Tudor", null, "Cristina", "Mihai", "Sorin"];
+function fisier(n) {
+  const nume = n === 149 ? "Mătușa Lia" : n === 147 ? "Mătușa Lia" : NUME[Math.floor(rnd(n) * NUME.length)];
+  const min = 41 + n * 0.37;
+  const h = 22 + Math.floor(min / 60), m = Math.floor(min % 60);
+  return { n, ton: ["", "t2", "t3", "t4"][Math.floor(rnd(n + 3) * 4)], nume: nume ?? "Invitat anonim", ora: `${String(h % 24).padStart(2, "0")}:${String(m).padStart(2, "0")}`, video: rnd(n + 9) < 0.18 ? `0:${String(8 + Math.floor(rnd(n + 11) * 40)).padStart(2, "0")}` : null };
+}
+function grila(el, total, { nou = null, alese = new Set(), sterse = new Set(), evid = null, pSterge = 1 } = {}) {
+  const lista = [];
+  const max = el.id === "grila2" ? 6 : 12;
+  for (let n = total; lista.length < max && n > 0; n--) if (!(sterse.has(n) && pSterge >= 1)) lista.push(n);
+  el.innerHTML = lista.map((n) => {
+    const f = fisier(n);
+    let stil = "";
+    if (nou && n === nou.n) stil = `opacity:${nou.p};transform:scale(${0.85 + 0.15 * nou.p})`;
+    if (sterse.has(n) && pSterge < 1) stil = `opacity:${1 - pSterge};transform:scale(${1 - 0.15 * pSterge})`;
+    return `<div class="el${alese.has(n) ? " ales" : ""}${evid === n ? " evid" : ""}" style="${stil}">
+      <div class="ram ${f.ton}">${f.video ? `<span class="tag kicker">Video ${f.video}</span>` : ""}</div>
+      <span class="bif"></span>
+      <div class="eti"><span class="n">#${String(n).padStart(4, "0")}</span><span class="cine">${f.nume}</span><span class="ora">${f.ora}</span></div>
+    </div>`;
+  }).join("");
+}
+const bandaLive = (total) => `<span class="live"><span class="k kicker"><i></i>Live</span><span class="h">Fișierele noi apar automat.</span></span><span class="tot kicker">${fisiere(total)}</span>`;
+const bandaSel = (k) => `<span class="sel kicker">${k} selectate</span><span class="act"><span class="anul">Anulează</span><span class="sterge">Șterge</span></span>`;
+
+// vizualizatorul arată același fișier ca grila (#0147), cu aceeași oră
+document.querySelector("#viz .ora").textContent = fisier(147).ora;
+$("zip").innerHTML = Array.from({ length: 16 }, () => "<i></i>").join("");
+
+// atingeri: [timp, x, y] în coordonatele panoului
+const ATINGERI = [[8.0, 690, 64], [10.9, 460, 400], [12.7, 460, 400], [18.7, 0, 0], [19.1, 0, 0], [19.6, 860, 42], [20.5, 0, 0]];
+function deget(t, poz) {
+  const d = $("deget");
+  const a = ATINGERI.find(([ta]) => t >= ta && t < ta + 0.4);
+  if (!a) { d.style.opacity = 0; return; }
+  const [x, y] = poz?.[a[0]] ?? [a[1], a[2]];
+  const p = prog(t, a[0], a[0] + 0.4);
+  d.style.left = x + "px"; d.style.top = y + "px";
+  d.style.opacity = 1 - p; d.style.transform = `scale(${0.6 + 0.7 * p})`;
+}
+// poziția căsuței de selecție a unui element din grilă (pentru atingeri)
+function bifa(i) {
+  const el = $("grila").children[i]?.querySelector(".bif");
+  if (!el) return [0, 0];
+  const r = el.getBoundingClientRect(), p = $("panou").getBoundingClientRect();
+  return [r.left - p.left + r.width / 2, r.top - p.top + r.height / 2];
+}
+
+const scene = ["sA", "sB", "sC"].map($);
+const arata = (i) => scene.forEach((s, k) => (s.style.display = k === i ? "block" : "none"));
+const straturi = ["lGal", "lViz", "lArh", "lNume", "lGal"].map($);
+
+window.render = function (t, opt = {}) {
+  document.body.style.transform = "";
+  if (opt.coperta) {
+    arata(0);
+    scene[0].style.opacity = 1;
+    intra($("hook1"), 1); intra($("hook2"), 1);
+    [...$("cuprins").children].forEach((r) => intra(r, 1));
+    document.body.style.transform = "translateY(60px)";
+    return;
+  }
+
+  if (t < PUNCTE[0].a) {
+    arata(0);
+    intra($("hook1"), 1); // vizibil din primul cadru
+    intra($("hook2"), easeOut(prog(t, 0.7, 1.0)));
+    [...$("cuprins").children].forEach((r, i) => intra(r, easeOut(prog(t, 1.0 + i * 0.12, 1.25 + i * 0.12)), 24));
+    scene[0].style.opacity = 1 - easeInOut(prog(t, 2.15, PUNCTE[0].a));
+    return;
+  }
+  scene[0].style.opacity = 1;
+
+  if (t < T_C) {
+    arata(1);
+    const k = PUNCTE.findLastIndex((p) => t >= p.a);
+    const P = PUNCTE[k];
+    $("nrN").textContent = String(k + 1).padStart(2, "0");
+    $("titlu").textContent = P.titlu;
+    $("sub").textContent = P.sub;
+    intra($("titlu"), easeOut(prog(t, P.a, P.a + 0.25)));
+    intra($("sub"), easeOut(prog(t, P.a + 0.15, P.a + 0.4)), 20);
+    intra($("panou"), easeOut(prog(t, P.a, P.a + 0.35)), 60);
+    straturi.forEach((s, i) => (s.style.display = "none"));
+    straturi[k].style.display = "block";
+    $("umbra").style.display = "none"; $("dialog").style.display = "none";
+
+    if (k === 0) {
+      // fișierele noi apar singure, unul câte unul, iar numărul crește
+      const sosiri = [2.8, 3.4, 3.9, 4.4, 4.9, 5.4];
+      const venite = sosiri.filter((s) => t >= s).length;
+      const total = 141 + venite;
+      const ultim = venite ? { n: total, p: easeOut(prog(t, sosiri[venite - 1], sosiri[venite - 1] + 0.35)) } : null;
+      $("banda").innerHTML = bandaLive(total);
+      grila($("grila"), total, { nou: ultim });
+      deget(t);
+    }
+    if (k === 1) {
+      deget(t);
+      intra($("descarcat"), easeOut(prog(t, 8.35, 8.6)), 20);
+    }
+    if (k === 2) {
+      const gata = t >= 12.4;
+      $("arhBtn").textContent = gata ? "Descarcă arhiva (147 de fișiere)" : "Descarcă tot";
+      $("arhBtn").classList.toggle("contur", false);
+      $("arhPrep").style.display = t >= 11.2 && !gata ? "flex" : "none";
+      $("roata").style.transform = `rotate(${t * 360}deg)`;
+      $("zip").style.opacity = gata ? 1 : 0.0;
+      [...$("zip").children].forEach((z, i) => (z.style.opacity = easeOut(prog(t, 12.4 + i * 0.04, 12.6 + i * 0.04))));
+      deget(t);
+    }
+    if (k === 3) {
+      const nume = "Mătușa Lia";
+      const n = Math.round(prog(t, 14.6, 15.4) * nume.length);
+      $("numeText").textContent = nume.slice(0, n);
+      $("cursor").style.display = t < 15.6 && Math.floor(t * 4) % 2 === 0 ? "block" : "none";
+      const p = easeOut(prog(t, 16.0, 16.4));
+      $("banda2").innerHTML = bandaLive(148 + (t >= 16.0 ? 1 : 0));
+      grila($("grila2"), 148 + (t >= 16.0 ? 1 : 0), { nou: t >= 16.0 ? { n: 149, p } : null, evid: t >= 16.5 ? 149 : null });
+      deget(t);
+    }
+    if (k === 4) {
+      // selectezi două fișiere, apeși „Șterge”, confirmi; numărul scade
+      const alese = new Set();
+      if (t >= 18.8) alese.add(146);
+      if (t >= 19.2) alese.add(143);
+      const confirmat = t >= 20.6;
+      const pSterge = easeOut(prog(t, 20.7, 21.1));
+      const sterse = confirmat ? new Set([146, 143]) : new Set();
+      const total = confirmat && pSterge >= 1 ? 147 : 149;
+      $("banda").innerHTML = alese.size && !confirmat ? bandaSel(alese.size) : bandaLive(total);
+      grila($("grila"), 149, { alese: confirmat ? new Set() : alese, sterse, pSterge });
+      const dlg = t >= 19.75 && !confirmat;
+      $("umbra").style.display = dlg ? "block" : "none";
+      $("dialog").style.display = dlg ? "block" : "none";
+      // atingerile urmăresc căsuțele reale ale elementelor 146 și 143 (pozițiile 3 și 6 în grilă)
+      const poz = { 18.7: bifa(3), 19.1: bifa(6), 20.5: [640, 498] };
+      deget(t, poz);
+    }
+    return;
+  }
+
+  arata(2);
+  intra($("logo"), easeOut(prog(t, T_C, T_C + 0.35)), 24);
+  $("recap").style.opacity = easeOut(prog(t, T_C + 0.3, T_C + 0.6));
+  $("url").style.opacity = easeOut(prog(t, T_C + 0.5, T_C + 0.8));
+  $("bio").style.opacity = easeOut(prog(t, T_C + 0.7, T_C + 1.0));
+};
+window.DURATA = D;
+</script>
+</body>
+</html>
