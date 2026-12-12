@@ -139,8 +139,9 @@ export function PublicAction({ signedIn, adminLabel }: { signedIn: boolean; admi
 }
 
 /**
- * Meniul de pe telefon: o foaie care coboară de sus, cu linkurile mari, numerotate ca pașii de pe
- * pagina principală, și contul dedesubt.
+ * Meniul de pe telefon: o foaie care coboară de sus, cu linkurile numerotate ca pașii de pe pagina
+ * principală, și contul dedesubt. `compact` (administrarea, cu mai multe pagini): rânduri joase și
+ * contul pe un singur rând, ca meniul să nu acopere tot ecranul.
  */
 export function MobileMenu({
   links,
@@ -148,12 +149,14 @@ export function MobileMenu({
   email,
   wordmarkHref,
   kicker,
+  compact = false,
 }: {
   links: NavLink[];
   label: string;
   email: string | null;
   wordmarkHref: string;
   kicker?: string | undefined;
+  compact?: boolean;
 }) {
   const active = activeHref(links, usePathname());
   return (
@@ -166,7 +169,7 @@ export function MobileMenu({
         <Modal className="absolute inset-x-0 top-0 max-h-dvh overflow-y-auto border-b border-ink bg-paper">
           <Dialog aria-label={label} className="outline-none">
             {({ close }) => (
-              <div className="flex flex-col px-4 pb-6">
+              <div className={`flex flex-col px-4 ${compact ? "pb-4" : "pb-6"}`}>
                 <div className="flex h-16 items-center justify-between gap-4">
                   <Wordmark href={wordmarkHref} trim kicker={kicker} />
                   <Button
@@ -186,12 +189,12 @@ export function MobileMenu({
                           href={l.href}
                           onClick={close}
                           aria-current={l.href === active ? "page" : undefined}
-                          className="flex min-h-16 items-baseline gap-5 py-4 no-underline"
+                          className={`flex items-baseline no-underline ${compact ? "min-h-12 gap-4 py-3" : "min-h-16 gap-5 py-4"}`}
                         >
-                          <span className={`${ui.data} text-sm ${l.href === active ? "text-accent" : "text-ink-muted"}`}>
+                          <span className={`${ui.data} ${compact ? "text-xs" : "text-sm"} ${l.href === active ? "text-accent" : "text-ink-muted"}`}>
                             {String(i + 1).padStart(2, "0")}
                           </span>
-                          <span className={`font-serif text-3xl leading-tight ${l.href === active ? "text-ink" : "text-ink-muted"}`}>
+                          <span className={`font-serif leading-tight ${compact ? "text-xl" : "text-3xl"} ${l.href === active ? "text-ink" : "text-ink-muted"}`}>
                             {l.label}
                           </span>
                           <LinkCount count={l.count} />
@@ -201,7 +204,13 @@ export function MobileMenu({
                   </ol>
                 </nav>
 
-                {email !== null && (
+                {email !== null && compact && (
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <p className="min-w-0 truncate text-sm text-ink-muted">{email}</p>
+                    <SignOutButton className={`${ui.buttonSecondaryCompact} shrink-0`} />
+                  </div>
+                )}
+                {email !== null && !compact && (
                   <div className="mt-8 flex flex-col gap-3">
                     <p className={`${ui.kicker} text-ink-muted`}>{t("nav.account")}</p>
                     <p className="text-sm break-all">{email}</p>
