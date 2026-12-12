@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!--
+  Animația postării P08 („Ultima zi din an: câte poze faci azi?”), randată cadru cu cadru de render.mjs.
+  Desenată (fără stock și fără AI): artificii din linii, pe hârtie; contorul e ilustrativ (o întrebare,
+  nu o statistică), iar pozele pierdute sunt arătate ca rame goale.
+-->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root {
+    --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
+    --rule: #d6cebf; --accent: #b4441f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+  .abs { position: absolute; }
+  .strat { position: absolute; inset: 0; }
+
+  #artificii { position: absolute; inset: 0; }
+  .hook { left: 80px; top: 250px; width: 920px; font-size: 96px; line-height: 1.04; }
+  #contor { left: 0; right: 0; top: 660px; text-align: center; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 250px; line-height: 1; letter-spacing: -0.02em; }
+  #eticheta { left: 0; right: 0; top: 960px; text-align: center; font-size: 32px; letter-spacing: .16em; color: var(--muted); }
+  #grila { left: 120px; top: 1080px; width: 840px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
+  #grila i { display: block; aspect-ratio: 1; background: var(--rule); position: relative; overflow: hidden; }
+  #grila i::before { content: ""; position: absolute; width: 32%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); left: 16%; top: 14%; }
+  #grila i::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -36%; height: 72%; background: var(--paper); transform: rotate(-12deg); }
+  #grila i.t2 { background: #c9bfae; } #grila i.t3 { background: #b9ae9b; } #grila i.t4 { background: var(--muted); }
+  #grila i.t4::before, #grila i.t4::after { background: #8a8276; }
+  #grila i.pierdut { background: transparent; outline: 2px dashed var(--rule); outline-offset: -2px; }
+  #grila i.pierdut::before, #grila i.pierdut::after { display: none; }
+
+  /* final */
+  #pahare { left: 340px; top: 470px; width: 400px; height: 420px; }
+  .pahar { position: absolute; bottom: 0; width: 170px; height: 372px; transform-origin: 50% 100%; }
+  #p1 { left: 40px; } #p2 { left: 190px; }
+  #scantei { position: absolute; left: 150px; top: -20px; width: 100px; height: 80px; }
+  #lma { left: 0; right: 0; top: 960px; text-align: center; font-size: 124px; line-height: 1; }
+  #sub { left: 120px; right: 120px; top: 1120px; text-align: center; font-size: 44px; line-height: 1.3; color: var(--muted); }
+  #logo { left: 290px; top: 1290px; width: 500px; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  #url { left: 0; right: 0; top: 1430px; text-align: center; font-size: 38px; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<canvas id="artificii" width="1080" height="1920"></canvas>
+
+<div class="strat" id="sA">
+  <h1 class="abs serif hook" id="hook1">Câte poze o să faci<br>în <span class="accent">seara asta</span>?</h1>
+  <p class="abs serif hook" id="hook2">Și câte o să mai găsești<br>pe 2 ianuarie?</p>
+  <div class="abs" id="contor">0</div>
+  <div class="abs mono" id="eticheta">POZE ÎN SEARA ASTA</div>
+  <div class="abs" id="grila"></div>
+</div>
+
+<div class="strat" id="sB">
+  <div class="abs" id="pahare">
+    <svg class="pahar" id="p1" viewBox="0 0 170 372" fill="none" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M52 8 H118 L112 150 Q85 190 58 150 Z" fill="#fbf8f2"/><path d="M60 70 H110" stroke="#d6cebf"/><circle cx="76" cy="104" r="4" stroke-width="3"/><circle cx="94" cy="124" r="3" stroke-width="3"/>
+      <path d="M85 178 V340"/><path d="M40 362 Q85 336 130 362 Z" fill="#1b1a17"/>
+    </svg>
+    <svg class="pahar" id="p2" viewBox="0 0 170 372" fill="none" stroke="#1b1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M52 8 H118 L112 150 Q85 190 58 150 Z" fill="#fbf8f2"/><path d="M60 64 H110" stroke="#d6cebf"/><circle cx="90" cy="98" r="4" stroke-width="3"/><circle cx="74" cy="128" r="3" stroke-width="3"/>
+      <path d="M85 178 V340"/><path d="M40 362 Q85 336 130 362 Z" fill="#1b1a17"/>
+    </svg>
+    <svg id="scantei" viewBox="0 0 100 80" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round">
+      <path d="M50 46 V10"/><path d="M38 50 L18 24"/><path d="M62 50 L82 24"/><path d="M34 62 L8 56"/><path d="M66 62 L92 56"/>
+    </svg>
+  </div>
+  <h2 class="abs serif" id="lma">La mulți ani!</h2>
+  <p class="abs" id="sub">Un cod QR pe masă și pozele invitaților ajung la tine.</p>
+  <div class="abs" id="logo">{{LOGO}}</div>
+  <p class="abs mono" id="url">{{DOMENIU}}</p>
+</div>
+
+<script>
+const D = 10;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeIn = (x) => x * x * x;
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const rnd = (i) => { const x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); };
+const $ = (id) => document.getElementById(id);
+const intra = (el, p, dy = 30) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+const fmt = (n) => n.toLocaleString("ro-RO").replace(/\s/g, ".");
+
+const T_SCADE = 3.3, T_FINAL = 6.6, MULTE = 1240, PUTINE = 12;
+
+// grila de poze: 72 de miniaturi (o „foaie de contact”); după 2 ianuarie rămân doar câteva
+const TONURI = ["", "t2", "t3", "t4"];
+const RAMAN = new Set([9, 40, 63]);
+const mini = Array.from({ length: 72 }, (_, i) => {
+  const el = document.createElement("i");
+  el.className = TONURI[Math.floor(rnd(i + 7) * 4)];
+  $("grila").appendChild(el);
+  return { el, ton: el.className, ordine: rnd(i + 70) };
+});
+
+// artificii: explozii de linii, în tonurile hârtiei (accentul rămâne pentru text)
+const ctx = $("artificii").getContext("2d");
+const CULORI = ["27,26,23", "94,88,78", "180,170,152"];
+const EXPLOZII = Array.from({ length: 11 }, (_, i) => ({
+  x: 120 + rnd(i + 11) * 840, y: 620 + rnd(i + 22) * 760, t0: -0.4 + i * 0.32,
+  r: 120 + rnd(i + 33) * 120, n: 14 + Math.floor(rnd(i + 44) * 8), c: CULORI[i % 3], rot: rnd(i + 55) * Math.PI,
+}));
+function artificii(t, opacitate) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  if (opacitate <= 0) return;
+  ctx.lineCap = "round";
+  for (const e of EXPLOZII) {
+    const p = (t - e.t0) / 1.3;
+    if (p <= 0 || p >= 1) continue;
+    const a = (1 - p) * 0.55 * opacitate, r1 = e.r * easeOut(p), r0 = r1 * (0.35 + 0.4 * p);
+    ctx.strokeStyle = `rgba(${e.c},${a})`;
+    ctx.lineWidth = 4;
+    for (let k = 0; k < e.n; k++) {
+      const u = e.rot + (k / e.n) * Math.PI * 2, cad = 30 * p * p; // ușor căzute
+      ctx.beginPath();
+      ctx.moveTo(e.x + Math.cos(u) * r0, e.y + Math.sin(u) * r0 + cad);
+      ctx.lineTo(e.x + Math.cos(u) * r1, e.y + Math.sin(u) * r1 + cad);
+      ctx.stroke();
+    }
+  }
+}
+
+function contor(t) {
+  let n, accent = false;
+  if (t < T_SCADE + 0.3) n = Math.round(MULTE * easeIn(prog(t, 0.3, 2.9)));
+  else { n = Math.round(MULTE - (MULTE - PUTINE) * easeInOut(prog(t, T_SCADE + 0.3, T_SCADE + 1.2))); accent = n === PUTINE; }
+  $("contor").textContent = fmt(n);
+  $("contor").classList.toggle("accent", accent);
+  // miniaturile: apar pe măsură ce urcă contorul, apoi se golesc, mai puțin două
+  const pUrca = n / MULTE;
+  const pierde = prog(t, T_SCADE + 0.3, T_SCADE + 1.2);
+  mini.forEach((m, i) => {
+    const vizibil = t < T_SCADE + 0.3 ? m.ordine < pUrca : true;
+    const pierdut = !RAMAN.has(i) && m.ordine < pierde;
+    m.el.className = pierdut ? "pierdut" : m.ton;
+    m.el.style.opacity = vizibil ? 1 : 0;
+  });
+}
+
+window.render = function (t, opt = {}) {
+  document.body.style.transform = "";
+  if (opt.coperta) {
+    // coperta: întrebarea, contorul plin și artificiile, coborâte în zona sigură 4:5
+    $("sA").style.display = "block"; $("sB").style.display = "none"; $("sA").style.opacity = 1;
+    intra($("hook1"), 1); $("hook2").style.opacity = 0;
+    [$("contor"), $("eticheta"), $("grila")].forEach((el) => intra(el, 1));
+    $("contor").textContent = fmt(MULTE); $("contor").classList.remove("accent");
+    $("eticheta").textContent = "POZE ÎN SEARA ASTA";
+    mini.forEach((m) => { m.el.className = m.ton; m.el.style.opacity = 1; });
+    artificii(1.9, 1);
+    document.body.style.transform = "translateY(80px)";
+    return;
+  }
+
+  if (t < T_FINAL) {
+    $("sA").style.display = "block"; $("sB").style.display = "none";
+    $("sA").style.opacity = 1 - easeInOut(prog(t, T_FINAL - 0.35, T_FINAL));
+    // întrebarea întâi vizibilă din primul cadru; a doua o înlocuiește la T_SCADE
+    const schimb = easeInOut(prog(t, T_SCADE - 0.2, T_SCADE + 0.1));
+    $("hook1").style.opacity = 1 - schimb;
+    intra($("hook2"), schimb, 24);
+    intra($("contor"), 1);
+    intra($("eticheta"), 1);
+    intra($("grila"), easeOut(prog(t, 0.2, 0.5)), 30);
+    $("eticheta").textContent = t < T_SCADE + 0.3 ? "POZE ÎN SEARA ASTA" : "POZE GĂSITE PE 2 IANUARIE";
+    contor(t);
+    artificii(t, 1 - prog(t, T_SCADE - 0.2, T_SCADE + 0.4));
+    return;
+  }
+
+  artificii(t, 0);
+  $("sA").style.display = "none"; $("sB").style.display = "block";
+  // paharele se ciocnesc
+  const c = easeInOut(prog(t, T_FINAL + 0.1, T_FINAL + 0.55));
+  $("pahare").style.opacity = easeOut(prog(t, T_FINAL, T_FINAL + 0.25));
+  $("p1").style.transform = `translateX(${-70 * (1 - c)}px) rotate(${-14 + 20.5 * c}deg)`;
+  $("p2").style.transform = `translateX(${70 * (1 - c)}px) rotate(${14 - 20.5 * c}deg)`;
+  const s = prog(t, T_FINAL + 0.55, T_FINAL + 1.0);
+  $("scantei").style.opacity = s > 0 && s < 1 ? 1 - s : 0;
+  $("scantei").style.transform = `scale(${0.7 + 0.6 * s})`;
+  intra($("lma"), easeOut(prog(t, T_FINAL + 0.5, T_FINAL + 0.8)));
+  intra($("sub"), easeOut(prog(t, T_FINAL + 0.95, T_FINAL + 1.25)));
+  intra($("logo"), easeOut(prog(t, T_FINAL + 1.4, T_FINAL + 1.7)), 20);
+  $("url").style.opacity = easeOut(prog(t, T_FINAL + 1.6, T_FINAL + 1.9));
+};
+window.DURATA = D;
+</script>
+</body>
+</html>

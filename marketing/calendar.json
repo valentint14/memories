@@ -781,7 +781,7 @@
         "instagram": "11:30",
         "facebook": "12:00"
       },
-      "stare": "planificat",
+      "stare": "gata",
       "pilon": "DV",
       "persona": "P3",
       "etapa": "TOFU",
@@ -792,19 +792,19 @@
         "instagram": "Reel",
         "facebook": "Reel / video nativ"
       },
-      "durata": "8–10 s",
+      "durata": "10 s",
       "hook_ecran": "Câte poze o să faci în seara asta?",
       "hook_voce": "",
       "script": [
-        "0–3 s: contor mono care urcă rapid: 0 → 1.240 (poze), pe fond de artificii estompate.",
-        "3–7 s: text: «Și câte o să mai găsești pe 2 ianuarie?» — contorul cade la 12.",
-        "7–10 s: «La mulți ani! 🥂 Un cod QR pe masă și le păstrezi pe toate.» + logo."
+        "0–3,3 s: «Câte poze o să faci în seara asta?» + contor mono 0 → 1.240, foaie de contact care se umple, artificii desenate.",
+        "3,3–6,6 s: «Și câte o să mai găsești pe 2 ianuarie?» Contorul cade la 12 (accent), miniaturile devin rame goale.",
+        "6,6–10 s: pahare care se ciocnesc, «La mulți ani!» + «Un cod QR pe masă și pozele invitaților ajung la tine.» + logo și domeniu."
       ],
       "slideuri": [],
       "descriere": {
-        "tiktok": "La mulți ani! 🥂 Păstrați toate pozele din seara asta.",
-        "instagram": "În seara asta faci sute de poze. Pe 2 ianuarie o să le cauți prin 15 conversații.\n\nLa mulți ani, de la Memories! 🥂 Dacă mai ai o petrecere diseară, un cod QR pe masă rezolvă tot.",
-        "facebook": "La mulți ani! 🥂 Ai petrecere diseară? Un cod QR pe masă și păstrezi toate pozele invitaților: {{LINK}}"
+        "tiktok": "La mulți ani! 🥂 Câte poze ai făcut tu azi?",
+        "instagram": "În seara asta faci sute de poze. Pe 2 ianuarie o să le cauți prin toate conversațiile și grupurile.\n\nLa mulți ani, de la Memories! 🥂 Dacă mai ai o petrecere diseară, un cod QR pe masă adună pozele invitaților într-un singur loc. Evenimentul îl creezi gratuit și îl activezi înainte de petrecere; linkul e în bio.",
+        "facebook": "La mulți ani! 🥂 Ai petrecere diseară? Un cod QR pe masă și pozele invitaților ajung la tine, într-un singur loc. Evenimentul îl creezi gratuit și îl activezi înainte de petrecere: {{LINK}}"
       },
       "hashtaguri": {
         "tiktok": [
@@ -838,11 +838,34 @@
       ],
       "dependente": [],
       "fapte_folosite": [
-        "F2"
+        "F2",
+        "F16"
       ],
       "kpi_principal": "Vizualizări",
       "varianta_test": "",
-      "note": ""
+      "note": "Artificii desenate în locul stock-ului licențiat. Contorul (1.240 → 12) e ilustrativ, prezentat ca întrebare. Finalul «le păstrezi pe toate» → «pozele invitaților ajung la tine» (invitații aleg ce încarcă); scos «15 conversații» și «rezolvă tot». Textele amintesc activarea înainte de petrecere.",
+      "materiale_produse": {
+        "dosar": "marketing/assets/2026-12-31_P08/",
+        "fisa": "marketing/assets/2026-12-31_P08/README.md",
+        "tiktok": [
+          "P08.mp4",
+          "P08_coperta.jpg"
+        ],
+        "instagram": [
+          "P08.mp4",
+          "P08_coperta.jpg"
+        ],
+        "facebook": [
+          "P08.mp4",
+          "P08_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p08/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet festiv din biblioteca comercială, cu clinchet la 7,1 s",
+          "linkul UTM P08 în bio la ora postării"
+        ]
+      }
     },
     {
       "id": "P09",

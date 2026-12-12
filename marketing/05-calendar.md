@@ -649,7 +649,7 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 ### P08 — Ultima zi din an: câte poze faci azi?
 
-**Joi, 2026-12-31** · TikTok 11:00 · Instagram 11:30 · Facebook 12:00 · pilon **Divertisment** · P3 · TOFU · stare `planificat`
+**Joi, 2026-12-31** · TikTok 11:00 · Instagram 11:30 · Facebook 12:00 · pilon **Divertisment** · P3 · TOFU · stare `gata`
 
 **Obiectiv:** Postare de sărbătoare, ușoară; amintire pentru cei care fac petrecere diseară.
 
@@ -659,33 +659,33 @@ Hashtaguri: #revelion #PozeleInvitatilor
 | Instagram | Reel |
 | Facebook | Reel / video nativ |
 
-**Durată / volum:** 8–10 s
+**Durată / volum:** 10 s
 
 **Hook pe ecran:** Câte poze o să faci în seara asta?
 
 **Script (cadru cu cadru):**
 
-- 0–3 s: contor mono care urcă rapid: 0 → 1.240 (poze), pe fond de artificii estompate.
-- 3–7 s: text: «Și câte o să mai găsești pe 2 ianuarie?» — contorul cade la 12.
-- 7–10 s: «La mulți ani! 🥂 Un cod QR pe masă și le păstrezi pe toate.» + logo.
+- 0–3,3 s: «Câte poze o să faci în seara asta?» + contor mono 0 → 1.240, foaie de contact care se umple, artificii desenate.
+- 3,3–6,6 s: «Și câte o să mai găsești pe 2 ianuarie?» Contorul cade la 12 (accent), miniaturile devin rame goale.
+- 6,6–10 s: pahare care se ciocnesc, «La mulți ani!» + «Un cod QR pe masă și pozele invitaților ajung la tine.» + logo și domeniu.
 
 **Descriere TikTok:**
 
-> La mulți ani! 🥂 Păstrați toate pozele din seara asta.
+> La mulți ani! 🥂 Câte poze ai făcut tu azi?
 
 Hashtaguri: #revelion #revelion2027 #petrecere #PozeleInvitatilor
 
 **Descriere Instagram:**
 
-> În seara asta faci sute de poze. Pe 2 ianuarie o să le cauți prin 15 conversații.
+> În seara asta faci sute de poze. Pe 2 ianuarie o să le cauți prin toate conversațiile și grupurile.
 >
-> La mulți ani, de la Memories! 🥂 Dacă mai ai o petrecere diseară, un cod QR pe masă rezolvă tot.
+> La mulți ani, de la Memories! 🥂 Dacă mai ai o petrecere diseară, un cod QR pe masă adună pozele invitaților într-un singur loc. Evenimentul îl creezi gratuit și îl activezi înainte de petrecere; linkul e în bio.
 
 Hashtaguri: #revelion #revelion2027 #petrecere #craciun #PozeleInvitatilor #MemoriesRO
 
 **Descriere Facebook:**
 
-> La mulți ani! 🥂 Ai petrecere diseară? Un cod QR pe masă și păstrezi toate pozele invitaților: {{LINK}}
+> La mulți ani! 🥂 Ai petrecere diseară? Un cod QR pe masă și pozele invitaților ajung la tine, într-un singur loc. Evenimentul îl creezi gratuit și îl activezi înainte de petrecere: {{LINK}}
 
 Hashtaguri: #revelion #PozeleInvitatilor
 
@@ -706,9 +706,17 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 - —
 
-**Fapte folosite (01 §3):** F2
+**Fapte folosite (01 §3):** F2, F16
 
 **KPI principal:** Vizualizări
+
+**Note:** Artificii desenate în locul stock-ului licențiat. Contorul (1.240 → 12) e ilustrativ, prezentat ca întrebare. Finalul «le păstrezi pe toate» → «pozele invitaților ajung la tine» (invitații aleg ce încarcă); scos «15 conversații» și «rezolvă tot». Textele amintesc activarea înainte de petrecere.
+
+**Materiale produse:** [`marketing/assets/2026-12-31_P08/`](assets/2026-12-31_P08/) — fișa de publicare: [`README.md`](assets/2026-12-31_P08/README.md)
+- TikTok: `P08.mp4`, `P08_coperta.jpg`
+- Instagram: `P08.mp4`, `P08_coperta.jpg`
+- Facebook: `P08.mp4`, `P08_coperta.jpg`
+- De făcut la publicare: sunet festiv din biblioteca comercială, cu clinchet la 7,1 s; linkul UTM P08 în bio la ora postării
 
 <a id="p09"></a>
 
