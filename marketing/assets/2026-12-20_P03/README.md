@@ -32,7 +32,7 @@ node marketing/tools/media/p03/render.mjs --site https://memories.avify.ro --dep
 | 3 | `03` Pasul 1 | „Creezi evenimentul și descarci codul QR.” / „Un nume și data: 31.12. Fără parolă: primești un cod pe email.” | Formularul „Eveniment nou” cu etichetele reale ale aplicației, apoi butoanele „Descarcă codul QR (PNG/SVG)” |
 | 4 | `04` Pasul 2 | „Pui codul pe masă, pe ușa frigiderului sau trimiți linkul pe grup.” | „PE MASĂ”: cartonașul cu cod QR real (UTM). „PE GRUP”: mesaj cu previzualizarea linkului, cu textul real („Încarcă poze la eveniment”) |
 | 5 | `05` Pasul 3 | „La miezul nopții toată lumea filmează. Toți încarcă în același loc.” / „Din browser, fără aplicație și fără cont.” | Pagina invitatului pe telefon (texte reale: „Alege poze și video”, „Fă o poză”, „Încărcat”), lângă „00:00” și „ÎN GALERIA TA, LIVE”: Vlad, Ioana, Mătușa Lia |
-| 6 | `06` Pe 1 ianuarie | „Descarci tot, dintr-un clic, într-o arhivă ZIP. Cu originalele.” / „Cine n-a apucat aseară poate încărca și a doua zi.” | Caseta „Descarcă toate fișierele” cu butonul „Descarcă arhiva (186)” și o bandă de cadre 001…186 |
+| 6 | `06` Pe 1 ianuarie | „Descarci tot, într-o singură arhivă ZIP. Cu originalele.” / „Cine n-a apucat aseară poate încărca și a doua zi.” | Caseta „Descarcă toate fișierele” cu butonul „Descarcă arhiva (186 de fișiere)” și o bandă de cadre 001…186 |
 | 7 | — | Logo · „Creezi gratuit și descarci codul QR.” / „Plătești doar când îl activezi, înainte de petrecere.” | `memories.avify.ro`, ștampila „LINK ÎN BIO” / „LINK ÎN DESCRIERE”, „SALVEAZĂ PENTRU PETRECEREA TA” |
 
 **Schimbare față de calendar, slide-ul 7.** Calendarul propunea „Creezi gratuit, activezi când vrei”.
@@ -105,7 +105,7 @@ Linkuri UTM (pentru bio pe TikTok și Instagram, în ziua postării):
 3. Pasul 1: creezi evenimentul și descarci codul QR. Formularul „Eveniment nou”, completat cu „Revelion la Andrei” și data 31.12.2026, și butoanele pentru descărcarea codului QR în PNG sau SVG.
 4. Pasul 2: pui codul pe masă, pe ușa frigiderului sau trimiți linkul pe grup. Un cartonaș cu un cod QR și un mesaj de grup cu linkul „Încarcă poze la eveniment”.
 5. Pasul 3: la miezul nopții toată lumea filmează și încarcă în același loc, din browser, fără aplicație și fără cont. Pagina de încărcare pe un telefon și lista fișierelor care apar în galerie, cu numele celor care le-au trimis.
-6. Pe 1 ianuarie descarci tot, dintr-un clic, într-o arhivă ZIP, cu originalele. Cine n-a apucat poate încărca și a doua zi.
+6. Pe 1 ianuarie descarci tot, într-o singură arhivă ZIP, cu originalele. Cine n-a apucat poate încărca și a doua zi.
 7. Logo Memories. „Creezi gratuit și descarci codul QR. Plătești doar când îl activezi, înainte de petrecere.” Adresa memories.avify.ro.
 
 ## La publicare
