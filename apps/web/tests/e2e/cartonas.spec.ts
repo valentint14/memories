@@ -78,19 +78,31 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
           const right = Math.round(range.getBoundingClientRect().right);
           if (right > vw + 1) text.push(`"${(n.textContent ?? "").trim().slice(0, 40)}" în ${n.parentElement ? name(n.parentElement) : "?"} → ${String(right)}px`);
         }
-        const wide = [...document.querySelectorAll("body *")]
-          .filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0)
-          .slice(0, 5)
-          .map((e) => `${name(e)} ${String(e.scrollWidth)}/${String(e.clientWidth)}`);
-        const box = document.querySelector<HTMLElement>("[data-testid=card-preview]")?.parentElement;
-        let withoutPreview = -1;
-        if (box) {
-          box.style.display = "none";
-          withoutPreview = d.scrollWidth;
-          box.style.display = "";
+        // căutare: coborâm prin pagină pe copilul a cărui ascundere aduce pagina în ecran
+        const path: string[] = [];
+        let el: Element = document.body;
+        for (let depth = 0; depth < 25; depth++) {
+          let next: HTMLElement | SVGElement | null = null;
+          for (const c of el.children) {
+            if (!(c instanceof HTMLElement) && !(c instanceof SVGElement)) continue;
+            const prev = c.style.display;
+            c.style.display = "none";
+            const w = d.scrollWidth;
+            c.style.display = prev;
+            if (w <= vw) {
+              next = c;
+              break;
+            }
+          }
+          if (!next) break;
+          const r = next.getBoundingClientRect();
+          const cs = getComputedStyle(next);
+          path.push(`${name(next)} [x ${String(Math.round(r.left))} w ${String(Math.round(r.width))} sw ${String(next.scrollWidth)} ${cs.position} ${cs.display}]`);
+          el = next;
         }
+        const wide = path.slice(-6);
         return {
-          scrollWidth: `${String(d.scrollWidth)} > ${String(vw)} (client ${String(d.clientWidth)}, inner ${String(window.innerWidth)}, fără previzualizare ${String(withoutPreview)})`,
+          scrollWidth: `${String(d.scrollWidth)} > ${String(vw)} (client ${String(d.clientWidth)}, inner ${String(window.innerWidth)})`,
           out,
           text,
           wide,
