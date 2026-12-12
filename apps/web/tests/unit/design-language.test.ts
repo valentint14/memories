@@ -22,6 +22,10 @@ function sourceFiles(dir: string, extensions: readonly string[]): string[] {
 }
 
 const UI_SOURCES = ["app", "components", "lib"].flatMap((dir) => sourceFiles(join(WEB, dir), [".ts", ".tsx"]));
+// Cartonașul cu cod QR (lib/card) e o lucrare de tipar, nu interfața: hârtie albă și fonturile citite
+// din previzualizare pentru pânza PDF-ului. Culorile lui rămân cele ale mărcii (testul de mai jos).
+const CARD_ARTWORK = sourceFiles(join(WEB, "lib/card"), [".ts", ".tsx"]);
+const UI_ONLY = UI_SOURCES.filter((f) => !CARD_ARTWORK.includes(f));
 const EMAIL_SOURCES = [
   ...sourceFiles(join(ROOT, "apps/worker/src/email"), [".ts"]),
   join(ROOT, "supabase/templates/magic_link.html"),
@@ -130,7 +134,7 @@ describe("interfața web folosește doar limbajul vizual", () => {
   it("fără fonturi în afara celor trei familii", () => {
     // `font-src` e directiva CSP, nu o clasă.
     const allowed = /^font-(?:serif|sans|mono|normal|medium|semibold|src)$/;
-    expect(violations(UI_SOURCES, /\bfontFamily\b|(?<![-\w])font-\[[^\]]*\]|(?<![-\w])font-[a-z]+(?=["'`\s])/g, (m) => allowed.test(m))).toEqual([]);
+    expect(violations(UI_ONLY, /\bfontFamily\b|(?<![-\w])font-\[[^\]]*\]|(?<![-\w])font-[a-z]+(?=["'`\s])/g, (m) => allowed.test(m))).toEqual([]);
   });
 
   it("fără culori sau fonturi în atributele `style`", () => {

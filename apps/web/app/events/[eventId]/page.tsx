@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchivePanel } from "@/components/gallery/ArchivePanel";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
@@ -7,6 +8,8 @@ import { EventStatusPanel } from "@/components/self-service/EventStatusPanel";
 import { ManageEventSection } from "@/components/self-service/ManageEventSection";
 import { PaymentStatus } from "@/components/self-service/PaymentStatus";
 import { UploadLinkSheet } from "@/components/self-service/UploadLinkSheet";
+import { Sheet } from "@/components/ui/Sheet";
+import { SheetActions } from "@/components/ui/SheetActions";
 import { StatBand } from "@/components/ui/StatBand";
 import { StatusStamp } from "@/components/ui/StatusStamp";
 import { formatDateShort, formatDateTime, t, tp } from "@/lib/i18n";
@@ -161,6 +164,15 @@ export default async function EventGalleryPage({
             initialOptions={quote}
           />
           <UploadLinkSheet eventId={eventId} uploadUrl={uploadUrl} explain="organizer.qrExplainActive" />
+          {/* Cartonașul pentru mese (006): doar pentru evenimentul plătit și activ. */}
+          <Sheet id="card-title" title={t("card.sheetTitle")}>
+            <p className="leading-relaxed">{t("card.sheetExplain")}</p>
+            <SheetActions>
+              <Link href={`/events/${eventId}/cartonas`} className={ui.buttonSecondary}>
+                {t("card.sheetLink")}
+              </Link>
+            </SheetActions>
+          </Sheet>
         </div>
       )}
       {event.name !== null && (

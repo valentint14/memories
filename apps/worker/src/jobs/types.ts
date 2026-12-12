@@ -13,6 +13,7 @@ export type JobMessage =
   | { type: "admin_activation_notice"; event_id: string }
   | { type: "payment_confirmation"; payment_id: string }
   | { type: "client_event_notice"; event_id: string }
+  | { type: "print_order_notice"; order_id: string; kind: "paid" | "shipped" | "refund_due" | "dispute" }
   | {
       type: "admin_payment_notice";
       payment_id: string;

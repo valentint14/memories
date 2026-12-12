@@ -8,6 +8,7 @@ import { deleteArchive } from "./delete-archive.ts";
 import { deleteOrganizerUser } from "./delete-organizer-user.ts";
 import { expireEvent } from "./expire-event.ts";
 import { paymentConfirmation } from "./payment-confirmation.ts";
+import { printOrderNotice } from "./print-order-notice.ts";
 import { processMedia } from "./process.ts";
 import { purgeEvent } from "./purge-event.ts";
 import { purgeMedia } from "./purge-media.ts";
@@ -30,4 +31,5 @@ export const registry: Registry = {
   payment_confirmation: paymentConfirmation,
   client_event_notice: clientEventNotice,
   admin_payment_notice: adminPaymentNotice,
+  print_order_notice: printOrderNotice,
 };

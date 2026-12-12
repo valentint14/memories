@@ -1,0 +1,146 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { loginAsNewAdmin, loginWithMagicLink } from "./support/auth";
+import { createAdmin, createEvent, createOrganizer, serviceClient } from "./support/db";
+import { fillDate, gotoHydrated, uniqueName } from "./support/page";
+import { futureDate } from "./support/self-service";
+import { payFakeSession, sendWebhook, sessionIdFromCheckoutUrl, stubCheckoutPage } from "./support/stripe";
+
+// Cartonașul cu cod QR, doar pentru evenimentele plătite, și comanda tipărită prin Krafted by AVIFY (006).
+
+async function pdfOf(page: Page): Promise<{ name: string; pdf: Buffer }> {
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descarcă PDF" }).click()]);
+  const chunks: Buffer[] = [];
+  for await (const chunk of await download.createReadStream()) chunks.push(chunk as Buffer);
+  return { name: download.suggestedFilename(), pdf: Buffer.concat(chunks) };
+}
+
+async function activeEvent(page: Page, name: string, months = 3): Promise<string> {
+  const email = await createOrganizer();
+  const event = await createEvent({ organizerEmail: email, name, months });
+  await loginWithMagicLink(page, email);
+  return event.id;
+}
+
+test("/sabloane nu mai e public: duce la evenimente, cu autentificare", async ({ page }) => {
+  await page.goto("/sabloane");
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test("evenimentul neplătit nu are cartonaș", async ({ page }) => {
+  await loginWithMagicLink(page, await createOrganizer());
+  await gotoHydrated(page, "/events/new");
+  await page.getByLabel("Numele evenimentului").fill(uniqueName("Nunta neplătită"));
+  await fillDate(page, "Data evenimentului", futureDate(20));
+  await page.getByRole("checkbox", { name: /Accept termenii/ }).check();
+  await page.getByRole("button", { name: "Creează evenimentul" }).click();
+  await expect(page).toHaveURL(/\/events\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("link", { name: "Fă cartonașul pentru mese" })).toHaveCount(0);
+  await gotoHydrated(page, `${page.url()}/cartonas`);
+  await expect(page.getByText("după ce evenimentul este activ")).toBeVisible();
+  await expect(page.getByTestId("card-preview")).toHaveCount(0);
+});
+
+test("organizatorul evenimentului activ își face cartonașul și îl descarcă", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("pageerror", (e) => errors.push(e.message));
+  const eventId = await activeEvent(page, "Revelion la Ana");
+  await gotoHydrated(page, `/events/${eventId}`);
+  await page.getByRole("link", { name: "Fă cartonașul pentru mese" }).click();
+  await expect(page).toHaveURL(new RegExp(`/events/${eventId}/cartonas$`));
+
+  // previzualizarea se micșorează după ecran: pagina nu se lărgește (pe telefon)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const preview = page.getByTestId("card-preview");
+  // codul QR al evenimentului e deja pe cartonaș, cu numele lui
+  await expect(preview.locator(".cq-zonaQr svg")).toBeVisible();
+  await expect(preview.locator(".cq-nume")).toHaveText("Revelion la Ana");
+  await expect(preview.locator(".cq-web")).toHaveText(new URL(process.env.APP_URL ?? "http://localhost:3000").host);
+  await expect(preview.locator(".cq-motiv")).toHaveAttribute("data-motiv", "aparat");
+  await page.getByLabel("Alege un text").selectOption({ label: "Romantic: Fiecare poză a voastră e o amintire în plus pentru noi." });
+  await expect(preview.locator(".cq-motiv")).toHaveAttribute("data-motiv", "inimi");
+  const accessibility = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).exclude('[data-testid="card-preview"]').analyze();
+  expect(accessibility.violations.map((v) => v.id)).toEqual([]);
+  // 10×15 nu mai există
+  await expect(page.getByRole("radio", { name: "10×15 cm" })).toHaveCount(0);
+
+  // A6 la tipografie: cartonașul plus 3 mm de tăiere pe fiecare latură (111 × 154 mm)
+  await page.getByRole("radio", { name: "La tipografie" }).check({ force: true });
+  const a6 = await pdfOf(page);
+  expect(a6.name).toBe("cartonas-qr_revelion-la-ana_a6_tipografie.pdf");
+  expect(a6.pdf.subarray(0, 8).toString("latin1")).toBe("%PDF-1.4");
+  expect(a6.pdf.toString("latin1")).toContain("/MediaBox [0 0 314.646 436.535]");
+  expect(a6.pdf.length).toBeGreaterThan(50_000);
+
+  // 7×9 cm acasă: pe o foaie A4
+  await page.getByRole("radio", { name: "7×9 cm" }).check({ force: true });
+  await page.getByRole("radio", { name: "Acasă, pe A4" }).check({ force: true });
+  const small = await pdfOf(page);
+  expect(small.name).toBe("cartonas-qr_revelion-la-ana_7x9_a4.pdf");
+  expect(small.pdf.toString("latin1")).toContain("/MediaBox [0 0 595.276 841.890]");
+  await expect(page.getByText(/^Gata: /)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("comanda Krafted: prețul se calculează, plata o confirmă, Krafted o tipărește și o expediază", async ({ page, browser }) => {
+  const eventName = uniqueName("Nunta Mariei");
+  const eventId = await activeEvent(page, eventName);
+  await gotoHydrated(page, `/events/${eventId}/cartonas`);
+  const order = page.getByRole("region", { name: "Ți-l facem noi · Krafted by AVIFY" });
+
+  // pachetul de 3 luni: 75 incluse; 80 crem = 30 + 5 × 1 + 80 × 0,50 = 75 lei
+  await expect(order.getByTestId("print-total")).toHaveText(/^30,00\sRON$/);
+  await page.getByRole("radio", { name: "Crem" }).check({ force: true });
+  await order.getByLabel("Câte cartonașe").fill("80");
+  await expect(order.getByTestId("print-total")).toHaveText(/^75,00\sRON$/);
+
+  await order.getByLabel("Nume și prenume").fill("Maria Pop");
+  await order.getByLabel("Telefon (pentru curier)").fill("0722 123 456");
+  await order.getByLabel(/^Adresa/).fill("Str. Florilor 1, ap. 3");
+  await order.getByLabel("Localitatea").fill("Cluj-Napoca");
+  await order.getByLabel("Județul").fill("Cluj");
+  await order.getByLabel("Codul poștal").fill("400000");
+  await order.getByLabel(/produsele personalizate/).check();
+
+  await stubCheckoutPage(page);
+  await order.getByRole("button", { name: "Plătește și comandă" }).click();
+  const sessionId = await sessionIdFromCheckoutUrl(page);
+  const { data: open } = await serviceClient()
+    .from("print_orders")
+    .select("status, quantity, background, amount_minor, included_quantity, ship_phone")
+    .eq("stripe_session_id", sessionId)
+    .single();
+  expect(open).toEqual({ status: "open", quantity: 80, background: "crem", amount_minor: 7500, included_quantity: 75, ship_phone: "0722123456" });
+
+  // Plătită, iar la întoarcere pagina confirmă singură (fără webhook); webhook-ul ulterior nu dublează nimic.
+  const session = await payFakeSession(sessionId);
+  await gotoHydrated(page, `/events/${eventId}/cartonas?comanda=${sessionId}`);
+  await expect(page.getByText("Am primit plata. Mulțumim!")).toBeVisible();
+  await expect(page.getByTestId("print-order-status")).toContainText("80 cartonașe");
+  expect(await sendWebhook(page, "checkout.session.completed", session)).toBe(200);
+  const { data: paid } = await serviceClient().from("print_orders").select("status").eq("event_id", eventId);
+  expect(paid).toEqual([{ status: "paid" }]);
+  await expect(page.getByRole("button", { name: "Plătește și comandă" })).toHaveCount(0);
+
+  // Krafted: administratorul descarcă PDF-ul de tipar (A6 cu 3 mm de tăiere) și marchează comanda expediată.
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await loginAsNewAdmin(admin, await createAdmin());
+  await gotoHydrated(admin, "/admin/print-orders");
+  const row = admin.getByTestId("print-order").filter({ hasText: eventName });
+  await expect(row).toContainText("80 × A6");
+  await expect(row).toContainText("0722123456");
+  const [download] = await Promise.all([admin.waitForEvent("download"), row.getByRole("button", { name: "Descarcă PDF-ul de tipar" }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^cartonas-qr_nunta-mariei-[a-z0-9-]+_a6_tipografie\.pdf$/);
+  const chunks: Buffer[] = [];
+  for await (const chunk of await download.createReadStream()) chunks.push(chunk as Buffer);
+  expect(Buffer.concat(chunks).toString("latin1")).toContain("/MediaBox [0 0 314.646 436.535]");
+  await row.getByLabel("Numărul AWB (opțional)").fill("AWB123456");
+  await row.getByRole("button", { name: "Marchează expediată" }).click();
+  await expect(row).toContainText("AWB AWB123456");
+  await adminContext.close();
+
+  await gotoHydrated(page, `/events/${eventId}/cartonas`);
+  await expect(page.getByTestId("print-order-status")).toContainText("AWB123456");
+});
