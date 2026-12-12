@@ -1,8 +1,8 @@
 # P07 — Revelion: pune codul QR pe masă (șablon gratuit)
 
 **Publicare:** marți, 29 decembrie 2026 · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 (Europe/Bucharest)
-**Stare în calendar:** `blocat`. Materialele sunt produse și verificate, dar postarea cere oamenilor să comenteze «QR» ca să primească șablonul, iar șablonul nu are încă un **link public** (`{{LINK_SABLON}}`). Trece în `gata` când:
-1. `{{LINK_SABLON}}` e completat în `marketing/README.md`;
+**Stare în calendar:** `blocat`. Materialele sunt produse și verificate, iar șablonul are adresa **https://memories.avify.ro/sabloane** (`{{LINK_SABLON}}`). Trece în `gata` când:
+1. site-ul e publicat (deploy) cu șablonul și adresa de mai sus se deschide;
 2. testul fizic de tipar de mai jos e bifat.
 
 ## Fișiere
@@ -35,6 +35,17 @@ Sursa: `marketing/tools/media/p07/` (`scena.html` + `render.mjs`), aceleași dep
 | `previzualizare_{clasic,amuzant,varstnici}.png` | Imagini ale celor trei variante, pentru postări și mesaje. Codul QR din ele duce la site (`utm_source=sablon`), **nu** la un eveniment: nu se tipăresc ca atare. |
 
 Sursa: `marketing/tools/media/p07/sablon-sursa.html` + `construieste.mjs` (reconstruiește tot dosarul `sablon/` și îl verifică).
+
+**Pe site** (după deploy):
+
+| Adresă | Ce e |
+| --- | --- |
+| https://memories.avify.ro/sabloane | editorul (același fișier, `apps/web/public/sabloane/cartonas-qr.html`) |
+| https://memories.avify.ro/sabloane/cartonas-qr_clasic_a6.pdf | PDF-urile, cu aceleași nume ca în `sablon/` |
+
+La orice schimbare a șablonului se rulează din nou `construieste.mjs` cu `--public apps/web/public/sabloane`: copia de pe site se actualizează, iar hash-ul scriptului din politica CSP se recalculează singur.
+
+Linkul „Creează evenimentul gratuit” din editor are `utm_source=sablon&utm_content=p07-sablon`, ca să se vadă câte evenimente vin din șablon.
 
 **Cum se folosește șablonul (pentru clienți; se poate trimite și ca text):**
 1. Creezi evenimentul pe site, gratuit, și descarci codul QR (SVG sau PNG) din pagina evenimentului.
@@ -119,17 +130,19 @@ Linkuri UTM pentru bio, în ziua postării:
 Se trimite în mesaj privat, automat unde platforma permite, altfel manual. Ca răspuns public la comentariu: „Ți-am trimis în privat 🥂”.
 
 ```
-Salut! 🤍 Uite șablonul de cartonaș pentru codul QR: {{LINK_SABLON}}
+Salut! 🤍 Uite șablonul de cartonaș pentru codul QR: https://memories.avify.ro/sabloane
 Pași: 1) creezi evenimentul pe https://memories.avify.ro (gratuit), 2) descarci codul QR în SVG, 3) îl pui în
 șablon, 4) tipărești pe carton gros și testezi cu două telefoane. Spor la pregătiri!
 ```
 
 Pentru Revelion, adaugă un rând: „Ca invitații să poată încărca, activează evenimentul înainte de 31 decembrie.”
 
+Editorul merge cel mai bine pe calculator. Pe telefon funcționează, dar tipărirea e mai simplă de pe calculator; dacă cineva întreabă, se poate spune asta.
+
 ## La publicare
 
 1. **Înainte** (blocant):
-   - `{{LINK_SABLON}}` completat;
+   - site-ul publicat cu șablonul: https://memories.avify.ro/sabloane se deschide, încarci un cod QR și apare pe cartonaș;
    - răspunsul automat la «QR» configurat sau o persoană de serviciu pentru mesaje în seara de 29;
    - testul fizic de tipar bifat.
 2. Încarcă video-ul platformei.
@@ -159,7 +172,8 @@ Pentru Revelion, adaugă un rând: „Ca invitații să poată încărca, active
 - [x] Numele fișierului descărcat urmează formatul real: `qr-<8 caractere>.png`.
 - [x] Adresa de email e generică (`tu@exemplu.ro`).
 - [x] Nicio promisiune din `01` §5. Fără prețuri, fără coduri de reducere.
-- [x] `{{LINK}}` e înlocuit pe Facebook. `{{LINK_SABLON}}` **nu e încă completat** (blocant).
+- [x] `{{LINK}}` e înlocuit pe Facebook. `{{LINK_SABLON}}` e completat: https://memories.avify.ro/sabloane.
+- [ ] **Adresa funcționează pe site** (după deploy). De aici nu se poate verifica: domeniul nu e accesibil din mediul de lucru.
 
 **Șablonul (`07` §3)**
 - [x] A6 (105×148 mm) și 10×15 cm, vertical.
@@ -172,6 +186,14 @@ Pentru Revelion, adaugă un rând: „Ca invitații să poată încărca, active
 - [x] Nimic nu iese din cartonaș sau din zona sigură de 7 mm (verificat automat la fiecare construire).
 - [x] Cod QR încărcat în editor (SVG): se afișează curat, fără erori în consolă.
 - [x] Randare la 300 dpi decodată cu OpenCV la mărime întreagă și la 25%.
+- [x] **Pe site, testat local** (build de producție, `next start`):
+  - `/sabloane` răspunde 200 cu editorul, iar PDF-urile cu `application/pdf`;
+  - scriptul rulează sub CSP, pe desktop și pe telefon (Pixel 7), fără erori;
+  - test e2e nou: `apps/web/tests/e2e/sabloane.spec.ts`.
+- [x] **Securitate:**
+  - CSP propriu în fișier: scriptul doar după hash, nicio conexiune în afară;
+  - un SVG încărcat e curățat de scripturi, legături și atribute `on…`;
+  - testat cu un SVG rău-intenționat: nimic nu rulează.
 - [ ] **Testul fizic** (obligatoriu, `07` §3), de făcut de om:
   - fiecare variantă tipărită, acasă, la „100%”;
   - scanată cu un iPhone și cu un Android.

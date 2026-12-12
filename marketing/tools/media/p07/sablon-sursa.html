@@ -8,6 +8,8 @@
   Șablonul gratuit de cartonaș QR (marketing/07-sabloane.md §3). Fișier unic, funcționează fără internet:
   fonturile și simbolul sunt incluse. Sursa e în marketing/tools/media/p07/; fișierul final îl scrie
   construieste.mjs. Nimic nu pleacă din browser: codul QR încărcat rămâne pe calculatorul tău.
+  Pe site e servit din apps/web/public/sabloane/ (tot de construieste.mjs, cu --public); politica CSP
+  e în fișier (meta, cu hash-ul scriptului), ca să fie aceeași online și offline.
 -->
 <style>
 {{FONTURI_CSS}}
@@ -22,6 +24,7 @@
   .panou { background: var(--raised); border-right: 2px solid var(--rule); padding: 28px 26px 40px; display: flex; flex-direction: column; gap: 18px; }
   .panou h1 { font-family: "Newsreader", serif; font-weight: 400; font-size: 30px; line-height: 1.1; }
   .panou .intro { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .panou .intro a { color: var(--ink); text-underline-offset: 2px; }
   .camp label, .camp .eticheta { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
   .camp input[type=text], .camp select, .camp textarea { width: 100%; font: inherit; font-size: 15px; padding: 9px 10px; border: 2px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); }
   .camp textarea { resize: vertical; min-height: 64px; }
@@ -81,6 +84,7 @@
   <aside class="panou">
     <h1>Cartonașul cu cod QR</h1>
     <p class="intro">Pune codul QR al evenimentului tău pe masă, ca invitații să încarce pozele din telefon, fără aplicație și fără cont.</p>
+    <p class="intro">Nu ai încă un cod? <a href="{{LINK_EVENIMENT}}" target="_blank" rel="noopener">Creează evenimentul gratuit</a>, apoi descarcă codul din pagina evenimentului.</p>
 
     <div class="camp">
       <span class="eticheta">1. Codul QR al evenimentului</span>
@@ -250,7 +254,13 @@ $("fisierQr").addEventListener("change", async (e) => {
     const doc = new DOMParser().parseFromString(await f.text(), "image/svg+xml");
     const svg = doc.querySelector("svg");
     if (!svg) { alert("Fișierul nu pare să fie un cod QR în format SVG."); return; }
-    doc.querySelectorAll("script, foreignObject").forEach((n) => n.remove());
+    // doar desen: fără scripturi, conținut străin, stiluri, legături sau atribute de eveniment (on…)
+    doc.querySelectorAll("script, foreignObject, style, iframe, a, use, image, animate, set").forEach((n) => n.remove());
+    for (const el of [svg, ...svg.querySelectorAll("*")]) {
+      for (const at of [...el.attributes]) {
+        if (/^on/i.test(at.name) || /href$/i.test(at.name)) el.removeAttribute(at.name);
+      }
+    }
     svg.setAttribute("shape-rendering", "crispEdges");
     svg.removeAttribute("width"); svg.removeAttribute("height");
     stare.qr = new XMLSerializer().serializeToString(svg);

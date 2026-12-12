@@ -628,22 +628,22 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 **Dependențe / blocaje:**
 
-- {{LINK_SABLON}}: link public la sablon-cartonas-qr.html (sau la PDF-uri); BLOCANT, necompletat
+- {{LINK_SABLON}} = https://memories.avify.ro/sabloane (fișierele în apps/web/public/sabloane/); BLOCANT până la deploy: adresa trebuie să se deschidă pe site
 - Testul fizic al șablonului: fiecare variantă tipărită la 100% și scanată cu iPhone + Android (07 §3); de făcut de om
-- Răspunsul automat în DM pregătit (07 §1), cu {{LINK_SABLON}}
+- Răspunsul automat în DM pregătit (07 §1), cu https://memories.avify.ro/sabloane
 
 **Fapte folosite (01 §3):** F1, F2, F16
 
 **KPI principal:** Comentarii «QR»
 
-**Note:** Materialele sunt produse și verificate; postarea e «blocat» doar din cauza dependențelor (link public la șablon + testul fizic de tipar). Trece în «gata» când ambele sunt rezolvate. Hook-ul a fost îndulcit: «Fă asta în 2 minute» → «Pune asta pe masă» (timpul nu e măsurat). Textele spun că invitații pot încărca doar după activarea evenimentului (organizer.qrExplain). Dacă linkul nu e gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8) și se mută după publicarea șablonului.
+**Note:** Materialele sunt produse și verificate; postarea e «blocat» doar din cauza dependențelor (deploy-ul site-ului cu șablonul la /sabloane + testul fizic de tipar). Trece în «gata» când ambele sunt rezolvate. Hook-ul a fost îndulcit: «Fă asta în 2 minute» → «Pune asta pe masă» (timpul nu e măsurat). Textele spun că invitații pot încărca doar după activarea evenimentului (organizer.qrExplain). Dacă linkul nu e gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8) și se mută după publicarea șablonului.
 
 **Materiale produse:** [`marketing/assets/2026-12-29_P07/`](assets/2026-12-29_P07/) — fișa de publicare: [`README.md`](assets/2026-12-29_P07/README.md)
 - TikTok: `P07_tiktok.mp4`, `P07_tiktok_coperta.jpg`
 - Instagram: `P07_reel.mp4`, `P07_reel_coperta.jpg`
 - Facebook: `P07_fb.mp4`, `P07_fb_coperta.jpg`
-- Șablon: `sablon/sablon-cartonas-qr.html`, `sablon/cartonas-qr_{clasic,amuzant,varstnici}_{a6,10x15}.pdf`, `sablon/previzualizare_{clasic,amuzant,varstnici}.png`
-- De făcut la publicare: BLOCANT: {{LINK_SABLON}} completat și testul fizic de tipar bifat; răspunsul automat la «QR» configurat (sau mesaje trimise manual în seara de 29); sunet festiv din biblioteca comercială, adăugat în aplicație; linkul UTM P07 în bio la ora postării
+- Șablon: `sablon/sablon-cartonas-qr.html`, `sablon/cartonas-qr_{clasic,amuzant,varstnici}_{a6,10x15}.pdf`, `sablon/previzualizare_{clasic,amuzant,varstnici}.png`, `pe site: apps/web/public/sabloane/ → /sabloane`
+- De făcut la publicare: BLOCANT: site-ul publicat cu /sabloane (verificat în browser) și testul fizic de tipar bifat; răspunsul automat la «QR» configurat (sau mesaje trimise manual în seara de 29); sunet festiv din biblioteca comercială, adăugat în aplicație; linkul UTM P07 în bio la ora postării
 
 <a id="p08"></a>
 
@@ -1398,7 +1398,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Dependențe / blocaje:**
 
-- Șablonul de cartonaș publicat: produs în marketing/assets/2026-12-29_P07/sablon/ (P07); lipsește linkul public {{LINK_SABLON}}
+- Șablonul de cartonaș publicat: https://memories.avify.ro/sabloane (produs la P07; activ după deploy)
 
 **Fapte folosite (01 §3):** F2, F16
 

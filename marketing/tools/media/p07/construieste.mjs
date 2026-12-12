@@ -4,13 +4,19 @@
  *   - sablon-cartonas-qr.html: un singur fișier, cu fonturile incluse, funcționează fără internet;
  *   - PDF-uri de tipar (A6 și 10×15, cu 3 mm margine de tăiere), în cele trei variante, cu locul codului gol;
  *   - previzualizări PNG ale celor trei variante, cu un cod QR real (pentru fișă și pentru mesajele private);
- *   - verificare: mărimea zonei QR în mm și un cadru la 300 dpi pentru decodare (în --control).
+ *   - verificare: mărimea zonei QR în mm și un cadru la 300 dpi pentru decodare (în --control);
+ *   - cu --public: copia de pe site (apps/web/public/sabloane/: cartonas-qr.html + PDF-urile),
+ *     servită la /sabloane (rewrite în apps/web/next.config.ts).
+ *
+ * Politica CSP e în fișier (meta, cu hash-ul SHA-256 al scriptului), deci e aceeași pe site și offline.
+ * La orice schimbare a șablonului se rulează din nou scriptul: hash-ul se recalculează singur.
  *
  * Folosire:
  *   node marketing/tools/media/p07/construieste.mjs --site https://memories.avify.ro --deps <DEPS> \
- *     --out marketing/assets/2026-12-29_P07/sablon [--control <dir>]
+ *     --out marketing/assets/2026-12-29_P07/sablon [--public apps/web/public/sabloane] [--control <dir>]
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -26,6 +32,7 @@ const SITE = arg("site");
 const DEPS = resolve(arg("deps", join(AICI, "node_modules", "..")));
 const OUT = resolve(arg("out", join(REPO, "marketing/assets/2026-12-29_P07/sablon")));
 const CONTROL = resolve(arg("control", join(tmpdir(), "p07-sablon-control")));
+const PUBLIC = arg("public") && resolve(arg("public"));
 if (!SITE) throw new Error("Lipsește --site");
 
 const require = createRequire(join(DEPS, "node_modules", "_"));
@@ -55,7 +62,21 @@ const css = [
   fonturi("ibm-plex-mono", "400.css"),
 ].join("\n");
 const simbol = readFileSync(join(REPO, "brand/memories-simbol.svg"), "utf8").replace(/<\?xml[^>]*>/, "").replace(/<title>.*?<\/title>/, "");
-const html = readFileSync(join(AICI, "sablon-sursa.html"), "utf8").replace("{{FONTURI_CSS}}", css).replace("{{SIMBOL}}", simbol);
+// Linkul „Creează evenimentul gratuit” din panou (atribuit șablonului în statistici).
+const linkEveniment = new URL(SITE.replace(/\/$/, "") + "/");
+Object.entries({ utm_source: "sablon", utm_medium: "referral", utm_campaign: "q1-2027-lansare", utm_content: "p07-sablon" })
+  .forEach(([k, v]) => linkEveniment.searchParams.set(k, v));
+let html = readFileSync(join(AICI, "sablon-sursa.html"), "utf8")
+  .replace("{{FONTURI_CSS}}", css).replace("{{SIMBOL}}", simbol).replace("{{LINK_EVENIMENT}}", linkEveniment.toString());
+// CSP: doar scriptul propriu (după hash), fonturi și imagini din fișier, nicio conexiune în afară.
+const scripturi = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+if (scripturi.length !== 1) throw new Error(`Aștept un singur <script> inline, am găsit ${scripturi.length}`);
+const hash = createHash("sha256").update(scripturi[0], "utf8").digest("base64");
+const csp = [
+  "default-src 'none'", `script-src 'sha256-${hash}'`, "style-src 'unsafe-inline'", "font-src data:",
+  "img-src data: blob:", "base-uri 'none'", "form-action 'none'",
+].join("; ");
+html = html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp}">`);
 const fisierHtml = join(OUT, "sablon-cartonas-qr.html");
 writeFileSync(fisierHtml, html);
 console.log("șablon:", fisierHtml, `(${Math.round(html.length / 1024)} KB)`);
@@ -68,7 +89,14 @@ Object.entries({ utm_source: "sablon", utm_medium: "social", utm_campaign: "q1-2
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+const erori = [];
+page.on("console", (m) => m.type() === "error" && erori.push(m.text()));
+page.on("pageerror", (e) => erori.push(e.message));
 await page.goto(pathToFileURL(fisierHtml).href);
+// scriptul trebuie să ruleze sub CSP (altfel hash-ul nu se potrivește) și fără erori
+if (!(await page.evaluate(() => typeof window.seteaza === "function")) || erori.length) {
+  throw new Error("Scriptul șablonului nu rulează sub CSP: " + erori.join(" | "));
+}
 await page.evaluate(async () => {
   await Promise.all([
     document.fonts.load('400 30pt "Newsreader"', "ăâîșțĂÂÎȘȚ"),
@@ -136,4 +164,16 @@ for (const varianta of VARIANTE) {
 }
 writeFileSync(join(CONTROL, "link-previzualizare.txt"), linkPrevizualizare.toString());
 await browser.close();
+if (erori.length) throw new Error("Erori în consola șablonului: " + erori.join(" | "));
+
+// 4. Copia de pe site: același HTML (nume scurt) și PDF-urile.
+if (PUBLIC) {
+  mkdirSync(PUBLIC, { recursive: true });
+  copyFileSync(fisierHtml, join(PUBLIC, "cartonas-qr.html"));
+  for (const varianta of VARIANTE) for (const format of ["a6", "10x15"]) {
+    const nume = `cartonas-qr_${varianta}_${format}.pdf`;
+    copyFileSync(join(OUT, nume), join(PUBLIC, nume));
+  }
+  console.log("site:", PUBLIC);
+}
 console.log("control:", CONTROL);
