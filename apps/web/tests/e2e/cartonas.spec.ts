@@ -118,10 +118,25 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
         path.push(`${name(next)} [x ${String(Math.round(r.left))} w ${String(Math.round(r.width))} sw ${String(next.scrollWidth)} ${cs.position} ${cs.display}]`);
         el = next;
       }
+      // copiii ultimelor două cutii din drum: mărime, font și dacă ascunderea lor readuce pagina în ecran
+      const parents: Element[] = [];
+      for (let p: Element | null = el.parentElement, i = 0; p && i < 2; p = p.parentElement, i++) parents.push(p);
+      const children = parents.map((p) =>
+        [...p.children].map((c) => {
+          if (!(c instanceof HTMLElement)) return name(c);
+          const prev = c.style.display;
+          c.style.display = "none";
+          const w = d.scrollWidth;
+          c.style.display = prev;
+          const r = c.getBoundingClientRect();
+          const cs = getComputedStyle(c);
+          return `${name(c)}#${c.id} [x ${String(Math.round(r.left))} w ${String(Math.round(r.width))} sw ${String(c.scrollWidth)} cw ${cs.width} fs ${cs.fontSize} pos ${cs.position}] fără el: ${String(w)}`;
+        }),
+      );
       document.body.style.display = "none";
       const hidden = d.scrollWidth;
       document.body.style.display = "";
-      return { before, hidden, afterRelayout: d.scrollWidth, path };
+      return { before, hidden, afterRelayout: d.scrollWidth, path, children };
     }, screenWidth);
     throw new Error(`${String(error)}\n${JSON.stringify(found, null, 2)}`, { cause: error });
   }
