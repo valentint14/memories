@@ -30,7 +30,9 @@ test("adminul generează coduri personale și de campanie, apoi dezactivează un
   await form.getByLabel("Valoarea reducerii").fill("50");
   await form.getByLabel("Câte coduri").fill("3");
   await fillDate(form, "Valabil până la (opțional)", futureDate(30));
-  await form.getByLabel("Notă internă (opțional)").fill("Test e2e");
+  // Nota e unică în test (baza e comună): după ea se caută mai jos.
+  const note = uniqueName("Târgul de nunți");
+  await form.getByLabel("Notă internă (opțional)").fill(note);
   await form.getByRole("button", { name: "Generează", exact: true }).click();
 
   // Fereastra de succes: titlul, rezumatul și codurile, fiecare cu copiere.
@@ -78,6 +80,20 @@ test("adminul generează coduri personale și de campanie, apoi dezactivează un
   const detailA11y = await new AxeBuilder({ page }).include("[role=dialog]").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(detailA11y.violations.map((v) => v.id)).toEqual([]);
   await detail.getByRole("button", { name: "Închide" }).click();
+
+  // Căutarea după notă (fără diacritice și majuscule): doar cele 3 coduri personale, nu și cel de campanie.
+  const search = list.getByRole("searchbox", { name: "Caută după notă sau cod" });
+  await search.fill(note.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase());
+  await expect(list.getByRole("button", { name: /^Detaliile codului / })).toHaveCount(3);
+  for (const c of codes) await expect(list.getByRole("button", { name: `Detaliile codului ${c}` })).toBeVisible();
+  await expect(list.getByRole("button", { name: `Detaliile codului ${campaign}` })).toHaveCount(0);
+  await expect(list.getByRole("button", { name: /Toate/ })).toContainText("3");
+  // și după cod, fără cratimă
+  await search.fill(campaign.replace("-", "").toLowerCase());
+  await expect(list.getByRole("button", { name: /^Detaliile codului / })).toHaveCount(1);
+  await search.fill("nicio notă ca asta");
+  await expect(list).toContainText("Niciun cod cu nota sau codul „nicio notă ca asta”.");
+  await search.fill("");
 
   // Dezactivarea unui cod personal: fereastra arată noua stare.
   detail = await openCode(codes[0] ?? "");

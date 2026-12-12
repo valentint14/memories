@@ -47,7 +47,8 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
   // viewport (pe care nu o cunoaște) și preîncărcările Next oprite la navigare.
   const noise = [/Viewport argument key "interactive-widget"/, /\?_rsc=.* due to access control checks/];
   page.on("console", (m) => m.type() === "error" && !noise.some((re) => re.test(m.text())) && errors.push(m.text()));
-  page.on("pageerror", (e) => errors.push(e.message));
+  // aceleași preîncărcări oprite pot ajunge și ca erori de pagină, nu doar în consolă
+  page.on("pageerror", (e) => !noise.some((re) => re.test(e.message)) && errors.push(e.message));
   const eventId = await activeEvent(page, "Revelion la Ana");
   await gotoHydrated(page, `/events/${eventId}`);
   await page.getByRole("link", { name: "Fă cartonașul pentru mese" }).click();
