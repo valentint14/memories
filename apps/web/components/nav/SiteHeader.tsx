@@ -82,7 +82,7 @@ export async function SiteHeader({
           <div className="hidden md:block">
             <AccountMenu email={current} />
           </div>
-          <MobileMenu links={links} label={label} email={current} wordmarkHref={home} kicker={kicker} />
+          <MobileMenu links={links} label={label} email={current} wordmarkHref={home} kicker={kicker} compact />
         </div>
         <div className="hidden border-t border-rule bg-paper-raised md:block">
           <div className="mx-auto max-w-6xl px-4 sm:px-8">
