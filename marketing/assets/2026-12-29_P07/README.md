@@ -58,7 +58,7 @@ Linkul „Creează evenimentul gratuit” din editor are `utm_source=sablon&utm_
    - unde tipărești: acasă, pe A4, cu semne de tăiere, sau la tipografie, cu margine de 3 mm;
    - fundalul: alb sau crem;
    - simbolul Memories în colț: opțional.
-5. „Tipărește”, cu **„Mărime reală / 100%”** (nu „Potrivește în pagină”). Carton gros, 250–300 g/m².
+5. „Descarcă PDF”: PDF-ul are exact mărimea aleasă (A4 cu semne de tăiere sau cartonașul cu margine de 3 mm) și se face în browser, fără să trimită codul QR undeva. Se tipărește cu **„Mărime reală / 100%”** (nu „Potrivește în pagină”), acasă sau la tipografie. Carton gros, 250–300 g/m².
 6. Înainte de petrecere, scanezi cartonașul tipărit cu două telefoane (un iPhone și un Android).
 
 Codul QR al evenimentului se descarcă gratuit, dar invitații pot încărca doar după ce evenimentul e **activat** (`organizer.qrExplain`). La Revelion, activarea trebuie făcută înainte de 31 decembrie. De aceea textele de mai jos o spun.

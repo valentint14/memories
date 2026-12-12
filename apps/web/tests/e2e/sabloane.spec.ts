@@ -40,3 +40,29 @@ test("editorul rulează sub CSP și pune codul QR încărcat pe cartonaș", asyn
   await expect(page.locator(".nume")).toHaveText("Revelion la Ana");
   expect(errors).toEqual([]);
 });
+
+test("„Descarcă PDF” descarcă cartonașul la mărimea aleasă, cu codul QR încărcat", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/sabloane");
+
+  const svg = await QRCode.toString("https://example.com/e/test", { type: "svg", errorCorrectionLevel: "Q", margin: 4 });
+  await page.locator("#fisierQr").setInputFiles({ name: "qr.svg", mimeType: "image/svg+xml", buffer: Buffer.from(svg) });
+  await page.getByLabel("2. Numele evenimentului").fill("Revelion la Ana");
+  // la tipografie, 10×15: pagina are cartonașul plus 3 mm margine de tăiere pe fiecare latură (106 × 156 mm)
+  await page.locator('#mod input[value="tipografie"]').check({ force: true });
+  await page.locator('#format input[value="10x15"]').check({ force: true });
+
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Descarcă PDF" }).click()]);
+  expect(download.suggestedFilename()).toBe("cartonas-qr_revelion-la-ana_10x15_tipografie.pdf");
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk as Buffer);
+  const pdf = Buffer.concat(chunks);
+  expect(pdf.subarray(0, 8).toString("latin1")).toBe("%PDF-1.4");
+  expect(pdf.toString("latin1")).toContain("/MediaBox [0 0 300.472 442.205]");
+  expect(pdf.length).toBeGreaterThan(50_000); // imaginea paginii, la 300 dpi
+  await expect(page.locator("#stareDescarcare")).toHaveText(/^Gata: /);
+  expect(errors).toEqual([]);
+});
