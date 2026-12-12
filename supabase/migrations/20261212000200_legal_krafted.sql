@@ -3,7 +3,8 @@
 -- cartonașul și comanda (1.2, 2.2, 4.4: livrare în România în 5 zile lucrătoare, riscul, întârzierea,
 -- conformitatea), prețul pe componente (5), lipsa dreptului de retragere pentru produsele
 -- personalizate (6.3), a doua comandă rambursată (6.4), contestațiile (6.6). Politica: datele
--- comenzii, curierul ca destinatar și păstrarea datelor de livrare 90 de zile după expediere.
+-- comenzii, curierul ca destinatar și păstrarea datelor de livrare 90 de zile după expediere;
+-- furnizorul de email corectat: Brevo (Franța), nu Resend.
 -- Versiunile noi cer organizatorilor o nouă acceptare.
 --
 -- Datele de livrare (nume, telefon, adresă, observații) se șterg la 90 de zile după expediere
@@ -11,7 +12,7 @@
 
 insert into public.legal_documents (kind, version, effective_at, content_sha256) values
   ('terms', '2026-12-12', '2026-12-12T00:00:00+02:00', '9fdcc6856aef49a855125f06226f6bf83d011468a3c75598991ab0b70a81cfeb'),
-  ('privacy', '2026-12-12', '2026-12-12T00:00:00+02:00', '67140cca24c907671a69872fc1ae6b4ba4838d814331c4d902cc32700cddc460');
+  ('privacy', '2026-12-12', '2026-12-12T00:00:00+02:00', 'a53c76ace6a3421bd21992128e0923d1e54064194b7327170800c9201b2c6e70');
 
 alter table public.print_orders add column shipping_erased_at timestamptz;
 

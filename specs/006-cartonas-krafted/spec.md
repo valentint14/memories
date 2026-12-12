@@ -109,7 +109,8 @@ Versiunile `2026-12-12` (`apps/web/content/legal/{terms,privacy}/2026-12-12.md`,
   suspendă evenimentul), 10;
 - politica: datele comenzii, curierul ca destinatar, păstrarea datelor de livrare 90 de zile după
   expediere (sau după plata unei comenzi care se rambursează), apoi ștergerea lor
-  (`erase_print_shipping`, zilnic, coloana `shipping_erased_at`).
+  (`erase_print_shipping`, zilnic, coloana `shipping_erased_at`); furnizorul de email corectat:
+  Brevo, nu Resend (confirmat de proprietar).
 
 Organizatorii acceptă versiunile noi la următoarea folosire a serviciului. Textele nu sunt
 verificate juridic.

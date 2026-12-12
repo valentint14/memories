@@ -50,6 +50,7 @@ Textele legale sunt scrise pentru a fi complete, dar **nu sunt verificate juridi
 
 | Evenimente create de administrator | Termenii `2026-12-09` (migrarea `20261209000200_legal_client_events.sql`) descriu evenimentul creat de prestator pentru un client: preț stabilit în scris, factură pe email, plată prin transfer, cererea expresă de începere imediată dată în scris înainte de creare, acceptarea termenilor la prima autentificare. |
 | Cartonașe Krafted by AVIFY (006) | Termenii și politica `2026-12-12` (migrarea `20261212000200_legal_krafted.sql`): Krafted by AVIFY ca denumire comercială a aceluiași prestator, comanda de cartonașe tipărite, livrarea în România în 5 zile lucrătoare, riscul, întârzierea, garanția de conformitate, lipsa dreptului de retragere pentru produsele personalizate (OUG 34/2014, art. 16 lit. c; bifă obligatorie la comandă), prețul pe componente; în politică, datele comenzii, curierul ca destinatar și ștergerea datelor de livrare la 90 de zile după expediere (`erase_print_shipping`, zilnic). Organizatorii reacceptă termenii. |
+| Furnizorul de email (punctul 18, neconcordanța 1) | Confirmat de proprietar pe 2026-12-12: emailurile pleacă prin **Brevo**. Politica `2026-12-12` spune „Brevo (Franța)”; comentariile din worker și `pfa-obligatii.md` au fost aliniate. |
 
 Textele de mai jos descriu starea la momentul auditului (înainte de versiunile `2026-12-08`).
 
