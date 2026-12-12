@@ -60,35 +60,71 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
   // cu ecranul emulat, nu cu `clientWidth`: Safari pe telefon lărgește fereastra după conținut. Dacă
   // pagina se lărgește, mesajul numește elementele care ies din ecran.
   const screenWidth = page.viewportSize()?.width ?? 0;
-  await expect
-    .poll(() =>
-      page.evaluate((vw) => {
-        const out = [...document.querySelectorAll("body *")]
-          .map((e) => ({ e, right: Math.round(e.getBoundingClientRect().right) }))
-          .filter(({ right }) => right > vw + 1)
-          .sort((a, b) => b.right - a.right)
-          .slice(0, 8)
-          .map(({ e, right }) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 70) ?? ""} → ${String(right)}px`);
-        const d = document.documentElement;
-        if (d.scrollWidth <= vw) return { scrollWidth: "ok", out };
-        // conținut care iese din cutia lui (text, pseudo-elemente) nu apare în `out`: îl căutăm separat
-        const name = (e: Element) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 50) ?? ""}`;
-        const text: string[] = [];
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        for (let n = walker.nextNode(); n && text.length < 5; n = walker.nextNode()) {
-          const range = document.createRange();
-          range.selectNodeContents(n);
-          const right = Math.round(range.getBoundingClientRect().right);
-          if (right > vw + 1) text.push(`"${(n.textContent ?? "").trim().slice(0, 40)}" în ${n.parentElement ? name(n.parentElement) : "?"} → ${String(right)}px`);
+  try {
+    await expect
+      .poll(() =>
+        page.evaluate((vw) => {
+          const out = [...document.querySelectorAll("body *")]
+            .map((e) => ({ e, right: Math.round(e.getBoundingClientRect().right) }))
+            .filter(({ right }) => right > vw + 1)
+            .sort((a, b) => b.right - a.right)
+            .slice(0, 8)
+            .map(({ e, right }) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 70) ?? ""} → ${String(right)}px`);
+          const d = document.documentElement;
+          if (d.scrollWidth <= vw) return { scrollWidth: "ok", out };
+          // conținut care iese din cutia lui (text, pseudo-elemente) nu apare în `out`: îl căutăm separat
+          const name = (e: Element) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 50) ?? ""}`;
+          const text: string[] = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n && text.length < 5; n = walker.nextNode()) {
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            const right = Math.round(range.getBoundingClientRect().right);
+            if (right > vw + 1) text.push(`"${(n.textContent ?? "").trim().slice(0, 40)}" în ${n.parentElement ? name(n.parentElement) : "?"} → ${String(right)}px`);
+          }
+          return {
+            scrollWidth: `${String(d.scrollWidth)} > ${String(vw)} (client ${String(d.clientWidth)}, inner ${String(window.innerWidth)})`,
+            out,
+            text,
+          };
+        }, screenWidth),
+      )
+      .toEqual({ scrollWidth: "ok", out: [] });
+  } catch (error) {
+    // Diagnostic (modifică pagina, de aceea abia după ce verificarea a picat): lățimea după o
+    // reașezare completă și drumul până la elementul a cărui ascundere aduce pagina în ecran.
+    const found = await page.evaluate((vw) => {
+      const d = document.documentElement;
+      const name = (e: Element) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 50) ?? ""}`;
+      const before = d.scrollWidth;
+      const path: string[] = [];
+      let el: Element = document.body;
+      for (let depth = 0; depth < 25; depth++) {
+        let next: HTMLElement | SVGElement | null = null;
+        for (const c of el.children) {
+          if (!(c instanceof HTMLElement) && !(c instanceof SVGElement)) continue;
+          const prev = c.style.display;
+          c.style.display = "none";
+          const w = d.scrollWidth;
+          c.style.display = prev;
+          if (w <= vw) {
+            next = c;
+            break;
+          }
         }
-        return {
-          scrollWidth: `${String(d.scrollWidth)} > ${String(vw)} (client ${String(d.clientWidth)}, inner ${String(window.innerWidth)})`,
-          out,
-          text,
-        };
-      }, screenWidth),
-    )
-    .toEqual({ scrollWidth: "ok", out: [] });
+        if (!next) break;
+        const r = next.getBoundingClientRect();
+        const cs = getComputedStyle(next);
+        path.push(`${name(next)} [x ${String(Math.round(r.left))} w ${String(Math.round(r.width))} sw ${String(next.scrollWidth)} ${cs.position} ${cs.display}]`);
+        el = next;
+      }
+      document.body.style.display = "none";
+      const hidden = d.scrollWidth;
+      document.body.style.display = "";
+      return { before, hidden, afterRelayout: d.scrollWidth, path };
+    }, screenWidth);
+    throw new Error(`${String(error)}\n${JSON.stringify(found, null, 2)}`, { cause: error });
+  }
   await expect(preview.locator(".cq-nume")).toHaveText("Revelion la Ana");
   await expect(preview.locator(".cq-web")).toHaveText(new URL(process.env.APP_URL ?? "http://localhost:3000").host);
   await expect(preview.locator(".cq-motiv")).toHaveAttribute("data-motiv", "aparat");
