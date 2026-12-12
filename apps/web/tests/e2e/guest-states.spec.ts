@@ -40,8 +40,8 @@ test("evenimentul neconfirmat nu există pentru invitați", async ({ page }) => 
     p_email: randomEmail("guest-unconf"),
     p_name: "Neconfirmat",
     p_event_date: futureDate(10),
-    p_terms_version: "2026-12-09",
-    p_privacy_version: "2026-12-08",
+    p_terms_version: "2026-12-12",
+    p_privacy_version: "2026-12-12",
   });
   const { data: request } = await serviceClient().from("auth_requests").select("event_id").eq("id", requestId ?? "").single();
   await gotoHydrated(page, `/e/${await tokenOf(request?.event_id ?? "")}`);

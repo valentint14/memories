@@ -95,6 +95,9 @@ acceptat înainte de producție (research.md R15), listați și în politica de 
 - **Cloudflare** — Tunnel (traficul HTTPS către server) și verificarea anti-bot Turnstile pe formularele de creare și de autentificare
   (adresa IP și semnale ale browserului, fără cookie-uri și fără stocarea datelor aplicației)
 
+Comenzile de cartonașe Krafted by AVIFY (006): firma de curierat primește numele, telefonul și
+adresa de livrare; aplicația le șterge la 90 de zile după expediere (`erase_print_shipping`).
+
 Stripe și Cloudflare pot prelucra unele date în afara UE, cu clauzele contractuale standard.
 
 Backup-urile bazei de date se păstrează 7 zile; ștergerea completă a datelor unei persoane are

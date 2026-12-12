@@ -98,9 +98,18 @@ eșuate) se șterg după 90 de zile. Tabelul are RLS; citirea directă e doar a 
   `@memories/shared`). Apare în pagina cartonașului (`card.orderExplain`, `card.order.status.paid`),
   în emailul de confirmare către client și în emailul către administratori.
 
-## Rămas de făcut, în afara codului
+## Termenii și politica de confidențialitate (2026-12-12)
 
-- Documentul „Termeni și condiții” nu are încă o secțiune despre cartonașele Krafted: livrarea în
-  5 zile lucrătoare, lipsa dreptului de retragere pentru produsele personalizate, reclamațiile
-  pentru produse deteriorate la livrare. O versiune nouă a termenilor se face separat
-  (`apps/web/content/legal/terms/` + migrare), pentru că schimbă versiunea în vigoare, pe care o acceptă organizatorii la crearea evenimentului.
+Versiunile `2026-12-12` (`apps/web/content/legal/{terms,privacy}/2026-12-12.md`, migrarea
+`20261212000200_legal_krafted.sql`) descriu Krafted by AVIFY:
+
+- termenii: 1.1 (aceeași firmă), 1.2, 2.2, 4.4 (comanda, livrarea în 5 zile lucrătoare, riscul,
+  întârzierea, conformitatea), 5 (prețul pe componente, plata prin Stripe), 6.3 (produsele
+  personalizate nu se pot returna), 6.4 (a doua comandă se rambursează), 6.6 (contestațiile nu
+  suspendă evenimentul), 10;
+- politica: datele comenzii, curierul ca destinatar, păstrarea datelor de livrare 90 de zile după
+  expediere (sau după plata unei comenzi care se rambursează), apoi ștergerea lor
+  (`erase_print_shipping`, zilnic, coloana `shipping_erased_at`).
+
+Organizatorii acceptă versiunile noi la următoarea folosire a serviciului. Textele nu sunt
+verificate juridic.

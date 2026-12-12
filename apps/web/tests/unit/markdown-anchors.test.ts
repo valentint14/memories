@@ -41,7 +41,7 @@ describe("linkKind", () => {
 
 describe("termenii în vigoare", () => {
   const dir = join(import.meta.dirname, "../../content/legal/terms");
-  const source = readFileSync(join(dir, "2026-12-09.md"), "utf8");
+  const source = readFileSync(join(dir, "2026-12-12.md"), "utf8");
 
   it("ancorele sunt unice, iar „Retragere și rambursări” își păstrează ancora din subsol", () => {
     const ids = markdownOutline(source).map((e) => e.id);

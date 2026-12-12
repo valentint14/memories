@@ -4,8 +4,8 @@ import { adminClient, closePool, createTestEvent, organizerClient, randomEmail, 
 // Evenimente create de administrator pentru clienți: invitația și acceptarea termenilor.
 afterAll(closePool);
 
-const TERMS = "2026-12-09";
-const PRIVACY = "2026-12-08";
+const TERMS = "2026-12-12";
+const PRIVACY = "2026-12-12";
 
 async function queuedNotices(eventId: string): Promise<number> {
   const rows = await sql<{ n: string }>(

@@ -232,4 +232,24 @@ describe("după plată", () => {
     );
     expect(row).toEqual({ organizer_email: null, ship_name: null, ship_address: null, ship_phone: null, billing_name: null, amount_minor: "3000" });
   });
+  it("datele de livrare se șterg la 90 de zile după expediere; comanda și facturarea rămân", async () => {
+    const { client, eventId } = await activeEvent("print-erase");
+    const { orderId, sessionId, intent } = await started(client, eventId);
+    await complete(sessionId, intent);
+    const { client: admin } = await adminClient({ aal2: true });
+    expect((await admin.rpc("admin_ship_print_order", { p_order_id: orderId, p_tracking: "AWB9" })).error).toBeNull();
+    const erase = (days: number) =>
+      sql<{ n: number }>("select public.erase_print_shipping(now() + make_interval(days => $1)) as n", [days]);
+    await erase(89);
+    const [kept] = await sql<{ ship_address: string | null }>("select ship_address from public.print_orders where id = $1", [orderId]);
+    expect(kept?.ship_address).toBe("Str. Florilor 1, ap. 3");
+    await erase(91);
+    const [row] = await sql<Record<string, unknown>>(
+      "select ship_name, ship_phone, ship_address, ship_city, ship_notes, shipping_erased_at is not null as erased, billing_name, status::text, organizer_email is not null as has_email from public.print_orders where id = $1",
+      [orderId],
+    );
+    expect(row).toEqual({ ship_name: null, ship_phone: null, ship_address: null, ship_city: null, ship_notes: null, erased: true, billing_name: "Ana Pop", status: "shipped", has_email: true });
+    expect((await serviceClient().rpc("erase_print_shipping")).error).toBeNull();
+    expect((await client.rpc("erase_print_shipping" as never)).error).not.toBeNull();
+  });
 });

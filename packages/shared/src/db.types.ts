@@ -939,6 +939,7 @@ export type Database = {
           ship_phone: string | null
           ship_postal_code: string | null
           shipped_at: string | null
+          shipping_erased_at: string | null
           shipping_minor: number
           status: Database["public"]["Enums"]["print_order_status"]
           stripe_payment_intent_id: string | null
@@ -982,6 +983,7 @@ export type Database = {
           ship_phone?: string | null
           ship_postal_code?: string | null
           shipped_at?: string | null
+          shipping_erased_at?: string | null
           shipping_minor: number
           status?: Database["public"]["Enums"]["print_order_status"]
           stripe_payment_intent_id?: string | null
@@ -1025,6 +1027,7 @@ export type Database = {
           ship_phone?: string | null
           ship_postal_code?: string | null
           shipped_at?: string | null
+          shipping_erased_at?: string | null
           shipping_minor?: number
           status?: Database["public"]["Enums"]["print_order_status"]
           stripe_payment_intent_id?: string | null
@@ -1501,6 +1504,7 @@ export type Database = {
       }
       enqueue_activation_notices: { Args: { p_now?: string }; Returns: number }
       enqueue_retention_notices: { Args: { p_now?: string }; Returns: number }
+      erase_print_shipping: { Args: { p_now?: string }; Returns: number }
       event_organizer_email: { Args: { p_event_id: string }; Returns: string }
       event_slug: { Args: { p_name: string }; Returns: string }
       expire_archives: { Args: never; Returns: number }
