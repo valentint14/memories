@@ -4,11 +4,12 @@
 
 **Stare în calendar:** `blocat`. Materialele sunt produse și verificate. Trece în `gata` când:
 1. site-ul e publicat (deploy) cu „Cartonașul pentru mese” (`specs/006-cartonas-krafted`), verificat pe un eveniment activ de test;
-2. proprietarul a luat deciziile pentru Krafted by AVIFY din `specs/006-cartonas-krafted/spec.md`:
-   - termenii pentru produse fizice;
-   - firma care facturează și contul Stripe;
-   - termenul de livrare;
-3. testul fizic de tipar de mai jos e bifat.
+2. testul fizic de tipar de mai jos e bifat.
+
+**Deciziile Krafted (luate de proprietar pe 2026-12-12):**
+- la comandă e o bifă: produsele personalizate nu se pot returna;
+- comenzile se facturează și se încasează pe Memories, în același cont Stripe;
+- livrarea durează 5 zile lucrătoare de la plată.
 
 **Refăcută pe 2026-12-12, la decizia proprietarului: „Le refac pentru clienți”.**
 - Șablonul gratuit, public (`/sabloane`, „Scrie «QR» și îți trimitem șablonul”), nu mai există.
@@ -115,18 +116,17 @@ Salut! 🤍 Cartonașul cu codul QR îl primești gata făcut, cu evenimentul t�
 pe https://memories.avify.ro (gratuit), 2) îl activezi, 3) în pagina evenimentului apeși „Fă cartonașul
 pentru mese”, alegi varianta și textul. Apoi descarci PDF-ul și îl tipărești acasă, pe carton gros, sau
 ți-l trimitem noi, prin Krafted by AVIFY (30 de lei transport și împachetat, cartonașele din pachet
-incluse). Spor la pregătiri!
+incluse, livrare în 5 zile lucrătoare). Spor la pregătiri!
 ```
 
-Pentru Revelion, adaugă un rând: „Ca invitații să poată încărca, activează evenimentul înainte de 31 decembrie. Pentru Revelion, tipărește cartonașul acasă: comanda prin curier poate să nu ajungă la timp.”
+Pentru Revelion, adaugă un rând: „Ca invitații să poată încărca, activează evenimentul înainte de 31 decembrie. Pentru Revelion, tipărește cartonașul acasă: prin Krafted, livrarea durează 5 zile lucrătoare de la plată, deci nu mai ajunge până pe 31.”
 
-**Nu promite livrare până pe 31** până când proprietarul nu confirmă termenul de livrare Krafted.
+**Nu promite livrare până pe 31.** Termenul Krafted e de 5 zile lucrătoare de la plată.
 
 ## La publicare
 
 1. **Înainte** (blocant):
    - site-ul publicat cu „Cartonașul pentru mese”; pe un eveniment activ de test, `/events/{id}/cartonas` se deschide și „Descarcă PDF” produce PDF-ul;
-   - deciziile Krafted luate (vezi sus); dacă nu sunt, P07 se amână sau se înlocuiește din rezervă (`06` §8), pentru că video-ul arată Krafted;
    - răspunsul automat la «QR» configurat sau o persoană de serviciu pentru mesaje în seara de 29;
    - testul fizic de tipar bifat.
 2. Încarcă video-ul platformei.

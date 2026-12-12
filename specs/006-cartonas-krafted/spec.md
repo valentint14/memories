@@ -87,11 +87,20 @@ eșuate) se șterg după 90 de zile. Tabelul are RLS; citirea directă e doar a 
   `stripe-webhook.test.ts`, `apps/web/tests/e2e/cartonas.spec.ts`,
   `apps/worker/tests/print-order-email.test.ts`.
 
-## De hotărât de proprietar (în afara codului)
+## Deciziile proprietarului (2026-12-12)
 
-- Termenii și condițiile: vânzarea de produse fizice (Krafted by AVIFY): vânzătorul (entitatea care
-  emite factura pentru cartonașe), livrarea, termenul, excepția de la dreptul de retragere pentru
-  produse personalizate (OUG 34/2014, art. 16 lit. c), reclamațiile pentru produse deteriorate.
-- Facturarea: pe ce entitate se emit facturile comenzilor Krafted (aceeași ca Memories sau alta)
-  și dacă e nevoie de alt cont Stripe.
-- Termenul de livrare promis (nu e afișat în aplicație).
+- **Produse personalizate:** bifa obligatorie la comandă („…produsele personalizate nu se pot
+  returna (nu există drept de retragere)”, `card.personalizedAck`), salvată în
+  `print_orders.personalized_ack_at`. Excepția de la dreptul de retragere: OUG 34/2014, art. 16 lit. c.
+- **Facturarea și plata:** comenzile Krafted se facturează și se încasează pe Memories, în același
+  cont Stripe ca activarea (implementarea folosește deja contul existent; nu e nevoie de alt cont).
+- **Termenul de livrare:** 5 zile lucrătoare de la plată (`PRINT_DELIVERY_WORKING_DAYS` în
+  `@memories/shared`). Apare în pagina cartonașului (`card.orderExplain`, `card.order.status.paid`),
+  în emailul de confirmare către client și în emailul către administratori.
+
+## Rămas de făcut, în afara codului
+
+- Documentul „Termeni și condiții” nu are încă o secțiune despre cartonașele Krafted: livrarea în
+  5 zile lucrătoare, lipsa dreptului de retragere pentru produsele personalizate, reclamațiile
+  pentru produse deteriorate la livrare. O versiune nouă a termenilor se face separat
+  (`apps/web/content/legal/terms/` + migrare), pentru că schimbă versiunea în vigoare, pe care o acceptă organizatorii la crearea evenimentului.

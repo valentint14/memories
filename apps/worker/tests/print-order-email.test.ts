@@ -18,6 +18,7 @@ describe("printOrderCustomerEmail", () => {
     expect(mail.text).toContain("80 cartonașe");
     expect(mail.text).toMatch(/75,00\sRON/);
     expect(mail.text).toContain("Str. Florilor 1, Cluj-Napoca");
+    expect(mail.text).toContain("în 5 zile lucrătoare de la plată");
     expect(mail.html).not.toContain("<b>Ana</b>");
   });
 
@@ -34,5 +35,6 @@ describe("printOrderAdminEmail", () => {
     expect(printOrderAdminEmail("paid", input).subject).toBe("Comandă Krafted de tipărit: Nunta <b>Ana</b>");
     expect(printOrderAdminEmail("refund_due", input).text).toContain("Rambursează plata");
     expect(printOrderAdminEmail("paid", input).text).toContain("0722123456");
+    expect(printOrderAdminEmail("paid", input).text).toContain("5 zile lucrătoare");
   });
 });

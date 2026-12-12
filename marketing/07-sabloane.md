@@ -24,7 +24,7 @@ Prețurile se verifică pe site înainte de folosire.
 | Se poate plăti prin transfer / cu factură pe firmă? | „Pentru firme creăm noi evenimentul și emitem factură. Scrie-ne în privat sau la {{EMAIL_CONTACT}}.” |
 | E scump. | „Înțelegem. La o nuntă cu 120 de invitați înseamnă cam 1,7 lei de invitat, pentru toate pozele lor, la calitate originală, într-un singur loc. Și creezi evenimentul gratuit, ca să vezi cum arată înainte să plătești.” |
 | Aveți un șablon de cartonaș pentru QR? | „Cartonașul vine cu evenimentul activ: codul QR e deja pus, alegi varianta și textul, descarci PDF-ul și îl tipărești acasă. Sau ți-l trimitem noi, prin Krafted by AVIFY. Până la activare, codul QR simplu (PNG sau SVG) îl descarci gratuit.” |
-| Îmi faceți voi cartonașele? | „Da, prin Krafted by AVIFY: le tipărim pe carton gros și ți le trimitem prin curier, în România. Plătești 30 de lei transport și împachetat; în pachet sunt incluse 50 de cartonașe (1 lună), 75 (3 luni) sau 100 (6 luni). Fiecare în plus costă 1 leu, iar fundalul crem 0,50 lei în plus pe cartonaș. Comanzi din pagina evenimentului, după activare.” (prețurile din `01` §4, verificate pe site) |
+| Îmi faceți voi cartonașele? | „Da, prin Krafted by AVIFY: le tipărim pe carton gros și ți le trimitem prin curier, în România. Plătești 30 de lei transport și împachetat; în pachet sunt incluse 50 de cartonașe (1 lună), 75 (3 luni) sau 100 (6 luni). Fiecare în plus costă 1 leu, iar fundalul crem 0,50 lei în plus pe cartonaș. Ajung la tine în 5 zile lucrătoare de la plată. Comanzi din pagina evenimentului, după activare.” (prețurile din `01` §4, verificate pe site) |
 | Ce mărimi au cartonașele? | „A6 (105×148 mm) sau 7×9 cm, cu fundal alb sau crem.” |
 | Am o problemă cu plata / evenimentul / vreau rambursare | „Ne pare rău pentru neplăcere. Îți scriem chiar acum în privat, ca să rezolvăm.” → **escaladare imediată** |
 
@@ -34,7 +34,7 @@ Prețurile se verifică pe site înainte de folosire.
 > pe {{SITE_URL}} (gratuit), 2) îl activezi, 3) în pagina evenimentului apeși „Fă cartonașul pentru
 > mese”, alegi varianta și textul. Apoi descarci PDF-ul și îl tipărești acasă, pe carton gros, sau
 > ți-l trimitem noi, prin Krafted by AVIFY (30 de lei transport și împachetat, cartonașele din
-> pachet incluse). Spor la pregătiri!
+> pachet incluse, livrare în 5 zile lucrătoare). Spor la pregătiri!
 
 Nu mai există un șablon gratuit, public: cartonașul se face doar pentru evenimentele activate
 (`01` §3, F27). Dacă cineva vrea doar codul, îl descarcă gratuit din pagina evenimentului (F16).

@@ -72,7 +72,7 @@ Coloana „Formulare sigură” e textul recomandat.
 | F25 | Interfața este doar în limba română | piața: România + diaspora vorbitoare de română | `lib/i18n` |
 | F26 | La evenimentele create self-service, încărcările rămân deschise până la data ștergerii (perioada aleasă) | „Invitații pot încărca și a doua zi, și săptămâna următoare.” | `activation.optionUntil` |
 | F27 | Cu evenimentul **activ**, organizatorul primește cartonașul pentru mese gata de tipărit: codul QR e deja pus, alege A6 sau 7×9 cm, varianta și textul, descarcă PDF-ul (acasă, pe A4 cu semne de tăiere, sau pentru tipografie). Descărcarea nu costă nimic în plus. Înainte de activare, cartonașul nu e disponibil (doar codul QR simplu, F16) | „Cu evenimentul activ primești cartonașul gata de tipărit.” | `card.*`, `/events/{id}/cartonas` |
-| F28 | **Krafted by AVIFY** tipărește cartonașele pe carton gros și le trimite prin curier, doar în România; plata online cu cardul. Prețuri în §4 | „Sau ți-l trimitem noi, prin Krafted by AVIFY.” | `card.order*`, `print_orders` |
+| F28 | **Krafted by AVIFY** tipărește cartonașele pe carton gros și le trimite prin curier, doar în România, **în 5 zile lucrătoare de la plată**; plata online cu cardul, încasată și facturată de Memories. Produsele personalizate nu se pot returna (bifă la comandă). Prețuri în §4 | „Sau ți-l trimitem noi, prin Krafted by AVIFY, în 5 zile lucrătoare.” | `card.order*`, `print_orders` |
 
 ## 4. Prețuri (confirmate de proprietar pe 2026-12-11 — **verifică pe site în ziua publicării**)
 

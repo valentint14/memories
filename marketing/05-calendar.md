@@ -627,7 +627,6 @@ Hashtaguri: #revelion #PozeleInvitatilor
 **Dependențe / blocaje:**
 
 - BLOCANT: funcția «Cartonașul pentru mese» (specs/006) publicată pe site; verificat pe un eveniment activ de test că /events/{id}/cartonas se deschide și descarcă PDF-ul
-- BLOCANT pentru textele cu Krafted: deciziile proprietarului din specs/006-cartonas-krafted/spec.md (termenii pentru produse fizice, firma care facturează și contul Stripe, termenul de livrare)
 - Testul fizic: un cartonaș A6 și unul 7×9 descărcate din aplicație, tipărite la 100% și scanate cu iPhone + Android (07 §3); de făcut de om
 - Răspunsul automat în DM pregătit (07 §1)
 
@@ -635,13 +634,13 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 **KPI principal:** Comentarii «QR»; activări din linkul P07
 
-**Note:** Refăcută pe 2026-12-12 pentru clienți (decizia proprietarului): șablonul gratuit public /sabloane a fost scos; cartonașul se face doar pentru evenimentele activate, în aplicație, și se descarcă sau se comandă prin Krafted by AVIFY. Fără 10×15 (doar A6 și 7×9 cm). Video-ul a fost randat din nou, cu cartonașul real din apps/web/lib/card/layout.ts. «Blocat» din cauza dependențelor (deploy + deciziile Krafted + testul de tipar). Pe 29.12 livrarea prin curier poate să nu ajungă până la Revelion: textele spun că pentru Revelion e mai sigur tipăritul acasă; în DM nu se promite livrarea până pe 31. Dacă dependențele nu sunt gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8).
+**Note:** Refăcută pe 2026-12-12 pentru clienți (decizia proprietarului): șablonul gratuit public /sabloane a fost scos; cartonașul se face doar pentru evenimentele activate, în aplicație, și se descarcă sau se comandă prin Krafted by AVIFY. Fără 10×15 (doar A6 și 7×9 cm). Video-ul a fost randat din nou, cu cartonașul real din apps/web/lib/card/layout.ts. Deciziile Krafted au fost luate pe 2026-12-12: bifă pentru produsele personalizate (nu se pot returna), facturare și plată pe Memories, livrare în 5 zile lucrătoare. «Blocat» din cauza dependențelor rămase (deploy + testul de tipar). Livrarea în 5 zile lucrătoare nu ajunge până la Revelion dacă se comandă pe 29.12: textele spun că pentru Revelion e mai sigur tipăritul acasă, iar în DM se spune clar că o comandă Krafted nu mai ajunge până pe 31. Dacă dependențele nu sunt gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8).
 
 **Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-29_P07/` — fișa de publicare: [`README.md`](assets/2026-12-29_P07/README.md)
 - TikTok: `P07_tiktok.mp4`, `P07_tiktok_coperta.jpg`
 - Instagram: `P07_reel.mp4`, `P07_reel_coperta.jpg`
 - Facebook: `P07_fb.mp4`, `P07_fb_coperta.jpg`
-- De făcut la publicare: BLOCANT: site-ul publicat cu «Cartonașul pentru mese» (verificat pe un eveniment activ de test), deciziile Krafted luate și testul fizic de tipar bifat; răspunsul automat la «QR» configurat (sau mesaje trimise manual în seara de 29); sunet festiv din biblioteca comercială, adăugat în aplicație; linkul UTM P07 în bio la ora postării
+- De făcut la publicare: BLOCANT: site-ul publicat cu «Cartonașul pentru mese» (verificat pe un eveniment activ de test) și testul fizic de tipar bifat; răspunsul automat la «QR» configurat (sau mesaje trimise manual în seara de 29); sunet festiv din biblioteca comercială, adăugat în aplicație; linkul UTM P07 în bio la ora postării
 
 <a id="p08"></a>
 
@@ -1380,7 +1379,7 @@ Hashtaguri: #PozeleInvitatilor
 - 3–12 s: ecran: evenimentul activ → foaia «Cartonașul pentru mese» → «Fă cartonașul pentru mese»; codul QR e deja pe cartonaș.
 - 12–22 s: alegi varianta (Clasic, Amuzant, Pentru invitații în vârstă), textul de sub cod, mărimea (A6 sau 7×9 cm) și fundalul.
 - 22–32 s: acasă: «Descarcă PDF», tipărești la «Mărime reală / 100%» pe carton de 250–300 g și tai pe semnele din colțuri.
-- 32–42 s: sau «Ți-l facem noi · Krafted by AVIFY»: câte cartonașe, adresa de livrare, «Plătește și comandă»; vin prin curier.
+- 32–42 s: sau «Ți-l facem noi · Krafted by AVIFY»: câte cartonașe, adresa de livrare, «Plătește și comandă»; vin prin curier în 5 zile lucrătoare.
 - 42–50 s: test obligatoriu: scanezi un cartonaș tipărit cu două telefoane. «Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY.» + logo.
 
 **Descriere TikTok:**
@@ -1396,7 +1395,7 @@ Hashtaguri: #nunta2027 #diy #papetarienunta #PozeleInvitatilor
 > 1. Activezi evenimentul și apeși «Fă cartonașul pentru mese». Codul QR e deja pus.
 > 2. Alegi varianta, textul, mărimea (A6 sau 7×9 cm) și fundalul.
 > 3. Descarci PDF-ul și îl tipărești acasă, pe carton de 250–300 g, la «Mărime reală / 100%».
-> 4. Sau ți-l trimitem noi, prin Krafted by AVIFY, gata tipărit.
+> 4. Sau ți-l trimitem noi, prin Krafted by AVIFY, gata tipărit, în 5 zile lucrătoare.
 > 5. Înainte de eveniment, scanezi cartonașul cu două telefoane diferite.
 >
 > Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY. Salvează tutorialul pentru zilele de pregătiri ✂️
@@ -1428,7 +1427,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **Dependențe / blocaje:**
 
 - Funcția «Cartonașul pentru mese» (specs/006) publicată pe site și un eveniment activ de test pentru înregistrare
-- Krafted by AVIFY gata de comenzi: deciziile proprietarului din specs/006-cartonas-krafted/spec.md
+- Krafted by AVIFY: deciziile luate pe 2026-12-12 (livrare în 5 zile lucrătoare, facturare pe Memories, produsele personalizate nu se pot returna)
 - Prețurile Krafted verificate pe site în ziua publicării, dacă apar în răspunsuri (01 §4)
 
 **Fapte folosite (01 §3):** F2, F16, F27, F28

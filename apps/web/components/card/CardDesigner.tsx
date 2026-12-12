@@ -18,6 +18,7 @@ import {
 } from "@/lib/card/layout";
 import { downloadBlob, fitMotif, sheetPdf } from "@/lib/card/pdf";
 import { PRINT_CREAM_CARD_MINOR, PRINT_EXTRA_CARD_MINOR, PRINT_MAX_QUANTITY, PRINT_MIN_QUANTITY, printQuote } from "@/lib/card/pricing";
+import { PRINT_DELIVERY_WORKING_DAYS } from "@memories/shared";
 import { formatDate, formatMoney, t, type MessageKey } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 import { Sheet } from "../ui/Sheet";
@@ -371,6 +372,7 @@ function OrderPanel({
                 quantity: order.quantity,
                 format: t(`card.format.${order.format}`),
                 background: t(`card.background.${order.background}`).toLowerCase(),
+                days: PRINT_DELIVERY_WORKING_DAYS,
               })
             : order.status === "shipped"
               ? t("card.order.status.shipped", { date: formatDate(order.shippedAt ?? new Date()) })
@@ -392,7 +394,7 @@ function OrderPanel({
   return (
     <form action={action} className={ui.sheetForm}>
       <p className="leading-relaxed">
-        {t("card.orderExplain", { shipping: formatMoney(quote.shippingMinor), included: String(included) })}
+        {t("card.orderExplain", { shipping: formatMoney(quote.shippingMinor), included: String(included), days: PRINT_DELIVERY_WORKING_DAYS })}
       </p>
       {order?.status === "open" && <p className={ui.notice}>{t("card.order.status.open")}</p>}
       {order?.status === "failed" && <p className={ui.caution}>{t("card.order.status.failed")}</p>}
