@@ -85,7 +85,7 @@
       "varianta_test": "Hook B: «Fotograful a prins 800 de poze. Invitații au prins 5.000. Unde sunt?»",
       "note": "Video realizat ca grafică animată în stilul „Foaie de contact” (fără filmări și fără AI): momentele de nuntă sunt redate prin telefoane desenate, iar grupul de mesaje printr-o interfață generică.",
       "materiale_produse": {
-        "dosar": "marketing/assets/2026-12-15_P01/",
+        "dosar": "memories-media/2026-12-15_P01/",
         "fisa": "marketing/assets/2026-12-15_P01/README.md",
         "tiktok": [
           "P01_tiktok.mp4",
@@ -195,7 +195,7 @@
       "varianta_test": "Hook B: «Un cod QR pe masă. Atât.»",
       "note": "Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (diferă de cele din seed, de verificat pe site), iar codul QR demonstrativ e pixelat.",
       "materiale_produse": {
-        "dosar": "marketing/assets/2026-12-17_P02/",
+        "dosar": "memories-media/2026-12-17_P02/",
         "fisa": "marketing/assets/2026-12-17_P02/README.md",
         "tiktok": [
           "P02_tiktok.mp4",
@@ -309,7 +309,7 @@
       "varianta_test": "",
       "note": "Carusel desenat în stilul „Foaie de contact” (fără fotografii și fără AI), cu textele reale ale interfeței. Slide-ul 7 corectat: invitații pot încărca doar după activare, deci „activezi când vrei” era înșelător.",
       "materiale_produse": {
-        "dosar": "marketing/assets/2026-12-20_P03/",
+        "dosar": "memories-media/2026-12-20_P03/",
         "fisa": "marketing/assets/2026-12-20_P03/README.md",
         "tiktok": [
           "P03_tiktok_01.jpg",
@@ -432,7 +432,7 @@
       "varianta_test": "Hook B: «Grupul de WhatsApp «Poze nuntă» după 3 zile:»",
       "note": "Video realizat ca animație desenată în stilul „Foaie de contact” (fără filmare, fără persoane, fără AI), în locul cadrului cu actor: noptiera cu buchetul uscat, grupul „Poze nuntă”, zilele care trec, poza neclară de la unchiul Costel, cartonașul QR și galeria care se umple.",
       "materiale_produse": {
-        "dosar": "marketing/assets/2026-12-22_P04/",
+        "dosar": "memories-media/2026-12-22_P04/",
         "fisa": "marketing/assets/2026-12-22_P04/README.md",
         "tiktok": [
           "P04_tiktok.mp4",
@@ -526,7 +526,7 @@
       "varianta_test": "",
       "note": "Fără link și fără preț: zi de sărbătoare. Video realizat ca animație desenată în stilul „Foaie de contact” (fără stock, fără AI, fără persoane reale): bradul, apoi trei „poze” care cad pe masă (bunica la colinde, verișorii sub masă, toată familia), apoi urarea. Un singur fișier pentru toate platformele.",
       "materiale_produse": {
-        "dosar": "marketing/assets/2026-12-24_P05/",
+        "dosar": "memories-media/2026-12-24_P05/",
         "fisa": "marketing/assets/2026-12-24_P05/README.md",
         "tiktok": [
           "P05.mp4",
@@ -632,7 +632,7 @@
       "varianta_test": "Hook B: «Patru pași. Atât face un invitat.»",
       "note": "Produs fără cronometru: timpul real nu e măsurat încă, iar un timp inventat ar fi o afirmație falsă. Animație desenată a celor patru pași reali (camera → linkul → alegerea pozelor → încărcare automată, verificată în UploadClient.tsx), cu textele exacte ale paginii invitatului.",
       "materiale_produse": {
-        "dosar": "marketing/assets/2026-12-27_P06/",
+        "dosar": "memories-media/2026-12-27_P06/",
         "fisa": "marketing/assets/2026-12-27_P06/README.md",
         "tiktok": [
           "P06_tiktok.mp4",
@@ -739,7 +739,7 @@
       "varianta_test": "",
       "note": "Materialele sunt produse și verificate; postarea e «blocat» doar din cauza dependențelor (deploy-ul site-ului cu șablonul la /sabloane + testul fizic de tipar). Trece în «gata» când ambele sunt rezolvate. Hook-ul a fost îndulcit: «Fă asta în 2 minute» → «Pune asta pe masă» (timpul nu e măsurat). Textele spun că invitații pot încărca doar după activarea evenimentului (organizer.qrExplain). Dacă linkul nu e gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8) și se mută după publicarea șablonului.",
       "materiale_produse": {
-        "dosar": "marketing/assets/2026-12-29_P07/",
+        "dosar": "memories-media/2026-12-29_P07/",
         "fisa": "marketing/assets/2026-12-29_P07/README.md",
         "tiktok": [
           "P07_tiktok.mp4",
@@ -845,7 +845,7 @@
       "varianta_test": "",
       "note": "Artificii desenate în locul stock-ului licențiat. Contorul (1.240 → 12) e ilustrativ, prezentat ca întrebare. Finalul «le păstrezi pe toate» → «pozele invitaților ajung la tine» (invitații aleg ce încarcă); scos «15 conversații» și «rezolvă tot». Textele amintesc activarea înainte de petrecere.",
       "materiale_produse": {
-        "dosar": "marketing/assets/2026-12-31_P08/",
+        "dosar": "memories-media/2026-12-31_P08/",
         "fisa": "marketing/assets/2026-12-31_P08/README.md",
         "tiktok": [
           "P08.mp4",
@@ -952,7 +952,7 @@
       "varianta_test": "",
       "note": "Evenimentul neactivat se șterge la 30 de zile după data lui: dacă cineva întreabă, explică faptul că îl activează oricând înainte de nuntă. Produs ca fișe de completat (buget, invitați, calendar, furnizori). Fără 🤍 pe slide-uri (invizibil pe fundal deschis); fără termene de rezervare inventate. Verificat în cod: data poate fi până la 2 ani înainte (validation.dateRange), iar codul QR rămâne același după activare (organizer.qrExplain).",
       "materiale_produse": {
-        "dosar": "marketing/assets/2027-01-03_P09/",
+        "dosar": "memories-media/2027-01-03_P09/",
         "fisa": "marketing/assets/2027-01-03_P09/README.md",
         "tiktok": [
           "P09_tiktok_01.jpg",
@@ -1081,7 +1081,7 @@
       "varianta_test": "Hook B: «Tot ce au filmat invitații, descărcat dintr-un singur clic.»",
       "note": "Produs ca animație desenată după componentele reale ale galeriei (GalleryGrid, MediaViewer, ArchivePanel, ConfirmDeleteDialog), cu textele exacte din ro.ts, pentru că evenimentul de test nu există încă. Varianta filmată rămâne posibilă după ce există evenimentul de test (dependența). «Tot dintr-un clic» → «Tot, într-o arhivă»: arhiva are doi pași (Descarcă tot, apoi Descarcă arhiva).",
       "materiale_produse": {
-        "dosar": "marketing/assets/2027-01-05_P10/",
+        "dosar": "memories-media/2027-01-05_P10/",
         "fisa": "marketing/assets/2027-01-05_P10/README.md",
         "tiktok": [
           "P10_tiktok.mp4",

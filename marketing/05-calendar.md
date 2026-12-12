@@ -135,7 +135,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Note:** Video realizat ca grafică animată în stilul „Foaie de contact” (fără filmări și fără AI): momentele de nuntă sunt redate prin telefoane desenate, iar grupul de mesaje printr-o interfață generică.
 
-**Materiale produse:** [`marketing/assets/2026-12-15_P01/`](assets/2026-12-15_P01/) — fișa de publicare: [`README.md`](assets/2026-12-15_P01/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-15_P01/` — fișa de publicare: [`README.md`](assets/2026-12-15_P01/README.md)
 - TikTok: `P01_tiktok.mp4`, `P01_tiktok_coperta.jpg`
 - Instagram: `P01_reel.mp4`, `P01_reel_coperta.jpg`
 - Facebook: `P01_fb.mp4`, `P01_fb_coperta.jpg`
@@ -225,7 +225,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Note:** Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (diferă de cele din seed, de verificat pe site), iar codul QR demonstrativ e pixelat.
 
-**Materiale produse:** [`marketing/assets/2026-12-17_P02/`](assets/2026-12-17_P02/) — fișa de publicare: [`README.md`](assets/2026-12-17_P02/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-17_P02/` — fișa de publicare: [`README.md`](assets/2026-12-17_P02/README.md)
 - TikTok: `P02_tiktok.mp4`, `P02_tiktok_coperta.jpg`
 - Instagram: `P02_reel.mp4`, `P02_reel_coperta.jpg`
 - Facebook: `P02_fb.mp4`, `P02_fb_coperta.jpg`
@@ -309,7 +309,7 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 **Note:** Carusel desenat în stilul „Foaie de contact” (fără fotografii și fără AI), cu textele reale ale interfeței. Slide-ul 7 corectat: invitații pot încărca doar după activare, deci „activezi când vrei” era înșelător.
 
-**Materiale produse:** [`marketing/assets/2026-12-20_P03/`](assets/2026-12-20_P03/) — fișa de publicare: [`README.md`](assets/2026-12-20_P03/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-20_P03/` — fișa de publicare: [`README.md`](assets/2026-12-20_P03/README.md)
 - TikTok: `P03_tiktok_01.jpg`, `P03_tiktok_02.jpg`, `P03_tiktok_03.jpg`, `P03_tiktok_04.jpg`, `P03_tiktok_05.jpg`, `P03_tiktok_06.jpg`, `P03_tiktok_07.jpg`
 - Instagram: `P03_ig_01.jpg`, `P03_ig_02.jpg`, `P03_ig_03.jpg`, `P03_ig_04.jpg`, `P03_ig_05.jpg`, `P03_ig_06.jpg`, `P03_ig_07.jpg`
 - Facebook: `P03_fb_01.jpg`, `P03_fb_02.jpg`, `P03_fb_03.jpg`, `P03_fb_04.jpg`, `P03_fb_05.jpg`, `P03_fb_06.jpg`, `P03_fb_07.jpg`
@@ -390,7 +390,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Note:** Video realizat ca animație desenată în stilul „Foaie de contact” (fără filmare, fără persoane, fără AI), în locul cadrului cu actor: noptiera cu buchetul uscat, grupul „Poze nuntă”, zilele care trec, poza neclară de la unchiul Costel, cartonașul QR și galeria care se umple.
 
-**Materiale produse:** [`marketing/assets/2026-12-22_P04/`](assets/2026-12-22_P04/) — fișa de publicare: [`README.md`](assets/2026-12-22_P04/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-22_P04/` — fișa de publicare: [`README.md`](assets/2026-12-22_P04/README.md)
 - TikTok: `P04_tiktok.mp4`, `P04_tiktok_coperta.jpg`
 - Instagram: `P04_reel.mp4`, `P04_reel_coperta.jpg`
 - Facebook: `P04_fb.mp4`, `P04_fb_coperta.jpg`
@@ -465,7 +465,7 @@ Hashtaguri: #CraciunFericit
 
 **Note:** Fără link și fără preț: zi de sărbătoare. Video realizat ca animație desenată în stilul „Foaie de contact” (fără stock, fără AI, fără persoane reale): bradul, apoi trei „poze” care cad pe masă (bunica la colinde, verișorii sub masă, toată familia), apoi urarea. Un singur fișier pentru toate platformele.
 
-**Materiale produse:** [`marketing/assets/2026-12-24_P05/`](assets/2026-12-24_P05/) — fișa de publicare: [`README.md`](assets/2026-12-24_P05/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-24_P05/` — fișa de publicare: [`README.md`](assets/2026-12-24_P05/README.md)
 - TikTok: `P05.mp4`, `P05_coperta.jpg`
 - Instagram: `P05.mp4`, `P05_coperta.jpg`
 - Facebook: `P05.mp4`, `P05_coperta.jpg`
@@ -550,7 +550,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Note:** Produs fără cronometru: timpul real nu e măsurat încă, iar un timp inventat ar fi o afirmație falsă. Animație desenată a celor patru pași reali (camera → linkul → alegerea pozelor → încărcare automată, verificată în UploadClient.tsx), cu textele exacte ale paginii invitatului.
 
-**Materiale produse:** [`marketing/assets/2026-12-27_P06/`](assets/2026-12-27_P06/) — fișa de publicare: [`README.md`](assets/2026-12-27_P06/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-27_P06/` — fișa de publicare: [`README.md`](assets/2026-12-27_P06/README.md)
 - TikTok: `P06_tiktok.mp4`, `P06_tiktok_coperta.jpg`
 - Instagram: `P06_reel.mp4`, `P06_reel_coperta.jpg`
 - Facebook: `P06_fb.mp4`, `P06_fb_coperta.jpg`
@@ -638,7 +638,7 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 **Note:** Materialele sunt produse și verificate; postarea e «blocat» doar din cauza dependențelor (deploy-ul site-ului cu șablonul la /sabloane + testul fizic de tipar). Trece în «gata» când ambele sunt rezolvate. Hook-ul a fost îndulcit: «Fă asta în 2 minute» → «Pune asta pe masă» (timpul nu e măsurat). Textele spun că invitații pot încărca doar după activarea evenimentului (organizer.qrExplain). Dacă linkul nu e gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8) și se mută după publicarea șablonului.
 
-**Materiale produse:** [`marketing/assets/2026-12-29_P07/`](assets/2026-12-29_P07/) — fișa de publicare: [`README.md`](assets/2026-12-29_P07/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-29_P07/` — fișa de publicare: [`README.md`](assets/2026-12-29_P07/README.md)
 - TikTok: `P07_tiktok.mp4`, `P07_tiktok_coperta.jpg`
 - Instagram: `P07_reel.mp4`, `P07_reel_coperta.jpg`
 - Facebook: `P07_fb.mp4`, `P07_fb_coperta.jpg`
@@ -712,7 +712,7 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 **Note:** Artificii desenate în locul stock-ului licențiat. Contorul (1.240 → 12) e ilustrativ, prezentat ca întrebare. Finalul «le păstrezi pe toate» → «pozele invitaților ajung la tine» (invitații aleg ce încarcă); scos «15 conversații» și «rezolvă tot». Textele amintesc activarea înainte de petrecere.
 
-**Materiale produse:** [`marketing/assets/2026-12-31_P08/`](assets/2026-12-31_P08/) — fișa de publicare: [`README.md`](assets/2026-12-31_P08/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-31_P08/` — fișa de publicare: [`README.md`](assets/2026-12-31_P08/README.md)
 - TikTok: `P08.mp4`, `P08_coperta.jpg`
 - Instagram: `P08.mp4`, `P08_coperta.jpg`
 - Facebook: `P08.mp4`, `P08_coperta.jpg`
@@ -801,7 +801,7 @@ Hashtaguri: #logodna #nunta2027
 
 **Note:** Evenimentul neactivat se șterge la 30 de zile după data lui: dacă cineva întreabă, explică faptul că îl activează oricând înainte de nuntă. Produs ca fișe de completat (buget, invitați, calendar, furnizori). Fără 🤍 pe slide-uri (invizibil pe fundal deschis); fără termene de rezervare inventate. Verificat în cod: data poate fi până la 2 ani înainte (validation.dateRange), iar codul QR rămâne același după activare (organizer.qrExplain).
 
-**Materiale produse:** [`marketing/assets/2027-01-03_P09/`](assets/2027-01-03_P09/) — fișa de publicare: [`README.md`](assets/2027-01-03_P09/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2027-01-03_P09/` — fișa de publicare: [`README.md`](assets/2027-01-03_P09/README.md)
 - TikTok: `P09_tiktok_01.jpg`, `P09_tiktok_02.jpg`, `P09_tiktok_03.jpg`, `P09_tiktok_04.jpg`, `P09_tiktok_05.jpg`, `P09_tiktok_06.jpg`, `P09_tiktok_07.jpg`, `P09_tiktok_08.jpg`
 - Instagram: `P09_ig_01.jpg`, `P09_ig_02.jpg`, `P09_ig_03.jpg`, `P09_ig_04.jpg`, `P09_ig_05.jpg`, `P09_ig_06.jpg`, `P09_ig_07.jpg`, `P09_ig_08.jpg`
 - Facebook: `P09_fb_01.jpg`, `P09_fb_02.jpg`, `P09_fb_03.jpg`, `P09_fb_04.jpg`, `P09_fb_05.jpg`, `P09_fb_06.jpg`, `P09_fb_07.jpg`, `P09_fb_08.jpg`
@@ -890,7 +890,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Note:** Produs ca animație desenată după componentele reale ale galeriei (GalleryGrid, MediaViewer, ArchivePanel, ConfirmDeleteDialog), cu textele exacte din ro.ts, pentru că evenimentul de test nu există încă. Varianta filmată rămâne posibilă după ce există evenimentul de test (dependența). «Tot dintr-un clic» → «Tot, într-o arhivă»: arhiva are doi pași (Descarcă tot, apoi Descarcă arhiva).
 
-**Materiale produse:** [`marketing/assets/2027-01-05_P10/`](assets/2027-01-05_P10/) — fișa de publicare: [`README.md`](assets/2027-01-05_P10/README.md)
+**Materiale produse:** fișierele media în repo-ul `memories-media/2027-01-05_P10/` — fișa de publicare: [`README.md`](assets/2027-01-05_P10/README.md)
 - TikTok: `P10_tiktok.mp4`, `P10_tiktok_coperta.jpg`
 - Instagram: `P10_reel.mp4`, `P10_reel_coperta.jpg`
 - Facebook: `P10_fb.mp4`, `P10_fb_coperta.jpg`

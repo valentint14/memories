@@ -17,7 +17,7 @@ producție, programare, publicare, comunitate, analiză, optimizare, raportare.
 | Un instrument de montaj (CapCut / alt editor) și unul de design (Canva / șabloane HTML) | complet | producție |
 | Site-ul public `{{SITE_URL}}` + un eveniment de test | cont de organizator de test | capturi, înregistrări, verificarea prețului |
 | `/admin` | **niciunul** (sau doar citire, dacă proprietarul decide) | statistici de conversie: altfel le cere proprietarului săptămânal |
-| Un dosar partajat `marketing-assets/` | citire/scriere | banca de filmări, exporturi, acorduri scrise |
+| Repo-ul privat `memories-media` (Git LFS) | citire/scriere | fișierele media finale (video, coperți, slide-uri, PDF), banca de filmări, acorduri scrise |
 
 **Agentul NU poate, fără [APROBARE OM]:**
 
@@ -57,9 +57,9 @@ planificat → in_productie → gata → programat → publicat
 | 1. Recitește postarea din calendar + `01` §3 | agent | T − 7 zile | lista de dependențe verificată |
 | 2. Rezolvă dependențele / cere materiale | agent → proprietar | T − 7 zile | cerere scrisă, cu termen T − 3 |
 | 3. Scrie scriptul final (poate rafina textul, nu faptele) | agent | T − 5 | script + texte pe ecran |
-| 4. Produce materialele (montaj, slide-uri, subtitrări, copertă) | agent | T − 4 | fișiere în `marketing-assets/AAAA-LL-ZZ_Pxx/` |
+| 4. Produce materialele (montaj, slide-uri, subtitrări, copertă) | agent | T − 4 | fișiere media în `memories-media/AAAA-LL-ZZ_Pxx/`; fișa de publicare în `marketing/assets/AAAA-LL-ZZ_Pxx/README.md` |
 | 5. Exportă pe platformă, fără filigran | agent | T − 3 | `Pxx_tiktok.mp4`, `Pxx_reel.mp4`, `Pxx_fb.mp4` / slide-uri |
-| 6. Controlul calității (§4) | agent | T − 3 | lista bifată, salvată lângă fișiere |
+| 6. Controlul calității (§4) | agent | T − 3 | lista bifată, în fișa de publicare |
 | 7. Programare | agent | T − 2 | stare `programat` |
 | 8. Ora de după publicare: răspunde la toate comentariile | agent | T … T + 60 min | interacțiune timpurie |
 | 9. Metrici la 24 h, 72 h, 7 zile | agent | T + 1/3/7 | câmpuri în JSON |
@@ -82,7 +82,7 @@ lista; fiecare cadru 10–15 s, vertical, 4K/30 fps dacă se poate, fără sunet
 9. Proprietarul vorbind la cameră: 3 dubluri ale poveștii (postarea 16).
 10. 10 poze de test pentru evenimentul de test (decor, mâncare, flori, mâini) — fără oameni.
 
-Acordurile scrise ale persoanelor filmate se salvează în `marketing-assets/acorduri/`.
+Acordurile scrise ale persoanelor filmate se salvează în `memories-media/acorduri/`.
 
 ### Înregistrările de ecran
 

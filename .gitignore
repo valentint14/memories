@@ -31,3 +31,13 @@ fixtures/media/big-50mb.jpg
 # Secretele serverului (deploy/*.env.example rămân în repository)
 deploy/.env
 deploy/*.env
+
+# Fișierele media generate pentru postări stau în repo-ul privat memories-media (Git LFS),
+# nu aici: în marketing/assets/ rămân doar fișele de publicare (README.md) și sursele text.
+marketing/assets/**/*.mp4
+marketing/assets/**/*.jpg
+marketing/assets/**/*.jpeg
+marketing/assets/**/*.png
+marketing/assets/**/*.pdf
+marketing/assets/**/*.mov
+marketing/assets/**/*.webp
