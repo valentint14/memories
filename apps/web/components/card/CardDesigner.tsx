@@ -209,7 +209,9 @@ export function CardDesigner({
             </Field>
             <Choice legend={t("card.variant")} name="variant" value={variant} options={VARIANTS} label={(v) => t(`card.variant.${v}`)} onChange={setVariant} />
             {variant !== "varstnici" && (
-              <div className="flex flex-col gap-1.5">
+              // `contain: inline-size`: Safari pe telefon adaugă la lățimea paginii lățimea celei mai lungi
+              // opțiuni din listă, deși lista e cât coloana. Cu ea, lățimea nu mai vine din conținut.
+              <div className="flex flex-col gap-1.5 [contain:inline-size]">
                 <label htmlFor="card-preset" className={ui.label}>
                   {t("card.text")}
                 </label>
@@ -223,8 +225,7 @@ export function CardDesigner({
                     const p = PRESETS[i];
                     if (p !== undefined) setText(p[1]);
                   }}
-                  // Safari lățește un select după cea mai lungă opțiune: lățimea explicită îl ține în coloană.
-                  className={`${ui.input} w-full min-w-0`}
+                  className={`${ui.input} w-full min-w-0 [contain:inline-size]`}
                 >
                   {PRESETS.map(([group, value], i) => (
                     <option key={value} value={i}>
