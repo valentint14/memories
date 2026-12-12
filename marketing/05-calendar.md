@@ -13,7 +13,7 @@ Fus orar: **Europe/Bucharest**. Ritm: **marți, joi, duminică**, pe TikTok, Ins
 | [P03](#p03) | 1 | 2026-12-20 | Duminică | 1. Lansare | Idei pentru eveniment | P3 | TOFU | Revelion și petreceri de sărbători: toate pozele într-un loc |
 | [P04](#p04) | 2 | 2026-12-22 | Marți | 1. Lansare | Problema | P1 | TOFU | POV: luni dimineață după nuntă |
 | [P05](#p05) | 2 | 2026-12-24 | Joi | 1. Lansare | Divertisment | P1 | TOFU | Crăciun: momentele pe care le prind doar invitații |
-| [P06](#p06) | 2 | 2026-12-27 | Duminică | 1. Lansare | Încredere | P1 | MOFU | Nici bunica nu are nevoie de aplicație (cronometrat) |
+| [P06](#p06) | 2 | 2026-12-27 | Duminică | 1. Lansare | Încredere | P1 | MOFU | Nici bunica nu are nevoie de aplicație (pas cu pas) |
 | [P07](#p07) | 3 | 2026-12-29 | Marți | 1. Lansare | Idei pentru eveniment | P3 | MOFU | Revelion: pune codul QR pe masă (șablon gratuit) |
 | [P08](#p08) | 3 | 2026-12-31 | Joi | 1. Lansare | Divertisment | P3 | TOFU | Ultima zi din an: câte poze faci azi? |
 | [P09](#p09) | 3 | 2027-01-03 | Duminică | 1. Lansare | Idei pentru eveniment | P1 | TOFU | V-ați logodit de sărbători? Primii 5 pași |
@@ -473,9 +473,9 @@ Hashtaguri: #CraciunFericit
 
 <a id="p06"></a>
 
-### P06 — Nici bunica nu are nevoie de aplicație (cronometrat)
+### P06 — Nici bunica nu are nevoie de aplicație (pas cu pas)
 
-**Duminică, 2026-12-27** · TikTok 20:00 · Instagram 20:30 · Facebook 11:00 · pilon **Încredere** · P1 · MOFU · stare `planificat`
+**Duminică, 2026-12-27** · TikTok 20:00 · Instagram 20:30 · Facebook 11:00 · pilon **Încredere** · P1 · MOFU · stare `gata`
 
 **Obiectiv:** Elimină obiecția nr. 1: «invitații mei nu se descurcă».
 
@@ -487,9 +487,9 @@ Hashtaguri: #CraciunFericit
 
 **Durată / volum:** 20–25 s
 
-**Hook pe ecran:** «Invitații mei nu sunt tehnici.» Cronometrat:
+**Hook pe ecran:** «Invitații mei nu sunt tehnici.» Uite tot ce au de făcut:
 
-**Hook spus:** Cât îi ia unui invitat să încarce o poză? Am cronometrat.
+**Hook spus:** Cât de greu e pentru un invitat? Uite tot drumul.
 
 **Script (cadru cu cadru):**
 
@@ -500,7 +500,7 @@ Hashtaguri: #CraciunFericit
 
 **Descriere TikTok:**
 
-> Am cronometrat. Fără aplicație, fără cont ⏱️
+> Patru pași. Fără aplicație, fără cont 📲
 
 Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 
@@ -508,7 +508,7 @@ Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 
 > «Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.
 >
-> Am cronometrat drumul complet, de la scanarea codului QR până la «Încărcat»: {{TIMP_MASURAT}}. Fără aplicație de instalat, fără cont, fără parole. Merge în browserul oricărui telefon, iPhone sau Android.
+> Tot drumul unui invitat: deschide camera, atinge linkul, alege pozele. Gata, se încarcă singure. Fără aplicație de instalat, fără cont, fără parole. Merge direct din browserul telefonului, pe iPhone sau pe Android.
 >
 > Trimite-i asta cuiva care se îngrijorează pentru invitații mai în vârstă 🤍
 
@@ -518,7 +518,7 @@ Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodn
 
 > «Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.
 >
-> De la scanarea codului QR până la «Încărcat»: {{TIMP_MASURAT}}, cronometrat. Fără aplicație, fără cont, fără parole, pe orice telefon.
+> Camera, linkul, pozele. Atât. Fără aplicație, fără cont, fără parole, direct din browserul telefonului.
 >
 > Încearcă: {{LINK}}
 
@@ -539,14 +539,22 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Dependențe / blocaje:**
 
-- {{TIMP_MASURAT}}: agentul/proprietarul măsoară timpul real; dacă depășește 30 s, schimbă hook-ul în «Am încercat cu bunica.» și scoate cronometrul
-- Acord scris dacă apare o persoană
+- Varianta cronometrată (postare separată, ulterioară): filmare continuă reală în evenimentul de test și {{TIMP_MASURAT}} măsurat de om; peste 30 s → hook «Am încercat cu bunica.» fără cronometru
+- Acord scris dacă apare o persoană în varianta filmată
 
-**Fapte folosite (01 §3):** F1, F2, F19
+**Fapte folosite (01 §3):** F1, F2, F3, F21
 
 **KPI principal:** Comentarii (obiecții) + salvări
 
-**Test A/B:** Hook B: «Bunica a reușit din prima.»
+**Test A/B:** Hook B: «Patru pași. Atât face un invitat.»
+
+**Note:** Produs fără cronometru: timpul real nu e măsurat încă, iar un timp inventat ar fi o afirmație falsă. Animație desenată a celor patru pași reali (camera → linkul → alegerea pozelor → încărcare automată, verificată în UploadClient.tsx), cu textele exacte ale paginii invitatului.
+
+**Materiale produse:** [`marketing/assets/2026-12-27_P06/`](assets/2026-12-27_P06/) — fișa de publicare: [`README.md`](assets/2026-12-27_P06/README.md)
+- TikTok: `P06_tiktok.mp4`, `P06_tiktok_coperta.jpg`
+- Instagram: `P06_reel.mp4`, `P06_reel_coperta.jpg`
+- Facebook: `P06_fb.mp4`, `P06_fb_coperta.jpg`
+- De făcut la publicare: sunet ritmat din biblioteca comercială, adăugat în aplicație; opțional: voce peste imagine (proprietarul), după fișă; linkul UTM P06 în bio la ora postării
 
 <a id="p07"></a>
 

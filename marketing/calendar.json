@@ -559,11 +559,11 @@
         "instagram": "20:30",
         "facebook": "11:00"
       },
-      "stare": "planificat",
+      "stare": "gata",
       "pilon": "IN",
       "persona": "P1",
       "etapa": "MOFU",
-      "titlu": "Nici bunica nu are nevoie de aplicație (cronometrat)",
+      "titlu": "Nici bunica nu are nevoie de aplicație (pas cu pas)",
       "obiectiv": "Elimină obiecția nr. 1: «invitații mei nu se descurcă».",
       "format": {
         "tiktok": "Video 9:16",
@@ -571,8 +571,8 @@
         "facebook": "Reel / video nativ"
       },
       "durata": "20–25 s",
-      "hook_ecran": "«Invitații mei nu sunt tehnici.» Cronometrat:",
-      "hook_voce": "Cât îi ia unui invitat să încarce o poză? Am cronometrat.",
+      "hook_ecran": "«Invitații mei nu sunt tehnici.» Uite tot ce au de făcut:",
+      "hook_voce": "Cât de greu e pentru un invitat? Uite tot drumul.",
       "script": [
         "0–2 s: hook + cronometru mono în colț, pornit de la 00:00.",
         "2–15 s: într-un singur cadru continuu, mâna unei persoane în vârstă (acord scris) sau mâna proprietarului: camera telefonului → scanează QR → se deschide pagina → «Alege poze și video» → alege 3 poze → «Încărcat ✓». Cronometrul rulează real.",
@@ -581,9 +581,9 @@
       ],
       "slideuri": [],
       "descriere": {
-        "tiktok": "Am cronometrat. Fără aplicație, fără cont ⏱️",
-        "instagram": "«Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.\n\nAm cronometrat drumul complet, de la scanarea codului QR până la «Încărcat»: {{TIMP_MASURAT}}. Fără aplicație de instalat, fără cont, fără parole. Merge în browserul oricărui telefon, iPhone sau Android.\n\nTrimite-i asta cuiva care se îngrijorează pentru invitații mai în vârstă 🤍",
-        "facebook": "«Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.\n\nDe la scanarea codului QR până la «Încărcat»: {{TIMP_MASURAT}}, cronometrat. Fără aplicație, fără cont, fără parole, pe orice telefon.\n\nÎncearcă: {{LINK}}"
+        "tiktok": "Patru pași. Fără aplicație, fără cont 📲",
+        "instagram": "«Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.\n\nTot drumul unui invitat: deschide camera, atinge linkul, alege pozele. Gata, se încarcă singure. Fără aplicație de instalat, fără cont, fără parole. Merge direct din browserul telefonului, pe iPhone sau pe Android.\n\nTrimite-i asta cuiva care se îngrijorează pentru invitații mai în vârstă 🤍",
+        "facebook": "«Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.\n\nCamera, linkul, pozele. Atât. Fără aplicație, fără cont, fără parole, direct din browserul telefonului.\n\nÎncearcă: {{LINK}}"
       },
       "hashtaguri": {
         "tiktok": [
@@ -619,17 +619,41 @@
         "Cronometru suprapus în montaj, sincron cu filmarea"
       ],
       "dependente": [
-        "{{TIMP_MASURAT}}: agentul/proprietarul măsoară timpul real; dacă depășește 30 s, schimbă hook-ul în «Am încercat cu bunica.» și scoate cronometrul",
-        "Acord scris dacă apare o persoană"
+        "Varianta cronometrată (postare separată, ulterioară): filmare continuă reală în evenimentul de test și {{TIMP_MASURAT}} măsurat de om; peste 30 s → hook «Am încercat cu bunica.» fără cronometru",
+        "Acord scris dacă apare o persoană în varianta filmată"
       ],
       "fapte_folosite": [
         "F1",
         "F2",
-        "F19"
+        "F3",
+        "F21"
       ],
       "kpi_principal": "Comentarii (obiecții) + salvări",
-      "varianta_test": "Hook B: «Bunica a reușit din prima.»",
-      "note": ""
+      "varianta_test": "Hook B: «Patru pași. Atât face un invitat.»",
+      "note": "Produs fără cronometru: timpul real nu e măsurat încă, iar un timp inventat ar fi o afirmație falsă. Animație desenată a celor patru pași reali (camera → linkul → alegerea pozelor → încărcare automată, verificată în UploadClient.tsx), cu textele exacte ale paginii invitatului.",
+      "materiale_produse": {
+        "dosar": "marketing/assets/2026-12-27_P06/",
+        "fisa": "marketing/assets/2026-12-27_P06/README.md",
+        "tiktok": [
+          "P06_tiktok.mp4",
+          "P06_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P06_reel.mp4",
+          "P06_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P06_fb.mp4",
+          "P06_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p06/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet ritmat din biblioteca comercială, adăugat în aplicație",
+          "opțional: voce peste imagine (proprietarul), după fișă",
+          "linkul UTM P06 în bio la ora postării"
+        ]
+      }
     },
     {
       "id": "P07",

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!--
+  Animația postării P06 („Nici bunica nu are nevoie de aplicație”), randată cadru cu cadru de render.mjs.
+  Drumul invitatului, desenat, cu textele reale ale paginii de încărcare (apps/web/lib/i18n/messages/ro.ts).
+  Fără cronometru: timpul real se măsoară doar pe o filmare continuă (vezi fișa postării).
+-->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root {
+    --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e;
+    --rule: #d6cebf; --accent: #b4441f; --ok: #2f5d3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scena { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .accent { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .abs { position: absolute; }
+  .poza { position: relative; overflow: hidden; background: var(--rule); }
+  .poza::before { content: ""; position: absolute; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); left: 16%; top: 14%; }
+  .poza::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -34%; height: 72%; background: var(--paper); transform: rotate(-12deg); }
+  .poza.t2 { background: #c9bfae; } .poza.t3 { background: #b9ae9b; } .poza.t4 { background: var(--muted); }
+  .poza.t4::before, .poza.t4::after { background: #8a8276; }
+
+  /* A — hook */
+  #hook1 { left: 80px; top: 250px; width: 860px; font-size: 92px; line-height: 1.04; }
+  #hook2 { left: 80px; top: 470px; width: 860px; font-size: 92px; line-height: 1.04; }
+
+  #pasi { left: 80px; top: 800px; width: 860px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  #pasi .cadru { aspect-ratio: 1; border: 3px solid var(--ink); background: var(--raised); display: flex; align-items: center; justify-content: center; }
+  #pasi .cadru svg { width: 62%; height: 62%; }
+  #pasi .eti { font-size: 24px; letter-spacing: .06em; color: var(--muted); margin-top: 14px; }
+
+  /* B — pașii, cu telefonul în mijloc */
+  #pas { left: 80px; top: 250px; font-size: 34px; letter-spacing: .08em; }
+  #pasTitlu { left: 80px; top: 302px; width: 860px; font-size: 70px; line-height: 1.06; }
+  #telefon { left: 250px; top: 560px; width: 580px; height: 960px; border: 4px solid var(--ink); border-radius: 2px; background: var(--paper); overflow: hidden; }
+  #telefon::before { content: ""; position: absolute; left: 38%; right: 38%; top: 14px; height: 4px; background: var(--ink); z-index: 5; }
+  .ecran { position: absolute; inset: 0; display: none; }
+  .apasa { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 4px solid var(--ink); border-radius: 50%; opacity: 0; z-index: 6; pointer-events: none; }
+
+  /* ecranul 1: camera */
+  #e1 { background: var(--ink); }
+  #e1 .carton { position: absolute; left: 112px; top: 140px; width: 348px; height: 500px; background: var(--raised); border: 3px solid var(--paper); text-align: center; padding: 22px 24px; transform: rotate(-2deg); }
+  #e1 .carton .masa { font-size: 15px; letter-spacing: .14em; color: var(--muted); }
+  #e1 .carton .miri { font-size: 34px; margin-top: 6px; }
+  #e1 #qr { width: 252px; height: 252px; margin: 30px auto 0; background: #fff; }
+  #e1 #qr svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+  #e1 .carton .text { font-size: 17px; line-height: 1.3; margin-top: 16px; }
+  .colt { position: absolute; width: 46px; height: 46px; border: 0 solid var(--ink); z-index: 3; }
+  #cadranSus1 { border-top-width: 6px; border-left-width: 6px; } #cadranSus2 { border-top-width: 6px; border-right-width: 6px; }
+  #cadranJos1 { border-bottom-width: 6px; border-left-width: 6px; } #cadranJos2 { border-bottom-width: 6px; border-right-width: 6px; }
+  #link { position: absolute; left: 90px; right: 90px; top: 760px; height: 84px; background: var(--paper); border-radius: 2px; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 28px; }
+  #link .glob { width: 30px; height: 30px; border: 3px solid var(--ink); border-radius: 50%; position: relative; }
+  #link .glob::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 12px; margin-left: -6px; border: 3px solid var(--ink); border-radius: 50%; }
+
+  /* ecranul 2: pagina invitatului */
+  .pagina { padding: 64px 34px 0; }
+  .pagina .data { font-size: 18px; letter-spacing: .12em; color: var(--muted); }
+  .pagina .nume { font-size: 46px; line-height: 1.05; margin-top: 8px; }
+  .pagina .intro { font-size: 22px; line-height: 1.38; color: var(--muted); margin-top: 14px; }
+  .foaie { margin-top: 28px; border: 2px solid var(--rule); background: var(--raised); padding: 18px 20px; }
+  .foaie .cap { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: .1em; color: var(--muted); margin-bottom: 14px; }
+  .foaie label { display: block; font-size: 22px; font-weight: 600; }
+  .foaie .camp { height: 58px; border: 2px solid var(--ink); background: #fff; margin-top: 10px; }
+  .foaie .hint { font-size: 17px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+  .actiuni { position: absolute; left: 0; right: 0; bottom: 0; border-top: 2px solid var(--rule); background: var(--paper); padding: 18px 34px 30px; display: flex; flex-direction: column; gap: 12px; }
+  .buton { height: 76px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 26px; font-weight: 600; border-radius: 2px; background: var(--ink); color: var(--raised); }
+  .buton.contur { height: 64px; background: transparent; color: var(--ink); border: 2px solid var(--ink); font-size: 24px; }
+
+  /* ecranul 3: alegerea pozelor */
+  #e3 { background: var(--raised); }
+  #e3 .bara { position: absolute; left: 0; right: 0; top: 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; border-bottom: 2px solid var(--rule); font-size: 24px; }
+  #e3 .bara b { font-weight: 600; }
+  #adauga { font-weight: 600; color: var(--muted); }
+  #adauga.gata { color: var(--ink); }
+  #e3 .grila { position: absolute; left: 6px; right: 6px; top: 130px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  #e3 .grila .poza { aspect-ratio: 1; }
+  .bifa { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 3px solid var(--raised); z-index: 2; display: none; }
+  .bifa::after { content: ""; position: absolute; left: 12px; top: 6px; width: 11px; height: 20px; border: solid var(--raised); border-width: 0 4px 4px 0; transform: rotate(45deg); }
+  .ales { outline: 6px solid var(--ink); outline-offset: -6px; }
+
+  /* ecranul 4: încărcarea */
+  .lista .rand { display: grid; grid-template-columns: 70px 1fr; gap: 14px; align-items: center; padding: 12px 0; border-top: 2px solid var(--rule); }
+  .lista .rand:first-child { border-top: 0; }
+  .lista .poza { width: 70px; height: 70px; }
+  .lista .fis { font-family: "IBM Plex Mono", monospace; font-size: 20px; }
+  .lista .stare { font-size: 19px; color: var(--muted); margin-top: 4px; }
+  .lista .stare.ok { color: var(--ok); font-weight: 600; }
+  .lista .bara { height: 6px; background: var(--rule); margin-top: 8px; }
+  .lista .bara i { display: block; height: 100%; background: var(--ink); width: 0; }
+  #rezumat { margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--rule); font-size: 34px; display: flex; align-items: center; gap: 12px; opacity: 0; }
+  #rezumat .v { width: 30px; height: 30px; position: relative; }
+  #rezumat .v::after { content: ""; position: absolute; left: 9px; top: 0; width: 11px; height: 22px; border: solid var(--ok); border-width: 0 5px 5px 0; transform: rotate(45deg); }
+
+  /* C — fără, fără, fără */
+  .fara { left: 80px; width: 860px; font-size: 104px; line-height: 1; }
+  #c1 { top: 470px; } #c2 { top: 610px; } #c3 { top: 750px; }
+  #merge { left: 80px; top: 930px; width: 860px; font-size: 44px; line-height: 1.3; color: var(--muted); }
+
+  /* D — final */
+  #logo { left: 140px; top: 600px; width: 800px; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  #url { left: 0; right: 0; top: 860px; text-align: center; font-size: 44px; letter-spacing: .02em; }
+  #bio { left: 0; right: 0; top: 950px; text-align: center; font-size: 32px; letter-spacing: .1em; }
+  #trimite { left: 120px; right: 120px; top: 1120px; text-align: center; font-size: 38px; line-height: 1.3; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="scena" id="sA">
+  <h1 class="abs serif" id="hook1">„Invitații mei nu sunt tehnici.”</h1>
+  <p class="abs serif" id="hook2">Uite <span class="accent">tot</span> ce au de făcut:</p>
+  <div class="abs" id="pasi"><div class="p"><div class="cadru"><svg viewBox="0 0 100 100" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 34 H36 L42 24 H58 L64 34 H82 V76 H18 Z"/><circle cx="50" cy="54" r="14"/></svg></div><div class="mono eti">01 · CAMERA</div></div><div class="p"><div class="cadru"><svg viewBox="0 0 100 100" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="30"/><ellipse cx="50" cy="50" rx="13" ry="30"/><line x1="20" y1="50" x2="80" y2="50"/></svg></div><div class="mono eti">02 · LINKUL</div></div><div class="p"><div class="cadru"><svg viewBox="0 0 100 100" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="18" width="52" height="52"/><path d="M20 30 V80 H70"/><circle cx="44" cy="34" r="6"/><path d="M28 62 L46 46 L62 58 L80 44"/></svg></div><div class="mono eti">03 · POZELE</div></div><div class="p"><div class="cadru"><svg viewBox="0 0 100 100" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 52 L42 70 L78 32" stroke-width="6"/></svg></div><div class="mono eti">04 · GATA</div></div></div>
+</section>
+
+<section class="scena" id="sB">
+  <div class="abs mono" id="pas">PASUL <span class="accent" id="pasNr">1</span> / 4</div>
+  <h2 class="abs serif" id="pasTitlu"></h2>
+  <div class="abs" id="telefon">
+    <div class="ecran" id="e1">
+      <div class="carton">
+        <div class="mono masa">MASA 7</div>
+        <div class="serif miri">Ioana &amp; Radu</div>
+        <div id="qr">{{QR}}</div>
+        <div class="text">Scanează și adaugă<br>pozele tale de azi.</div>
+      </div>
+      <div class="colt" id="cadranSus1"></div><div class="colt" id="cadranSus2"></div>
+      <div class="colt" id="cadranJos1"></div><div class="colt" id="cadranJos2"></div>
+      <div id="link"><span class="glob"></span><span class="mono">{{DOMENIU}}</span></div>
+    </div>
+    <div class="ecran pagina" id="e2">
+      <div class="data mono">12.06.2027</div>
+      <div class="nume serif">Nunta Ioana &amp; Radu</div>
+      <div class="intro">Adaugă pozele și filmările tale de la eveniment. Nu ai nevoie de cont sau de aplicație.</div>
+      <div class="foaie">
+        <div class="cap"><span>CINE TRIMITE</span></div>
+        <label>Numele tău (opțional)</label>
+        <div class="camp"></div>
+        <div class="hint">Organizatorul îl vede lângă pozele și filmările tale.</div>
+      </div>
+      <div class="actiuni">
+        <div class="buton" id="alege">+ Alege poze și video</div>
+        <div class="buton contur">Fă o poză</div>
+      </div>
+    </div>
+    <div class="ecran" id="e3">
+      <div class="bara"><span class="muted">Anulează</span><b>Poze recente</b><span id="adauga">Adaugă</span></div>
+      <div class="grila" id="galerie"></div>
+    </div>
+    <div class="ecran pagina" id="e4">
+      <div class="nume serif" style="font-size:38px">Nunta Ioana &amp; Radu</div>
+      <div class="foaie">
+        <div class="cap"><span>FIȘIERELE TALE</span><span id="numar">0 / 3</span></div>
+        <div class="lista" id="lista"></div>
+        <div id="rezumat" class="serif"><span class="v"></span>3 fișiere încărcate</div>
+      </div>
+      <div class="actiuni">
+        <div class="buton">+ Alege poze și video</div>
+        <div class="buton contur">Fă o poză</div>
+      </div>
+    </div>
+    <div class="apasa" id="deget"></div>
+  </div>
+</section>
+
+<section class="scena" id="sC">
+  <p class="abs serif fara" id="c1">Fără cont.</p>
+  <p class="abs serif fara" id="c2">Fără aplicație.</p>
+  <p class="abs serif fara" id="c3">Fără parole.</p>
+  <p class="abs" id="merge">Merge pe iPhone și pe Android, direct în browser.</p>
+</section>
+
+<section class="scena" id="sD">
+  <div class="abs" id="logo">{{LOGO}}</div>
+  <p class="abs mono" id="url">{{DOMENIU}}</p>
+  <p class="abs mono" id="bio">{{FINAL}}</p>
+  <p class="abs" id="trimite">Trimite-i asta cuiva care se îngrijorează pentru invitații mai în vârstă.</p>
+</section>
+
+<script>
+const D = 21;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const rnd = (i) => { const x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); };
+const $ = (id) => document.getElementById(id);
+const intra = (el, p, dy = 30) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+
+const PASI = [
+  { a: 2.6, b: 5.6, titlu: "Deschide camera și o îndreaptă spre cod." },
+  { a: 5.6, b: 8.6, titlu: "Atinge linkul. Se deschide pagina." },
+  { a: 8.6, b: 11.6, titlu: "Alege pozele din telefon." },
+  { a: 11.6, b: 15.6, titlu: "Gata. Pozele se încarcă singure." },
+];
+const T_C = 15.6, T_D = 18.6;
+
+// galeria telefonului: 12 poze, 3 alese
+const TONURI = ["", "t2", "t3", "t4", "t2", "", "t3", "t2", "", "t4", "t3", ""];
+const ALESE = [{ i: 1, t: 9.1 }, { i: 3, t: 9.5 }, { i: 7, t: 9.9 }];
+const galerie = TONURI.map((tn, i) => {
+  const el = document.createElement("div");
+  el.className = "poza " + tn;
+  el.innerHTML = '<span class="bifa"></span>';
+  $("galerie").appendChild(el);
+  return el;
+});
+
+// lista de încărcare: aceleași trei poze
+const FISIERE = ["IMG_2041.HEIC", "IMG_2044.HEIC", "IMG_2052.HEIC"];
+const randuri = FISIERE.map((f, i) => {
+  const el = document.createElement("div");
+  el.className = "rand";
+  el.innerHTML = `<div class="poza ${TONURI[ALESE[i].i]}"></div><div><div class="fis">${f}</div><div class="stare">În așteptare</div><div class="bara"><i></i></div></div>`;
+  $("lista").appendChild(el);
+  return { el, stare: el.querySelector(".stare"), bara: el.querySelector(".bara i"), a: 11.9 + i * 0.45, b: 13.3 + i * 0.5 };
+});
+
+// atingerile degetului: [timp, x, y] în coordonatele telefonului
+const ATINGERI = [[5.0, 290, 802], [8.0, 290, 822], ...ALESE.map(({ i, t }) => [t, 6 + (i % 3) * 190 + 92, 130 + Math.floor(i / 3) * 190 + 92]), [10.8, 500, 80]];
+
+const scene = ["sA", "sB", "sC", "sD"].map($);
+const arata = (idx) => scene.forEach((s, i) => (s.style.display = i === idx ? "block" : "none"));
+const ecrane = ["e1", "e2", "e3", "e4"].map($);
+
+function deget(t) {
+  const d = $("deget");
+  const a = ATINGERI.find(([ta]) => t >= ta && t < ta + 0.45);
+  if (!a) { d.style.opacity = 0; return; }
+  const p = prog(t, a[0], a[0] + 0.45);
+  d.style.left = a[1] + "px"; d.style.top = a[2] + "px";
+  d.style.opacity = 1 - p;
+  d.style.transform = `scale(${0.6 + 0.7 * p})`;
+}
+
+window.render = function (t, opt = {}) {
+  if (opt.coperta) {
+    // coperta: hook-ul, coborât în zona sigură 4:5 a grilei de profil
+    arata(0);
+    scene[0].style.transform = "translateY(110px)";
+    intra($("hook1"), 1); intra($("hook2"), 1);
+    [...$("pasi").children].forEach((p) => intra(p, 1));
+    return;
+  }
+  scene[0].style.transform = "";
+
+  if (t < PASI[0].a) {
+    arata(0);
+    intra($("hook1"), 1); // vizibil din primul cadru
+    intra($("hook2"), easeOut(prog(t, 0.9, 1.2)));
+    [...$("pasi").children].forEach((p, i) => intra(p, easeOut(prog(t, 1.3 + i * 0.15, 1.55 + i * 0.15)), 40));
+    scene[0].style.opacity = 1 - easeInOut(prog(t, 2.35, PASI[0].a));
+    return;
+  }
+  scene[0].style.opacity = 1;
+
+  if (t < T_C) {
+    arata(1);
+    const k = PASI.findIndex((p) => t >= p.a && t < p.b);
+    const P = PASI[k];
+    $("pasNr").textContent = k + 1;
+    $("pasTitlu").textContent = P.titlu;
+    intra($("pasTitlu"), easeOut(prog(t, P.a, P.a + 0.25)));
+    intra($("telefon"), easeOut(prog(t, PASI[0].a, PASI[0].a + 0.35)), 200);
+    ecrane.forEach((e, i) => (e.style.display = i === k ? "block" : "none"));
+    deget(t);
+
+    if (k === 0) {
+      // cadranul camerei se strânge pe cod, apoi apare linkul
+      const s = easeOut(prog(t, 3.2, 3.9));
+      const [cx, cy, r] = [286, 382, 180 - 24 * s];
+      const pos = { cadranSus1: [cx - r, cy - r], cadranSus2: [cx + r - 46, cy - r], cadranJos1: [cx - r, cy + r - 46], cadranJos2: [cx + r - 46, cy + r - 46] };
+      Object.entries(pos).forEach(([id, [x, y]]) => { $(id).style.left = x + "px"; $(id).style.top = y + "px"; $(id).style.opacity = prog(t, 3.0, 3.2); });
+      intra($("link"), easeOut(prog(t, 4.2, 4.45)), 40);
+    }
+    if (k === 2) {
+      ALESE.forEach(({ i, t: ta }) => {
+        const ales = t >= ta + 0.1;
+        galerie[i].classList.toggle("ales", ales);
+        galerie[i].querySelector(".bifa").style.display = ales ? "block" : "none";
+      });
+      const n = ALESE.filter(({ t: ta }) => t >= ta + 0.1).length;
+      $("adauga").textContent = n ? `Adaugă (${n})` : "Adaugă";
+      $("adauga").classList.toggle("gata", n > 0);
+    }
+    if (k === 3) {
+      let gata = 0;
+      randuri.forEach((r) => {
+        const p = prog(t, r.a, r.b);
+        r.bara.style.width = Math.round(p * 100) + "%";
+        if (p >= 1) { r.stare.textContent = "Încărcat"; r.stare.className = "stare ok"; gata++; }
+        else if (p > 0) { r.stare.textContent = `Se încarcă… ${Math.round(p * 100)}%`; r.stare.className = "stare"; }
+        else { r.stare.textContent = "În așteptare"; r.stare.className = "stare"; }
+      });
+      $("numar").textContent = `${gata} / 3`;
+      intra($("rezumat"), easeOut(prog(t, 14.45, 14.7)), 16);
+    }
+    return;
+  }
+
+  if (t < T_D) {
+    arata(2);
+    intra($("c1"), easeOut(prog(t, T_C, T_C + 0.25)));
+    intra($("c2"), easeOut(prog(t, T_C + 0.45, T_C + 0.7)));
+    intra($("c3"), easeOut(prog(t, T_C + 0.9, T_C + 1.15)));
+    intra($("merge"), easeOut(prog(t, T_C + 1.5, T_C + 1.8)));
+    return;
+  }
+
+  arata(3);
+  intra($("logo"), easeOut(prog(t, T_D, T_D + 0.35)), 24);
+  $("url").style.opacity = easeOut(prog(t, T_D + 0.25, T_D + 0.55));
+  $("bio").style.opacity = easeOut(prog(t, T_D + 0.4, T_D + 0.7));
+  $("trimite").style.opacity = easeOut(prog(t, T_D + 0.6, T_D + 0.9));
+};
+window.DURATA = D;
+</script>
+</body>
+</html>
