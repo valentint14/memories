@@ -82,7 +82,7 @@ Linkuri UTM pentru bio, în ziua postării:
 4. Lipește descrierea. Pe Instagram, activează „Partajează și în feed”.
 5. Eticheta AI **nu** e necesară: grafică desenată.
 6. Programează, apoi trece în `calendar.json` `url_publicare` și starea `programat` / `publicat`.
-7. Pe 31 decembrie, cine întreabă „mai merge pentru diseară?” primește răspunsul din `07` §1: îl creezi acum, îl activezi și pui codul pe masă. Șablonul de cartonaș: https://memories.avify.ro/sabloane (după deploy).
+7. Pe 31 decembrie, cine întreabă „mai merge pentru diseară?” primește răspunsul din `07` §1: îl creezi acum, îl activezi și pui codul pe masă. După activare, cartonașul gata de tipărit e în pagina evenimentului («Fă cartonașul pentru mese»); pentru diseară se tipărește acasă, nu prin Krafted.
 
 ## Controlul calității (`06` §4)
 

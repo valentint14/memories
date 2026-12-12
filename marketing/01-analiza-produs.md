@@ -21,6 +21,10 @@ referință.)
    același** și după activare, deci se poate tipări din timp.
 3. **Activează pachetul complet**: plată online cu cardul (Stripe), evenimentul se activează
    imediat după plată, chitanța vine pe email. Poate aplica un cod de reducere.
+   După activare, în pagina evenimentului apare **„Cartonașul pentru mese”**: cartonașul gata de
+   tipărit, cu codul QR al evenimentului deja pus (A6 sau 7×9 cm, trei variante, text ales). Îl
+   descarcă în PDF și îl tipărește acasă, sau îl comandă prin **Krafted by AVIFY** (divizia de tipar
+   AVIFY), care îl tipărește pe carton gros și îl trimite prin curier.
 4. **Invitații scanează codul** cu camera telefonului, se deschide o pagină în browser, își scriu
    numele (opțional) și aleg poze/video din galerie sau fac o poză pe loc.
 5. **Organizatorul vede totul pe măsură ce vine** (galeria se actualizează live), descarcă
@@ -67,6 +71,8 @@ Coloana „Formulare sigură” e textul recomandat.
 | F24 | Linkul trimis pe WhatsApp afișează o previzualizare „Încarcă poze la eveniment” | „Trimiți linkul pe grup și arată frumos.” | `share.guest*` |
 | F25 | Interfața este doar în limba română | piața: România + diaspora vorbitoare de română | `lib/i18n` |
 | F26 | La evenimentele create self-service, încărcările rămân deschise până la data ștergerii (perioada aleasă) | „Invitații pot încărca și a doua zi, și săptămâna următoare.” | `activation.optionUntil` |
+| F27 | Cu evenimentul **activ**, organizatorul primește cartonașul pentru mese gata de tipărit: codul QR e deja pus, alege A6 sau 7×9 cm, varianta și textul, descarcă PDF-ul (acasă, pe A4 cu semne de tăiere, sau pentru tipografie). Descărcarea nu costă nimic în plus. Înainte de activare, cartonașul nu e disponibil (doar codul QR simplu, F16) | „Cu evenimentul activ primești cartonașul gata de tipărit.” | `card.*`, `/events/{id}/cartonas` |
+| F28 | **Krafted by AVIFY** tipărește cartonașele pe carton gros și le trimite prin curier, doar în România; plata online cu cardul. Prețuri în §4 | „Sau ți-l trimitem noi, prin Krafted by AVIFY.” | `card.order*`, `print_orders` |
 
 ## 4. Prețuri (confirmate de proprietar pe 2026-12-11 — **verifică pe site în ziua publicării**)
 
@@ -83,6 +89,19 @@ Nu le folosi: prețurile de pe site, de mai jos, sunt cele valabile.
 | Păstrare **3 luni** | **248 lei** | 199 + 49 |
 | Păstrare **6 luni** | **298 lei** | 199 + 99 |
 | Prelungire ulterioară | diferența dintre opțiuni | ex. 1 → 3 luni: 49 lei; 1 → 6 luni: 99 lei; 3 → 6 luni: 50 lei |
+
+**Cartonașele prin Krafted by AVIFY** (F28; aceeași regulă: verifică pe site, în pagina cartonașului
+unui eveniment activ de test, înainte de a publica un preț):
+
+| Ce | Preț |
+| --- | --- |
+| Transport și împachetat (o comandă) | **30 lei** |
+| Cartonașe incluse | **50** (pachet 1 lună) · **75** (3 luni) · **100** (6 luni) |
+| Fiecare cartonaș peste cele incluse | **1 leu** |
+| Fundal crem (pentru fiecare cartonaș, inclusiv cele incluse) | **+0,50 lei** |
+
+Exemplu: pachet 3 luni, 75 de cartonașe pe alb → 30 lei; 90 de cartonașe pe crem → 30 + 15 + 45 = 90 lei.
+Descărcarea PDF-ului pentru tipărit acasă e gratuită, pe orice fundal.
 
 Argumente de preț validate (calcule simple, adevărate):
 

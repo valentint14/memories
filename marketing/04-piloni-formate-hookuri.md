@@ -99,7 +99,7 @@ pot diferi; ambele apar în primele 1,5 s. **[Test]** = încă netestat; agentul
 | TOFU | „Salvează pentru nunta ta” / „Trimite-i-o logodnicului” | „Trimite-i asta cuiva care se mărită anul ăsta 🤍” |
 | TOFU | „Urmărește pentru partea 2” | „Partea a doua, joi.” |
 | MOFU | „Link în bio” | „Vezi cum funcționează: link în bio.” |
-| MOFU | „Scrie «QR» în comentarii” | „Scrie «QR» și îți trimitem șablonul de cartonaș.” (doar dacă răspunsul în DM e pregătit — `07` §1) |
+| MOFU | „Scrie «QR» în comentarii” | „Scrie «QR» și îți trimitem pașii pentru cartonaș.” (doar dacă răspunsul în DM e pregătit — `07` §1) |
 | BOFU | „Creează-l gratuit — link în bio” | „Creezi evenimentul gratuit și descarci codul QR. Plătești doar când îl activezi.” |
 | BOFU (cod) | „Cod {{COD_PLATFORMA}}: −10%” | „Cu codul {{COD_PLATFORMA}} ai 10% reducere la activare, până pe 31 martie.” |
 | B2B | „Parteneri: scrie-ne” | „Ești wedding planner, fotograf sau locație? Scrie-ne în mesaj privat.” |

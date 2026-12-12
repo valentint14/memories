@@ -14,7 +14,7 @@ Fus orar: **Europe/Bucharest**. Ritm: **marți, joi, duminică**, pe TikTok, Ins
 | [P04](#p04) | 2 | 2026-12-22 | Marți | 1. Lansare | Problema | P1 | TOFU | POV: luni dimineață după nuntă |
 | [P05](#p05) | 2 | 2026-12-24 | Joi | 1. Lansare | Divertisment | P1 | TOFU | Crăciun: momentele pe care le prind doar invitații |
 | [P06](#p06) | 2 | 2026-12-27 | Duminică | 1. Lansare | Încredere | P1 | MOFU | Nici bunica nu are nevoie de aplicație (pas cu pas) |
-| [P07](#p07) | 3 | 2026-12-29 | Marți | 1. Lansare | Idei pentru eveniment | P3 | MOFU | Revelion: pune codul QR pe masă (șablon gratuit) |
+| [P07](#p07) | 3 | 2026-12-29 | Marți | 1. Lansare | Idei pentru eveniment | P3 | MOFU | Revelion: cartonașul cu cod QR, gata de tipărit |
 | [P08](#p08) | 3 | 2026-12-31 | Joi | 1. Lansare | Divertisment | P3 | TOFU | Ultima zi din an: câte poze faci azi? |
 | [P09](#p09) | 3 | 2027-01-03 | Duminică | 1. Lansare | Idei pentru eveniment | P1 | TOFU | V-ați logodit de sărbători? Primii 5 pași |
 | [P10](#p10) | 4 | 2027-01-05 | Marți | 1. Lansare | Produsul | P1 | MOFU | Ce primești, de fapt (tur de funcții) |
@@ -24,7 +24,7 @@ Fus orar: **Europe/Bucharest**. Ritm: **marți, joi, duminică**, pe TikTok, Ins
 | [P14](#p14) | 5 | 2027-01-14 | Joi | 2. Educație și dovadă | Încredere | P1 | MOFU | Întrebarea săptămânii #1: invitații văd pozele celorlalți? |
 | [P15](#p15) | 5 | 2027-01-17 | Duminică | 2. Educație și dovadă | Idei pentru eveniment | P2 | TOFU | Botez: 5 cadre pe care nu le prinde nimeni (decât invitații) |
 | [P16](#p16) | 6 | 2027-01-19 | Marți | 2. Educație și dovadă | Povești | P1 | MOFU | De ce am făcut Memories (povestea fondatorului) |
-| [P17](#p17) | 6 | 2027-01-21 | Joi | 2. Educație și dovadă | Idei pentru eveniment | P1 | MOFU | Tutorial: cum tipărești cartonașele cu QR |
+| [P17](#p17) | 6 | 2027-01-21 | Joi | 2. Educație și dovadă | Idei pentru eveniment | P1 | MOFU | Tutorial: cartonașele cu QR, din aplicație pe masă |
 | [P18](#p18) | 6 | 2027-01-24 | Duminică | 2. Educație și dovadă | Divertisment | P1 | TOFU | Unirea face… albumul (24 ianuarie) |
 | [P19](#p19) | 7 | 2027-01-26 | Marți | 2. Educație și dovadă | Problema | P1 | TOFU | 5 lucruri pe care mirii le regretă după nuntă |
 | [P20](#p20) | 7 | 2027-01-28 | Joi | 2. Educație și dovadă | Încredere | P1 | MOFU | Grup de WhatsApp vs. link de Drive vs. cod QR |
@@ -558,11 +558,11 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 <a id="p07"></a>
 
-### P07 — Revelion: pune codul QR pe masă (șablon gratuit)
+### P07 — Revelion: cartonașul cu cod QR, gata de tipărit
 
 **Marți, 2026-12-29** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Idei pentru eveniment** · P3 · MOFU · stare `blocat`
 
-**Obiectiv:** Lead magnet: șablonul de cartonaș QR; comentarii «QR».
+**Obiectiv:** Arată cartonașul care vine cu evenimentul activ (acasă sau prin Krafted by AVIFY); comentarii «QR» și activări.
 
 | Platformă | Format |
 | --- | --- |
@@ -570,7 +570,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 | Instagram | Reel |
 | Facebook | Reel / video nativ |
 
-**Durată / volum:** 17 s
+**Durată / volum:** 18 s
 
 **Hook pe ecran:** Revelion în 2 zile? Pune asta pe masă.
 
@@ -579,37 +579,35 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **Script (cadru cu cadru):**
 
 - 0–2,4 s: hook + masă de Revelion desenată, cu un cartonaș alb (locul codului gol).
-- 2,4–7,4 s: PASUL 1 / 3: pe telefon, textele reale: creezi evenimentul «Revelion 2027», codul din email, «Descarcă codul QR (PNG)».
-- 7,4–9,6 s: PASUL 2 / 3: codul intră în șablonul de cartonaș (varianta Clasic).
-- 9,6–12,4 s: PASUL 3 / 3: foaia A4 iese din imprimantă, tăiere pe linia punctată.
-- 12,4–13,8 s: «Gata de miezul nopții.» Cartonașul pe masă.
-- 13,8–17 s: «Scrie «QR» în comentarii și îți trimitem șablonul gratuit.» + logo, site, LINK ÎN BIO / DESCRIERE.
+- 2,4–7,6 s: PASUL 1 / 2: pe telefon, textele reale: «Plată primită…», foaia «Cartonașul pentru mese», atingere pe «Fă cartonașul pentru mese»; editorul «Cartonașul cu cod QR» cu cartonașul gata (codul deja pus), «Descarcă PDF» → «Gata: cartonas-qr_revelion-2027_a6_a4.pdf».
+- 7,6–10,4 s: PASUL 2 / 2: «Îl tipărești acasă și îl tai.» Foaia A4 (cu semnele de tăiere ale PDF-ului real) iese din imprimantă, tăiere pe linia punctată.
+- 10,4–13 s: SAU: «Ți-l trimitem noi, prin Krafted by AVIFY.» Teancul de cartonașe intră în cutie, capacul se închide, eticheta KRAFTED BY AVIFY, cutia pleacă.
+- 13–14,4 s: «Gata de miezul nopții.» Cartonașul pe masă.
+- 14,4–18 s: «Cu evenimentul activ, primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY.» + logo, site, LINK ÎN BIO / DESCRIERE.
 
 **Descriere TikTok:**
 
-> Scrie «QR» și îți trimitem șablonul de cartonaș 🥂
+> Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY 🥂 Scrie «QR» și îți trimitem pașii.
 
 Hashtaguri: #revelion #revelion2027 #petrecere #PozeleInvitatilor
 
 **Descriere Instagram:**
 
-> Petrecere de Revelion? Cartonașul cu cod QR pe masă, în trei pași:
+> Petrecere de Revelion? Pune codul QR pe masă.
 >
-> 1. Creezi evenimentul și descarci codul QR.
-> 2. Îl pui în șablonul nostru de cartonaș.
-> 3. Îl tipărești acasă.
+> Cu evenimentul activ primești cartonașul gata de tipărit: codul e deja pus, alegi varianta și textul și descarci PDF-ul. Îl tipărești acasă, sau ți-l trimitem noi prin Krafted by AVIFY. Pentru Revelion, cel mai sigur e să-l tipărești acasă.
 >
-> Invitații scanează și încarcă pozele de la miezul nopții direct din telefon, fără aplicație și fără cont. Codul îl descarci gratuit; ca invitații să poată încărca, activezi evenimentul înainte de petrecere.
+> Invitații scanează și încarcă pozele de la miezul nopții direct din telefon, fără aplicație și fără cont.
 >
-> Scrie «QR» în comentarii și îți trimitem șablonul gratuit 🥂
+> Scrie «QR» în comentarii și îți trimitem pașii 🥂
 
 Hashtaguri: #revelion #revelion2027 #petrecere #craciun #PozeleInvitatilor #MemoriesRO
 
 **Descriere Facebook:**
 
-> Petrecere de Revelion? Cartonașul cu cod QR, în trei pași: creezi evenimentul și descarci codul, îl pui în șablon, îl tipărești.
+> Petrecere de Revelion? Cu evenimentul activ primești cartonașul cu cod QR gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY. Invitații scanează și încarcă pozele de la miezul nopții, fără aplicație și fără cont.
 >
-> Scrie «QR» în comentarii și îți trimitem șablonul gratuit. Evenimentul îl creezi gratuit aici și îl activezi înainte de petrecere, ca invitații să poată încărca: {{LINK}}
+> Pentru Revelion, cel mai sigur e să-l tipărești acasă. Evenimentul îl creezi gratuit aici și îl activezi înainte de petrecere: {{LINK}}
 
 Hashtaguri: #revelion #PozeleInvitatilor
 
@@ -623,27 +621,27 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 **Materiale necesare:**
 
-- Șablon de cartonaș QR (A6 și 10×15 cm) în paleta brandului, PDF + Canva — vezi 07 §3
-- Filmare: tipărire și tăiere cartonaș
+- Video desenat (18 s): pagina evenimentului activ și editorul de cartonaș, cu textele reale; tipărirea acasă; cutia Krafted by AVIFY; cartonașul pe masă
+- Cartonașul din aplicație (A6, varianta Clasic, textul de Revelion) — vezi 07 §3
 
 **Dependențe / blocaje:**
 
-- {{LINK_SABLON}} = https://memories.avify.ro/sabloane (fișierele în apps/web/public/sabloane/); BLOCANT până la deploy: adresa trebuie să se deschidă pe site
-- Testul fizic al șablonului: fiecare variantă tipărită la 100% și scanată cu iPhone + Android (07 §3); de făcut de om
-- Răspunsul automat în DM pregătit (07 §1), cu https://memories.avify.ro/sabloane
+- BLOCANT: funcția «Cartonașul pentru mese» (specs/006) publicată pe site; verificat pe un eveniment activ de test că /events/{id}/cartonas se deschide și descarcă PDF-ul
+- BLOCANT pentru textele cu Krafted: deciziile proprietarului din specs/006-cartonas-krafted/spec.md (termenii pentru produse fizice, firma care facturează și contul Stripe, termenul de livrare)
+- Testul fizic: un cartonaș A6 și unul 7×9 descărcate din aplicație, tipărite la 100% și scanate cu iPhone + Android (07 §3); de făcut de om
+- Răspunsul automat în DM pregătit (07 §1)
 
-**Fapte folosite (01 §3):** F1, F2, F16
+**Fapte folosite (01 §3):** F1, F2, F16, F27, F28
 
-**KPI principal:** Comentarii «QR»
+**KPI principal:** Comentarii «QR»; activări din linkul P07
 
-**Note:** Materialele sunt produse și verificate; postarea e «blocat» doar din cauza dependențelor (deploy-ul site-ului cu șablonul la /sabloane + testul fizic de tipar). Trece în «gata» când ambele sunt rezolvate. Hook-ul a fost îndulcit: «Fă asta în 2 minute» → «Pune asta pe masă» (timpul nu e măsurat). Textele spun că invitații pot încărca doar după activarea evenimentului (organizer.qrExplain). Dacă linkul nu e gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8) și se mută după publicarea șablonului.
+**Note:** Refăcută pe 2026-12-12 pentru clienți (decizia proprietarului): șablonul gratuit public /sabloane a fost scos; cartonașul se face doar pentru evenimentele activate, în aplicație, și se descarcă sau se comandă prin Krafted by AVIFY. Fără 10×15 (doar A6 și 7×9 cm). Video-ul a fost randat din nou, cu cartonașul real din apps/web/lib/card/layout.ts. «Blocat» din cauza dependențelor (deploy + deciziile Krafted + testul de tipar). Pe 29.12 livrarea prin curier poate să nu ajungă până la Revelion: textele spun că pentru Revelion e mai sigur tipăritul acasă; în DM nu se promite livrarea până pe 31. Dacă dependențele nu sunt gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8).
 
 **Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-29_P07/` — fișa de publicare: [`README.md`](assets/2026-12-29_P07/README.md)
 - TikTok: `P07_tiktok.mp4`, `P07_tiktok_coperta.jpg`
 - Instagram: `P07_reel.mp4`, `P07_reel_coperta.jpg`
 - Facebook: `P07_fb.mp4`, `P07_fb_coperta.jpg`
-- Șablon: `sablon/sablon-cartonas-qr.html`, `sablon/cartonas-qr_{clasic,amuzant,varstnici}_{a6,10x15}.pdf`, `sablon/previzualizare_{clasic,amuzant,varstnici}.png`, `pe site: apps/web/public/sabloane/ → /sabloane`
-- De făcut la publicare: BLOCANT: site-ul publicat cu /sabloane (verificat în browser) și testul fizic de tipar bifat; răspunsul automat la «QR» configurat (sau mesaje trimise manual în seara de 29); sunet festiv din biblioteca comercială, adăugat în aplicație; linkul UTM P07 în bio la ora postării
+- De făcut la publicare: BLOCANT: site-ul publicat cu «Cartonașul pentru mese» (verificat pe un eveniment activ de test), deciziile Krafted luate și testul fizic de tipar bifat; răspunsul automat la «QR» configurat (sau mesaje trimise manual în seara de 29); sunet festiv din biblioteca comercială, adăugat în aplicație; linkul UTM P07 în bio la ora postării
 
 <a id="p08"></a>
 
@@ -1358,11 +1356,11 @@ Hashtaguri: #PozeleInvitatilor
 
 <a id="p17"></a>
 
-### P17 — Tutorial: cum tipărești cartonașele cu QR
+### P17 — Tutorial: cartonașele cu QR, din aplicație pe masă
 
 **Joi, 2027-01-21** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Idei pentru eveniment** · P1 · MOFU · stare `planificat`
 
-**Obiectiv:** Utilitate practică; distribuie șablonul; arată fluxul real.
+**Obiectiv:** Utilitate practică pentru clienți: pagina cartonașului și cele două căi (acasă sau prin Krafted by AVIFY).
 
 | Platformă | Format |
 | --- | --- |
@@ -1372,47 +1370,48 @@ Hashtaguri: #PozeleInvitatilor
 
 **Durată / volum:** 35–50 s
 
-**Hook pe ecran:** Cartonașe cu cod QR pentru mese, tipărite acasă. Tutorial.
+**Hook pe ecran:** Cartonașele cu cod QR pentru mese, gata în aplicație. Tutorial.
 
-**Hook spus:** Îți arăt cum faci cartonașele cu QR pentru mese, acasă, în cinci minute.
+**Hook spus:** Îți arăt cum faci cartonașele cu QR pentru mese, direct din pagina evenimentului.
 
 **Script (cadru cu cadru):**
 
-- 0–3 s: rezultatul final: 3 cartonașe pe masă. Hook.
-- 3–12 s: ecran: în evenimentul tău, «Descarcă codul QR (SVG)» — «SVG-ul rămâne clar la orice mărime».
-- 12–25 s: în șablon: înlocuiești codul, scrii numele evenimentului și textul (ex. «Scanează și adaugă pozele tale de azi»).
-- 25–35 s: tipărire pe carton 250–300 g, tăiere, suport sau ramă.
-- 35–42 s: test obligatoriu: scanezi cartonașul tipărit cu două telefoane diferite.
-- 42–50 s: «Șablonul: scrie «QR» în comentarii.» + logo.
+- 0–3 s: rezultatul final: cartonașe pe mese (A6 și 7×9 cm). Hook.
+- 3–12 s: ecran: evenimentul activ → foaia «Cartonașul pentru mese» → «Fă cartonașul pentru mese»; codul QR e deja pe cartonaș.
+- 12–22 s: alegi varianta (Clasic, Amuzant, Pentru invitații în vârstă), textul de sub cod, mărimea (A6 sau 7×9 cm) și fundalul.
+- 22–32 s: acasă: «Descarcă PDF», tipărești la «Mărime reală / 100%» pe carton de 250–300 g și tai pe semnele din colțuri.
+- 32–42 s: sau «Ți-l facem noi · Krafted by AVIFY»: câte cartonașe, adresa de livrare, «Plătește și comandă»; vin prin curier.
+- 42–50 s: test obligatoriu: scanezi un cartonaș tipărit cu două telefoane. «Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY.» + logo.
 
 **Descriere TikTok:**
 
-> Șablonul gratuit: scrie «QR» în comentarii ✂️
+> Cartonașul cu QR vine cu evenimentul activ: îl tipărești acasă sau ți-l trimitem noi prin Krafted by AVIFY ✂️
 
 Hashtaguri: #nunta2027 #diy #papetarienunta #PozeleInvitatilor
 
 **Descriere Instagram:**
 
-> Cartonașe cu cod QR pentru mese, făcute acasă:
+> Cartonașe cu cod QR pentru mese, din pagina evenimentului:
 >
-> 1. Descarci codul QR în SVG (rămâne clar la orice mărime).
-> 2. Îl pui în șablonul nostru, cu numele evenimentului.
-> 3. Tipărești pe carton de 250–300 g și tai.
-> 4. Testezi cartonașul tipărit cu două telefoane diferite.
+> 1. Activezi evenimentul și apeși «Fă cartonașul pentru mese». Codul QR e deja pus.
+> 2. Alegi varianta, textul, mărimea (A6 sau 7×9 cm) și fundalul.
+> 3. Descarci PDF-ul și îl tipărești acasă, pe carton de 250–300 g, la «Mărime reală / 100%».
+> 4. Sau ți-l trimitem noi, prin Krafted by AVIFY, gata tipărit.
+> 5. Înainte de eveniment, scanezi cartonașul cu două telefoane diferite.
 >
-> Codul QR rămâne același și după activare, deci îl poți tipări din timp. Scrie «QR» și îți trimitem șablonul ✂️
+> Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY. Salvează tutorialul pentru zilele de pregătiri ✂️
 
 Hashtaguri: #nunta2027 #diynunta #papetarienunta #decornunta #organizarenunta #PozeleInvitatilor #MemoriesRO
 
 **Descriere Facebook:**
 
-> Cartonașe cu cod QR pentru mese, tipărite acasă: descarci codul în SVG, îl pui în șablon, tipărești pe carton gros și testezi cu două telefoane. Codul rămâne același și după activare.
+> Cartonașe cu cod QR pentru mese, direct din pagina evenimentului: codul e deja pus, alegi varianta și textul, descarci PDF-ul și îl tipărești acasă, sau ți-l trimitem noi prin Krafted by AVIFY. Înainte de eveniment, testezi cu două telefoane.
 >
-> Scrie «QR» pentru șablon. Creezi evenimentul aici: {{LINK}}
+> Creezi evenimentul aici: {{LINK}}
 
 Hashtaguri: #nunta2027 #PozeleInvitatilor
 
-**CTA:** Scrie «QR» în comentarii
+**CTA:** Salvează tutorialul; evenimentul îl creezi din linkul din bio
 
 **Linkuri (UTM):**
 
@@ -1422,17 +1421,21 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Materiale necesare:**
 
-- Înregistrare de ecran: descărcarea SVG
-- Șablonul de cartonaș (07 §3)
+- Înregistrare de ecran: pagina cartonașului pe un eveniment activ de test (fără date reale), A6 și 7×9 cm
 - Filmare: tipărire, tăiere, scanare cu 2 telefoane
+- Filmare: o comandă Krafted primită (cutia desfăcută), după prima comandă reală sau de test
 
 **Dependențe / blocaje:**
 
-- Șablonul de cartonaș publicat: https://memories.avify.ro/sabloane (produs la P07; activ după deploy)
+- Funcția «Cartonașul pentru mese» (specs/006) publicată pe site și un eveniment activ de test pentru înregistrare
+- Krafted by AVIFY gata de comenzi: deciziile proprietarului din specs/006-cartonas-krafted/spec.md
+- Prețurile Krafted verificate pe site în ziua publicării, dacă apar în răspunsuri (01 §4)
 
-**Fapte folosite (01 §3):** F2, F16
+**Fapte folosite (01 §3):** F2, F16, F27, F28
 
-**KPI principal:** Comentarii «QR»; salvări
+**KPI principal:** Salvări; clicuri pe link
+
+**Note:** Refăcută pe 2026-12-12 pentru clienți (decizia proprietarului): fără șablon gratuit și fără 10×15; cartonașul se face în aplicație, doar pentru evenimentele activate, și se descarcă sau se comandă prin Krafted by AVIFY.
 
 <a id="p18"></a>
 
