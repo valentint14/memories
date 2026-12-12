@@ -900,7 +900,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 ### P11 — Cine vede pozele? Doar tu.
 
-**Joi, 2027-01-07** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Încredere** · P1 · MOFU · stare `planificat`
+**Joi, 2027-01-07** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Încredere** · P1 · MOFU · stare `gata`
 
 **Obiectiv:** Încredere: confidențialitate, GPS, UE, invitații nu văd pozele altora.
 
@@ -922,7 +922,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 - 2–6 s: ștampila «DOAR TU» se pune peste o foaie de contact cu miniaturi.
 - 6–10 s: «Invitații nu văd pozele celorlalți.» — ecranul invitatului, doar cu propriile fișiere.
 - 10–14 s: «Ștergem automat locația GPS din poze.» — pictogramă pin tăiat.
-- 14–18 s: «Găzduit în Uniunea Europeană. Șters automat la data aleasă de tine.» + logo.
+- 14–18 s: «Găzduit în Uniunea Europeană. Se șterg automat la finalul perioadei alese de tine.» + logo.
 
 **Descriere TikTok:**
 
@@ -937,7 +937,7 @@ Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 > • Invitații nu văd pozele celorlalți.
 > • Ștergem automat locația GPS din fișiere.
 > • Totul e găzduit în Uniunea Europeană.
-> • Fișierele se șterg automat la data aleasă de tine, iar înainte primești emailuri de avertizare.
+> • Fișierele se șterg automat la finalul perioadei alese de tine, iar înainte primești emailuri de avertizare.
 >
 > Vrei să le dai și altora pozele? Descarci arhiva și o trimiți cui vrei.
 
@@ -945,7 +945,7 @@ Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodn
 
 **Descriere Facebook:**
 
-> «Și cine îmi vede pozele?» Doar tu. Invitații nu văd pozele celorlalți, locația GPS se șterge automat, totul e găzduit în UE și se șterge la data aleasă de tine.
+> «Și cine îmi vede pozele?» Doar tu. Invitații nu văd pozele celorlalți, locația GPS se șterge automat, totul e găzduit în UE și se șterge la finalul perioadei alese de tine.
 >
 > Detalii: {{LINK}}
 
@@ -971,6 +971,14 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **Fapte folosite (01 §3):** F11, F12, F13, F14
 
 **KPI principal:** Salvări; scăderea întrebărilor despre confidențialitate în comentarii
+
+**Note:** Produs ca animație desenată, cu textele reale ale paginii invitatului (guest.privacy*, retention.notices). «La data aleasă de tine» → «la finalul perioadei alese de tine»: în aplicație se alege perioada de păstrare (1, 3 sau 6 luni), nu o dată.
+
+**Materiale produse:** fișierele media în repo-ul `memories-media/2027-01-07_P11/` — fișa de publicare: [`README.md`](assets/2027-01-07_P11/README.md)
+- TikTok: `P11_tiktok.mp4`, `P11_tiktok_coperta.jpg`
+- Instagram: `P11_reel.mp4`, `P11_reel_coperta.jpg`
+- Facebook: `P11_fb.mp4`, `P11_fb_coperta.jpg`
+- De făcut la publicare: sunet din biblioteca comercială, adăugat în aplicație
 
 <a id="p12"></a>
 

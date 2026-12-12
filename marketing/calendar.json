@@ -1116,7 +1116,7 @@
         "instagram": "19:30",
         "facebook": "20:00"
       },
-      "stare": "planificat",
+      "stare": "gata",
       "pilon": "IN",
       "persona": "P1",
       "etapa": "MOFU",
@@ -1135,13 +1135,13 @@
         "2–6 s: ștampila «DOAR TU» se pune peste o foaie de contact cu miniaturi.",
         "6–10 s: «Invitații nu văd pozele celorlalți.» — ecranul invitatului, doar cu propriile fișiere.",
         "10–14 s: «Ștergem automat locația GPS din poze.» — pictogramă pin tăiat.",
-        "14–18 s: «Găzduit în Uniunea Europeană. Șters automat la data aleasă de tine.» + logo."
+        "14–18 s: «Găzduit în Uniunea Europeană. Se șterg automat la finalul perioadei alese de tine.» + logo."
       ],
       "slideuri": [],
       "descriere": {
         "tiktok": "Pozele le vezi doar tu. Atât de simplu 🔒",
-        "instagram": "«Și cine îmi vede pozele?» Doar tu.\n\n• Invitații nu văd pozele celorlalți.\n• Ștergem automat locația GPS din fișiere.\n• Totul e găzduit în Uniunea Europeană.\n• Fișierele se șterg automat la data aleasă de tine, iar înainte primești emailuri de avertizare.\n\nVrei să le dai și altora pozele? Descarci arhiva și o trimiți cui vrei.",
-        "facebook": "«Și cine îmi vede pozele?» Doar tu. Invitații nu văd pozele celorlalți, locația GPS se șterge automat, totul e găzduit în UE și se șterge la data aleasă de tine.\n\nDetalii: {{LINK}}"
+        "instagram": "«Și cine îmi vede pozele?» Doar tu.\n\n• Invitații nu văd pozele celorlalți.\n• Ștergem automat locația GPS din fișiere.\n• Totul e găzduit în Uniunea Europeană.\n• Fișierele se șterg automat la finalul perioadei alese de tine, iar înainte primești emailuri de avertizare.\n\nVrei să le dai și altora pozele? Descarci arhiva și o trimiți cui vrei.",
+        "facebook": "«Și cine îmi vede pozele?» Doar tu. Invitații nu văd pozele celorlalți, locația GPS se șterge automat, totul e găzduit în UE și se șterge la finalul perioadei alese de tine.\n\nDetalii: {{LINK}}"
       },
       "hashtaguri": {
         "tiktok": [
@@ -1185,7 +1185,28 @@
       ],
       "kpi_principal": "Salvări; scăderea întrebărilor despre confidențialitate în comentarii",
       "varianta_test": "",
-      "note": ""
+      "note": "Produs ca animație desenată, cu textele reale ale paginii invitatului (guest.privacy*, retention.notices). «La data aleasă de tine» → «la finalul perioadei alese de tine»: în aplicație se alege perioada de păstrare (1, 3 sau 6 luni), nu o dată.",
+      "materiale_produse": {
+        "dosar": "memories-media/2027-01-07_P11/",
+        "fisa": "marketing/assets/2027-01-07_P11/README.md",
+        "tiktok": [
+          "P11_tiktok.mp4",
+          "P11_tiktok_coperta.jpg"
+        ],
+        "instagram": [
+          "P11_reel.mp4",
+          "P11_reel_coperta.jpg"
+        ],
+        "facebook": [
+          "P11_fb.mp4",
+          "P11_fb_coperta.jpg"
+        ],
+        "sursa": "marketing/tools/media/p11/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet din biblioteca comercială, adăugat în aplicație"
+        ]
+      }
     },
     {
       "id": "P12",
