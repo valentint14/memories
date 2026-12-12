@@ -1,5 +1,6 @@
 import "server-only";
 import type { CardBackground, CardDesign, CardFormat } from "../card/layout";
+import { serverSupabase } from "../supabase/server";
 import { requireAdmin } from "./guard";
 import { qrSvg, uploadUrlForAdmin } from "./qr";
 
@@ -86,4 +87,14 @@ export async function listPrintOrders(): Promise<PrintOrderRow[]> {
       } satisfies PrintOrderRow;
     }),
   );
+}
+
+/**
+ * Câte comenzi Krafted plătite așteaptă tipărirea, pentru fila din bara de administrare. Bara apare
+ * pe toate paginile de administrare: o eroare (de exemplu baza fără tabelul comenzilor) nu o strică,
+ * fila apare doar fără număr.
+ */
+export async function countPrintOrdersToPrint(): Promise<number | null> {
+  const { count, error } = await (await serverSupabase()).from("print_orders").select("id", { count: "exact", head: true }).eq("status", "paid");
+  return error ? null : count;
 }

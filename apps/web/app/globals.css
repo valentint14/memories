@@ -81,7 +81,7 @@ textarea:not([aria-invalid="true"]):not([data-invalid]):focus {
  */
 input,
 textarea {
-  scroll-margin-block: 6rem;
+  scroll-margin-block: 7.5rem; /* bara din administrare are două benzi (~110 px) */
 }
 
 /* Fără bare de derulare vizibile; derularea merge în continuare cu rotița, touchpadul, atingerea și tastatura. */

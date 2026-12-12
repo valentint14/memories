@@ -214,6 +214,19 @@ test("comanda Krafted: prețul se calculează, plata o confirmă, Krafted o tip�
   const admin = await adminContext.newPage();
   await loginAsNewAdmin(admin, await createAdmin());
   await gotoHydrated(admin, "/admin/print-orders");
+  // În bara de administrare (pe telefon, în „Meniu”), „Comenzi Krafted” arată câte comenzi așteaptă
+  // tipărirea (cel puțin aceasta).
+  const toPrint = /Comenzi Krafted\s?, de tipărit: [1-9]\d*$/;
+  const menu = admin.getByRole("button", { name: "Meniu" });
+  if (await menu.isVisible()) {
+    await menu.click();
+    const sheet = admin.getByRole("dialog", { name: "Navigare administrare" });
+    await expect(sheet.getByRole("link", { name: toPrint })).toHaveAttribute("aria-current", "page");
+    await sheet.getByRole("button", { name: "Închide meniul" }).click();
+  } else {
+    const tabs = admin.getByRole("navigation", { name: "Navigare administrare" });
+    await expect(tabs.getByRole("link", { name: toPrint })).toHaveAttribute("aria-current", "page");
+  }
   const row = admin.getByTestId("print-order").filter({ hasText: eventName });
   await expect(row).toContainText("80 × A6");
   await expect(row).toContainText("0722123456");

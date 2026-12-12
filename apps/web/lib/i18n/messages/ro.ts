@@ -186,6 +186,7 @@ export const ro = {
   "admin.package.nav": "Pachet",
   "admin.discounts.nav": "Coduri de reducere",
   "admin.print.nav": "Comenzi Krafted",
+  "admin.print.navCount": "de tipărit: {count}",
   "admin.print.title": "Comenzi Krafted",
   "admin.print.intro": "Cartonașele cu cod QR comandate tipărite de organizatori. Pentru fiecare comandă plătită: descarcă PDF-ul de tipar (cu 3 mm de tăiere), tipărește pe carton gros, împachetează, trimite prin curier și marchează comanda ca expediată.",
   "admin.print.stats": "Comenzile pe scurt",
