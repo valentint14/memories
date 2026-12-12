@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Button, Dialog, Heading, Modal, ModalOverlay } from "react-aria-components";
 import { deleteDiscountCode, disableDiscountCode } from "@/lib/actions/admin";
+import { matchesDiscountSearch } from "@/lib/admin/discount-search";
 import type { DiscountCodeRow, DiscountStatus } from "@/lib/admin/discounts";
 import { formatDate, formatMoney, t, type MessageKey } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
-import { CheckIcon, ChevronRightIcon, CopyIcon } from "../ui/icons";
+import { CheckIcon, ChevronRightIcon, CopyIcon, SearchIcon } from "../ui/icons";
 
 type Filter = "all" | DiscountStatus;
 const FILTERS: Filter[] = ["all", "available", "exhausted", "expired", "disabled"];
@@ -41,20 +42,24 @@ function Uses({ c }: { c: DiscountCodeRow }) {
 }
 
 /**
- * Registrul codurilor de reducere (005: FR-004, FR-013): file pe stări (cu numărul de coduri), apoi
+ * Registrul codurilor de reducere (005: FR-004, FR-013): căutarea după notă sau cod, file pe stări
+ * (cu numărul de coduri găsite), apoi
  * un tabel pe ecrane late și rânduri compacte pe telefon. Un rând deschide fereastra codului: datele
  * lui, fiecare utilizare (eveniment, organizator, data, starea plății, reducerea) și acțiunile —
  * dezactivarea unui cod disponibil, ștergerea unuia nefolosit —, ambele cu confirmare.
  */
 export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<"disable" | "delete" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [pending, startTransition] = useTransition();
-  const shown = filter === "all" ? codes : codes.filter((c) => c.status === filter);
-  const count = (f: Filter) => (f === "all" ? codes.length : codes.filter((c) => c.status === f).length);
+  const found = codes.filter((c) => matchesDiscountSearch(c, query));
+  const searching = query.trim() !== "";
+  const shown = filter === "all" ? found : found.filter((c) => c.status === filter);
+  const count = (f: Filter) => (f === "all" ? found.length : found.filter((c) => c.status === f).length);
   // Rândul se citește din listă la fiecare randare: după dezactivare, fereastra arată starea nouă.
   const selected = codes.find((c) => c.id === openId) ?? null;
 
@@ -68,6 +73,28 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
       <h2 id="discount-list-title" className="sr-only">
         {t("admin.discounts.list.title")}
       </h2>
+      <div role="search" className="border-b border-rule p-4">
+        <label htmlFor="discount-q" className="sr-only">
+          {t("admin.discounts.search")}
+        </label>
+        <div className="relative sm:max-w-sm">
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted" />
+          <input
+            id="discount-q"
+            type="search"
+            value={query}
+            maxLength={200}
+            placeholder={t("admin.discounts.search")}
+            onChange={(e) => {
+              setQuery(e.target.value);
+            }}
+            className={`${ui.inputCompact} w-full pl-9`}
+          />
+        </div>
+        <p role="status" className="sr-only">
+          {searching ? t("admin.discounts.found", { count: found.length }) : ""}
+        </p>
+      </div>
       <div role="group" aria-label={t("admin.discounts.filter")} className="flex gap-6 overflow-x-auto border-b border-rule px-4">
         {FILTERS.map((f) => (
           <button
@@ -86,7 +113,7 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
       </div>
 
       {shown.length === 0 ? (
-        <p className="p-4 text-ink-muted">{t("admin.discounts.empty")}</p>
+        <p className="p-4 text-ink-muted">{searching ? t("admin.discounts.noResults", { query: query.trim() }) : t("admin.discounts.empty")}</p>
       ) : (
         <>
           <table className={`${ui.table} hidden sm:table`}>
@@ -158,6 +185,7 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                   <span className="flex min-w-0 flex-1 flex-col gap-3">
                     <span className="flex flex-col gap-0.5">
                       <span className={`${ui.data} break-all text-lg leading-tight`}>{c.code}</span>
+                      {c.note !== null && <span className="text-sm text-ink-muted">{c.note}</span>}
                       <span className="text-sm text-ink-muted">
                         {t(`admin.discounts.kindLabel.${c.kind}`)} · <span className={ui.data}>{reduction(c)}</span>
                         {c.expiresAt !== null && <> · {t("admin.discounts.expires", { date: formatDate(c.expiresAt) })}</>}
