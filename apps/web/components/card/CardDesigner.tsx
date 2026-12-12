@@ -150,7 +150,7 @@ export function CardDesigner({
     };
   }, []);
   const [pw, ph] = preview.page;
-  const scale = avail > 0 ? Math.min(1.25, avail / (pw * MM)) : 1;
+  const scale = Math.min(1.25, avail / (pw * MM));
 
   useLayoutEffect(() => {
     const el = sheetRef.current;
@@ -264,16 +264,21 @@ export function CardDesigner({
           <div className="flex min-w-0 flex-col gap-2">
             <p className={ui.label}>{t("card.preview")}</p>
             <div ref={boxRef} className="w-full min-w-0">
-              {/* `relative` + `contain: paint`: foaia nescalată (în mm) nu lărgește pagina nici în Safari pe telefon. */}
-              <div className="relative mx-auto max-w-full overflow-hidden border border-rule [contain:paint]" style={{ width: pw * MM * scale, height: ph * MM * scale }}>
-                <div
-                  ref={sheetRef}
-                  data-testid="card-preview"
-                  className={sheetClass}
-                  style={{ width: `${String(pw)}mm`, height: `${String(ph)}mm`, transform: `scale(${String(scale)})`, transformOrigin: "0 0" }}
-                  dangerouslySetInnerHTML={{ __html: preview.html }}
-                />
-              </div>
+              {/* Foaia se desenează abia după ce știm lățimea: la prima afișare, în mărime reală, Safari pe
+                  telefon ar ține minte o pagină mai lată decât ecranul. */}
+              {avail > 0 ? (
+                <div className="relative mx-auto max-w-full overflow-hidden border border-rule [contain:paint]" style={{ width: pw * MM * scale, height: ph * MM * scale }}>
+                  <div
+                    ref={sheetRef}
+                    data-testid="card-preview"
+                    className={sheetClass}
+                    style={{ width: `${String(pw)}mm`, height: `${String(ph)}mm`, transform: `scale(${String(scale)})`, transformOrigin: "0 0" }}
+                    dangerouslySetInnerHTML={{ __html: preview.html }}
+                  />
+                </div>
+              ) : (
+                <div className="w-full border border-rule" style={{ aspectRatio: `${String(pw)} / ${String(ph)}` }} />
+              )}
             </div>
           </div>
         </div>

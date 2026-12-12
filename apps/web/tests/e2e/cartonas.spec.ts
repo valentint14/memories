@@ -43,7 +43,10 @@ test("evenimentul neplătit nu are cartonaș", async ({ page }) => {
 
 test("organizatorul evenimentului activ își face cartonașul și îl descarcă", async ({ page }) => {
   const errors: string[] = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  // Safari scrie ca erori și avertismente care nu țin de pagină: cheia `interactive-widget` din
+  // viewport (pe care nu o cunoaște) și preîncărcările Next oprite la navigare.
+  const noise = [/Viewport argument key "interactive-widget"/, /\?_rsc=.* due to access control checks/];
+  page.on("console", (m) => m.type() === "error" && !noise.some((re) => re.test(m.text())) && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
   const eventId = await activeEvent(page, "Revelion la Ana");
   await gotoHydrated(page, `/events/${eventId}`);
@@ -78,34 +81,10 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
           const right = Math.round(range.getBoundingClientRect().right);
           if (right > vw + 1) text.push(`"${(n.textContent ?? "").trim().slice(0, 40)}" în ${n.parentElement ? name(n.parentElement) : "?"} → ${String(right)}px`);
         }
-        // căutare: coborâm prin pagină pe copilul a cărui ascundere aduce pagina în ecran
-        const path: string[] = [];
-        let el: Element = document.body;
-        for (let depth = 0; depth < 25; depth++) {
-          let next: HTMLElement | SVGElement | null = null;
-          for (const c of el.children) {
-            if (!(c instanceof HTMLElement) && !(c instanceof SVGElement)) continue;
-            const prev = c.style.display;
-            c.style.display = "none";
-            const w = d.scrollWidth;
-            c.style.display = prev;
-            if (w <= vw) {
-              next = c;
-              break;
-            }
-          }
-          if (!next) break;
-          const r = next.getBoundingClientRect();
-          const cs = getComputedStyle(next);
-          path.push(`${name(next)} [x ${String(Math.round(r.left))} w ${String(Math.round(r.width))} sw ${String(next.scrollWidth)} ${cs.position} ${cs.display}]`);
-          el = next;
-        }
-        const wide = path.slice(-6);
         return {
           scrollWidth: `${String(d.scrollWidth)} > ${String(vw)} (client ${String(d.clientWidth)}, inner ${String(window.innerWidth)})`,
           out,
           text,
-          wide,
         };
       }, screenWidth),
     )
