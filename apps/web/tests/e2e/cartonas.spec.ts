@@ -143,7 +143,7 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
   await expect(preview.locator(".cq-nume")).toHaveText("Revelion la Ana");
   await expect(preview.locator(".cq-web")).toHaveText(new URL(process.env.APP_URL ?? "http://localhost:3000").host);
   await expect(preview.locator(".cq-motiv")).toHaveAttribute("data-motiv", "aparat");
-  await page.getByLabel("Alege un text").selectOption({ label: "Romantic: Fiecare poză a voastră e o amintire în plus pentru noi." });
+  await page.getByLabel("Alege un text").selectOption({ label: "Fiecare poză a voastră e o…" });
   await expect(preview.locator(".cq-motiv")).toHaveAttribute("data-motiv", "inimi");
   const accessibility = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).exclude('[data-testid="card-preview"]').analyze();
   expect(accessibility.violations.map((v) => v.id)).toEqual([]);

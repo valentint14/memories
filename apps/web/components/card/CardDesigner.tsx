@@ -80,6 +80,19 @@ function Choice<T extends string>({
   );
 }
 
+const PRESET_GROUPS = [...new Set(PRESETS.map(([group]) => group))];
+
+/**
+ * Eticheta unei opțiuni din „Alege un text”: începutul textului, întreg în câmpul de dedesubt. Safari pe
+ * telefon adaugă la lățimea paginii lățimea celei mai lungi opțiuni (chiar dacă lista e cât coloana),
+ * așa că opțiunile rămân scurte.
+ */
+function optionLabel(text: string, max = 28): string {
+  if (text.length <= max) return text;
+  const cut = text.lastIndexOf(" ", max - 1);
+  return `${text.slice(0, cut > 0 ? cut : max - 1).replace(/[\s,.:;?!]+$/u, "")}…`;
+}
+
 function Field({ id, label, error, children }: { id: string; label: string; error?: string | undefined; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
@@ -209,10 +222,8 @@ export function CardDesigner({
             </Field>
             <Choice legend={t("card.variant")} name="variant" value={variant} options={VARIANTS} label={(v) => t(`card.variant.${v}`)} onChange={setVariant} />
             {variant !== "varstnici" && (
-              // Bloc, nu flex: într-o cutie flex, Safari pe telefon adaugă la lățimea paginii lățimea celei
-              // mai lungi opțiuni din listă (~450 px), deși lista e cât coloana.
-              <div>
-                <label htmlFor="card-preset" className={`${ui.label} block`}>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="card-preset" className={ui.label}>
                   {t("card.text")}
                 </label>
                 <select
@@ -225,12 +236,18 @@ export function CardDesigner({
                     const p = PRESETS[i];
                     if (p !== undefined) setText(p[1]);
                   }}
-                  className={`${ui.input} mt-1.5 block w-full`}
+                  className={`${ui.input} w-full min-w-0`}
                 >
-                  {PRESETS.map(([group, value], i) => (
-                    <option key={value} value={i}>
-                      {group}: {value}
-                    </option>
+                  {PRESET_GROUPS.map((group) => (
+                    <optgroup key={group} label={group}>
+                      {PRESETS.map(([g, value], i) =>
+                        g === group ? (
+                          <option key={value} value={i}>
+                            {optionLabel(value)}
+                          </option>
+                        ) : null,
+                      )}
+                    </optgroup>
                   ))}
                   <option value={-1}>{t("card.textOwn")}</option>
                 </select>
@@ -244,7 +261,7 @@ export function CardDesigner({
                     setText(e.target.value);
                     setPreset(PRESETS.findIndex(([, x]) => x === e.target.value));
                   }}
-                  className={`${ui.textarea} mt-1.5 block w-full`}
+                  className={`${ui.textarea} w-full min-w-0`}
                 />
               </div>
             )}
