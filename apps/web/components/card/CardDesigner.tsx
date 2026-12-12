@@ -223,7 +223,8 @@ export function CardDesigner({
                     const p = PRESETS[i];
                     if (p !== undefined) setText(p[1]);
                   }}
-                  className={ui.input}
+                  // Safari lățește un select după cea mai lungă opțiune: lățimea explicită îl ține în coloană.
+                  className={`${ui.input} w-full min-w-0`}
                 >
                   {PRESETS.map(([group, value], i) => (
                     <option key={value} value={i}>
@@ -242,7 +243,7 @@ export function CardDesigner({
                     setText(e.target.value);
                     setPreset(PRESETS.findIndex(([, x]) => x === e.target.value));
                   }}
-                  className={ui.textarea}
+                  className={`${ui.textarea} w-full min-w-0`}
                 />
               </div>
             )}

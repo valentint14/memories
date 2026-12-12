@@ -50,11 +50,22 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
   await page.getByRole("link", { name: "Fă cartonașul pentru mese" }).click();
   await expect(page).toHaveURL(new RegExp(`/events/${eventId}/cartonas$`));
 
-  // previzualizarea se micșorează după ecran: pagina nu se lărgește (pe telefon)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const preview = page.getByTestId("card-preview");
   // codul QR al evenimentului e deja pe cartonaș, cu numele lui
   await expect(preview.locator(".cq-zonaQr svg")).toBeVisible();
+  // previzualizarea se micșorează după ecran: pagina nu se lărgește (pe telefon); dacă se lărgește,
+  // mesajul numește elementele care ies din ecran
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        [...document.querySelectorAll("body *")]
+          .filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && !e.closest("[data-testid=card-preview]"))
+          .slice(0, 5)
+          .map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute("class")?.slice(0, 60) ?? ""} → ${String(Math.round(e.getBoundingClientRect().right))}px`),
+      ),
+    )
+    .toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expect(preview.locator(".cq-nume")).toHaveText("Revelion la Ana");
   await expect(preview.locator(".cq-web")).toHaveText(new URL(process.env.APP_URL ?? "http://localhost:3000").host);
   await expect(preview.locator(".cq-motiv")).toHaveAttribute("data-motiv", "aparat");
