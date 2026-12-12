@@ -133,47 +133,10 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
           return `${name(c)}#${c.id} [x ${String(Math.round(r.left))} w ${String(Math.round(r.width))} sw ${String(c.scrollWidth)} cw ${cs.width} fs ${cs.fontSize} pos ${cs.position}] fără el: ${String(w)}`;
         }),
       );
-      // experimente: fiecare schimbare, apoi reașezarea completă a paginii și lățimea ei
-      const relayout = () => {
-        document.body.style.display = "none";
-        document.body.getBoundingClientRect();
-        document.body.style.display = "";
-        return d.scrollWidth;
-      };
-      const select = document.querySelector<HTMLSelectElement>("#card-preset");
-      const area = document.querySelector<HTMLTextAreaElement>("#card-text");
-      const box = select?.parentElement;
-      const experiments: Record<string, number> = {};
-      const tryStyle = (key: string, target: HTMLElement | null | undefined, prop: string, value: string) => {
-        if (!target) return;
-        const prev = target.style.getPropertyValue(prop);
-        target.style.setProperty(prop, value);
-        experiments[key] = relayout();
-        target.style.setProperty(prop, prev);
-      };
-      tryStyle("fără listă", select, "display", "none");
-      tryStyle("fără câmpul de text", area, "display", "none");
-      tryStyle("listă 327px", select, "width", "327px");
-      tryStyle("câmp 327px", area, "width", "327px");
-      tryStyle("cutie block", box, "display", "block");
-      tryStyle("listă appearance none", select, "appearance", "none");
-      if (select) {
-        const texts = [...select.options].map((o) => o.text);
-        for (const o of select.options) o.text = "x";
-        experiments["opțiuni scurte"] = relayout();
-        [...select.options].forEach((o, i) => (o.text = texts[i] ?? ""));
-      }
-      if (area) {
-        const v = area.value;
-        area.value = "x";
-        experiments["text scurt"] = relayout();
-        area.value = v;
-      }
-      experiments["la final"] = relayout();
       document.body.style.display = "none";
       const hidden = d.scrollWidth;
       document.body.style.display = "";
-      return { before, hidden, afterRelayout: d.scrollWidth, path, children, experiments };
+      return { before, hidden, afterRelayout: d.scrollWidth, path, children };
     }, screenWidth);
     throw new Error(`${String(error)}\n${JSON.stringify(found, null, 2)}`, { cause: error });
   }
