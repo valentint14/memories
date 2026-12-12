@@ -143,6 +143,8 @@ def postare_md(p: dict) -> str:
         for pl in PLATFORME:
             if m.get(pl):
                 r.append(f"- {NUME_PLATFORMA[pl]}: " + ", ".join(f"`{f}`" for f in m[pl]))
+        if m.get("sablon"):
+            r.append("- Șablon: " + ", ".join(f"`{f}`" for f in m["sablon"]))
         if m.get("de_facut_la_publicare"):
             r.append("- De făcut la publicare: " + "; ".join(m["de_facut_la_publicare"]))
     r.append("")

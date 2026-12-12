@@ -560,7 +560,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 ### P07 — Revelion: pune codul QR pe masă (șablon gratuit)
 
-**Marți, 2026-12-29** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Idei pentru eveniment** · P3 · MOFU · stare `planificat`
+**Marți, 2026-12-29** · TikTok 19:00 · Instagram 19:30 · Facebook 20:00 · pilon **Idei pentru eveniment** · P3 · MOFU · stare `blocat`
 
 **Obiectiv:** Lead magnet: șablonul de cartonaș QR; comentarii «QR».
 
@@ -570,18 +570,20 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 | Instagram | Reel |
 | Facebook | Reel / video nativ |
 
-**Durată / volum:** 15–18 s
+**Durată / volum:** 17 s
 
-**Hook pe ecran:** Revelion în 2 zile? Fă asta în 2 minute.
+**Hook pe ecran:** Revelion în 2 zile? Pune asta pe masă.
 
-**Hook spus:** Ai petrecere de Revelion? Fă asta în două minute.
+**Hook spus:** Ai petrecere de Revelion? Pune asta pe masă.
 
 **Script (cadru cu cadru):**
 
-- 0–2 s: hook + cartonaș alb pe masă festivă.
-- 2–7 s: ecran: creezi evenimentul «Revelion 2027», descarci codul QR (PNG).
-- 7–12 s: codul QR pus în șablonul de cartonaș (Canva/HTML), tipărit pe imprimanta de acasă, tăiat, pus în suport.
-- 12–16 s: text: «Scrie «QR» în comentarii și îți trimitem șablonul.» + logo.
+- 0–2,4 s: hook + masă de Revelion desenată, cu un cartonaș alb (locul codului gol).
+- 2,4–7,4 s: PASUL 1 / 3: pe telefon, textele reale: creezi evenimentul «Revelion 2027», codul din email, «Descarcă codul QR (PNG)».
+- 7,4–9,6 s: PASUL 2 / 3: codul intră în șablonul de cartonaș (varianta Clasic).
+- 9,6–12,4 s: PASUL 3 / 3: foaia A4 iese din imprimantă, tăiere pe linia punctată.
+- 12,4–13,8 s: «Gata de miezul nopții.» Cartonașul pe masă.
+- 13,8–17 s: «Scrie «QR» în comentarii și îți trimitem șablonul gratuit.» + logo, site, LINK ÎN BIO / DESCRIERE.
 
 **Descriere TikTok:**
 
@@ -591,21 +593,23 @@ Hashtaguri: #revelion #revelion2027 #petrecere #PozeleInvitatilor
 
 **Descriere Instagram:**
 
-> Petrecere de Revelion? În două minute ai cartonașul cu cod QR pe masă:
+> Petrecere de Revelion? Cartonașul cu cod QR pe masă, în trei pași:
 >
 > 1. Creezi evenimentul și descarci codul QR.
 > 2. Îl pui în șablonul nostru de cartonaș.
 > 3. Îl tipărești acasă.
 >
-> Invitații scanează și încarcă pozele de la miezul nopții direct din telefon. Scrie «QR» în comentarii și îți trimitem șablonul gratuit 🥂
+> Invitații scanează și încarcă pozele de la miezul nopții direct din telefon, fără aplicație și fără cont. Codul îl descarci gratuit; ca invitații să poată încărca, activezi evenimentul înainte de petrecere.
+>
+> Scrie «QR» în comentarii și îți trimitem șablonul gratuit 🥂
 
 Hashtaguri: #revelion #revelion2027 #petrecere #craciun #PozeleInvitatilor #MemoriesRO
 
 **Descriere Facebook:**
 
-> Petrecere de Revelion? În două minute ai cartonașul cu cod QR pe masă: creezi evenimentul, descarci codul, îl pui în șablon și îl tipărești.
+> Petrecere de Revelion? Cartonașul cu cod QR, în trei pași: creezi evenimentul și descarci codul, îl pui în șablon, îl tipărești.
 >
-> Scrie «QR» în comentarii și îți trimitem șablonul gratuit. Evenimentul îl creezi aici: {{LINK}}
+> Scrie «QR» în comentarii și îți trimitem șablonul gratuit. Evenimentul îl creezi gratuit aici și îl activezi înainte de petrecere, ca invitații să poată încărca: {{LINK}}
 
 Hashtaguri: #revelion #PozeleInvitatilor
 
@@ -624,12 +628,22 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 **Dependențe / blocaje:**
 
-- Șablonul de cartonaș publicat (link Canva sau PDF pe un link public aprobat)
-- Răspunsul automat în DM pregătit (07 §1)
+- {{LINK_SABLON}}: link public la sablon-cartonas-qr.html (sau la PDF-uri); BLOCANT, necompletat
+- Testul fizic al șablonului: fiecare variantă tipărită la 100% și scanată cu iPhone + Android (07 §3); de făcut de om
+- Răspunsul automat în DM pregătit (07 §1), cu {{LINK_SABLON}}
 
-**Fapte folosite (01 §3):** F2, F16
+**Fapte folosite (01 §3):** F1, F2, F16
 
 **KPI principal:** Comentarii «QR»
+
+**Note:** Materialele sunt produse și verificate; postarea e «blocat» doar din cauza dependențelor (link public la șablon + testul fizic de tipar). Trece în «gata» când ambele sunt rezolvate. Hook-ul a fost îndulcit: «Fă asta în 2 minute» → «Pune asta pe masă» (timpul nu e măsurat). Textele spun că invitații pot încărca doar după activarea evenimentului (organizer.qrExplain). Dacă linkul nu e gata până pe 28.12, P07 se înlocuiește cu o postare din rezervă (06 §8) și se mută după publicarea șablonului.
+
+**Materiale produse:** [`marketing/assets/2026-12-29_P07/`](assets/2026-12-29_P07/) — fișa de publicare: [`README.md`](assets/2026-12-29_P07/README.md)
+- TikTok: `P07_tiktok.mp4`, `P07_tiktok_coperta.jpg`
+- Instagram: `P07_reel.mp4`, `P07_reel_coperta.jpg`
+- Facebook: `P07_fb.mp4`, `P07_fb_coperta.jpg`
+- Șablon: `sablon/sablon-cartonas-qr.html`, `sablon/cartonas-qr_{clasic,amuzant,varstnici}_{a6,10x15}.pdf`, `sablon/previzualizare_{clasic,amuzant,varstnici}.png`
+- De făcut la publicare: BLOCANT: {{LINK_SABLON}} completat și testul fizic de tipar bifat; răspunsul automat la «QR» configurat (sau mesaje trimise manual în seara de 29); sunet festiv din biblioteca comercială, adăugat în aplicație; linkul UTM P07 în bio la ora postării
 
 <a id="p08"></a>
 
@@ -1384,7 +1398,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Dependențe / blocaje:**
 
-- Șablonul de cartonaș publicat
+- Șablonul de cartonaș publicat: produs în marketing/assets/2026-12-29_P07/sablon/ (P07); lipsește linkul public {{LINK_SABLON}}
 
 **Fapte folosite (01 §3):** F2, F16
 
