@@ -2,17 +2,32 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button, Dialog, DialogTrigger, Modal, ModalOverlay } from "react-aria-components";
+import { Button, Dialog, DialogTrigger, Modal, ModalOverlay, Popover } from "react-aria-components";
 import { signOut } from "@/lib/actions/auth";
 import { t } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
-import { CloseIcon, MenuIcon } from "../ui/icons";
+import { ChevronDownIcon, CloseIcon, MenuIcon } from "../ui/icons";
 import { Wordmark } from "../ui/Wordmark";
 import { ADMIN_HOME } from "./links";
 
 export interface NavLink {
   href: string;
   label: string;
+  /** Un număr lângă link (ex. comenzile de tipărit) și textul lui pentru cititoarele de ecran. */
+  count?: { value: number; label: string } | undefined;
+}
+
+/** Numărul de lângă un link: vizibil în teracotă, citit ca text întreg. */
+function LinkCount({ count }: { count: NavLink["count"] }) {
+  if (count === undefined || count.value === 0) return null;
+  return (
+    <>
+      <span aria-hidden="true" className={`${ui.data} text-xs text-accent`}>
+        {count.value}
+      </span>
+      <span className="sr-only">{`, ${count.label}`}</span>
+    </>
+  );
 }
 
 /** Linkul paginii curente: cel mai lung href care se potrivește („/events/new” bate „/events”). */
@@ -39,6 +54,51 @@ export function NavLinks({ links, label }: { links: NavLink[]; label: string }) 
         </Link>
       ))}
     </nav>
+  );
+}
+
+/**
+ * A doua bandă a barei din administrare, pe ecrane late: o filă pentru fiecare pagină, cea curentă
+ * în cerneală, cu linie teracotă dedesubt. Pe ecrane înguste banda se derulează orizontal.
+ */
+export function NavTabs({ links, label }: { links: NavLink[]; label: string }) {
+  const active = activeHref(links, usePathname());
+  return (
+    <nav aria-label={label} className="flex gap-8 overflow-x-auto">
+      {links.map((l) => (
+        <Link
+          key={l.href}
+          href={l.href}
+          aria-current={l.href === active ? "page" : undefined}
+          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 pt-0.5 text-sm font-medium whitespace-nowrap no-underline ${
+            l.href === active ? "border-accent text-ink" : "border-transparent text-ink-muted hover:text-ink"
+          }`}
+        >
+          {l.label}
+          <LinkCount count={l.count} />
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** Meniul „Cont” din bara de sus, pe ecrane late: emailul și „Ieși din cont”. */
+export function AccountMenu({ email }: { email: string | null }) {
+  return (
+    <DialogTrigger>
+      <Button className={`${ui.buttonSecondaryCompact} px-3.5`}>
+        {t("nav.account")}
+        <ChevronDownIcon className="size-3.5" />
+      </Button>
+      <Popover placement="bottom end" offset={8} className="w-72 rounded-xs border border-ink bg-paper-raised shadow-dialog">
+        <Dialog aria-label={t("nav.account")} className="flex flex-col outline-none">
+          {email !== null && <p className="border-b border-rule px-4 py-3 text-sm break-all text-ink-muted">{email}</p>}
+          <div className="p-3">
+            <SignOutButton className={`${ui.buttonSecondaryCompact} w-full`} />
+          </div>
+        </Dialog>
+      </Popover>
+    </DialogTrigger>
   );
 }
 
@@ -134,6 +194,7 @@ export function MobileMenu({
                           <span className={`font-serif text-3xl leading-tight ${l.href === active ? "text-ink" : "text-ink-muted"}`}>
                             {l.label}
                           </span>
+                          <LinkCount count={l.count} />
                         </Link>
                       </li>
                     ))}

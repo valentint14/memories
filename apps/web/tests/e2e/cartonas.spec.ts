@@ -214,6 +214,9 @@ test("comanda Krafted: prețul se calculează, plata o confirmă, Krafted o tip�
   const admin = await adminContext.newPage();
   await loginAsNewAdmin(admin, await createAdmin());
   await gotoHydrated(admin, "/admin/print-orders");
+  // În bara de administrare, fila „Comenzi Krafted” arată câte comenzi așteaptă tipărirea (cel puțin aceasta).
+  const adminNav = admin.getByRole("navigation", { name: "Navigare administrare" });
+  await expect(adminNav.getByRole("link", { name: /^Comenzi Krafted\s?, de tipărit: [1-9]\d*$/ })).toHaveAttribute("aria-current", "page");
   const row = admin.getByTestId("print-order").filter({ hasText: eventName });
   await expect(row).toContainText("80 × A6");
   await expect(row).toContainText("0722123456");

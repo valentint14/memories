@@ -14,7 +14,12 @@ test("adminul generează coduri personale și de campanie, apoi dezactivează un
   // Pe telefon, linkurile stau în „Meniu”; pe desktop, linkul e în bară.
   if (!test.info().project.name.startsWith("mobile")) {
     await gotoHydrated(page, "/admin/events");
-    await page.getByRole("link", { name: "Coduri de reducere" }).first().click();
+    // Contul stă în meniul „Cont” din dreapta sus: emailul și „Ieși din cont”.
+    await page.getByRole("button", { name: "Cont" }).click();
+    await expect(page.getByRole("dialog", { name: "Cont" }).getByRole("button", { name: "Ieși din cont" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Cont" })).toHaveCount(0);
+    await page.getByRole("navigation", { name: "Navigare administrare" }).getByRole("link", { name: "Coduri de reducere" }).click();
   } else {
     await gotoHydrated(page, "/admin/discounts");
   }

@@ -3,7 +3,8 @@ import { serverSupabase } from "@/lib/supabase/server";
 import { ui } from "@/lib/ui";
 import { Wordmark } from "../ui/Wordmark";
 import { ADMIN_HOME } from "./links";
-import { MobileMenu, NavLinks, PublicAction, SignOutButton } from "./SiteNav";
+import { countPrintOrdersToPrint } from "@/lib/admin/print-orders";
+import { AccountMenu, MobileMenu, NavLinks, NavTabs, PublicAction, SignOutButton, type NavLink } from "./SiteNav";
 
 /** Unde se află utilizatorul: fiecare zonă are linkurile ei. Pagina invitatului nu are bară. */
 export type NavContext = "public" | "organizer" | "admin";
@@ -24,7 +25,8 @@ const LINKS: Record<Exclude<NavContext, "public">, { href: string; key: MessageK
 
 /**
  * Bara de navigare a aplicației, lipită sus. Pe ecrane late: numele produsului, linkurile zonei și
- * contul; pe telefon, linkurile și contul stau în „Meniu”.
+ * contul; în administrare, pe două benzi (marca și „Cont” sus, filele paginilor dedesubt), ca
+ * paginile să aibă loc. Pe telefon, linkurile și contul stau în „Meniu”.
  *
  * `email` vine de la layout-urile care au citit deja utilizatorul; lipsa lui înseamnă că bara îl
  * citește singură (paginile publice).
@@ -63,11 +65,33 @@ export async function SiteHeader({
     );
   }
 
-  const links = LINKS[context].map((l) => ({ href: l.href, label: t(l.key) }));
+  const links: NavLink[] = LINKS[context].map((l) => ({ href: l.href, label: t(l.key) }));
   if (showAdminLink) links.push({ href: ADMIN_HOME, label: t("nav.adminPanel") });
   const label = t(context === "admin" ? "admin.nav" : "organizer.nav");
   const home = links[0]?.href ?? "/";
   const kicker = context === "admin" ? t("admin.title") : undefined;
+
+  if (context === "admin") {
+    const toPrint = await countPrintOrdersToPrint();
+    const print = links.find((l) => l.href === "/admin/print-orders");
+    if (print && toPrint !== null && toPrint > 0) print.count = { value: toPrint, label: t("admin.print.navCount", { count: toPrint }) };
+    return (
+      <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+        <div className={inner}>
+          <Wordmark href={home} trim kicker={kicker} />
+          <div className="hidden md:block">
+            <AccountMenu email={current} />
+          </div>
+          <MobileMenu links={links} label={label} email={current} wordmarkHref={home} kicker={kicker} />
+        </div>
+        <div className="hidden border-t border-rule bg-paper-raised md:block">
+          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+            <NavTabs links={links} label={label} />
+          </div>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
