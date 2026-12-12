@@ -722,7 +722,7 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 ### P09 — V-ați logodit de sărbători? Primii 5 pași
 
-**Duminică, 2027-01-03** · TikTok 20:00 · Instagram 20:30 · Facebook 11:00 · pilon **Idei pentru eveniment** · P1 · TOFU · stare `planificat`
+**Duminică, 2027-01-03** · TikTok 20:00 · Instagram 20:30 · Facebook 11:00 · pilon **Idei pentru eveniment** · P1 · TOFU · stare `gata`
 
 **Obiectiv:** Prinde vârful de logodne (Crăciun–Revelion); construiește publicul P1 principal.
 
@@ -738,14 +738,14 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 **Slide-uri:**
 
-- 1 — «V-ați logodit de sărbători? Felicitări 🤍 Primii 5 pași.»
-- 2 — «01 Bucurați-vă o săptămână. Serios. Nimic nu arde.»
-- 3 — «02 Bugetul înainte de orice: cât puneți voi, cât ajută familiile.»
-- 4 — «03 Lista de invitați, schița: numărul decide locația, nu invers.»
-- 5 — «04 Data și locația: verifică disponibilitatea pe 2–3 date.»
-- 6 — «05 Fotograful și videograful: cei buni se rezervă primii.»
-- 7 — «Bonus: pozele invitaților. Creezi evenimentul acum, gratuit, și ai codul QR gata pentru invitații tipărite.»
-- 8 — CTA: «Salvează lista și trimite-o partenerului.» + logo.
+- 1 — «V-ați logodit de sărbători?» / «Felicitări! Primii 5 pași, în ordinea care vă scutește de stres.» + fișa celor 5 pași, de bifat.
+- 2 — «01 Bucurați-vă o săptămână. Serios. Nimic nu arde.» + săptămâna fără liste.
+- 3 — «02 Bugetul, înainte de orice: cât puneți voi, cât ajută familiile, rezerva.» + fișă de completat.
+- 4 — «03 Schița listei de invitați: numărul decide locația, nu invers.» + fișă de completat.
+- 5 — «04 Data și locația, împreună: 2–3 date posibile, întrebate la toate locațiile.» + calendar.
+- 6 — «05 Fotograful și videograful: cei buni se rezervă primii.» + listă de sunat.
+- 7 — «Bonus: pozele invitaților. Creezi evenimentul gratuit, cu data nunții, și descarci codul QR pentru invitații. Plătiți doar când îl activați, înainte de nuntă.» + invitație cu cod QR real.
+- 8 — CTA: «Salvează lista și trimite-o partenerului.» + recapitulare + logo.
 
 **Descriere TikTok:**
 
@@ -764,7 +764,7 @@ Hashtaguri: #logodna #nunta2027 #mireasa #weddingtok #PozeleInvitatilor
 > 04 Data și locația.
 > 05 Fotograful și videograful.
 >
-> Și un bonus mic: codul QR pentru pozele invitaților îl puteți avea de pe acum, gratuit, ca să-l puneți direct pe invitații. Plătiți doar când activați evenimentul.
+> Și un bonus mic: codul QR pentru pozele invitaților îl puteți avea de pe acum, gratuit, ca să-l puneți direct pe invitații. Plătiți doar când activați evenimentul, înainte de nuntă.
 >
 > Salvează lista și trimite-o partenerului 💍
 
@@ -772,9 +772,9 @@ Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodn
 
 **Descriere Facebook:**
 
-> V-ați logodit de sărbători? Felicitări! Primii 5 pași: bucurați-vă o săptămână, bugetul, schița listei de invitați, data și locația, fotograful.
+> V-ați logodit de sărbători? Felicitări! Primii 5 pași: bucurați-vă o săptămână, bugetul, schița listei de invitați, data și locația, fotograful și videograful.
 >
-> Bonus: codul QR pentru pozele invitaților îl puteți crea de pe acum, gratuit: {{LINK}}
+> Bonus: codul QR pentru pozele invitaților îl puteți crea de pe acum, gratuit, și îl puneți direct pe invitații. Plătiți doar când activați evenimentul, înainte de nuntă: {{LINK}}
 
 Hashtaguri: #logodna #nunta2027
 
@@ -799,7 +799,13 @@ Hashtaguri: #logodna #nunta2027
 
 **KPI principal:** Salvări + distribuiri ≥ 3% din acoperire
 
-**Note:** Evenimentul neactivat se șterge la 30 de zile după data lui: dacă cineva întreabă, explică faptul că îl activează oricând înainte de nuntă.
+**Note:** Evenimentul neactivat se șterge la 30 de zile după data lui: dacă cineva întreabă, explică faptul că îl activează oricând înainte de nuntă. Produs ca fișe de completat (buget, invitați, calendar, furnizori). Fără 🤍 pe slide-uri (invizibil pe fundal deschis); fără termene de rezervare inventate. Verificat în cod: data poate fi până la 2 ani înainte (validation.dateRange), iar codul QR rămâne același după activare (organizer.qrExplain).
+
+**Materiale produse:** [`marketing/assets/2027-01-03_P09/`](assets/2027-01-03_P09/) — fișa de publicare: [`README.md`](assets/2027-01-03_P09/README.md)
+- TikTok: `P09_tiktok_01.jpg`, `P09_tiktok_02.jpg`, `P09_tiktok_03.jpg`, `P09_tiktok_04.jpg`, `P09_tiktok_05.jpg`, `P09_tiktok_06.jpg`, `P09_tiktok_07.jpg`, `P09_tiktok_08.jpg`
+- Instagram: `P09_ig_01.jpg`, `P09_ig_02.jpg`, `P09_ig_03.jpg`, `P09_ig_04.jpg`, `P09_ig_05.jpg`, `P09_ig_06.jpg`, `P09_ig_07.jpg`, `P09_ig_08.jpg`
+- Facebook: `P09_fb_01.jpg`, `P09_fb_02.jpg`, `P09_fb_03.jpg`, `P09_fb_04.jpg`, `P09_fb_05.jpg`, `P09_fb_06.jpg`, `P09_fb_07.jpg`, `P09_fb_08.jpg`
+- De făcut la publicare: sunet cald din biblioteca comercială (TikTok); text alternativ pe fiecare imagine (IG, FB), din fișă; linkul UTM P09 în bio la ora postării
 
 <a id="p10"></a>
 

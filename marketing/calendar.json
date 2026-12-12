@@ -879,7 +879,7 @@
         "instagram": "20:30",
         "facebook": "11:00"
       },
-      "stare": "planificat",
+      "stare": "gata",
       "pilon": "ID",
       "persona": "P1",
       "etapa": "TOFU",
@@ -895,19 +895,19 @@
       "hook_voce": "",
       "script": [],
       "slideuri": [
-        "1 — «V-ați logodit de sărbători? Felicitări 🤍 Primii 5 pași.»",
-        "2 — «01 Bucurați-vă o săptămână. Serios. Nimic nu arde.»",
-        "3 — «02 Bugetul înainte de orice: cât puneți voi, cât ajută familiile.»",
-        "4 — «03 Lista de invitați, schița: numărul decide locația, nu invers.»",
-        "5 — «04 Data și locația: verifică disponibilitatea pe 2–3 date.»",
-        "6 — «05 Fotograful și videograful: cei buni se rezervă primii.»",
-        "7 — «Bonus: pozele invitaților. Creezi evenimentul acum, gratuit, și ai codul QR gata pentru invitații tipărite.»",
-        "8 — CTA: «Salvează lista și trimite-o partenerului.» + logo."
+        "1 — «V-ați logodit de sărbători?» / «Felicitări! Primii 5 pași, în ordinea care vă scutește de stres.» + fișa celor 5 pași, de bifat.",
+        "2 — «01 Bucurați-vă o săptămână. Serios. Nimic nu arde.» + săptămâna fără liste.",
+        "3 — «02 Bugetul, înainte de orice: cât puneți voi, cât ajută familiile, rezerva.» + fișă de completat.",
+        "4 — «03 Schița listei de invitați: numărul decide locația, nu invers.» + fișă de completat.",
+        "5 — «04 Data și locația, împreună: 2–3 date posibile, întrebate la toate locațiile.» + calendar.",
+        "6 — «05 Fotograful și videograful: cei buni se rezervă primii.» + listă de sunat.",
+        "7 — «Bonus: pozele invitaților. Creezi evenimentul gratuit, cu data nunții, și descarci codul QR pentru invitații. Plătiți doar când îl activați, înainte de nuntă.» + invitație cu cod QR real.",
+        "8 — CTA: «Salvează lista și trimite-o partenerului.» + recapitulare + logo."
       ],
       "descriere": {
         "tiktok": "Salvează lista și trimite-o partenerului 💍",
-        "instagram": "V-ați logodit de sărbători? Felicitări 🤍\n\nPrimii pași, în ordinea care vă scutește de stres:\n01 Bucurați-vă o săptămână.\n02 Bugetul.\n03 Schița listei de invitați.\n04 Data și locația.\n05 Fotograful și videograful.\n\nȘi un bonus mic: codul QR pentru pozele invitaților îl puteți avea de pe acum, gratuit, ca să-l puneți direct pe invitații. Plătiți doar când activați evenimentul.\n\nSalvează lista și trimite-o partenerului 💍",
-        "facebook": "V-ați logodit de sărbători? Felicitări! Primii 5 pași: bucurați-vă o săptămână, bugetul, schița listei de invitați, data și locația, fotograful.\n\nBonus: codul QR pentru pozele invitaților îl puteți crea de pe acum, gratuit: {{LINK}}"
+        "instagram": "V-ați logodit de sărbători? Felicitări 🤍\n\nPrimii pași, în ordinea care vă scutește de stres:\n01 Bucurați-vă o săptămână.\n02 Bugetul.\n03 Schița listei de invitați.\n04 Data și locația.\n05 Fotograful și videograful.\n\nȘi un bonus mic: codul QR pentru pozele invitaților îl puteți avea de pe acum, gratuit, ca să-l puneți direct pe invitații. Plătiți doar când activați evenimentul, înainte de nuntă.\n\nSalvează lista și trimite-o partenerului 💍",
+        "facebook": "V-ați logodit de sărbători? Felicitări! Primii 5 pași: bucurați-vă o săptămână, bugetul, schița listei de invitați, data și locația, fotograful și videograful.\n\nBonus: codul QR pentru pozele invitaților îl puteți crea de pe acum, gratuit, și îl puneți direct pe invitații. Plătiți doar când activați evenimentul, înainte de nuntă: {{LINK}}"
       },
       "hashtaguri": {
         "tiktok": [
@@ -950,7 +950,48 @@
       ],
       "kpi_principal": "Salvări + distribuiri ≥ 3% din acoperire",
       "varianta_test": "",
-      "note": "Evenimentul neactivat se șterge la 30 de zile după data lui: dacă cineva întreabă, explică faptul că îl activează oricând înainte de nuntă."
+      "note": "Evenimentul neactivat se șterge la 30 de zile după data lui: dacă cineva întreabă, explică faptul că îl activează oricând înainte de nuntă. Produs ca fișe de completat (buget, invitați, calendar, furnizori). Fără 🤍 pe slide-uri (invizibil pe fundal deschis); fără termene de rezervare inventate. Verificat în cod: data poate fi până la 2 ani înainte (validation.dateRange), iar codul QR rămâne același după activare (organizer.qrExplain).",
+      "materiale_produse": {
+        "dosar": "marketing/assets/2027-01-03_P09/",
+        "fisa": "marketing/assets/2027-01-03_P09/README.md",
+        "tiktok": [
+          "P09_tiktok_01.jpg",
+          "P09_tiktok_02.jpg",
+          "P09_tiktok_03.jpg",
+          "P09_tiktok_04.jpg",
+          "P09_tiktok_05.jpg",
+          "P09_tiktok_06.jpg",
+          "P09_tiktok_07.jpg",
+          "P09_tiktok_08.jpg"
+        ],
+        "instagram": [
+          "P09_ig_01.jpg",
+          "P09_ig_02.jpg",
+          "P09_ig_03.jpg",
+          "P09_ig_04.jpg",
+          "P09_ig_05.jpg",
+          "P09_ig_06.jpg",
+          "P09_ig_07.jpg",
+          "P09_ig_08.jpg"
+        ],
+        "facebook": [
+          "P09_fb_01.jpg",
+          "P09_fb_02.jpg",
+          "P09_fb_03.jpg",
+          "P09_fb_04.jpg",
+          "P09_fb_05.jpg",
+          "P09_fb_06.jpg",
+          "P09_fb_07.jpg",
+          "P09_fb_08.jpg"
+        ],
+        "sursa": "marketing/tools/media/p09/",
+        "produs_la": "2026-12-12",
+        "de_facut_la_publicare": [
+          "sunet cald din biblioteca comercială (TikTok)",
+          "text alternativ pe fiecare imagine (IG, FB), din fișă",
+          "linkul UTM P09 în bio la ora postării"
+        ]
+      }
     },
     {
       "id": "P10",
