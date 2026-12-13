@@ -9,8 +9,8 @@ export const eventInputSchema = z
     name: z.string().trim().min(1, "validation.required").max(EVENT_NAME_MAX, "validation.nameTooLong"),
     eventDate: z.iso.date("validation.date"),
     organizerEmail: z.string().trim().toLowerCase().pipe(z.email("validation.email")),
-    uploadStartsAt: z.iso.datetime({ offset: true, message: "validation.datetime" }),
-    uploadEndsAt: z.iso.datetime({ offset: true, message: "validation.datetime" }),
+    uploadStartsAt: z.iso.datetime({ offset: true, error: "validation.datetime" }),
+    uploadEndsAt: z.iso.datetime({ offset: true, error: "validation.datetime" }),
     maxFilesPerGuest: z.coerce
       .number("validation.maxFiles")
       .int("validation.maxFiles")

@@ -1,5 +1,5 @@
 /**
- * Cartonașul cu codul QR al evenimentului (006; marketing/07-sabloane.md §3): așezarea în pagină,
+ * Cartonașul cu codul QR al evenimentului (006; memories-media: 07-sabloane.md §3): așezarea în pagină,
  * ilustrațiile și colțurile, ca HTML. Funcții pure (fără DOM), folosite de editorul din pagina
  * evenimentului și de administrare (PDF-ul de tipar al unei comenzi Krafted, din designul salvat).
  *

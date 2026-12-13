@@ -32,12 +32,8 @@ fixtures/media/big-50mb.jpg
 deploy/.env
 deploy/*.env
 
-# Fișierele media generate pentru postări stau în repo-ul privat memories-media (Git LFS),
-# nu aici: în marketing/assets/ rămân doar fișele de publicare (README.md) și sursele text.
-marketing/assets/**/*.mp4
-marketing/assets/**/*.jpg
-marketing/assets/**/*.jpeg
-marketing/assets/**/*.png
-marketing/assets/**/*.pdf
-marketing/assets/**/*.mov
-marketing/assets/**/*.webp
+# Marketingul (planul, calendarul, fișele și sursele postărilor, fișierele media) stă în
+# repo-ul privat memories-media, nu aici.
+marketing/
+
+__pycache__/
