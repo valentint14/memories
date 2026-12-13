@@ -31,7 +31,7 @@ Sursa: `marketing/tools/media/p11/` (`scena.html` + `render.mjs`), aceleași dep
 | F13 | „Găzduit în Uniunea Europeană.” | `guest.privacyProcessors` |
 | F14 | „Se șterg automat la finalul perioadei alese de tine.” + emailurile cu 30 de zile, 7 zile și o zi înainte | `retention.current`, `retention.notices` |
 
-Ecranele invitatului sunt desenate după pagina reală de încărcare (`apps/web/app/e/[token]/page.tsx`, `UploadClient`): „FIȘIERELE TALE”, starea „Încărcat”, secțiunea „Cum folosim datele tale”, deschisă, cu textul exact din aplicație, și butonul „+ Alege poze și video”. Numele, fișierele și coordonatele sunt fictive.
+Ecranele invitatului sunt desenate după pagina reală de încărcare (`apps/web/app/e/[token]/page.tsx`, `UploadClient`, `FileRow`, `UploadSummary`), derulată sub cartonaș: „FIȘIERELE TALE” cu polaroidurile (bifa verde, „Încărcat”, eticheta „MOV” pe filmare), „Mulțumim, Maria!” / „Mulțumim, Andrei!” cu „✓ N fișiere încărcate”, secțiunea „Cum folosim datele tale”, deschisă, cu textul exact din aplicație, și butonul „+ Alege poze și video”. Numele, fișierele și coordonatele sunt fictive. **Refăcute pe 2026-12-13** pe noul design (prima versiune arăta lista de fișiere de dinainte).
 
 ## Schimbări față de script
 
@@ -44,7 +44,7 @@ Ecranele invitatului sunt desenate după pagina reală de încărcare (`apps/web
 | Timp | Cadru |
 | --- | --- |
 | 0,0–6,0 s | Un mesaj primit: „IOANA · ACUM” / „Și cine îmi vede pozele?” (vizibil din primul cadru). De la 0,9 s apare foaia de contact (#0141–#0152); la 2,0 s cade ștampila „DOAR TU”; de la 3,1 s: „Pozele invitaților ajung doar la tine, organizatorul.” |
-| 6,0–10,0 s | „Invitații nu văd pozele celorlalți.” Două telefoane, „TELEFONUL MARIEI” și „TELEFONUL LUI ANDREI”, fiecare cu „FIȘIERELE TALE” proprii; la 7,7 s se deschide „Cum folosim datele tale” pe ambele, cu „Ceilalți invitați nu le pot vedea.” evidențiat |
+| 6,0–10,0 s | „Invitații nu văd pozele celorlalți.” Două telefoane, „TELEFONUL MARIEI” și „TELEFONUL LUI ANDREI”, fiecare cu polaroidurile lui (2 și 3 fișiere diferite) și „Mulțumim, Maria!” / „Mulțumim, Andrei!”; la 7,7 s se deschide „Cum folosim datele tale” pe ambele, iar pagina derulează cât să se vadă tot textul, cu „Ceilalți invitați nu le pot vedea.” evidențiat |
 | 10,0–14,0 s | „Ștergem automat locația GPS din poze.” / „Înainte ca pozele să ajungă la tine.” O poză cu metadatele ei: la 11,6 s rândul LOCAȚIE e tăiat, pinul e barat, apare „eliminată automat” |
 | 14,0–16,8 s | „Găzduit în Uniunea Europeană.” (cerc de stele, desenat cu cerneală) · „Se șterg automat la finalul perioadei alese de tine.” · „Primești emailuri de avertizare cu 30 de zile, 7 zile și o zi înainte, ca să ai timp să descarci tot.” |
 | 16,8–19,0 s | Logo, `memories.avify.ro`, LINK ÎN BIO / DESCRIERE, recapitulare: „Doar tu vezi galeria. / Fără locația GPS în fișiere. / Găzduit în UE, șters la timp.” |
@@ -104,7 +104,7 @@ Linkuri UTM pentru bio, în ziua postării:
 ## Controlul calității (`06` §4)
 
 **Conținut**
-- [x] Afirmațiile sunt F11, F12, F13 și F14, fiecare verificată în textele aplicației (tabelul de mai sus).
+- [x] Afirmațiile sunt F11, F12, F13, F14 și F30 (polaroidurile și mulțumirea, doar în imagine), fiecare verificată în textele aplicației (tabelul de mai sus).
 - [x] „Data aleasă” corectat în „finalul perioadei alese”, și în descrieri.
 - [x] Textele de pe ecranele invitatului sunt cele din `ro.ts`.
 - [x] Nume, fișiere și coordonate fictive; fără persoane.

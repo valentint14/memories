@@ -42,13 +42,22 @@ Am verificat în cod că încărcarea pornește singură imediat după alegerea 
 
 ## Cadrele
 
+**Refăcute pe 2026-12-13 pe noul design al paginii invitatului.** Telefonul arată acum varianta de
+cartonaș „Pentru invitații în vârstă”, cea făcută pentru publicul acestei postări:
+- cartonașul tipărit are pașii mari, ca în `apps/web/lib/card/layout.ts`;
+- pagina îi repetă sus, ca în `GuestCard.tsx` și `guest.card.step1–3`, iar butonul negru pulsează (`gc-pulse`);
+- fișierele trimise apar ca polaroiduri care se „developează” pe măsură ce urcă (`FileRow.tsx`);
+- la final apare „Mulțumim!” (`UploadSummary.tsx`).
+
+Prima versiune arăta pagina de dinainte: titlul și textul de bun venit, apoi lista de fișiere.
+
 | Timp | Cadru |
 | --- | --- |
 | 0,0–2,6 s | „„Invitații mei nu sunt tehnici.”” (vizibil din primul cadru) → „Uite **tot** ce au de făcut:” + patru cadre numerotate: 01 · CAMERA, 02 · LINKUL, 03 · POZELE, 04 · GATA |
-| 2,6–5,6 s | PASUL 1 / 4 — „Deschide camera și o îndreaptă spre cod.” Camera vede cartonașul „Masa 7 · Ioana & Radu” (cod QR real); cadranul se strânge, apare linkul `memories.avify.ro`, atingere |
-| 5,6–8,6 s | PASUL 2 / 4 — „Atinge linkul. Se deschide pagina.” Pagina invitatului, cu textele reale: „Adaugă pozele și filmările tale de la eveniment. Nu ai nevoie de cont sau de aplicație.”, „Numele tău (opțional)”, „+ Alege poze și video”, „Fă o poză”; atingere pe „Alege poze și video” |
+| 2,6–5,6 s | PASUL 1 / 4 — „Deschide camera și o îndreaptă spre cod.” Camera vede cartonașul „Nunta Ioana și Radu”, varianta pentru invitați în vârstă (cod QR real, sub el pașii 1–3: „Deschide camera telefonului.”, „Îndreaptă-l spre pătrățel.”, „Apasă pe link și alege pozele.”); cadranul se strânge, apare linkul `memories.avify.ro`, atingere |
+| 5,6–8,6 s | PASUL 2 / 4 — „Atinge linkul. Pagina îi arată pașii.” Pagina invitatului: cartonașul cu data, numele și pașii mari („Apasă butonul negru de jos”, „Alege pozele din telefon”, „Gata, le-am primit”), „CINE TRIMITE” / „Numele tău (opțional)”, „+ Alege poze și video” care pulsează, „Fă o poză”; atingere pe butonul negru |
 | 8,6–11,6 s | PASUL 3 / 4 — „Alege pozele din telefon.” Galeria telefonului (generică): trei poze bifate, „Adaugă (3)” |
-| 11,6–15,6 s | PASUL 4 / 4 — „Gata. Pozele se încarcă singure.” „FIȘIERELE TALE 0 / 3 → 3 / 3”: „Se încarcă… %”, „Încărcat”, apoi „✓ 3 fișiere încărcate” (textele reale) |
+| 11,6–15,6 s | PASUL 4 / 4 — „Gata. Pozele se încarcă singure.” „FIȘIERELE TALE 0 / 3 → 3 / 3”: trei polaroiduri care se developează, „Se încarcă… %”, „Încărcat” cu bifă verde, apoi „Mulțumim!” și „✓ 3 fișiere încărcate” (textele reale) |
 | 15,6–18,6 s | „Fără cont. Fără aplicație. Fără parole.” + „Merge pe iPhone și pe Android, direct în browser.” |
 | 18,6–21,0 s | Logo, `memories.avify.ro`, LINK ÎN BIO / DESCRIERE, „Trimite-i asta cuiva care se îngrijorează pentru invitații mai în vârstă.” |
 
@@ -66,6 +75,8 @@ Patru pași. Fără aplicație, fără cont 📲 #nunta2027 #mireasa #weddingtok
 «Invitații mei nu sunt tehnici.» Nici nu trebuie să fie.
 
 Tot drumul unui invitat: deschide camera, atinge linkul, alege pozele. Gata, se încarcă singure. Fără aplicație de instalat, fără cont, fără parole. Merge direct din browserul telefonului, pe iPhone sau pe Android.
+
+Iar dacă alegi cartonașul «Pentru invitații în vârstă», pașii sunt scriși mare și pe masă, și pe pagina care se deschide.
 
 Trimite-i asta cuiva care se îngrijorează pentru invitații mai în vârstă 🤍
 
@@ -106,11 +117,13 @@ Linkuri UTM pentru bio, în ziua postării:
 ## Controlul calității (`06` §4)
 
 **Conținut**
-- [x] Afirmațiile sunt F1, F2, F3 și F21:
+- [x] Afirmațiile sunt F1, F2, F3, F21, F27, F29 și F30:
   - fără cont și fără aplicație, din browser;
   - cod QR sau link;
   - iPhone și Android;
-  - numele e opțional.
+  - numele e opțional;
+  - varianta pentru invitați în vârstă, cu pașii pe cartonaș și pe pagină (cu evenimentul activ);
+  - polaroidurile și „Mulțumim!”.
 - [x] „Fără parole” e adevărat pentru invitat: fără cont, nu există parolă.
 - [x] **Niciun timp afirmat.** Cronometrul din calendar a fost scos până la o măsurătoare reală.
 - [x] Pasul 4 e verificat în cod: încărcarea pornește singură după alegere.
@@ -129,7 +142,7 @@ Linkuri UTM pentru bio, în ziua postării:
   - punctul din logo.
   - Verdele „Încărcat” e culoarea de succes.
 - [x] Textul stă în zona sigură: hook și titluri între y 250 și 650, telefonul se termină la y 1520, x între 80 și 940.
-- [x] **Codul QR e real.** Decodat cu OpenCV din MP4-ul comprimat (t = 4,6 s și 5,3 s), la mărime întreagă și la jumătate, pe toate trei platformele.
+- [x] **Codul QR e real.** Decodat cu OpenCV din MP4-ul comprimat, cadru cu cadru, la mărime întreagă și la jumătate, pe toate trei platformele: se citește între 2,6 și 5,6 s și duce la linkul UTM al platformei; niciun alt cod în video.
 - [x] Video-ul nu are voce, iar tot mesajul e scris pe ecran.
 - [ ] **Sunetul se adaugă la publicare**, din biblioteca comercială.
 - [x] Fără persoane, fără filigran, fără conținut generat cu AI.

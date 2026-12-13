@@ -5,7 +5,7 @@
 <!--
   Animația postării P11 („Cine vede pozele? Doar tu.”), randată cadru cu cadru de render.mjs.
   Faptele și textele de pe ecranele desenate vin din aplicație (apps/web/lib/i18n/messages/ro.ts):
-  guest.privacyWho, guest.privacyLocation, guest.privacyProcessors, retention.notices, guest.filesList.
+  guest.privacyWho, guest.privacyLocation, guest.privacyProcessors, retention.notices, guest.filesList, guest.thanksName, plural.filesUploaded (polaroidurile din FileRow.tsx).
 -->
 <link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
 <link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
@@ -54,11 +54,21 @@
   .tel .nume { font-family: "Newsreader", serif; font-size: 38px; line-height: 1.05; margin-top: 6px; }
   .tel .fo { margin-top: 20px; border: 2px solid var(--rule); background: var(--raised); padding: 12px 14px 4px; }
   .tel .cap { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 17px; letter-spacing: .1em; color: var(--muted); margin-bottom: 6px; }
-  .tel .rand { display: grid; grid-template-columns: 66px 1fr; gap: 14px; align-items: center; padding: 11px 0; border-top: 2px solid var(--rule); }
-  .tel .rand:first-of-type { border-top: 0; }
-  .tel .rand .poza { width: 66px; height: 66px; }
-  .tel .fis { font-family: "IBM Plex Mono", monospace; font-size: 20px; }
-  .tel .ok { font-size: 18px; color: var(--ok); font-weight: 600; margin-top: 2px; }
+  /* polaroidurile (FileRow.tsx): grilă pe două coloane, rame albe ușor rotite */
+  .tel .pol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 10px; }
+  .tel .rand { background: #fff; border: 2px solid var(--rule); padding: 6px 6px 8px; }
+  .tel .rand:nth-child(odd) { rotate: -2deg; } .tel .rand:nth-child(even) { rotate: 1.5deg; }
+  .tel .rand .poza { width: 100%; aspect-ratio: 1.6; }
+  .tel .rand .poza.video { background: var(--ink); display: flex; align-items: center; justify-content: center; font-family: "IBM Plex Mono", monospace; font-size: 20px; letter-spacing: .1em; color: var(--raised); }
+  .tel .rand .poza.video::before, .tel .rand .poza.video::after { display: none; }
+  .tel .bif { position: absolute; right: 6px; bottom: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--ok); z-index: 2; }
+  .tel .bif::after { content: ""; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .tel .fis { font-family: "IBM Plex Mono", monospace; font-size: 14px; margin-top: 6px; }
+  .tel .linie { height: 3px; background: var(--ink); margin-top: 5px; }
+  .tel .ok { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .tel .multu { margin-top: 4px; padding-top: 10px; border-top: 2px solid var(--rule); font-family: "Newsreader", serif; font-style: italic; font-size: 24px; color: var(--accent); }
+  .tel .rez { font-family: "Newsreader", serif; font-size: 26px; padding-bottom: 10px; }
+  .tel .rez b { color: var(--ok); font-weight: 400; }
   .tel .det { margin-top: 18px; border: 2px solid var(--rule); background: var(--raised); padding: 12px 14px; }
   .tel .det .sum { font-size: 20px; font-weight: 600; display: flex; justify-content: space-between; }
   .tel .det .txt { font-size: 20px; line-height: 1.4; margin-top: 8px; overflow: hidden; }
@@ -168,18 +178,22 @@ const celule = TONURI.map((tn, i) => {
 });
 
 // pagina invitatului (UploadClient + PrivacyNote), câte una pe telefon
-function telefon(id, fisiere) {
-  const randuri = fisiere.map(([f, tn]) => `<div class="rand"><div class="poza ${tn}"></div><div><div class="fis">${f}</div><div class="ok">Încărcat</div></div></div>`).join("");
+// Pagina e derulată sub cartonaș: polaroidurile, mulțumirea pe nume și „Cum folosim datele tale”.
+function telefon(id, nume, fisiere) {
+  const randuri = fisiere.map(([f, tn]) => {
+    const video = f.endsWith(".MOV");
+    return `<div class="rand"><div class="poza ${video ? "video" : tn}">${video ? "MOV" : ""}<span class="bif"></span></div><div class="fis">${f}</div><div class="linie"></div><div class="ok">Încărcat</div></div>`;
+  }).join("");
+  const n = fisiere.length;
   $(id).innerHTML = `<div class="pg">
-    <div class="data">12.06.2027</div>
-    <div class="nume">Nunta Ioana &amp; Radu</div>
-    <div class="fo"><div class="cap"><span>FIȘIERELE TALE</span><span>${fisiere.length}</span></div>${randuri}</div>
+    <div class="fo"><div class="cap"><span>FIȘIERELE TALE</span><span>${n} / ${n}</span></div><div class="pol">${randuri}</div>
+      <div class="multu">Mulțumim, ${nume}!</div><div class="rez"><b>✓</b> ${n} fișiere încărcate</div></div>
     <div class="det"><div class="sum"><span>Cum folosim datele tale</span><span class="sg">▾</span></div>
       <div class="txt">Pozele și filmările pe care le încarci sunt văzute doar de organizatorul evenimentului. <span class="accent">Ceilalți invitați nu le pot vedea.</span></div></div>
   </div><div class="act"><div class="btn">+ Alege poze și video</div></div>`;
 }
-telefon("telA", [["IMG_2041.HEIC", "t3"], ["IMG_2044.HEIC", "t2"]]);
-telefon("telB", [["VID_0118.MOV", "t4"], ["IMG_7730.JPG", ""], ["IMG_7734.JPG", "t2"]]);
+telefon("telA", "Maria", [["IMG_2041.HEIC", "t3"], ["IMG_2044.HEIC", "t2"]]);
+telefon("telB", "Andrei", [["VID_0118.MOV", "t4"], ["IMG_7730.JPG", ""], ["IMG_7734.JPG", "t2"]]);
 const texte = [...document.querySelectorAll(".tel .txt")];
 
 // cercul de 12 stele, desenat cu linie (fără culorile steagului)
@@ -244,6 +258,13 @@ window.render = function (t, opt = {}) {
     // „Cum folosim datele tale” se deschide pe ambele telefoane
     const d = easeInOut(prog(t, T2 + 1.7, T2 + 2.2));
     texte.forEach((x) => { x.style.height = d * x.scrollHeight + "px"; x.style.opacity = d; });
+    // pagina derulează cât trebuie ca textul deschis să rămână deasupra butonului, ca pe telefon
+    document.querySelectorAll(".tel .pg").forEach((pg) => {
+      const det = pg.querySelector(".det");
+      const jos = det.offsetTop + det.offsetHeight - det.querySelector(".txt").offsetHeight + det.querySelector(".txt").scrollHeight;
+      const loc = pg.parentElement.clientHeight - pg.parentElement.querySelector(".act").offsetHeight - 16;
+      pg.style.transform = `translateY(${-Math.max(0, jos - loc) * d}px)`;
+    });
     document.querySelectorAll(".tel .sg").forEach((x) => (x.style.transform = `rotate(${180 * d}deg)`));
     return;
   }

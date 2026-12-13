@@ -31,7 +31,7 @@ node marketing/tools/media/p03/render.mjs --site https://memories.avify.ro --dep
 | 2 | `02` Problema | „20 de prieteni. 20 de telefoane. 0 poze trimise pe 2 ianuarie.” / „La miezul nopții toată lumea a filmat. Pozele au rămas în telefoane.” | Grupul „Revelion la Andrei”, 20 de membri, trei mesaje fără răspuns (1–2 ian.); „VĂZUT DE 19 · 0 POZE” |
 | 3 | `03` Pasul 1 | „Creezi evenimentul și descarci codul QR.” / „Un nume și data: 31.12. Fără parolă: primești un cod pe email.” | Formularul „Eveniment nou” cu etichetele reale ale aplicației, apoi butoanele „Descarcă codul QR (PNG/SVG)” |
 | 4 | `04` Pasul 2 | „Pui codul pe masă, pe ușa frigiderului sau trimiți linkul pe grup.” | „PE MASĂ”: cartonașul cu cod QR real (UTM). „PE GRUP”: mesaj cu previzualizarea linkului, cu textul real („Încarcă poze la eveniment”) |
-| 5 | `05` Pasul 3 | „La miezul nopții toată lumea filmează. Toți încarcă în același loc.” / „Din browser, fără aplicație și fără cont.” | Pagina invitatului pe telefon (texte reale: „Alege poze și video”, „Fă o poză”, „Încărcat”), lângă „00:00” și „ÎN GALERIA TA, LIVE”: Vlad, Ioana, Mătușa Lia |
+| 5 | `05` Pasul 3 | „La miezul nopții toată lumea filmează. Toți încarcă în același loc.” / „Din browser, fără aplicație și fără cont.” | Pagina invitatului pe telefon, pe noul design (refăcut pe 2026-12-13): sus cartonașul implicit (varianta Clasic, cu data, numele, aparatul foto și „Adaugă pozele și filmările tale…”), apoi „FIȘIERELE TALE 2 / 3” cu polaroidurile („Încărcat”, „Se încarcă… 64%”, eticheta „MOV” pe filmare) și „+ Alege poze și video”; lângă: „00:00” și „ÎN GALERIA TA, LIVE”: Vlad, Ioana, Mătușa Lia |
 | 6 | `06` Pe 1 ianuarie | „Descarci tot, într-o singură arhivă ZIP. Cu originalele.” / „Cine n-a apucat aseară poate încărca și a doua zi.” | Caseta „Descarcă toate fișierele” cu butonul „Descarcă arhiva (186 de fișiere)” și o bandă de cadre 001…186 |
 | 7 | — | Logo · „Creezi gratuit și descarci codul QR.” / „Plătești doar când îl activezi, înainte de petrecere.” | `memories.avify.ro`, ștampila „LINK ÎN BIO” / „LINK ÎN DESCRIERE”, „SALVEAZĂ PENTRU PETRECEREA TA” |
 
@@ -128,7 +128,7 @@ Linkuri UTM (pentru bio pe TikTok și Instagram, în ziua postării):
 ## Controlul calității (`06` §4)
 
 **Conținut**
-- [x] Fiecare afirmație e în `01` §3: F1, F2, F7, F8, F9, F16, F19, F21, F24 și F26.
+- [x] Fiecare afirmație e în `01` §3: F1, F2, F7, F8, F9, F16, F19, F21, F24, F26 și F30 (polaroidurile, în imagine).
 - [x] Nicio promisiune din `01` §5. Galeria e a organizatorului, iar invitații nu văd pozele celorlalți.
 - [x] Formularea de pe slide-ul 7 e corectată: activarea se face înainte de petrecere.
 - [x] Fără prețuri, fără coduri de reducere.
@@ -145,7 +145,7 @@ Linkuri UTM (pentru bio pe TikTok și Instagram, în ziua postării):
   - slide-ul 1: „00:00”;
   - slide-urile 2–6: numărul slide-ului;
   - slide-ul 7: punctul din logo.
-  - Verdele „Încărcat” e culoarea de succes din paletă.
+  - Bifa verde de pe polaroiduri e culoarea de succes din paletă.
 - [x] Zona sigură e verificată automat la fiecare randare. Scriptul se oprește dacă un element iese:
   - 4:5: margini de 92–96 px;
   - TikTok: textul între y 250 și 1520, iar în dreapta rămân liberi 156 px.

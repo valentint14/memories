@@ -303,11 +303,11 @@ Hashtaguri: #revelion #PozeleInvitatilor
 
 - Prețul activării verificat în ziua publicării (pentru răspunsurile din comentarii)
 
-**Fapte folosite (01 §3):** F1, F2, F7, F8, F9, F16, F19, F21, F24, F26
+**Fapte folosite (01 §3):** F1, F2, F7, F8, F9, F16, F19, F21, F24, F26, F30
 
 **KPI principal:** Salvări / acoperire ≥ 2%
 
-**Note:** Carusel desenat în stilul „Foaie de contact” (fără fotografii și fără AI), cu textele reale ale interfeței. Slide-ul 7 corectat: invitații pot încărca doar după activare, deci „activezi când vrei” era înșelător.
+**Note:** Carusel desenat în stilul „Foaie de contact” (fără fotografii și fără AI), cu textele reale ale interfeței. Slide-ul 7 corectat: invitații pot încărca doar după activare, deci „activezi când vrei” era înșelător. Slide-ul 5 refăcut pe 2026-12-13 pe noul design al paginii invitatului (cartonașul implicit și polaroidurile).
 
 **Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-20_P03/` — fișa de publicare: [`README.md`](assets/2026-12-20_P03/README.md)
 - TikTok: `P03_tiktok_01.jpg`, `P03_tiktok_02.jpg`, `P03_tiktok_03.jpg`, `P03_tiktok_04.jpg`, `P03_tiktok_05.jpg`, `P03_tiktok_06.jpg`, `P03_tiktok_07.jpg`
@@ -510,6 +510,8 @@ Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 >
 > Tot drumul unui invitat: deschide camera, atinge linkul, alege pozele. Gata, se încarcă singure. Fără aplicație de instalat, fără cont, fără parole. Merge direct din browserul telefonului, pe iPhone sau pe Android.
 >
+> Iar dacă alegi cartonașul «Pentru invitații în vârstă», pașii sunt scriși mare și pe masă, și pe pagina care se deschide.
+>
 > Trimite-i asta cuiva care se îngrijorează pentru invitații mai în vârstă 🤍
 
 Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodna #PozeleInvitatilor #MemoriesRO
@@ -542,13 +544,13 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 - Varianta cronometrată (postare separată, ulterioară): filmare continuă reală în evenimentul de test și {{TIMP_MASURAT}} măsurat de om; peste 30 s → hook «Am încercat cu bunica.» fără cronometru
 - Acord scris dacă apare o persoană în varianta filmată
 
-**Fapte folosite (01 §3):** F1, F2, F3, F21
+**Fapte folosite (01 §3):** F1, F2, F3, F21, F27, F29, F30
 
 **KPI principal:** Comentarii (obiecții) + salvări
 
 **Test A/B:** Hook B: «Patru pași. Atât face un invitat.»
 
-**Note:** Produs fără cronometru: timpul real nu e măsurat încă, iar un timp inventat ar fi o afirmație falsă. Animație desenată a celor patru pași reali (camera → linkul → alegerea pozelor → încărcare automată, verificată în UploadClient.tsx), cu textele exacte ale paginii invitatului.
+**Note:** Produs fără cronometru: timpul real nu e măsurat încă, iar un timp inventat ar fi o afirmație falsă. Animație desenată a celor patru pași reali (camera → linkul → alegerea pozelor → încărcare automată, verificată în UploadClient.tsx), cu textele exacte ale paginii invitatului. Refăcută pe 2026-12-13 pe noul design: telefonul arată varianta de cartonaș «Pentru invitații în vârstă» (pașii mari pe cartonaș și pe pagină), polaroidurile și «Mulțumim!».
 
 **Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-27_P06/` — fișa de publicare: [`README.md`](assets/2026-12-27_P06/README.md)
 - TikTok: `P06_tiktok.mp4`, `P06_tiktok_coperta.jpg`
@@ -965,11 +967,11 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 - —
 
-**Fapte folosite (01 §3):** F11, F12, F13, F14
+**Fapte folosite (01 §3):** F11, F12, F13, F14, F30
 
 **KPI principal:** Salvări; scăderea întrebărilor despre confidențialitate în comentarii
 
-**Note:** Produs ca animație desenată, cu textele reale ale paginii invitatului (guest.privacy*, retention.notices). «La data aleasă de tine» → «la finalul perioadei alese de tine»: în aplicație se alege perioada de păstrare (1, 3 sau 6 luni), nu o dată.
+**Note:** Produs ca animație desenată, cu textele reale ale paginii invitatului (guest.privacy*, retention.notices). «La data aleasă de tine» → «la finalul perioadei alese de tine»: în aplicație se alege perioada de păstrare (1, 3 sau 6 luni), nu o dată. Telefoanele invitaților refăcute pe 2026-12-13 pe noul design (polaroidurile și «Mulțumim, …!»).
 
 **Materiale produse:** fișierele media în repo-ul `memories-media/2027-01-07_P11/` — fișa de publicare: [`README.md`](assets/2027-01-07_P11/README.md)
 - TikTok: `P11_tiktok.mp4`, `P11_tiktok_coperta.jpg`

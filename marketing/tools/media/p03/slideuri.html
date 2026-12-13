@@ -101,13 +101,31 @@
   .incarcare { display: grid; grid-template-columns: 330px 1fr; gap: 36px; width: 100%; align-items: center; }
   .telefon { border: 3px solid var(--ink); border-radius: 2px; background: var(--raised); padding: 40px 20px 22px; position: relative; aspect-ratio: 0.56; }
   .telefon::before { content: ""; position: absolute; left: 36%; right: 36%; top: 16px; height: 3px; background: var(--ink); }
-  .telefon .nume { font-size: 30px; line-height: 1.05; }
-  .telefon .intro { font-size: 16px; line-height: 1.35; color: var(--muted); margin-top: 8px; }
-  .telefon .buton { font-size: 19px; padding: 12px 6px; margin-top: 16px; }
-  .telefon .buton.contur { margin-top: 10px; }
-  .telefon .lista { margin-top: 18px; border-top: 2px solid var(--rule); padding-top: 12px; }
-  .telefon .lista .eticheta { font-size: 14px; letter-spacing: 0.08em; color: var(--muted); }
-  .telefon .rand { display: flex; justify-content: space-between; font-size: 15px; margin-top: 9px; gap: 6px; }
+  /* pagina invitatului (noul design): antetul-cartonaș (varianta Clasic, implicită), polaroidurile */
+  .telefon { display: flex; flex-direction: column; }
+  .telefon .gcard { position: relative; background: #fff; border: 2px solid var(--rule); padding: 20px 16px 14px; text-align: center; }
+  .telefon .gcard .colt { position: absolute; width: 16px; height: 16px; border: 0 solid var(--ink); }
+  .telefon .gcard .c0 { left: 6px; top: 6px; border-top-width: 2px; border-left-width: 2px; }
+  .telefon .gcard .c1 { right: 6px; top: 6px; border-top-width: 2px; border-right-width: 2px; }
+  .telefon .gcard .c2 { left: 6px; bottom: 6px; border-bottom-width: 2px; border-left-width: 2px; }
+  .telefon .gcard .c3 { right: 6px; bottom: 6px; border-bottom-width: 2px; border-right-width: 2px; }
+  .telefon .gcard .data { font-size: 12px; letter-spacing: 0.14em; color: var(--accent); }
+  .telefon .nume { font-size: 27px; line-height: 1.05; margin-top: 4px; }
+  .telefon .intro { font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 6px; }
+  .telefon .lista { margin-top: 12px; }
+  .telefon .lista .eticheta { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
+  .telefon .pol { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 8px; }
+  .telefon .pol > div { background: #fff; border: 1.5px solid var(--rule); padding: 4px 4px 6px; }
+  .telefon .pol > div:nth-child(odd) { rotate: -2deg; } .telefon .pol > div:nth-child(even) { rotate: 1.5deg; }
+  .telefon .pol .img { aspect-ratio: 1.5; position: relative; display: flex; align-items: center; justify-content: center; }
+  .telefon .pol .img.v { background: var(--ink); color: var(--raised); font-size: 13px; letter-spacing: 0.1em; }
+  .telefon .pol .img i { position: absolute; right: 4px; bottom: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--ok); }
+  .telefon .pol .img i::after { content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .telefon .pol .f { font-size: 10px; margin-top: 4px; }
+  .telefon .pol .b { height: 2px; background: var(--rule); margin-top: 3px; }
+  .telefon .pol .b u { display: block; height: 100%; background: var(--ink); }
+  .telefon .pol .s { font-size: 10px; color: var(--muted); margin-top: 3px; }
+  .telefon .buton { font-size: 17px; padding: 10px 6px; margin-top: auto; }
   .ok { color: var(--ok); }
   .galerie .ceas { font-size: 120px; line-height: 1; }
   .galerie .eticheta { font-size: 24px; letter-spacing: 0.08em; color: var(--muted); margin-top: 24px; }
@@ -218,16 +236,22 @@
   <div class="vis">
     <div class="incarcare">
       <div class="telefon">
-        <div class="nume serif">Revelion la Andrei</div>
-        <div class="intro">Adaugă pozele și filmările tale de la eveniment. Nu ai nevoie de cont sau de aplicație.</div>
-        <div class="buton">Alege poze și video</div>
-        <div class="buton contur">Fă o poză</div>
-        <div class="lista">
-          <div class="eticheta mono">FIȘIERELE TALE</div>
-          <div class="rand"><span class="mono">artificii.mov</span><span class="ok">Încărcat</span></div>
-          <div class="rand"><span class="mono">IMG_2041.HEIC</span><span class="ok">Încărcat</span></div>
-          <div class="rand"><span class="mono">IMG_2042.HEIC</span><span class="muted">64%</span></div>
+        <div class="gcard">
+          <span class="colt c0"></span><span class="colt c1"></span><span class="colt c2"></span><span class="colt c3"></span>
+          <div class="data mono">31.12.2026</div>
+          <div class="nume serif">Revelion la Andrei</div>
+          <svg viewBox="0 0 120 24" style="width:70%;margin:8px auto 0;display:block" fill="none" stroke="#1b1a17" stroke-width="1.6"><line x1="4" y1="12" x2="44" y2="12"/><path d="M48 8 H54 L57 4 H63 L66 8 H72 V21 H48 Z"/><circle cx="60" cy="14" r="4"/><line x1="76" y1="12" x2="116" y2="12"/><circle cx="4" cy="12" r="1.6" fill="#1b1a17"/><circle cx="116" cy="12" r="1.6" fill="#1b1a17"/></svg>
+          <div class="intro">Adaugă pozele și filmările tale de la eveniment. Nu ai nevoie de cont sau de aplicație.</div>
         </div>
+        <div class="lista">
+          <div class="eticheta mono"><span>FIȘIERELE TALE</span><span>2 / 3</span></div>
+          <div class="pol">
+            <div><div class="img v mono">MOV<i></i></div><div class="f mono">artificii.mov</div><div class="b"><u style="width:100%"></u></div><div class="s">Încărcat</div></div>
+            <div><div class="img" style="background:#2b2a3a"><i></i></div><div class="f mono">IMG_2041.HEIC</div><div class="b"><u style="width:100%"></u></div><div class="s">Încărcat</div></div>
+            <div><div class="img" style="background:#2b2a3a;opacity:.62"></div><div class="f mono">IMG_2042.HEIC</div><div class="b"><u style="width:64%"></u></div><div class="s">Se încarcă… 64%</div></div>
+          </div>
+        </div>
+        <div class="buton">+ Alege poze și video</div>
       </div>
       <div class="galerie">
         <div class="ceas mono">00:00</div>
