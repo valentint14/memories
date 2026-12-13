@@ -27,7 +27,7 @@ async function awaitingEvent(client: SupabaseClient): Promise<string> {
     p_name: "Nume inițial",
     p_event_date: inDays(15),
     p_terms_version: "2026-12-12",
-    p_privacy_version: "2026-12-12",
+    p_privacy_version: "2026-12-13",
   });
   if (error) throw new Error(error.message);
   return data;

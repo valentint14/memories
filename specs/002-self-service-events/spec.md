@@ -371,6 +371,21 @@ linkul invitaților devine invalid, iar fișierele nu mai sunt accesibile.
   datei evenimentului recalculează data ștergerii. La activare, această regulă nu se mai aplică,
   iar data ștergerii fișierelor se stabilește conform FR-025. Dacă organizatorul nu mai are alte
   evenimente, datele lui de organizator se șterg odată cu evenimentul.
+- **FR-019a**: Pentru un eveniment în așteptarea activării, organizatorul TREBUIE să primească cel
+  mult două mementouri de activare, înainte de data evenimentului, pe lângă avertizarea din
+  FR-019: (1) la 24 de ore după confirmarea adresei, dacă fereastra mementoului al doilea nu a
+  început; (2) cu 7 zile înainte de eveniment sau, dacă evenimentul a fost creat cu mai puțin de
+  7 zile înainte, cu 3 zile înainte. Al doilea nu pleacă în următoarele 48 de ore după primul. Un
+  eveniment creat cu cel mult 3 zile înainte de data lui nu primește mementouri. Fiecare memento
+  pleacă o singură dată și nu pleacă după activare, ștergere sau data evenimentului.
+- **FR-019b**: Mementourile TREBUIE să plece doar între 10:00 și 19:59, ora României.
+- **FR-019c**: Mementoul TREBUIE să conțină numele și data evenimentului, prețul pachetului
+  complet, linkul către pagina evenimentului și linkul de oprire (și în antetul `List-Unsubscribe`).
+  Mementoul de dinaintea evenimentului amintește de cartonașele tipărite (006).
+- **FR-019d**: Linkul de oprire TREBUIE să deschidă, fără autentificare, o pagină cu numele
+  evenimentului și un buton; doar apăsarea butonului oprește mementourile evenimentului (linkul
+  deschis de un scaner de email nu le oprește). Avertizarea de ștergere (FR-019) pleacă în
+  continuare. Administratorul vede pe pagina evenimentului mementourile trimise și oprirea lor.
 - **FR-020**: Organizatorul NU TREBUIE să poată prelungi retenția (001/FR-041) decât pentru
   evenimentele active.
 - **FR-021**: Un organizator NU TREBUIE să poată avea simultan mai multe evenimente în

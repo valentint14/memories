@@ -10,7 +10,14 @@ import { Sheet } from "@/components/ui/Sheet";
 import { SheetActions } from "@/components/ui/SheetActions";
 import { StatBand } from "@/components/ui/StatBand";
 import { StatusStamp } from "@/components/ui/StatusStamp";
-import { getEvent, listActiveRetentionOptions, listPayments, listRetentionChanges, listStatusChanges } from "@/lib/admin/queries";
+import {
+  getEvent,
+  listActivationReminders,
+  listActiveRetentionOptions,
+  listPayments,
+  listRetentionChanges,
+  listStatusChanges,
+} from "@/lib/admin/queries";
 import { formatBytes, formatDateShort, formatDateTime, formatMoney, t, tp, type MessageKey } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -21,11 +28,12 @@ export default async function AdminEventPage({ params }: { params: Promise<{ eve
   if (!/^[0-9a-f-]{36}$/i.test(eventId)) notFound();
   const event = await getEvent(eventId);
   if (!event) notFound();
-  const [options, history, statusChanges, payments] = await Promise.all([
+  const [options, history, statusChanges, payments, reminders] = await Promise.all([
     listActiveRetentionOptions(),
     listRetentionChanges(eventId),
     listStatusChanges(eventId),
     listPayments(eventId),
+    listActivationReminders(eventId),
   ]);
   const lastPaid = payments.find((p) => p.status === "paid" && p.paidAt !== null)?.paidAt ?? null;
 
@@ -169,6 +177,32 @@ export default async function AdminEventPage({ params }: { params: Promise<{ eve
         )}
 
         <PaymentsSheet payments={payments} />
+
+        {(event.status === "awaiting_activation" || reminders.reminders.length > 0) && (
+          <Sheet id="reminders-title" title={t("admin.reminders.title")}>
+            {reminders.reminders.length === 0 ? (
+              <p className="text-ink-muted">{t("admin.reminders.empty")}</p>
+            ) : (
+              <ul aria-label={t("admin.reminders.title")} className="flex flex-col">
+                {reminders.reminders.map((r) => (
+                  <li key={r.kind} className="flex flex-col gap-0.5 border-b border-rule py-3 first:pt-0 last:border-b-0 last:pb-0">
+                    <span>{t(`admin.reminders.${r.kind}`)}</span>
+                    <span className="text-sm text-ink-muted">
+                      {r.sentAt !== null
+                        ? t("admin.reminders.sent", { date: formatDateTime(r.sentAt) })
+                        : r.failedAt !== null
+                          ? t("admin.reminders.failed")
+                          : t("admin.reminders.pending")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {reminders.stoppedAt !== null && (
+              <p className="text-sm text-ink-muted">{t("admin.reminders.stopped", { date: formatDateTime(reminders.stoppedAt) })}</p>
+            )}
+          </Sheet>
+        )}
 
         <Sheet id="status-history-title" title={t("admin.statusHistory.title")}>
           <StatusHistory rows={statusChanges} />

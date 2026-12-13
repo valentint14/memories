@@ -5,7 +5,7 @@ import { closePool, createUser, randomEmail, serviceClient, signedInClient, sql 
 afterAll(closePool);
 
 const TERMS = "2026-12-12";
-const PRIVACY = "2026-12-12";
+const PRIVACY = "2026-12-13";
 
 function tomorrow(offsetDays = 1): string {
   const d = new Date(Date.now() + offsetDays * 24 * 60 * 60 * 1000);

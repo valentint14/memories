@@ -9,7 +9,7 @@ async function awaitingEvent(client: SupabaseClient): Promise<string> {
     p_name: "Nuntă de activat",
     p_event_date: new Date(Date.now() + 20 * 86_400_000).toISOString().slice(0, 10),
     p_terms_version: "2026-12-12",
-    p_privacy_version: "2026-12-12",
+    p_privacy_version: "2026-12-13",
   });
   if (error) throw new Error(error.message);
   return data;
