@@ -137,7 +137,7 @@ export const ro = {
   "admin.newEvent": "Eveniment nou",
   "admin.noEvents": "Nu există încă evenimente.",
   "admin.anonymizedEvent": "Eveniment anonimizat",
-  "admin.ledger.filter": "Grupa",
+  "admin.ledger.filter": "Filtrează după grupă",
   "admin.ledger.filterButton": "Filtrează",
   "admin.ledger.option": "{label} ({count})",
   "admin.ledger.all": "Toate",
