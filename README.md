@@ -16,7 +16,7 @@ quickstart, tasks.
 | Director | Conținut |
 | --- | --- |
 | `apps/web` | Next.js 16 (server propriu, imagine Docker): pagina invitatului, galeria organizatorului, administrare |
-| `apps/worker` | worker Node 24 în Docker: curățarea metadatelor, variante media, arhive ZIP, expirare, emailuri |
+| `apps/worker` | worker Node 26 în Docker: curățarea metadatelor, variante media, arhive ZIP, expirare, emailuri |
 | `packages/shared` | tipuri generate din baza de date, limite, coduri de eroare, reguli comune |
 | `supabase` | migrații, politici RLS, seed, configurație locală |
 | `fixtures/media` | fișiere media sintetice pentru teste |
@@ -24,10 +24,11 @@ quickstart, tasks.
 
 ## Pornire locală
 
-Cerințe: Node.js 24 LTS (`.nvmrc`), pnpm 12.6.0 prin Corepack, Docker.
+Cerințe: Node.js 26 LTS (`.nvmrc`), pnpm 12.6.0 prin Corepack, Docker. Node 26 nu mai include
+Corepack, deci se instalează o dată din npm.
 
 ```bash
-corepack enable
+npm install -g corepack@0.37.0 && corepack enable
 pnpm install --frozen-lockfile
 pnpm db:start                                   # Supabase local: Postgres, Auth, Storage, Realtime, Mailpit
 node scripts/ci-env.mjs --write                 # apps/web/.env.local și apps/worker/.env

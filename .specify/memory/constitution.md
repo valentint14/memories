@@ -122,7 +122,7 @@ engleză evită o rescriere ulterioară a interfeței.
 - Se folosesc exclusiv versiuni stabile sau LTS. Versiunile canary, beta, RC sau preview sunt
   interzise în orice dependență de producție sau de build.
 - Baseline tehnologic:
-  - Node.js 24 LTS; migrarea la Node.js 26 se face după ce acesta devine Active LTS.
+  - Node.js 26 LTS (Active LTS din octombrie 2026; proiectul a migrat de pe Node.js 24 în decembrie 2026).
   - Next.js 16.3.x cu App Router.
   - React 19.3.x.
   - Tailwind CSS 4.3.x.
