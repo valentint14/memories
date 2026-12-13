@@ -1391,7 +1391,7 @@
       "hook_voce": "Ne-ați întrebat dacă invitații văd pozele celorlalți. Răspunsul sincer:",
       "script": [
         "0–2 s: comentariul real (sau cea mai frecventă întrebare din DM, fără numele persoanei) ca autocolant pe ecran.",
-        "2–8 s: «Nu. Pozele le vezi doar tu, organizatorul.» — ecranul invitatului cu propriile fișiere.",
+        "2–8 s: «Nu. Pozele le vezi doar tu, organizatorul.» — telefonul invitatului: cartonașul evenimentului sus și, dedesubt, doar polaroidurile lui, cu «Mulțumim, Ioana!».",
         "8–15 s: «De ce? Pentru că la o nuntă se filmează și lucruri pe care nu le vrei pe un album public.»",
         "15–22 s: «Vrei să le dai tuturor? Descarci arhiva ZIP și o trimiți cui vrei.» — «Descarcă tot».",
         "22–25 s: «Întreabă-ne orice în comentarii.» + logo."
@@ -1433,12 +1433,13 @@
       },
       "materiale": [
         "Comentariu real (dacă există) sau întrebarea formulată de brand",
-        "Capturi: pagina invitatului, butonul «Descarcă tot»"
+        "Capturi din evenimentul de test, cu designul curent: pagina invitatului după încărcare (cartonașul, polaroidurile, «Mulțumim, …!»), butonul «Descarcă tot»"
       ],
       "dependente": [],
       "fapte_folosite": [
         "F9",
-        "F11"
+        "F11",
+        "F30"
       ],
       "kpi_principal": "Comentarii cu întrebări noi (material pentru seria următoare)",
       "varianta_test": "",
@@ -1626,21 +1627,22 @@
         "facebook": "Video nativ (tutorial)"
       },
       "durata": "35–50 s",
-      "hook_ecran": "Cartonașele cu cod QR pentru mese, gata în aplicație. Tutorial.",
+      "hook_ecran": "Cartonașele cu cod QR pentru mese, gata în aplicație. Și pe telefonul invitaților. Tutorial.",
       "hook_voce": "Îți arăt cum faci cartonașele cu QR pentru mese, direct din pagina evenimentului.",
       "script": [
-        "0–3 s: rezultatul final: cartonașe pe mese (A6 și 7×9 cm). Hook.",
+        "0–3 s: rezultatul final: cartonașe pe mese (A6 și 7×9 cm) și un telefon care arată același cartonaș. Hook.",
         "3–12 s: ecran: evenimentul activ → foaia «Cartonașul pentru mese» → «Fă cartonașul pentru mese»; codul QR e deja pe cartonaș.",
-        "12–22 s: alegi varianta (Clasic, Amuzant, Pentru invitații în vârstă), textul de sub cod, mărimea (A6 sau 7×9 cm) și fundalul.",
-        "22–32 s: acasă: «Descarcă PDF», tipărești la «Mărime reală / 100%» pe carton de 250–300 g și tai pe semnele din colțuri.",
-        "32–42 s: sau «Ți-l facem noi · Krafted by AVIFY»: câte cartonașe, adresa de livrare, «Plătește și comandă»; vin prin curier în 5 zile lucrătoare.",
-        "42–50 s: test obligatoriu: scanezi un cartonaș tipărit cu două telefoane. «Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY.» + logo."
+        "12–22 s: alegi varianta (Clasic, Amuzant, Pentru invitații în vârstă), textul de sub cod (din «Alege un text» sau al tău), mărimea (A6 sau 7×9 cm) și fundalul.",
+        "22–28 s: «Folosește și pe pagina invitaților» → «Invitații văd acum acest cartonaș.» Telefonul scanează cartonașul și se deschide pagina cu același cartonaș, animat.",
+        "28–36 s: acasă: «Descarcă PDF», tipărești la «Mărime reală / 100%» pe carton de 250–300 g și tai pe semnele din colțuri.",
+        "36–44 s: sau «Ți-l facem noi · Krafted by AVIFY»: câte cartonașe, adresa de livrare, «Plătește și comandă»; vin prin curier în 5 zile lucrătoare.",
+        "44–52 s: test obligatoriu: scanezi un cartonaș tipărit cu două telefoane. «Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY.» + logo."
       ],
       "slideuri": [],
       "descriere": {
         "tiktok": "Cartonașul cu QR vine cu evenimentul activ: îl tipărești acasă sau ți-l trimitem noi prin Krafted by AVIFY ✂️",
-        "instagram": "Cartonașe cu cod QR pentru mese, din pagina evenimentului:\n\n1. Activezi evenimentul și apeși «Fă cartonașul pentru mese». Codul QR e deja pus.\n2. Alegi varianta, textul, mărimea (A6 sau 7×9 cm) și fundalul.\n3. Descarci PDF-ul și îl tipărești acasă, pe carton de 250–300 g, la «Mărime reală / 100%».\n4. Sau ți-l trimitem noi, prin Krafted by AVIFY, gata tipărit, în 5 zile lucrătoare.\n5. Înainte de eveniment, scanezi cartonașul cu două telefoane diferite.\n\nCu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY. Salvează tutorialul pentru zilele de pregătiri ✂️",
-        "facebook": "Cartonașe cu cod QR pentru mese, direct din pagina evenimentului: codul e deja pus, alegi varianta și textul, descarci PDF-ul și îl tipărești acasă, sau ți-l trimitem noi prin Krafted by AVIFY. Înainte de eveniment, testezi cu două telefoane.\n\nCreezi evenimentul aici: {{LINK}}"
+        "instagram": "Cartonașe cu cod QR pentru mese, din pagina evenimentului:\n\n1. Activezi evenimentul și apeși «Fă cartonașul pentru mese». Codul QR e deja pus.\n2. Alegi varianta, textul, mărimea (A6 sau 7×9 cm) și fundalul.\n3. Apeși «Folosește și pe pagina invitaților»: cine scanează codul vede pe telefon același cartonaș.\n4. Descarci PDF-ul și îl tipărești acasă, pe carton de 250–300 g, la «Mărime reală / 100%».\n5. Sau ți-l trimitem noi, prin Krafted by AVIFY, gata tipărit, în 5 zile lucrătoare.\n6. Înainte de eveniment, scanezi cartonașul cu două telefoane diferite.\n\nCu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY. Salvează tutorialul pentru zilele de pregătiri ✂️",
+        "facebook": "Cartonașe cu cod QR pentru mese, direct din pagina evenimentului: codul e deja pus, alegi varianta și textul, iar invitații văd același cartonaș pe telefon. Descarci PDF-ul și îl tipărești acasă, sau ți-l trimitem noi prin Krafted by AVIFY. Înainte de eveniment, testezi cu două telefoane.\n\nCreezi evenimentul aici: {{LINK}}"
       },
       "hashtaguri": {
         "tiktok": [
@@ -1670,7 +1672,8 @@
         "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-educatie&utm_content=p17"
       },
       "materiale": [
-        "Înregistrare de ecran: pagina cartonașului pe un eveniment activ de test (fără date reale), A6 și 7×9 cm",
+        "Înregistrare de ecran: pagina cartonașului pe un eveniment activ de test (fără date reale), A6 și 7×9 cm, inclusiv «Folosește și pe pagina invitaților»",
+        "Înregistrare de telefon: pagina invitaților cu cartonașul salvat (scanare reală de pe cartonașul tipărit)",
         "Filmare: tipărire, tăiere, scanare cu 2 telefoane",
         "Filmare: o comandă Krafted primită (cutia desfăcută), după prima comandă reală sau de test"
       ],
@@ -1683,11 +1686,12 @@
         "F2",
         "F16",
         "F27",
-        "F28"
+        "F28",
+        "F29"
       ],
       "kpi_principal": "Salvări; clicuri pe link",
       "varianta_test": "",
-      "note": "Refăcută pe 2026-12-12 pentru clienți (decizia proprietarului): fără șablon gratuit și fără 10×15; cartonașul se face în aplicație, doar pentru evenimentele activate, și se descarcă sau se comandă prin Krafted by AVIFY."
+      "note": "Refăcută pe 2026-12-12 pentru clienți (decizia proprietarului): fără șablon gratuit și fără 10×15; cartonașul se face în aplicație, doar pentru evenimentele activate, și se descarcă sau se comandă prin Krafted by AVIFY. Actualizată pe 2026-12-13: pasul «Folosește și pe pagina invitaților» (F29)."
     },
     {
       "id": "P18",
@@ -2117,14 +2121,14 @@
         "2 — «Clasice»: «Ai prins un moment frumos? Scanează și trimite-ni-l.» / «Ajută-ne să păstrăm ziua de azi: scanează și încarcă pozele tale.»",
         "3 — «Amuzante»: «Fotograful nu le poate prinde pe toate. Tu da.» / «Dacă ai filmat hora, te iubim. Scanează.»",
         "4 — «Scurte»: «Scanează. Alege. Gata.» / «Pozele tale, albumul nostru.»",
-        "5 — «Pentru invitații mai în vârstă»: «Deschide camera telefonului, îndreaptă-l spre pătrățel și apasă pe link.»",
+        "5 — «Pentru invitații mai în vârstă»: nu un text, ci varianta cu pași mari: «1 Deschide camera telefonului. 2 Îndreaptă-l spre pătrățel. 3 Apasă pe link și alege pozele.» (pe cartonaș) și «Apasă butonul negru de jos» (pe telefon).",
         "6 — «Romantice»: «Ziua noastră, prin ochii voștri.» / «Fiecare poză a voastră e o amintire în plus pentru noi.» / «Mulțumim că sunteți aici. Lăsați-ne și amintirile.»",
-        "7 — CTA: «Care e preferatul tău? Și creează-ți codul QR gratuit — link în bio.» + logo."
+        "7 — CTA: «Care e preferatul tău? Toate sunt gata în aplicație, la cartonașul pentru mese.» + «Cu evenimentul activ, cartonașul vine gata de tipărit.» + logo."
       ],
       "descriere": {
         "tiktok": "Care e preferatul tău? 1–10 👇",
-        "instagram": "10 texte pentru cartonașul cu QR, de la clasic la amuzant. Salvează postarea și alege-l pe cel care vă seamănă.\n\nPreferatul nostru: «Ziua noastră, prin ochii voștri.»\n\nCare e preferatul tău? 👇",
-        "facebook": "10 texte pentru cartonașul cu QR de la nuntă, de la «Scanează. Alege. Gata.» la «Ziua noastră, prin ochii voștri.» Care e preferatul vostru?\n\nCodul QR îl creezi gratuit aici: {{LINK}}"
+        "instagram": "10 texte pentru cartonașul cu QR, de la clasic la amuzant. Salvează postarea și alege-l pe cel care vă seamănă: le găsești pe toate în aplicație, la «Alege un text», iar invitații îl văd și pe telefon când scanează codul.\n\nPreferatul nostru: «Ziua noastră, prin ochii voștri.»\n\nCare e preferatul tău? 👇",
+        "facebook": "10 texte pentru cartonașul cu QR de la nuntă, de la «Scanează. Alege. Gata.» la «Ziua noastră, prin ochii voștri.» Care e preferatul vostru? Le găsești pe toate în aplicație, gata de pus pe cartonaș.\n\n{{LINK}}"
       },
       "hashtaguri": {
         "tiktok": [
@@ -2158,11 +2162,13 @@
       ],
       "dependente": [],
       "fapte_folosite": [
-        "F16"
+        "F16",
+        "F27",
+        "F29"
       ],
       "kpi_principal": "Salvări ≥ 4% din acoperire",
       "varianta_test": "",
-      "note": ""
+      "note": "Textele 1–9 sunt chiar cele din aplicație (`apps/web/lib/card/layout.ts`, `PRESETS`); varianta pentru invitații în vârstă are pașii ei, fără text la alegere. Cartonașul se face doar cu evenimentul activ (F27): CTA-ul nu promite cartonaș gratuit, doar codul QR (F16) e gratuit."
     },
     {
       "id": "P24",
@@ -3233,12 +3239,12 @@
         "0–2 s: ștampila «MIT» peste hook.",
         "2–12 s: pașii, mari, pe ecran, cu filmarea telefonului: «1. Deschide camera.» «2. Îndreaptă-o spre pătrățel.» «3. Apasă pe link.» «4. Alege poze.»",
         "12–16 s: «Fără cont. Fără aplicație. Fără parole. iPhone sau Android.»",
-        "16–19 s: «Pune pașii ăștia și pe cartonaș.» + logo."
+        "16–19 s: «Sau alegi cartonașul „Pentru invitații în vârstă”: pașii, mari, și pe masă, și pe telefon.» — cartonașul cu pașii 1–2–3 și pagina invitatului cu «Apasă butonul negru de jos». + logo."
       ],
       "slideuri": [],
       "descriere": {
-        "tiktok": "4 pași. Atât. Pune-i și pe cartonaș 📲",
-        "instagram": "Mit: «Invitații mei nu sunt tehnici.»\n\nNici nu trebuie să fie:\n1. Deschid camera telefonului.\n2. O îndreaptă spre codul QR.\n3. Apasă pe link.\n4. Aleg pozele.\n\nFără cont, fără aplicație, fără parole, pe orice telefon. Pune pașii ăștia și pe cartonaș, pentru invitații mai în vârstă.",
+        "tiktok": "4 pași. Atât. Și sunt scriși mare, pe cartonaș și pe pagină 📲",
+        "instagram": "Mit: «Invitații mei nu sunt tehnici.»\n\nNici nu trebuie să fie:\n1. Deschid camera telefonului.\n2. O îndreaptă spre codul QR.\n3. Apasă pe link.\n4. Aleg pozele.\n\nFără cont, fără aplicație, fără parole, pe orice telefon. Iar cu varianta de cartonaș «Pentru invitații în vârstă», pașii sunt scriși mare și pe masă, și pe pagina pe care o deschid.",
         "facebook": "«Invitații mei nu sunt tehnici.» Nici nu trebuie: deschid camera, o îndreaptă spre codul QR, apasă pe link și aleg pozele. Fără cont, fără aplicație.\n\n{{LINK}}"
       },
       "hashtaguri": {
@@ -3264,20 +3270,23 @@
           "#PozeleInvitatilor"
         ]
       },
-      "cta": "Pune pașii pe cartonaș",
+      "cta": "Alege varianta pentru invitații în vârstă",
       "linkuri": {
         "tiktok": "{{SITE_URL}}/?utm_source=tiktok&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p37",
         "instagram": "{{SITE_URL}}/?utm_source=instagram&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p37",
         "facebook": "{{SITE_URL}}/?utm_source=facebook&utm_medium=social&utm_campaign=q1-2027-conversie&utm_content=p37"
       },
       "materiale": [
-        "Filmare: telefon scanând cartonașul (banca de filmări)"
+        "Filmare: telefon scanând cartonașul (banca de filmări)",
+        "Cartonașul «Pentru invitații în vârstă» tipărit și pagina invitatului cu cei trei pași (eveniment de test)"
       ],
       "dependente": [],
       "fapte_folosite": [
         "F1",
         "F2",
-        "F19"
+        "F19",
+        "F27",
+        "F29"
       ],
       "kpi_principal": "Salvări; distribuiri",
       "varianta_test": "Hook B: ««Încă o aplicație de instalat?» Nu. Zero.»",

@@ -24,9 +24,11 @@ referință.)
    După activare, în pagina evenimentului apare **„Cartonașul pentru mese”**: cartonașul gata de
    tipărit, cu codul QR al evenimentului deja pus (A6 sau 7×9 cm, trei variante, text ales). Îl
    descarcă în PDF și îl tipărește acasă, sau îl comandă prin **Krafted by AVIFY** (divizia de tipar
-   AVIFY), care îl tipărește pe carton gros și îl trimite prin curier.
-4. **Invitații scanează codul** cu camera telefonului, se deschide o pagină în browser, își scriu
-   numele (opțional) și aleg poze/video din galerie sau fac o poză pe loc.
+   AVIFY), care îl tipărește pe carton gros și îl trimite prin curier. Cu un buton („Folosește și
+   pe pagina invitaților”), același cartonaș apare și pe pagina pe care o deschid invitații.
+4. **Invitații scanează codul** cu camera telefonului, se deschide o pagină în browser, cu
+   cartonașul evenimentului sus. Își scriu numele (opțional) și aleg poze/video din galerie sau fac
+   o poză pe loc. Pozele trimise apar ca polaroiduri, iar la final pagina le mulțumește pe nume.
 5. **Organizatorul vede totul pe măsură ce vine** (galeria se actualizează live), descarcă
    originalele unul câte unul sau pe toate într-o arhivă ZIP și șterge ce nu vrea.
 6. **Fișierele se șterg automat** la sfârșitul perioadei de păstrare alese. Organizatorul primește
@@ -73,6 +75,8 @@ Coloana „Formulare sigură” e textul recomandat.
 | F26 | La evenimentele create self-service, încărcările rămân deschise până la data ștergerii (perioada aleasă) | „Invitații pot încărca și a doua zi, și săptămâna următoare.” | `activation.optionUntil` |
 | F27 | Cu evenimentul **activ**, organizatorul primește cartonașul pentru mese gata de tipărit: codul QR e deja pus, alege A6 sau 7×9 cm, varianta și textul, descarcă PDF-ul (acasă, pe A4 cu semne de tăiere, sau pentru tipografie). Descărcarea nu costă nimic în plus. Înainte de activare, cartonașul nu e disponibil (doar codul QR simplu, F16) | „Cu evenimentul activ primești cartonașul gata de tipărit.” | `card.*`, `/events/{id}/cartonas` |
 | F28 | **Krafted by AVIFY** tipărește cartonașele pe carton gros și le trimite prin curier, doar în România, **în 5 zile lucrătoare de la plată**; plata online cu cardul, încasată și facturată de Memories. Produsele personalizate nu se pot returna (bifă la comandă). Prețuri în §4 | „Sau ți-l trimitem noi, prin Krafted by AVIFY, în 5 zile lucrătoare.” | `card.order*`, `print_orders` |
+| F29 | Pagina invitaților poartă **cartonașul evenimentului**, animat o dată la deschidere. Organizatorul apasă „Folosește și pe pagina invitaților” în pagina cartonașului (doar cu evenimentul activ, F27); invitații văd numele, data, textul, ilustrația și hârtia alese. Până atunci, pagina arată varianta Clasic, cu numele și data. La varianta „Pentru invitații în vârstă”, pagina arată trei pași mari: „Apasă butonul negru de jos” · „Alege pozele din telefon” · „Gata, le-am primit” | „Invitații văd pe telefon același cartonaș ca pe masă.” / „Pentru bunici: pașii, mari, chiar pe pagină.” | `card.guest.*`, `guest.card.*`, `GuestCard.tsx` |
+| F30 | Pe pagina invitatului, fiecare fișier trimis apare ca un **polaroid** (miniatura, numele fișierului, linia de progres, „Încărcat”); la final: „Mulțumim, {nume}!” (sau „Mulțumim!” fără nume) și „✓ N fișiere încărcate”. Invitatul vede doar fișierele trimise de el, pe telefonul lui (F11) | „Invitatul își vede pozele urcând și primește un «Mulțumim, Ioana!».” | `FileRow.tsx`, `UploadSummary.tsx`, `guest.thanksName` |
 
 ## 4. Prețuri (confirmate de proprietar pe 2026-12-11 — **verifică pe site în ziua publicării**)
 
@@ -120,7 +124,7 @@ face prin eveniment creat de administrator, nu prin cod ([`02-strategie.md`](02-
 | Album comun în care invitații văd pozele tuturor | E cea mai frecventă așteptare | „Le vezi doar tu; după eveniment descarci arhiva și o trimiți cui vrei.” |
 | Ecran live / slideshow pe proiector | Concurenții îl au | Nu menționa. Notează cererile în `cereri_functii` din raport. |
 | Moderare automată a conținutului | — | „Tu decizi ce păstrezi: ștergi orice fișier.” |
-| Branding personalizat al paginii invitaților | — | Nu menționa. |
+| Logo, fotografii sau culori proprii pe pagina invitaților | Pagina poartă doar cartonașul (F29): variantele, textele, ilustrațiile și hârtiile din aplicație | „Invitații văd același cartonaș ca pe masă.” Nu promite logo, poze sau culori la alegere. |
 | Aplicație în App Store / Google Play | — | E un avantaj: „fără aplicație”. |
 | Interfață în engleză | — | Pentru invitați străini: „pagina e simplă, cu doi butoni”. Nu promite engleză. |
 | Fotograf profesionist / editare poze | — | Memories **completează** fotograful, nu îl înlocuiește. |

@@ -1153,7 +1153,7 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **Script (cadru cu cadru):**
 
 - 0–2 s: comentariul real (sau cea mai frecventă întrebare din DM, fără numele persoanei) ca autocolant pe ecran.
-- 2–8 s: «Nu. Pozele le vezi doar tu, organizatorul.» — ecranul invitatului cu propriile fișiere.
+- 2–8 s: «Nu. Pozele le vezi doar tu, organizatorul.» — telefonul invitatului: cartonașul evenimentului sus și, dedesubt, doar polaroidurile lui, cu «Mulțumim, Ioana!».
 - 8–15 s: «De ce? Pentru că la o nuntă se filmează și lucruri pe care nu le vrei pe un album public.»
 - 15–22 s: «Vrei să le dai tuturor? Descarci arhiva ZIP și o trimiți cui vrei.» — «Descarcă tot».
 - 22–25 s: «Întreabă-ne orice în comentarii.» + logo.
@@ -1195,13 +1195,13 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **Materiale necesare:**
 
 - Comentariu real (dacă există) sau întrebarea formulată de brand
-- Capturi: pagina invitatului, butonul «Descarcă tot»
+- Capturi din evenimentul de test, cu designul curent: pagina invitatului după încărcare (cartonașul, polaroidurile, «Mulțumim, …!»), butonul «Descarcă tot»
 
 **Dependențe / blocaje:**
 
 - —
 
-**Fapte folosite (01 §3):** F9, F11
+**Fapte folosite (01 §3):** F9, F11, F30
 
 **KPI principal:** Comentarii cu întrebări noi (material pentru seria următoare)
 
@@ -1369,18 +1369,19 @@ Hashtaguri: #PozeleInvitatilor
 
 **Durată / volum:** 35–50 s
 
-**Hook pe ecran:** Cartonașele cu cod QR pentru mese, gata în aplicație. Tutorial.
+**Hook pe ecran:** Cartonașele cu cod QR pentru mese, gata în aplicație. Și pe telefonul invitaților. Tutorial.
 
 **Hook spus:** Îți arăt cum faci cartonașele cu QR pentru mese, direct din pagina evenimentului.
 
 **Script (cadru cu cadru):**
 
-- 0–3 s: rezultatul final: cartonașe pe mese (A6 și 7×9 cm). Hook.
+- 0–3 s: rezultatul final: cartonașe pe mese (A6 și 7×9 cm) și un telefon care arată același cartonaș. Hook.
 - 3–12 s: ecran: evenimentul activ → foaia «Cartonașul pentru mese» → «Fă cartonașul pentru mese»; codul QR e deja pe cartonaș.
-- 12–22 s: alegi varianta (Clasic, Amuzant, Pentru invitații în vârstă), textul de sub cod, mărimea (A6 sau 7×9 cm) și fundalul.
-- 22–32 s: acasă: «Descarcă PDF», tipărești la «Mărime reală / 100%» pe carton de 250–300 g și tai pe semnele din colțuri.
-- 32–42 s: sau «Ți-l facem noi · Krafted by AVIFY»: câte cartonașe, adresa de livrare, «Plătește și comandă»; vin prin curier în 5 zile lucrătoare.
-- 42–50 s: test obligatoriu: scanezi un cartonaș tipărit cu două telefoane. «Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY.» + logo.
+- 12–22 s: alegi varianta (Clasic, Amuzant, Pentru invitații în vârstă), textul de sub cod (din «Alege un text» sau al tău), mărimea (A6 sau 7×9 cm) și fundalul.
+- 22–28 s: «Folosește și pe pagina invitaților» → «Invitații văd acum acest cartonaș.» Telefonul scanează cartonașul și se deschide pagina cu același cartonaș, animat.
+- 28–36 s: acasă: «Descarcă PDF», tipărești la «Mărime reală / 100%» pe carton de 250–300 g și tai pe semnele din colțuri.
+- 36–44 s: sau «Ți-l facem noi · Krafted by AVIFY»: câte cartonașe, adresa de livrare, «Plătește și comandă»; vin prin curier în 5 zile lucrătoare.
+- 44–52 s: test obligatoriu: scanezi un cartonaș tipărit cu două telefoane. «Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY.» + logo.
 
 **Descriere TikTok:**
 
@@ -1394,9 +1395,10 @@ Hashtaguri: #nunta2027 #diy #papetarienunta #PozeleInvitatilor
 >
 > 1. Activezi evenimentul și apeși «Fă cartonașul pentru mese». Codul QR e deja pus.
 > 2. Alegi varianta, textul, mărimea (A6 sau 7×9 cm) și fundalul.
-> 3. Descarci PDF-ul și îl tipărești acasă, pe carton de 250–300 g, la «Mărime reală / 100%».
-> 4. Sau ți-l trimitem noi, prin Krafted by AVIFY, gata tipărit, în 5 zile lucrătoare.
-> 5. Înainte de eveniment, scanezi cartonașul cu două telefoane diferite.
+> 3. Apeși «Folosește și pe pagina invitaților»: cine scanează codul vede pe telefon același cartonaș.
+> 4. Descarci PDF-ul și îl tipărești acasă, pe carton de 250–300 g, la «Mărime reală / 100%».
+> 5. Sau ți-l trimitem noi, prin Krafted by AVIFY, gata tipărit, în 5 zile lucrătoare.
+> 6. Înainte de eveniment, scanezi cartonașul cu două telefoane diferite.
 >
 > Cu evenimentul activ primești cartonașul gata de tipărit, sau ți-l trimitem noi prin Krafted by AVIFY. Salvează tutorialul pentru zilele de pregătiri ✂️
 
@@ -1404,7 +1406,7 @@ Hashtaguri: #nunta2027 #diynunta #papetarienunta #decornunta #organizarenunta #P
 
 **Descriere Facebook:**
 
-> Cartonașe cu cod QR pentru mese, direct din pagina evenimentului: codul e deja pus, alegi varianta și textul, descarci PDF-ul și îl tipărești acasă, sau ți-l trimitem noi prin Krafted by AVIFY. Înainte de eveniment, testezi cu două telefoane.
+> Cartonașe cu cod QR pentru mese, direct din pagina evenimentului: codul e deja pus, alegi varianta și textul, iar invitații văd același cartonaș pe telefon. Descarci PDF-ul și îl tipărești acasă, sau ți-l trimitem noi prin Krafted by AVIFY. Înainte de eveniment, testezi cu două telefoane.
 >
 > Creezi evenimentul aici: {{LINK}}
 
@@ -1420,7 +1422,8 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 **Materiale necesare:**
 
-- Înregistrare de ecran: pagina cartonașului pe un eveniment activ de test (fără date reale), A6 și 7×9 cm
+- Înregistrare de ecran: pagina cartonașului pe un eveniment activ de test (fără date reale), A6 și 7×9 cm, inclusiv «Folosește și pe pagina invitaților»
+- Înregistrare de telefon: pagina invitaților cu cartonașul salvat (scanare reală de pe cartonașul tipărit)
 - Filmare: tipărire, tăiere, scanare cu 2 telefoane
 - Filmare: o comandă Krafted primită (cutia desfăcută), după prima comandă reală sau de test
 
@@ -1430,11 +1433,11 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 - Krafted by AVIFY: deciziile luate pe 2026-12-12 (livrare în 5 zile lucrătoare, facturare pe Memories, produsele personalizate nu se pot returna)
 - Prețurile Krafted verificate pe site în ziua publicării, dacă apar în răspunsuri (01 §4)
 
-**Fapte folosite (01 §3):** F2, F16, F27, F28
+**Fapte folosite (01 §3):** F2, F16, F27, F28, F29
 
 **KPI principal:** Salvări; clicuri pe link
 
-**Note:** Refăcută pe 2026-12-12 pentru clienți (decizia proprietarului): fără șablon gratuit și fără 10×15; cartonașul se face în aplicație, doar pentru evenimentele activate, și se descarcă sau se comandă prin Krafted by AVIFY.
+**Note:** Refăcută pe 2026-12-12 pentru clienți (decizia proprietarului): fără șablon gratuit și fără 10×15; cartonașul se face în aplicație, doar pentru evenimentele activate, și se descarcă sau se comandă prin Krafted by AVIFY. Actualizată pe 2026-12-13: pasul «Folosește și pe pagina invitaților» (F29).
 
 <a id="p18"></a>
 
@@ -1832,9 +1835,9 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 - 2 — «Clasice»: «Ai prins un moment frumos? Scanează și trimite-ni-l.» / «Ajută-ne să păstrăm ziua de azi: scanează și încarcă pozele tale.»
 - 3 — «Amuzante»: «Fotograful nu le poate prinde pe toate. Tu da.» / «Dacă ai filmat hora, te iubim. Scanează.»
 - 4 — «Scurte»: «Scanează. Alege. Gata.» / «Pozele tale, albumul nostru.»
-- 5 — «Pentru invitații mai în vârstă»: «Deschide camera telefonului, îndreaptă-l spre pătrățel și apasă pe link.»
+- 5 — «Pentru invitații mai în vârstă»: nu un text, ci varianta cu pași mari: «1 Deschide camera telefonului. 2 Îndreaptă-l spre pătrățel. 3 Apasă pe link și alege pozele.» (pe cartonaș) și «Apasă butonul negru de jos» (pe telefon).
 - 6 — «Romantice»: «Ziua noastră, prin ochii voștri.» / «Fiecare poză a voastră e o amintire în plus pentru noi.» / «Mulțumim că sunteți aici. Lăsați-ne și amintirile.»
-- 7 — CTA: «Care e preferatul tău? Și creează-ți codul QR gratuit — link în bio.» + logo.
+- 7 — CTA: «Care e preferatul tău? Toate sunt gata în aplicație, la cartonașul pentru mese.» + «Cu evenimentul activ, cartonașul vine gata de tipărit.» + logo.
 
 **Descriere TikTok:**
 
@@ -1844,7 +1847,7 @@ Hashtaguri: #nunta2027 #papetarienunta #mireasa #PozeleInvitatilor
 
 **Descriere Instagram:**
 
-> 10 texte pentru cartonașul cu QR, de la clasic la amuzant. Salvează postarea și alege-l pe cel care vă seamănă.
+> 10 texte pentru cartonașul cu QR, de la clasic la amuzant. Salvează postarea și alege-l pe cel care vă seamănă: le găsești pe toate în aplicație, la «Alege un text», iar invitații îl văd și pe telefon când scanează codul.
 >
 > Preferatul nostru: «Ziua noastră, prin ochii voștri.»
 >
@@ -1854,9 +1857,9 @@ Hashtaguri: #nunta2027 #papetarienunta #decornunta #mireasa #organizarenunta #Po
 
 **Descriere Facebook:**
 
-> 10 texte pentru cartonașul cu QR de la nuntă, de la «Scanează. Alege. Gata.» la «Ziua noastră, prin ochii voștri.» Care e preferatul vostru?
+> 10 texte pentru cartonașul cu QR de la nuntă, de la «Scanează. Alege. Gata.» la «Ziua noastră, prin ochii voștri.» Care e preferatul vostru? Le găsești pe toate în aplicație, gata de pus pe cartonaș.
 >
-> Codul QR îl creezi gratuit aici: {{LINK}}
+> {{LINK}}
 
 Hashtaguri: #nunta2027 #PozeleInvitatilor
 
@@ -1876,9 +1879,11 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 - —
 
-**Fapte folosite (01 §3):** F16
+**Fapte folosite (01 §3):** F16, F27, F29
 
 **KPI principal:** Salvări ≥ 4% din acoperire
+
+**Note:** Textele 1–9 sunt chiar cele din aplicație (`apps/web/lib/card/layout.ts`, `PRESETS`); varianta pentru invitații în vârstă are pașii ei, fără text la alegere. Cartonașul se face doar cu evenimentul activ (F27): CTA-ul nu promite cartonaș gratuit, doar codul QR (F16) e gratuit.
 
 <a id="p24"></a>
 
@@ -2832,11 +2837,11 @@ Hashtaguri: #8Martie
 - 0–2 s: ștampila «MIT» peste hook.
 - 2–12 s: pașii, mari, pe ecran, cu filmarea telefonului: «1. Deschide camera.» «2. Îndreaptă-o spre pătrățel.» «3. Apasă pe link.» «4. Alege poze.»
 - 12–16 s: «Fără cont. Fără aplicație. Fără parole. iPhone sau Android.»
-- 16–19 s: «Pune pașii ăștia și pe cartonaș.» + logo.
+- 16–19 s: «Sau alegi cartonașul „Pentru invitații în vârstă”: pașii, mari, și pe masă, și pe telefon.» — cartonașul cu pașii 1–2–3 și pagina invitatului cu «Apasă butonul negru de jos». + logo.
 
 **Descriere TikTok:**
 
-> 4 pași. Atât. Pune-i și pe cartonaș 📲
+> 4 pași. Atât. Și sunt scriși mare, pe cartonaș și pe pagină 📲
 
 Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 
@@ -2850,7 +2855,7 @@ Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 > 3. Apasă pe link.
 > 4. Aleg pozele.
 >
-> Fără cont, fără aplicație, fără parole, pe orice telefon. Pune pașii ăștia și pe cartonaș, pentru invitații mai în vârstă.
+> Fără cont, fără aplicație, fără parole, pe orice telefon. Iar cu varianta de cartonaș «Pentru invitații în vârstă», pașii sunt scriși mare și pe masă, și pe pagina pe care o deschid.
 
 Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodna #PozeleInvitatilor #MemoriesRO
 
@@ -2862,7 +2867,7 @@ Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodn
 
 Hashtaguri: #nunta2027 #PozeleInvitatilor
 
-**CTA:** Pune pașii pe cartonaș
+**CTA:** Alege varianta pentru invitații în vârstă
 
 **Linkuri (UTM):**
 
@@ -2873,12 +2878,13 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **Materiale necesare:**
 
 - Filmare: telefon scanând cartonașul (banca de filmări)
+- Cartonașul «Pentru invitații în vârstă» tipărit și pagina invitatului cu cei trei pași (eveniment de test)
 
 **Dependențe / blocaje:**
 
 - —
 
-**Fapte folosite (01 §3):** F1, F2, F19
+**Fapte folosite (01 §3):** F1, F2, F19, F27, F29
 
 **KPI principal:** Salvări; distribuiri
 
