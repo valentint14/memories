@@ -182,9 +182,9 @@ describe("activation_quote (FR-001)", () => {
     const twelve = data?.find((o) => o.months === 12);
     expect(Number(twelve?.amount_minor)).toBe(price + (await surcharge(12)));
     expect(data?.filter((o) => o.included)).toHaveLength(1);
-    // Aceeași dată ca la activare: sfârșitul zilei de după eveniment + 12 luni.
+    // Aceeași dată ca la activare: sfârșitul zilei „data evenimentului + 12 luni”.
     const [expected] = await sql<{ purge: Date }>(
-      `select ((((ev.event_date + 2)::timestamp + interval '12 months')) at time zone 'Europe/Bucharest') as purge
+      `select (((ev.event_date + interval '12 months')::date + 1)::timestamp at time zone 'Europe/Bucharest') as purge
          from public.events ev where ev.id = $1`,
       [eventId],
     );

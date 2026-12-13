@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * Datele de identificare ale prestatorului (denumire, CUI, număr de înregistrare, sediu, contact),
+ * Datele de identificare ale prestatorului (denumire, CUI, număr de înregistrare, sediu, email),
  * afișate în subsolul paginilor și pe paginile legale. Vin din variabile de mediu, ca să nu stea în
  * repository; o variabilă lipsă înseamnă doar că rândul respectiv nu se afișează.
  */
@@ -11,7 +11,6 @@ export interface BusinessDetails {
   registrationNo: string | null;
   address: string | null;
   email: string | null;
-  phone: string | null;
 }
 
 function optional(name: string): string | null {
@@ -26,6 +25,5 @@ export function businessDetails(): BusinessDetails {
     registrationNo: optional("BUSINESS_REGISTRATION_NO"),
     address: optional("BUSINESS_ADDRESS"),
     email: optional("BUSINESS_EMAIL"),
-    phone: optional("BUSINESS_PHONE"),
   };
 }

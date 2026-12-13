@@ -104,7 +104,12 @@ export default async function OrganizerEventsPage({ searchParams }: { searchPara
         ]}
       />
       {events.length === 0 && <p className={ui.notice}>{t("organizer.noEvents")}</p>}
-      <ul className="flex flex-col gap-6">
+      {/*
+        Fără evenimente, lista are un singur element, foaia „Eveniment nou”, vizibilă doar pe desktop:
+        pe telefon și tabletă lista rămâne ascunsă, ca să nu lase în pagină un gol (distanța dintre
+        blocuri și marginea de jos) sub mesajul „Nu ai încă evenimente”.
+      */}
+      <ul className={events.length === 0 ? "hidden flex-col gap-6 lg:flex" : "flex flex-col gap-6"}>
         {events.map((e) => (
           <EventSheet key={e.id} event={e} />
         ))}

@@ -29,7 +29,7 @@ Legendă: ✅ acoperit · ⚠️ parțial sau neconcordanțe · ❌ lipsește.
 | 17 | Formulare folosibile de la tastatură | ✅ |
 | 18 | Afirmații nesusținute | ⚠️ |
 
-**Cele mai importante două probleme:** (a) paginile legale sunt încă „schiță”, fără datele firmei și fără o adresă de contact, deși textele trimit la ea; (b) textele despre furnizori se contrazic (politica spune Brevo, nota pentru invitați spune Vercel și Resend, codul folosește Resend și Oracle). Sunt detaliate la punctele 4, 15 și 18.
+**Cele mai importante două probleme la momentul auditului:** (a) paginile legale erau „schiță”, fără datele firmei și fără o adresă de contact; (b) textele despre furnizori se contraziceau (politica spunea Brevo, nota pentru invitați Vercel și Resend, codul folosea Resend și Oracle). Ambele sunt rezolvate în versiunile curente (vezi tabelul de mai jos).
 
 ## Stare după remedieri
 
@@ -40,12 +40,20 @@ Toate finding-urile au fost tratate în cod pe `feat/lista-cerinte`. Ce a rămas
 | 3, 6 | Secțiunea „Retragere și rambursări” în termeni (retragere de 14 zile, începerea imediată a serviciului, rambursări integrale pentru plăți care nu mai pot fi aplicate, cum se cere o rambursare, SAL/SOL, legea aplicabilă, limitarea răspunderii, modificarea termenilor). Bifa „cer ca serviciul să înceapă imediat…” e obligatorie la activare și la prelungire, iar momentul se salvează pe plată (`payments.withdrawal_waived_at`). |
 | 4, 9, 12 | Politica de confidențialitate nouă: operatorul, temeiurile, cookie-urile, furnizorii corecți, retenția adresei IP, drepturile complete și plângerea la ANSPDCP. Versiunile `2026-10-11` ale ambelor documente, înregistrate în migrarea `20261011000100_legal_withdrawal.sql`; organizatorii trebuie să le reaccepte. Marcajul „Schiță” a fost scos. |
 | 15 | Subsol pe toate paginile (termeni, confidențialitate, retragere și rambursări, contact) și datele firmei în capul paginilor legale, din variabilele `BUSINESS_*` (`lib/business.ts`). **Trebuie setate în `web.env` pe server**; lipsa lor ascunde rândurile respective. |
+| 3, 6 (după) | Termenii restructurați (`content/legal/terms/2026-10-19.md`, migrarea `20261019000100_legal_terms_restructure.sql`): rezumat „Pe scurt”, definiții, drepturi și obligații pe roluri, livrarea serviciului, utilizarea abuzivă, proprietatea intelectuală; subsecțiuni numerotate și cuprins pe pagină. Regulile de fond au rămas cele din `2026-10-11`. Trimiterea la platforma europeană ODR a fost scoasă (platforma a fost închisă în iulie 2025); a rămas ANPC/SAL. Organizatorii reacceptă termenii. |
 | 5, 17 | Link „Sari la conținut”, `id="continut"` pe toate paginile; test e2e pentru 404, subsol și linkul de sărit. |
 | 18 | Furnizorii aliniați (Resend, Oracle Cloud) în politică și în nota invitaților; `organizer.new.step3` descrie plata online; „fișierele sunt găzduite în UE”; `vercel.json` șters. Promisiunea „copiile de siguranță, cel mult 7 zile” rămâne adevărată ca plafon (Supabase Pro: 7 zile, fără PITR; planul Free nu are copii), dar nu se verifică din repository: dacă se activează PITR sau o retenție mai lungă, textul trebuie schimbat. |
 
 Textele legale sunt scrise pentru a fi complete, dar **nu sunt verificate juridic**: merită citite de un jurist, mai ales formularea renunțării la retragere (la un serviciu continuu, legea poate cere doar plata proporțională).
 
-Textele de mai jos descriu starea la momentul auditului.
+| 12, 15 (PFA) | Prestatorul este acum un PFA. Versiunile `2026-12-08` ale ambelor documente (migrarea `20261208000100_legal_pfa.sql`) numesc prestatorul și operatorul ca persoană fizică autorizată, adaugă clauza de continuitate la schimbarea formei de organizare, mențiunea TVA pe factură și destinatarii datelor de facturare (contabil, ANAF). Păstrarea datelor de facturare a trecut de la 3 la 5 ani (documente justificative contabile), iar `anonymize_expired_events` a fost aliniată. Organizatorii reacceptă termenii. Ce rămâne în afara codului: [`pfa-obligatii.md`](pfa-obligatii.md). |
+
+| Evenimente create de administrator | Termenii `2026-12-09` (migrarea `20261209000200_legal_client_events.sql`) descriu evenimentul creat de prestator pentru un client: preț stabilit în scris, factură pe email, plată prin transfer, cererea expresă de începere imediată dată în scris înainte de creare, acceptarea termenilor la prima autentificare. |
+| Cartonașe Krafted by AVIFY (006) | Termenii și politica `2026-12-12` (migrarea `20261212000200_legal_krafted.sql`): Krafted by AVIFY ca denumire comercială a aceluiași prestator, comanda de cartonașe tipărite, livrarea în România în 5 zile lucrătoare, riscul, întârzierea, garanția de conformitate, lipsa dreptului de retragere pentru produsele personalizate (OUG 34/2014, art. 16 lit. c; bifă obligatorie la comandă), prețul pe componente; în politică, datele comenzii, curierul ca destinatar și ștergerea datelor de livrare la 90 de zile după expediere (`erase_print_shipping`, zilnic). Organizatorii reacceptă termenii. |
+| Furnizorul de email (punctul 18, neconcordanța 1) | Confirmat de proprietar pe 2026-12-12: emailurile pleacă prin **Brevo**. Politica `2026-12-12` spune „Brevo (Franța)”; comentariile din worker și `pfa-obligatii.md` au fost aliniate. |
+| Mementouri de activare (002: FR-019a–FR-019d) | Politica `2026-12-13` (migrarea `20261213000200_legal_reminders.sql`) descrie emailurile despre evenimente, inclusiv cel mult două mementouri de activare pentru un eveniment neactivat, pe temeiul interesului legitim (Legea 506/2004, art. 12 alin. (2): adresa obținută în contextul serviciului început, cu posibilitatea de opoziție în fiecare mesaj). Fiecare memento are un link de oprire, fără autentificare, și antetul `List-Unsubscribe`. |
+
+Textele de mai jos descriu starea la momentul auditului (înainte de versiunile `2026-12-08`).
 
 ---
 
@@ -213,19 +221,14 @@ Alte măsuri: locația (GPS) din fișiere se elimină, evenimentele neconfirmate
 3. **Pasul 3 din „Eveniment nou” (`organizer.new.step3`):** „Trimiți o cerere de activare: administratorul te contactează pentru plată”. Restul aplicației (`activation.how`, termenii) spune că plata se face online, direct, deci textul pare rămas dintr-un flux mai vechi.
 4. **Copiile de siguranță:** „dispar în cel mult 7 zile” (politică și nota invitaților). Perioada depinde de planul Supabase și de configurarea de pe server; nu e verificabilă din repository.
 5. **„Datele sunt găzduite în Uniunea Europeană”** (`home.footnote`) fără nuanța din politică: Stripe și Cloudflare pot prelucra date și în afara UE.
-6. **Avertismentul „Schiță”** pe paginile legale publice (punctul 4) spune utilizatorilor că textul nu e final.
+6. ~~Avertismentul „Schiță” pe paginile legale publice~~: scos din versiunea `2026-10-11` și din cele următoare; paginile afișează doar versiunea curentă.
 
 ---
 
 ## Ce rămâne de făcut
 
-În ordinea importanței:
+Starea la 2026-12-08: textele legale sunt în forma finală (versiunile `2026-12-08`, fără marcaj „Schiță”; versiunile mai vechi din repository se păstrează doar ca dovadă a acceptărilor și nu se mai afișează). Datele publice ale prestatorului sunt numele, CUI-ul, numărul de înregistrare, sediul și emailul; telefonul nu se mai afișează. Rămân:
 
-1. **Completează datele firmei și adresa de contact (15)** în aplicație (de exemplu într-un footer) și în `terms`/`privacy`; fără ele, trimiterile din texte sunt goale.
-2. **Finalizează textele legale cu un jurist (4, 6, 12)** și scoate marcajul „Schiță” abia după aceea.
-3. **Scrie politica de rambursare și informarea despre retragere (3)**, cu consimțământ expres la plată dacă se renunță la dreptul de retragere.
-4. **Aliniază furnizorii (18.1, 18.2):** o singură listă, aceeași în politică, în nota invitaților și în cod.
-5. **Corectează `organizer.new.step3` (18.3)** și confirmă promisiunea despre copiile de siguranță (18.4).
-6. **Adaugă o secțiune „Cookie-uri” în politică (9)** cu cele două cookie-uri strict necesare.
-7. **Adaugă un footer cu linkuri către termeni, politică și contact (4, 6, 15).** Acum aceste linkuri apar doar lângă formularele de creare; un invitat sau un organizator autentificat nu le găsește.
-8. **Opțional:** link „Sari la conținut”, pagini noi (404, eroare) în `a11y.spec.ts`, un test manual cu cititor de ecran.
+1. **Verificarea juridică** a textelor, mai ales a renunțării la dreptul de retragere (secțiunea 6 din termeni).
+2. **Datele PFA în `web.env`** și restul pașilor din [`pfa-obligatii.md`](pfa-obligatii.md).
+3. **Confirmarea copiilor de siguranță** (18.4): promisiunea „cel mult 7 zile” se schimbă dacă se activează PITR sau o retenție mai lungă.

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Bara de navigare din Administrare: variante</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+  :root { --paper:#f3eee4; --raised:#fbf8f2; --ink:#1b1a17; --muted:#5e584e; --rule:#d6cebf; --accent:#b4441f; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #e4ddd0; color: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif; padding: 32px; }
+  h1 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 34px; margin-bottom: 6px; }
+  .lead { color: var(--muted); max-width: 760px; line-height: 1.5; margin-bottom: 28px; }
+  section { margin-bottom: 40px; }
+  h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px; margin-bottom: 4px; }
+  h2 .tag { font: 600 11px "IBM Plex Sans"; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-left: 10px; vertical-align: middle; }
+  .why { color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 760px; margin-bottom: 12px; }
+  .w { font: 500 11px "IBM Plex Mono"; color: var(--muted); margin: 12px 0 4px; }
+  .frame { background: var(--paper); border: 1px solid var(--rule); overflow: hidden; }
+  .frame.w1280 { width: 1280px; } .frame.w1024 { width: 1024px; }
+  .page { padding: 28px 32px 34px; }
+  .page .t { font-family: Newsreader, serif; font-size: 40px; line-height: 1; letter-spacing: -.01em; }
+  .page .s { color: var(--muted); margin-top: 10px; font-size: 15px; }
+
+  header { border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+  .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .name { font-family: Newsreader, serif; font-size: 24px; letter-spacing: -.01em; }
+  .kicker { font: 600 12px "IBM Plex Sans"; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .left { display: flex; align-items: center; gap: 40px; min-width: 0; }
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+  nav a.on { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 10px; }
+  .right { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+  .email { font-size: 14px; color: var(--muted); max-width: 224px; overflow: hidden; text-overflow: ellipsis; }
+  .btn { border: 1px solid var(--ink); font-size: 14px; font-weight: 500; padding: 0 16px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 2px; background: transparent; color: var(--ink); white-space: nowrap; }
+  .acct { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px; padding: 0 12px; min-height: 40px; }
+  .acct .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 11px "IBM Plex Sans"; display: inline-flex; align-items: center; justify-content: center; }
+  .chev { width: 10px; height: 10px; }
+
+  /* Varianta A: a doua bandă cu file */
+  .tabs { display: flex; gap: 32px; padding: 0 32px; border-top: 1px solid var(--rule); background: var(--raised); }
+  .tabs a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 13px 0 11px; border-bottom: 2px solid transparent; white-space: nowrap; display: inline-flex; gap: 6px; align-items: baseline; }
+  .tabs a.on { color: var(--ink); border-bottom-color: var(--accent); }
+  .tabs .n { font: 500 12px "IBM Plex Mono"; color: var(--accent); }
+
+  /* Varianta B: meniu deschis, ca exemplu */
+  .menu { position: absolute; right: 32px; top: 58px; width: 260px; background: var(--raised); border: 1px solid var(--ink); box-shadow: 0 16px 40px rgb(27 26 23 / .18); border-radius: 2px; padding: 6px 0; z-index: 2; }
+  .menu .who { padding: 10px 16px 12px; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+  .menu a { display: block; padding: 10px 16px; font-size: 14px; color: var(--ink); text-decoration: none; }
+  .menu .sep { border-top: 1px solid var(--rule); margin: 6px 0; }
+  .menu .label { padding: 8px 16px 2px; font: 600 11px "IBM Plex Sans"; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .rel { position: relative; }
+  .pad-menu { height: 250px; }
+</style>
+</head>
+<body>
+<h1>Bara de navigare din Administrare</h1>
+<p class="lead">Acum, pe un singur rând stau: marca cu „Administrare”, cinci linkuri, emailul și „Ieși din cont”. La 1024 px rândul e plin, iar fiecare pagină nouă de administrare l-ar strica. Mai jos: bara de acum și două variante, la 1280 și 1024 px.</p>
+
+<template id="logo"><svg viewBox="0 0 48 48" fill="none"><rect x="3" y="3" width="32" height="32" stroke="currentColor" stroke-width="3"/><path d="M35 13H45V45H13V35" stroke="currentColor" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="#b4441f"/></svg></template>
+
+<section>
+  <h2>Acum</h2>
+  <p class="why">Totul pe un rând: linkurile se înghesuie între marcă și cont, fără niciun grup.</p>
+  <div data-variant="now" data-width="1280"></div>
+  <div data-variant="now" data-width="1024"></div>
+</section>
+
+<section>
+  <h2>Varianta A: două benzi <span class="tag">Recomandată</span></h2>
+  <p class="why">Sus rămân marca și contul, cu emailul și „Ieși din cont” mutate într-un meniu „Cont”. Dedesubt, o bandă cu file pentru paginile de administrare, cu loc pentru încă 2–3 pagini. „Comenzi Krafted” arată câte comenzi sunt de tipărit, ca să le vezi din orice pagină. Bara crește cu 44 px, dar nimic nu se ascunde.</p>
+  <div data-variant="a" data-width="1280"></div>
+  <div data-variant="a" data-width="1024"></div>
+</section>
+
+<section>
+  <h2>Varianta B: un rând, cu grupuri</h2>
+  <p class="why">Bara rămâne de 64 px. Rămân trei linkuri la vedere: Evenimente, Comenzi Krafted și Coduri de reducere. „Opțiuni de păstrare” și „Pachet”, care se schimbă rar, se mută în meniul „Cont”, sub „Setări”, alături de email și „Ieși din cont”. E mai aerisit, dar setările sunt la un clic în plus.</p>
+  <div data-variant="b" data-width="1280"></div>
+  <div data-variant="b" data-width="1024" data-open="1"></div>
+</section>
+
+<script>
+const logo = document.getElementById("logo").innerHTML;
+const brand = `<a class="brand">${logo}<span class="name">Memories</span><span class="kicker">Administrare</span></a>`;
+const links = ["Evenimente", "Opțiuni de păstrare", "Pachet", "Coduri de reducere", "Comenzi Krafted"];
+const chev = `<svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5 5 6.5 8 3.5"/></svg>`;
+const acct = `<span class="acct"><span class="dot">A</span>Cont ${chev}</span>`;
+const page = `<div class="page"><div class="t">Comenzi Krafted</div><div class="s">Cartonașele cu cod QR comandate tipărite de organizatori.</div></div>`;
+const variants = {
+  now: () => `<header><div class="row"><div class="left">${brand}<nav>${links.map((l) => `<a class="${l === "Comenzi Krafted" ? "on" : ""}">${l}</a>`).join("")}</nav></div><div class="right"><span class="email">admin@exemplu.ro</span><span class="btn">Ieși din cont</span></div></div></header>`,
+  a: () => `<header><div class="row">${brand}${acct}</div><div class="tabs">${links.map((l) => `<a class="${l === "Comenzi Krafted" ? "on" : ""}">${l}${l === "Comenzi Krafted" ? ' <span class="n">2</span>' : ""}</a>`).join("")}</div></header>`,
+  b: (open) => `<header class="rel"><div class="row"><div class="left">${brand}<nav>${["Evenimente", "Comenzi Krafted", "Coduri de reducere"].map((l) => `<a class="${l === "Comenzi Krafted" ? "on" : ""}">${l}</a>`).join("")}</nav></div>${acct}</div>${open ? `<div class="menu"><div class="who">admin@exemplu.ro</div><div class="label">Setări</div><a>Opțiuni de păstrare</a><a>Pachet</a><div class="sep"></div><a>Ieși din cont</a></div>` : ""}</header>`,
+};
+for (const el of document.querySelectorAll("[data-variant]")) {
+  const w = el.dataset.width;
+  const open = el.dataset.open === "1";
+  el.innerHTML = `<div class="w">${w} px${open ? " · meniul „Cont” deschis" : ""}</div><div class="frame w${w}">${variants[el.dataset.variant](open)}${open ? '<div class="pad-menu"></div>' : page}</div>`;
+}
+</script>
+</body>
+</html>

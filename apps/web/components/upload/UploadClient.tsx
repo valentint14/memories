@@ -5,6 +5,7 @@ import { reserveUpload, startGuestSession } from "@/lib/actions/guest";
 import { formatBytes, t } from "@/lib/i18n";
 import { UploadQueue, type QueueLimits } from "@/lib/upload/queue";
 import { ui } from "@/lib/ui";
+import "@/lib/card/guest-card.css";
 import { CameraIcon, PlusIcon } from "../ui/icons";
 import { Sheet } from "../ui/Sheet";
 import { FileRow } from "./FileRow";
@@ -21,6 +22,7 @@ export function UploadClient({
   limits,
   initialName = "",
   privacy,
+  seniors = false,
 }: {
   token: string;
   limits: QueueLimits;
@@ -28,6 +30,8 @@ export function UploadClient({
   initialName?: string;
   /** Nota de informare, afișată deasupra butoanelor fixate jos. */
   privacy?: ReactNode;
+  /** Varianta „vârstnici”: butonul principal pulsează discret de două ori, ca să fie găsit. */
+  seniors?: boolean;
 }) {
   const [name, setName] = useState(initialName);
   const nameRef = useRef(name);
@@ -122,11 +126,12 @@ export function UploadClient({
             </span>
           }
         >
-          <ul aria-label={t("guest.filesList")} className="flex flex-col">
+          <ul aria-label={t("guest.filesList")} className="grid grid-cols-2 gap-3">
             {items.map((item) => (
               <FileRow
                 key={item.id}
                 item={item}
+                file={queue.fileOf(item.id)}
                 onRetry={(id) => {
                   queue.retry(id);
                 }}
@@ -134,7 +139,7 @@ export function UploadClient({
             ))}
           </ul>
           <KeepOpenNotice active={queue.hasActiveUploads()} />
-          {summary.inProgress === 0 && <UploadSummary done={summary.done} failed={summary.failed} />}
+          {summary.inProgress === 0 && <UploadSummary done={summary.done} failed={summary.failed} name={name.trim()} />}
         </Sheet>
       )}
 
@@ -142,7 +147,7 @@ export function UploadClient({
 
       {/* Acțiunile principale în treimea de jos a ecranului (FR-036). */}
       <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2.5 border-t border-rule bg-paper px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3.5">
-        <label className={`${ui.buttonPrimaryLarge} focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink`}>
+        <label className={`${ui.buttonPrimaryLarge} ${seniors ? "gc-pulse" : ""} focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink`}>
           <PlusIcon />
           {t("guest.pick")}
           <input

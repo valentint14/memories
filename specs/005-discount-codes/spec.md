@@ -173,6 +173,8 @@ evenimentul și data, iar foaia „Plăți” a evenimentului arată codul și s
 - **FR-013**: Lista codurilor din administrare TREBUIE să arate pentru fiecare cod: felul, tipul și
   valoarea reducerii, nota, data generării, expirarea, starea, numărul de utilizări din maxim și,
   pentru fiecare utilizare, evenimentul, organizatorul și data.
+- **FR-013a**: Lista codurilor TREBUIE să se poată căuta după notă și după cod (fără să conteze
+  diacriticele, majusculele sau cratima din cod); filele de stare numără doar codurile găsite.
 - **FR-014**: Foaia „Plăți” (003/FR-013) TREBUIE să arate, pentru o plată cu cod: prețul întreg,
   reducerea, codul și suma încasată.
 - **FR-015**: Codurile utilizate și legătura lor cu plata TREBUIE păstrate cât se păstrează datele

@@ -71,6 +71,7 @@ export async function applyDiscountForm(_prev: DiscountState, formData: FormData
       fullAmountMinor: o.full_amount_minor,
       discountMinor: o.discount_minor,
       purgeAt: o.purge_at,
+      uploadLastDay: o.upload_last_day,
       included: o.included,
     })),
   };

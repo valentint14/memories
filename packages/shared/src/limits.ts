@@ -30,3 +30,6 @@ export function isAllowedMime(mime: string): mime is AllowedMime {
 export function kindOfMime(mime: AllowedMime): MediaKind {
   return (VIDEO_MIME_TYPES as readonly string[]).includes(mime) ? "video" : "photo";
 }
+
+/** Termenul de livrare al cartonașelor Krafted by AVIFY (006), în zile lucrătoare de la plată. */
+export const PRINT_DELIVERY_WORKING_DAYS = 5;

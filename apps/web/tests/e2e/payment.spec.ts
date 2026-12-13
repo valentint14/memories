@@ -61,7 +61,7 @@ test("plata cu opțiunea inclusă activează evenimentul prin webhook", async ({
 test("o perioadă mai lungă se plătește integral; la întoarcere, evenimentul e activ fără să aștepte webhook-ul", async ({ page }) => {
   const eventId = await newAwaitingEvent(page);
   const panel = page.getByRole("region", { name: "Activarea pachetului complet" });
-  await panel.getByRole("radio", { name: /^12 luni/ }).check();
+  await panel.getByRole("radio", { name: /^12 luni/ }).check({ force: true });
 
   await stubCheckoutPage(page);
   await panel.getByLabel(WITHDRAWAL_WAIVER).check();

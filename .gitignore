@@ -31,3 +31,9 @@ fixtures/media/big-50mb.jpg
 # Secretele serverului (deploy/*.env.example rămân în repository)
 deploy/.env
 deploy/*.env
+
+# Marketingul (planul, calendarul, fișele și sursele postărilor, fișierele media) stă în
+# repo-ul privat memories-media, nu aici.
+marketing/
+
+__pycache__/

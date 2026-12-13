@@ -76,3 +76,60 @@ export async function expireCheckoutSession(stripe: Stripe, sessionId: string): 
     throw error;
   }
 }
+
+/** Comanda de cartonașe tipărite de Krafted by AVIFY (006). */
+export interface PrintCheckoutInput {
+  orderId: string;
+  eventId: string;
+  eventName: string;
+  organizerEmail: string;
+  quantity: number;
+  formatLabel: string;
+  amountMinor: number;
+  expiresAt: string;
+  appUrl: string;
+}
+
+/**
+ * Sesiunea Checkout a unei comenzi Krafted: același cont și aceeași facturare ca plata evenimentului,
+ * cu `purpose = print_order`, după care webhook-ul o trimite la `complete_print_order`. Întoarcerea
+ * vine în pagina cartonașului.
+ */
+export function printCheckoutSessionParams(input: PrintCheckoutInput): Stripe.Checkout.SessionCreateParams {
+  const metadata: Record<string, string> = { print_order_id: input.orderId, event_id: input.eventId, purpose: "print_order" };
+  const pageUrl = new URL(`/events/${input.eventId}/cartonas`, input.appUrl).toString();
+  return {
+    mode: "payment",
+    managed_payments: { enabled: false },
+    line_items: [
+      {
+        quantity: 1,
+        price_data: {
+          currency: "ron",
+          unit_amount: input.amountMinor,
+          product_data: {
+            name: `Krafted by AVIFY — ${String(input.quantity)} cartonașe cu cod QR (${input.formatLabel})`,
+            description: `${input.eventName} · tipar, împachetat și transport`,
+          },
+        },
+      },
+    ],
+    customer_email: input.organizerEmail,
+    billing_address_collection: "required",
+    tax_id_collection: { enabled: true },
+    payment_intent_data: { receipt_email: input.organizerEmail, metadata },
+    metadata,
+    expires_at: Math.floor(Date.parse(input.expiresAt) / 1000),
+    locale: "ro",
+    success_url: `${pageUrl}?comanda={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${pageUrl}?comanda=anulata`,
+  };
+}
+
+export async function createPrintCheckoutSession(stripe: Stripe, input: PrintCheckoutInput): Promise<{ id: string; url: string }> {
+  const session = await stripe.checkout.sessions.create(printCheckoutSessionParams(input), {
+    idempotencyKey: `print-checkout-${input.orderId}`,
+  });
+  if (session.url === null) throw new Error("Stripe nu a întors URL-ul sesiunii");
+  return { id: session.id, url: session.url };
+}

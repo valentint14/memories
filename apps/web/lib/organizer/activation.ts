@@ -12,6 +12,8 @@ export interface ActivationOption {
   fullAmountMinor: number;
   discountMinor: number;
   purgeAt: string;
+  /** Ultima zi în care invitații pot încărca, după opțiunea aleasă (data evenimentului + zilele opțiunii). */
+  uploadLastDay: string;
   included: boolean;
 }
 
@@ -49,6 +51,7 @@ export async function activationInfo(eventId: string): Promise<ActivationInfo> {
       fullAmountMinor: o.amount_minor,
       discountMinor: 0,
       purgeAt: o.purge_at,
+      uploadLastDay: o.upload_last_day,
       included: o.included,
     })),
     payment: last ? { status: last.status, purpose: last.purpose, paidAt: last.paid_at } : null,

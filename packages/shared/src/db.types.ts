@@ -34,6 +34,78 @@ export type Database = {
   }
   public: {
     Tables: {
+      activation_reminder_links: {
+        Row: {
+          event_id: string
+          stopped_at: string | null
+          token: string
+        }
+        Insert: {
+          event_id: string
+          stopped_at?: string | null
+          token?: string
+        }
+        Update: {
+          event_id?: string
+          stopped_at?: string | null
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activation_reminder_links_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "activation_reminder_links_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "organizer_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      activation_reminders: {
+        Row: {
+          enqueued_at: string
+          event_id: string
+          failed_at: string | null
+          kind: Database["public"]["Enums"]["activation_reminder_kind"]
+          sent_at: string | null
+        }
+        Insert: {
+          enqueued_at?: string
+          event_id: string
+          failed_at?: string | null
+          kind: Database["public"]["Enums"]["activation_reminder_kind"]
+          sent_at?: string | null
+        }
+        Update: {
+          enqueued_at?: string
+          event_id?: string
+          failed_at?: string | null
+          kind?: Database["public"]["Enums"]["activation_reminder_kind"]
+          sent_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activation_reminders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "activation_reminders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "organizer_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       activation_requests: {
         Row: {
           event_id: string
@@ -199,6 +271,24 @@ export type Database = {
           },
         ]
       }
+      client_invitations: {
+        Row: {
+          email: string
+          invited_at: string
+          invited_by: string | null
+        }
+        Insert: {
+          email: string
+          invited_at?: string
+          invited_by?: string | null
+        }
+        Update: {
+          email?: string
+          invited_at?: string
+          invited_by?: string | null
+        }
+        Relationships: []
+      }
       discount_applications: {
         Row: {
           applied_at: string
@@ -283,6 +373,42 @@ export type Database = {
           note?: string | null
         }
         Relationships: []
+      }
+      event_card_designs: {
+        Row: {
+          background: string
+          design: Json
+          event_id: string
+          updated_at: string
+        }
+        Insert: {
+          background: string
+          design: Json
+          event_id: string
+          updated_at?: string
+        }
+        Update: {
+          background?: string
+          design?: Json
+          event_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_card_designs_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_card_designs_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "organizer_events"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       event_retention_changes: {
         Row: {
@@ -884,6 +1010,156 @@ export type Database = {
         }
         Relationships: []
       }
+      print_orders: {
+        Row: {
+          amount_minor: number
+          background: string
+          billing_address: Json | null
+          billing_company: string | null
+          billing_name: string | null
+          billing_tax_id: string | null
+          card_format: string
+          checkout_url: string | null
+          cream_minor: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          design: Json
+          disputed_at: string | null
+          event_id: string | null
+          event_name: string | null
+          expires_at: string
+          extra_minor: number
+          id: string
+          included_quantity: number
+          organizer_email: string | null
+          paid_at: string | null
+          personalized_ack_at: string
+          quantity: number
+          refund_reason: string | null
+          refunded_at: string | null
+          refunded_minor: number
+          ship_address: string | null
+          ship_city: string | null
+          ship_county: string | null
+          ship_name: string | null
+          ship_notes: string | null
+          ship_phone: string | null
+          ship_postal_code: string | null
+          shipped_at: string | null
+          shipping_erased_at: string | null
+          shipping_minor: number
+          status: Database["public"]["Enums"]["print_order_status"]
+          stripe_payment_intent_id: string | null
+          stripe_session_id: string | null
+          tracking: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount_minor: number
+          background: string
+          billing_address?: Json | null
+          billing_company?: string | null
+          billing_name?: string | null
+          billing_tax_id?: string | null
+          card_format: string
+          checkout_url?: string | null
+          cream_minor: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          design: Json
+          disputed_at?: string | null
+          event_id?: string | null
+          event_name?: string | null
+          expires_at: string
+          extra_minor: number
+          id?: string
+          included_quantity: number
+          organizer_email?: string | null
+          paid_at?: string | null
+          personalized_ack_at: string
+          quantity: number
+          refund_reason?: string | null
+          refunded_at?: string | null
+          refunded_minor?: number
+          ship_address?: string | null
+          ship_city?: string | null
+          ship_county?: string | null
+          ship_name?: string | null
+          ship_notes?: string | null
+          ship_phone?: string | null
+          ship_postal_code?: string | null
+          shipped_at?: string | null
+          shipping_erased_at?: string | null
+          shipping_minor: number
+          status?: Database["public"]["Enums"]["print_order_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          tracking?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_minor?: number
+          background?: string
+          billing_address?: Json | null
+          billing_company?: string | null
+          billing_name?: string | null
+          billing_tax_id?: string | null
+          card_format?: string
+          checkout_url?: string | null
+          cream_minor?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          design?: Json
+          disputed_at?: string | null
+          event_id?: string | null
+          event_name?: string | null
+          expires_at?: string
+          extra_minor?: number
+          id?: string
+          included_quantity?: number
+          organizer_email?: string | null
+          paid_at?: string | null
+          personalized_ack_at?: string
+          quantity?: number
+          refund_reason?: string | null
+          refunded_at?: string | null
+          refunded_minor?: number
+          ship_address?: string | null
+          ship_city?: string | null
+          ship_county?: string | null
+          ship_name?: string | null
+          ship_notes?: string | null
+          ship_phone?: string | null
+          ship_postal_code?: string | null
+          shipped_at?: string | null
+          shipping_erased_at?: string | null
+          shipping_minor?: number
+          status?: Database["public"]["Enums"]["print_order_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          tracking?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "print_orders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "print_orders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "organizer_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rate_limit_counters: {
         Row: {
           bucket_key: string
@@ -1123,6 +1399,10 @@ export type Database = {
       }
     }
     Functions: {
+      accept_legal_documents: {
+        Args: { p_privacy_version: string; p_terms_version: string }
+        Returns: undefined
+      }
       activate_event: {
         Args: {
           p_event_id: string
@@ -1144,6 +1424,14 @@ export type Database = {
           option_id: string
           purge_at: string
           surcharge_minor: number
+          upload_last_day: string
+        }[]
+      }
+      activation_reminders_preview: {
+        Args: { p_token: string }
+        Returns: {
+          event_name: string
+          stopped: boolean
         }[]
       }
       admin_discount_codes: {
@@ -1173,6 +1461,14 @@ export type Database = {
         }[]
       }
       admin_event_token: { Args: { p_event_id: string }; Returns: string }
+      admin_invite_organizer: {
+        Args: { p_event_id: string; p_notify?: boolean }
+        Returns: undefined
+      }
+      admin_ship_print_order: {
+        Args: { p_order_id: string; p_tracking: string }
+        Returns: undefined
+      }
       admin_update_pending_event: {
         Args: { p_event_date: string; p_event_id: string; p_name: string }
         Returns: undefined
@@ -1193,6 +1489,14 @@ export type Database = {
         Args: {
           p_checkout_url: string
           p_payment_id: string
+          p_session_id: string
+        }
+        Returns: undefined
+      }
+      attach_print_checkout: {
+        Args: {
+          p_checkout_url: string
+          p_order_id: string
           p_session_id: string
         }
         Returns: undefined
@@ -1234,6 +1538,17 @@ export type Database = {
         Returns: undefined
       }
       complete_payment: {
+        Args: {
+          p_billing: Json
+          p_payment_intent_id: string
+          p_session_id: string
+        }
+        Returns: {
+          event_id: string
+          outcome: string
+        }[]
+      }
+      complete_print_order: {
         Args: {
           p_billing: Json
           p_payment_intent_id: string
@@ -1299,10 +1614,16 @@ export type Database = {
           months: number
           option_id: string
           purge_at: string
+          upload_last_day: string
         }[]
       }
       enqueue_activation_notices: { Args: { p_now?: string }; Returns: number }
+      enqueue_activation_reminders: {
+        Args: { p_now?: string }
+        Returns: number
+      }
       enqueue_retention_notices: { Args: { p_now?: string }; Returns: number }
+      erase_print_shipping: { Args: { p_now?: string }; Returns: number }
       event_organizer_email: { Args: { p_event_id: string }; Returns: string }
       event_slug: { Args: { p_name: string }; Returns: string }
       expire_archives: { Args: never; Returns: number }
@@ -1312,7 +1633,13 @@ export type Database = {
         Args: { p_payment_id: string }
         Returns: undefined
       }
+      expire_print_order: { Args: { p_session_id: string }; Returns: undefined }
+      expire_print_order_by_id: {
+        Args: { p_order_id: string }
+        Returns: undefined
+      }
       expire_stale_payments: { Args: never; Returns: number }
+      expire_stale_print_orders: { Args: never; Returns: undefined }
       extend_retention: {
         Args: {
           p_event_id: string
@@ -1325,6 +1652,7 @@ export type Database = {
         }[]
       }
       fail_payment: { Args: { p_session_id: string }; Returns: undefined }
+      fail_print_order: { Args: { p_session_id: string }; Returns: undefined }
       finalize_media_deletion: {
         Args: { p_media_ids: string[] }
         Returns: number
@@ -1412,7 +1740,16 @@ export type Database = {
       }
       new_event_token: { Args: { p_name: string }; Returns: string }
       normalize_discount_code: { Args: { p_code: string }; Returns: string }
+      organizer_card_design: {
+        Args: { p_event_id: string }
+        Returns: {
+          background: string
+          design: Json
+          updated_at: string
+        }[]
+      }
       organizer_event_token: { Args: { p_event_id: string }; Returns: string }
+      organizer_must_accept_terms: { Args: never; Returns: boolean }
       organizer_needs_terms: { Args: never; Returns: boolean }
       organizer_owns_active_event: {
         Args: { p_object_name: string }
@@ -1425,6 +1762,20 @@ export type Database = {
           purpose: Database["public"]["Enums"]["payment_purpose"]
           status: Database["public"]["Enums"]["payment_status"]
           updated_at: string
+        }[]
+      }
+      organizer_print_order: {
+        Args: { p_event_id: string }
+        Returns: {
+          amount_minor: number
+          background: string
+          card_format: string
+          created_at: string
+          paid_at: string
+          quantity: number
+          shipped_at: string
+          status: Database["public"]["Enums"]["print_order_status"]
+          tracking: string
         }[]
       }
       organizer_status_history: {
@@ -1456,6 +1807,33 @@ export type Database = {
           replaced_session_id: string
           reuse_url: string
         }[]
+      }
+      prepare_print_order: {
+        Args: {
+          p_background: string
+          p_design: Json
+          p_event_id: string
+          p_expected_amount_minor: number
+          p_format: string
+          p_personalized_ack: boolean
+          p_quantity: number
+          p_shipping: Json
+        }
+        Returns: {
+          amount_minor: number
+          expires_at: string
+          order_id: string
+          replaced_session_id: string
+        }[]
+      }
+      print_design_valid: { Args: { p: Json }; Returns: boolean }
+      print_included_cards: {
+        Args: { p_retention_months: number }
+        Returns: number
+      }
+      print_order_amount: {
+        Args: { p_cream: boolean; p_included: number; p_quantity: number }
+        Returns: number
       }
       purge_auth_requests: { Args: { p_now?: string }; Returns: number }
       purge_payment_noise: { Args: never; Returns: undefined }
@@ -1494,6 +1872,18 @@ export type Database = {
       register_failed_code: {
         Args: { p_request_id: string }
         Returns: Database["public"]["Enums"]["auth_request_status"]
+      }
+      register_print_dispute: {
+        Args: { p_payment_intent_id: string }
+        Returns: string
+      }
+      register_print_refund: {
+        Args: {
+          p_payment_intent_id: string
+          p_refunded_at: string
+          p_refunded_minor: number
+        }
+        Returns: string
       }
       register_refund: {
         Args: {
@@ -1567,10 +1957,15 @@ export type Database = {
           surcharge_minor: number
         }[]
       }
+      save_event_card_design: {
+        Args: { p_background: string; p_design: Json; p_event_id: string }
+        Returns: undefined
+      }
       start_guest_session: {
         Args: { p_display_name?: string; p_ip_hash: string; p_token: string }
         Returns: string
       }
+      stop_activation_reminders: { Args: { p_token: string }; Returns: boolean }
       suspend_event: {
         Args: { p_event_id: string; p_reason: string }
         Returns: undefined
@@ -1591,8 +1986,13 @@ export type Database = {
         Args: { p_display_name?: string; p_session_id: string; p_token: string }
         Returns: undefined
       }
+      upload_last_day: {
+        Args: { p_activated_on: string; p_event_date: string; p_months: number }
+        Returns: string
+      }
     }
     Enums: {
+      activation_reminder_kind: "after_creation" | "before_event"
       archive_status: "pending" | "building" | "ready" | "failed" | "expired"
       auth_request_purpose: "create" | "login"
       auth_request_status: "pending" | "used" | "invalidated"
@@ -1620,6 +2020,13 @@ export type Database = {
       notice_threshold: "30d" | "7d" | "1d" | "activation_7d"
       payment_purpose: "activation" | "retention_extension"
       payment_status: "open" | "paid" | "failed" | "expired" | "refund_due"
+      print_order_status:
+        | "open"
+        | "paid"
+        | "shipped"
+        | "failed"
+        | "expired"
+        | "refund_due"
       retention_actor: "admin" | "organizer" | "system" | "payment"
       status_change_source: "organizer" | "admin" | "system" | "payment"
     }
@@ -1752,6 +2159,7 @@ export const Constants = {
   },
   public: {
     Enums: {
+      activation_reminder_kind: ["after_creation", "before_event"],
       archive_status: ["pending", "building", "ready", "failed", "expired"],
       auth_request_purpose: ["create", "login"],
       auth_request_status: ["pending", "used", "invalidated"],
@@ -1781,6 +2189,14 @@ export const Constants = {
       notice_threshold: ["30d", "7d", "1d", "activation_7d"],
       payment_purpose: ["activation", "retention_extension"],
       payment_status: ["open", "paid", "failed", "expired", "refund_due"],
+      print_order_status: [
+        "open",
+        "paid",
+        "shipped",
+        "failed",
+        "expired",
+        "refund_due",
+      ],
       retention_actor: ["admin", "organizer", "system", "payment"],
       status_change_source: ["organizer", "admin", "system", "payment"],
     },

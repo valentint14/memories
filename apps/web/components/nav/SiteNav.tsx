@@ -2,16 +2,32 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button, Dialog, DialogTrigger, Modal, ModalOverlay } from "react-aria-components";
+import { Button, Dialog, DialogTrigger, Modal, ModalOverlay, Popover } from "react-aria-components";
 import { signOut } from "@/lib/actions/auth";
 import { t } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
-import { CloseIcon, MenuIcon } from "../ui/icons";
-import { capTrim, Wordmark } from "../ui/Wordmark";
+import { ChevronDownIcon, CloseIcon, MenuIcon } from "../ui/icons";
+import { Wordmark } from "../ui/Wordmark";
+import { ADMIN_HOME } from "./links";
 
 export interface NavLink {
   href: string;
   label: string;
+  /** Un număr lângă link (ex. comenzile de tipărit) și textul lui pentru cititoarele de ecran. */
+  count?: { value: number; label: string } | undefined;
+}
+
+/** Numărul de lângă un link: vizibil în teracotă, citit ca text întreg. */
+function LinkCount({ count }: { count: NavLink["count"] }) {
+  if (count === undefined || count.value === 0) return null;
+  return (
+    <>
+      <span aria-hidden="true" className={`${ui.data} text-xs text-accent`}>
+        {count.value}
+      </span>
+      <span className="sr-only">{`, ${count.label}`}</span>
+    </>
+  );
 }
 
 /** Linkul paginii curente: cel mai lung href care se potrivește („/events/new” bate „/events”). */
@@ -41,6 +57,51 @@ export function NavLinks({ links, label }: { links: NavLink[]; label: string }) 
   );
 }
 
+/**
+ * A doua bandă a barei din administrare, pe ecrane late: o filă pentru fiecare pagină, cea curentă
+ * în cerneală, cu linie teracotă dedesubt. Pe ecrane înguste banda se derulează orizontal.
+ */
+export function NavTabs({ links, label }: { links: NavLink[]; label: string }) {
+  const active = activeHref(links, usePathname());
+  return (
+    <nav aria-label={label} className="flex gap-8 overflow-x-auto">
+      {links.map((l) => (
+        <Link
+          key={l.href}
+          href={l.href}
+          aria-current={l.href === active ? "page" : undefined}
+          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 pt-0.5 text-sm font-medium whitespace-nowrap no-underline ${
+            l.href === active ? "border-accent text-ink" : "border-transparent text-ink-muted hover:text-ink"
+          }`}
+        >
+          {l.label}
+          <LinkCount count={l.count} />
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** Meniul „Cont” din bara de sus, pe ecrane late: emailul și „Ieși din cont”. */
+export function AccountMenu({ email }: { email: string | null }) {
+  return (
+    <DialogTrigger>
+      <Button className={`${ui.buttonSecondaryCompact} px-3.5`}>
+        {t("nav.account")}
+        <ChevronDownIcon className="size-3.5" />
+      </Button>
+      <Popover placement="bottom end" offset={8} className="w-72 rounded-xs border border-ink bg-paper-raised shadow-dialog">
+        <Dialog aria-label={t("nav.account")} className="flex flex-col outline-none">
+          {email !== null && <p className="border-b border-rule px-4 py-3 text-sm break-all text-ink-muted">{email}</p>}
+          <div className="p-3">
+            <SignOutButton className={`${ui.buttonSecondaryCompact} w-full`} />
+          </div>
+        </Dialog>
+      </Popover>
+    </DialogTrigger>
+  );
+}
+
 /** „Ieși din cont”: formular simplu către acțiunea de server. */
 export function SignOutButton({ className }: { className: string }) {
   return (
@@ -53,13 +114,20 @@ export function SignOutButton({ className }: { className: string }) {
 }
 
 /** Acțiunea din dreapta pe paginile publice; pe paginile de autentificare nu apare nimic. */
-export function PublicAction({ signedIn }: { signedIn: boolean }) {
+export function PublicAction({ signedIn, adminLabel }: { signedIn: boolean; adminLabel: string | null }) {
   const pathname = usePathname();
   if (pathname.startsWith("/login") || pathname.startsWith("/auth")) return null;
   return signedIn ? (
-    <Link href="/events" className={`${ui.link} text-sm`}>
-      {t("organizer.myEvents")}
-    </Link>
+    <div className="flex items-center gap-5 text-sm">
+      {adminLabel !== null && (
+        <Link href={ADMIN_HOME} className={ui.link}>
+          {adminLabel}
+        </Link>
+      )}
+      <Link href="/events" className={ui.link}>
+        {t("organizer.myEvents")}
+      </Link>
+    </div>
   ) : (
     <p className="text-sm text-ink-muted">
       <span className="hidden sm:inline">{t("home.haveAccount")} </span>
@@ -71,8 +139,9 @@ export function PublicAction({ signedIn }: { signedIn: boolean }) {
 }
 
 /**
- * Meniul de pe telefon: o foaie care coboară de sus, cu linkurile mari, numerotate ca pașii de pe
- * pagina principală, și contul dedesubt.
+ * Meniul de pe telefon: o foaie care coboară de sus, cu linkurile numerotate ca pașii de pe pagina
+ * principală, și contul dedesubt. `compact` (administrarea, cu mai multe pagini): rânduri joase și
+ * contul pe un singur rând, ca meniul să nu acopere tot ecranul.
  */
 export function MobileMenu({
   links,
@@ -80,12 +149,14 @@ export function MobileMenu({
   email,
   wordmarkHref,
   kicker,
+  compact = false,
 }: {
   links: NavLink[];
   label: string;
   email: string | null;
   wordmarkHref: string;
   kicker?: string | undefined;
+  compact?: boolean;
 }) {
   const active = activeHref(links, usePathname());
   return (
@@ -98,12 +169,9 @@ export function MobileMenu({
         <Modal className="absolute inset-x-0 top-0 max-h-dvh overflow-y-auto border-b border-ink bg-paper">
           <Dialog aria-label={label} className="outline-none">
             {({ close }) => (
-              <div className="flex flex-col px-4 pb-6">
+              <div className={`flex flex-col px-4 ${compact ? "pb-4" : "pb-6"}`}>
                 <div className="flex h-16 items-center justify-between gap-4">
-                  <span className="flex items-baseline gap-3">
-                    <Wordmark href={wordmarkHref} trim />
-                    {kicker !== undefined && <span className={`${ui.kicker} ${capTrim} block text-accent`}>{kicker}</span>}
-                  </span>
+                  <Wordmark href={wordmarkHref} trim kicker={kicker} />
                   <Button
                     onPress={close}
                     aria-label={t("nav.closeMenu")}
@@ -121,21 +189,28 @@ export function MobileMenu({
                           href={l.href}
                           onClick={close}
                           aria-current={l.href === active ? "page" : undefined}
-                          className="flex min-h-16 items-baseline gap-5 py-4 no-underline"
+                          className={`flex items-baseline no-underline ${compact ? "min-h-12 gap-4 py-3" : "min-h-16 gap-5 py-4"}`}
                         >
-                          <span className={`${ui.data} text-sm ${l.href === active ? "text-accent" : "text-ink-muted"}`}>
+                          <span className={`${ui.data} ${compact ? "text-xs" : "text-sm"} ${l.href === active ? "text-accent" : "text-ink-muted"}`}>
                             {String(i + 1).padStart(2, "0")}
                           </span>
-                          <span className={`font-serif text-3xl leading-tight ${l.href === active ? "text-ink" : "text-ink-muted"}`}>
+                          <span className={`font-serif leading-tight ${compact ? "text-xl" : "text-3xl"} ${l.href === active ? "text-ink" : "text-ink-muted"}`}>
                             {l.label}
                           </span>
+                          <LinkCount count={l.count} />
                         </Link>
                       </li>
                     ))}
                   </ol>
                 </nav>
 
-                {email !== null && (
+                {email !== null && compact && (
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <p className="min-w-0 truncate text-sm text-ink-muted">{email}</p>
+                    <SignOutButton className={`${ui.buttonSecondaryCompact} shrink-0`} />
+                  </div>
+                )}
+                {email !== null && !compact && (
                   <div className="mt-8 flex flex-col gap-3">
                     <p className={`${ui.kicker} text-ink-muted`}>{t("nav.account")}</p>
                     <p className="text-sm break-all">{email}</p>

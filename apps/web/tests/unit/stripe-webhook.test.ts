@@ -17,6 +17,11 @@ function db(overrides: Partial<WebhookDb> = {}): WebhookDb {
     expirePayment: vi.fn().mockResolvedValue(undefined),
     registerDispute: vi.fn().mockResolvedValue("suspended"),
     registerRefund: vi.fn().mockResolvedValue("partial"),
+    completePrintOrder: vi.fn().mockResolvedValue("print_paid"),
+    failPrintOrder: vi.fn().mockResolvedValue(undefined),
+    expirePrintOrder: vi.fn().mockResolvedValue(undefined),
+    registerPrintDispute: vi.fn().mockResolvedValue("print_disputed"),
+    registerPrintRefund: vi.fn().mockResolvedValue("print_refunded"),
     ...overrides,
   };
 }
@@ -182,5 +187,46 @@ describe("rambursarea (004)", () => {
       expect(deps.finishEvent).toHaveBeenCalledWith(id, "ignored");
     }
     expect(deps.registerRefund).not.toHaveBeenCalled();
+  });
+});
+
+describe("comenzile Krafted (006)", () => {
+  const printSession = {
+    ...session,
+    id: "cs_test_print",
+    metadata: { print_order_id: "33333333-3333-4333-8333-333333333333", event_id: "22222222-2222-4222-8222-222222222222", purpose: "print_order" },
+  };
+
+  it("checkout.session.completed cu `purpose = print_order` → complete_print_order, nu complete_payment", async () => {
+    const id = "evt_print_completed";
+    await handleWebhookRequest(signed(event("checkout.session.completed", printSession, id)), { secret: SECRET, stripe, db: deps });
+    expect(deps.completePrintOrder).toHaveBeenCalledWith("cs_test_print", "pi_1", expect.objectContaining({ name: "Ana Pop" }));
+    expect(deps.completePayment).not.toHaveBeenCalled();
+    expect(deps.finishEvent).toHaveBeenCalledWith(id, "print_paid");
+  });
+
+  it("eșecul și expirarea unei comenzi ajung la funcțiile comenzii", async () => {
+    await handleWebhookRequest(signed(event("checkout.session.async_payment_failed", printSession)), { secret: SECRET, stripe, db: deps });
+    await handleWebhookRequest(signed(event("checkout.session.expired", printSession)), { secret: SECRET, stripe, db: deps });
+    expect(deps.failPrintOrder).toHaveBeenCalledWith("cs_test_print");
+    expect(deps.expirePrintOrder).toHaveBeenCalledWith("cs_test_print");
+    expect(deps.failPayment).not.toHaveBeenCalled();
+    expect(deps.expirePayment).not.toHaveBeenCalled();
+  });
+
+  it("rambursarea și contestația necunoscute plăților se încearcă pe comenzi", async () => {
+    deps = db({ registerRefund: vi.fn().mockResolvedValue("ignored"), registerDispute: vi.fn().mockResolvedValue("ignored") });
+    const refund = "evt_print_refund";
+    const charge = { id: "ch_2", object: "charge", payment_intent: "pi_2", amount: 3_000, amount_refunded: 3_000, currency: "ron", refunded: true };
+    await handleWebhookRequest(signed(event("charge.refunded", charge, refund)), { secret: SECRET, stripe, db: deps });
+    expect(deps.registerPrintRefund).toHaveBeenCalledWith("pi_2", 3_000, new Date(1_000).toISOString());
+    expect(deps.finishEvent).toHaveBeenCalledWith(refund, "print_refunded");
+    const dispute = "evt_print_dispute";
+    await handleWebhookRequest(
+      signed(event("charge.dispute.created", { id: "dp_2", object: "dispute", payment_intent: "pi_2", charge: "ch_2" }, dispute)),
+      { secret: SECRET, stripe, db: deps },
+    );
+    expect(deps.registerPrintDispute).toHaveBeenCalledWith("pi_2");
+    expect(deps.finishEvent).toHaveBeenCalledWith(dispute, "print_disputed");
   });
 });

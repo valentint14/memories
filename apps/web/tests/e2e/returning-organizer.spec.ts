@@ -29,6 +29,21 @@ test("vede evenimentele create de administrator și pe cele self-service, cu sta
   await expect(ownCard).toContainText("În așteptarea activării");
 });
 
+test("fără evenimente, pe ecrane sub desktop, mesajul e ultimul bloc din pagină, fără gol dedesubt", async ({ page }) => {
+  const viewport = page.viewportSize();
+  test.skip(viewport === null || viewport.width >= 1024, "pe desktop, sub mesaj stă foaia „Eveniment nou”");
+  await loginWithMagicLink(page, await createOrganizer());
+  await gotoHydrated(page, "/events");
+
+  const notice = page.getByText("Nu ai încă evenimente asociate acestei adrese de email.");
+  await expect(notice).toBeVisible();
+  const noticeBox = await notice.boundingBox();
+  const mainBox = await page.locator("main").boundingBox();
+  if (noticeBox === null || mainBox === null) throw new Error("fără dimensiuni");
+  // Sub mesaj rămâne doar marginea paginii (cel mult 40 px), nu și distanța unei liste ascunse.
+  expect(mainBox.y + mainBox.height - (noticeBox.y + noticeBox.height)).toBeLessThanOrEqual(41);
+});
+
 test("creează din cont fără email; la limită primește mesajul explicativ", async ({ page }) => {
   const email = await createOrganizer();
   await loginWithMagicLink(page, email);
@@ -70,4 +85,17 @@ test("pe pagina principală, organizatorul autentificat creează direct în cont
 test("administratorul se autentifică cu cod și trece prin al doilea factor", async ({ page }) => {
   await loginAsNewAdmin(page, await createAdmin());
   await expect(page).toHaveURL(/\/admin\/events$/);
+});
+
+test("administratorul autentificat are un link spre panou în bara paginii principale; organizatorul nu", async ({ page }) => {
+  await loginAsNewAdmin(page, await createAdmin());
+  await gotoHydrated(page, "/");
+  await page.getByRole("link", { name: "Panou administrare" }).click();
+  await expect(page).toHaveURL(/\/admin\/events$/);
+
+  await page.context().clearCookies();
+  await loginWithMagicLink(page, await createOrganizer());
+  await gotoHydrated(page, "/");
+  await expect(page.getByRole("link", { name: "Evenimentele mele" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Panou administrare" })).toHaveCount(0);
 });

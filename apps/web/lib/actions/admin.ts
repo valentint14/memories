@@ -45,7 +45,11 @@ async function uploadUrlOf(eventId: string): Promise<string> {
   return new URL(`/e/${data ?? ""}`, serverEnv.appUrl).toString();
 }
 
-export async function createEvent(input: EventInput): Promise<ActionResult<SavedEvent>> {
+/**
+ * Creează evenimentul unui client. Clientul e înregistrat ca invitat (trebuie să accepte termenii la
+ * prima intrare în zona lui) și, dacă `notifyOrganizer`, primește un email cu evenimentul.
+ */
+export async function createEvent(input: EventInput, options: { notifyOrganizer: boolean }): Promise<ActionResult<SavedEvent>> {
   return runAction(eventInputSchema, input, async (data) => {
     const supabase = await requireAdmin();
     await ensureOrganizerUser(data.organizerEmail);
@@ -56,6 +60,11 @@ export async function createEvent(input: EventInput): Promise<ActionResult<Saved
       .single();
     throwIfDbError(error);
     if (!row) throw new ActionError("INTERNAL");
+    const { error: inviteError } = await supabase.rpc("admin_invite_organizer", {
+      p_event_id: row.id,
+      p_notify: options.notifyOrganizer,
+    });
+    throwIfDbError(inviteError);
     revalidatePath("/admin/events");
     return {
       eventId: row.id,

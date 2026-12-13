@@ -10,15 +10,15 @@ async function expire(eventId: string, expiredAt: Date): Promise<void> {
 }
 
 describe("anonymize_expired_events (FR-047)", () => {
-  it("anonimizează doar evenimentele expirate de peste 3 ani, o singură dată", async () => {
+  it("anonimizează doar evenimentele expirate de peste 5 ani, o singură dată", async () => {
     const email = randomEmail("org");
     const userId = await createUser(email);
     const old = await createTestEvent({ organizerEmail: email, basePriceMinor: 29_900 });
     const recent = await createTestEvent({ organizerEmail: randomEmail("org") });
     const now = new Date();
-    // 3 ani calendaristici includ un an bisect: câteva zile de marjă față de prag.
-    await expire(old.id, new Date(now.getTime() - 3 * YEAR - 5 * 86_400_000));
-    await expire(recent.id, new Date(now.getTime() - 2 * YEAR));
+    // 5 ani calendaristici includ unul-doi ani bisecți: câteva zile de marjă față de prag.
+    await expire(old.id, new Date(now.getTime() - 5 * YEAR - 10 * 86_400_000));
+    await expire(recent.id, new Date(now.getTime() - 4 * YEAR));
     await sql("update public.event_retention_changes set actor_user_id = $2 where event_id = $1", [old.id, userId]);
 
     await sql("select public.anonymize_expired_events($1)", [now]);

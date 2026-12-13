@@ -1,4 +1,7 @@
 import "server-only";
+import { defaultGuestDesign, type GuestCardDesign } from "../card/guest-card";
+import { formatDate } from "../i18n";
+import { cardDesignSchema } from "../validation/card";
 import { adminSupabase } from "../supabase/admin";
 import { EVENT_TOKEN } from "./token";
 
@@ -68,4 +71,17 @@ export async function guestSessionName(eventId: string, sessionId: string | unde
     .eq("event_id", eventId)
     .maybeSingle();
   return data?.display_name ?? "";
+}
+
+/**
+ * Designul cartonașului salvat pentru pagina invitaților (006: FR-020); fără design salvat, varianta
+ * Clasic cu numele și data evenimentului.
+ */
+export async function guestCardDesign(eventId: string | null, name: string, eventDate: string | null): Promise<GuestCardDesign> {
+  const fallback = defaultGuestDesign(name, eventDate === null ? "" : formatDate(eventDate));
+  if (eventId === null) return fallback;
+  const { data } = await adminSupabase().from("event_card_designs").select("design, background").eq("event_id", eventId).maybeSingle();
+  const parsed = cardDesignSchema.safeParse(data?.design);
+  if (!data || !parsed.success) return fallback;
+  return { design: parsed.data, background: data.background === "crem" ? "crem" : "alb" };
 }

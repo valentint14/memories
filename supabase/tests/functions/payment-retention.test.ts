@@ -16,7 +16,7 @@ describe("anonimizarea plăților odată cu evenimentul (001/FR-047)", () => {
               billing_address = '{"city":"Cluj"}', stripe_payment_intent_id = 'pi_anon_' || id where id = $1`,
       [paymentId],
     );
-    await sql("update public.events set status = 'expired', expired_at = $2 where id = $1", [event.id, new Date(Date.now() - 3 * YEAR - 5 * 86_400_000)]);
+    await sql("update public.events set status = 'expired', expired_at = $2 where id = $1", [event.id, new Date(Date.now() - 5 * YEAR - 10 * 86_400_000)]);
 
     await sql("select public.anonymize_expired_events(now())");
 

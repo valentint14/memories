@@ -49,6 +49,32 @@ function db(): WebhookDb {
       );
       return rows?.[0]?.outcome ?? "ignored";
     },
+    completePrintOrder: async (sessionId, paymentIntentId, billing) => {
+      const rows = must(
+        await supabase.rpc("complete_print_order", {
+          p_session_id: sessionId,
+          p_payment_intent_id: paymentIntentId,
+          p_billing: billing as unknown as Json,
+        }),
+      );
+      return rows?.[0]?.outcome ?? "ignored";
+    },
+    failPrintOrder: async (sessionId) => {
+      must(await supabase.rpc("fail_print_order", { p_session_id: sessionId }));
+    },
+    expirePrintOrder: async (sessionId) => {
+      must(await supabase.rpc("expire_print_order", { p_session_id: sessionId }));
+    },
+    registerPrintDispute: async (paymentIntentId) =>
+      must(await supabase.rpc("register_print_dispute", { p_payment_intent_id: paymentIntentId })) ?? "ignored",
+    registerPrintRefund: async (paymentIntentId, refundedMinor, refundedAt) =>
+      must(
+        await supabase.rpc("register_print_refund", {
+          p_payment_intent_id: paymentIntentId,
+          p_refunded_minor: refundedMinor,
+          p_refunded_at: refundedAt,
+        }),
+      ) ?? "ignored",
   };
 }
 

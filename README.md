@@ -42,6 +42,11 @@ orice autentificare. Emailurile locale apar în Mailpit: <http://localhost:54324
 seed: `admin@example.test` (înrolează TOTP la prima autentificare), `org-a@example.test`,
 `org-b@example.test`.
 
+Când administratorul creează un eveniment pentru un client (`/admin/events/new`), clientul poate primi
+un email cu evenimentul (bifă, implicit activă) și, la prima autentificare, trebuie să accepte termenii
+și politica de confidențialitate înainte să vadă evenimentul (`client_invitations`,
+`organizer_must_accept_terms`, `accept_legal_documents`).
+
 Autentificarea (organizatori și administratori) se face cu codul sau linkul din email, fără parolă;
 linkul deschide o pagină cu buton „Confirmă”. Oricine își poate crea un eveniment de pe pagina
 principală (`/`); evenimentul așteaptă activarea pachetului complet de către administrator
@@ -89,6 +94,9 @@ acceptat înainte de producție (research.md R15), listați și în politica de 
 - **Sentry** — raportarea erorilor, fără date personale (regiunea de date UE)
 - **Cloudflare** — Tunnel (traficul HTTPS către server) și verificarea anti-bot Turnstile pe formularele de creare și de autentificare
   (adresa IP și semnale ale browserului, fără cookie-uri și fără stocarea datelor aplicației)
+
+Comenzile de cartonașe Krafted by AVIFY (006): firma de curierat primește numele, telefonul și
+adresa de livrare; aplicația le șterge la 90 de zile după expediere (`erase_print_shipping`).
 
 Stripe și Cloudflare pot prelucra unele date în afara UE, cu clauzele contractuale standard.
 

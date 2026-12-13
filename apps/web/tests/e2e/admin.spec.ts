@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { TOTP } from "otpauth";
 import { loginAsNewAdmin, loginWithMagicLink as login } from "./support/auth";
 import { createAdmin, randomEmail } from "./support/db";
+import { waitForEmail } from "./support/mailpit";
 import { fillDate, gotoHydrated, uniqueName, waitForHydration } from "./support/page";
 
 // US1 — administratorul creează un eveniment și obține codul QR (quickstart 1–3, 15, 17).
@@ -23,11 +24,11 @@ function inputDateTime(offsetMs: number): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-async function createEvent(page: Page, name: string): Promise<string> {
+async function createEvent(page: Page, name: string, organizerEmail = randomEmail("org")): Promise<string> {
   await gotoHydrated(page, "/admin/events/new");
   await page.getByLabel("Numele evenimentului").fill(name);
   await fillDate(page, "Data evenimentului", new Date().toISOString().slice(0, 10));
-  await page.getByLabel("Emailul organizatorului").fill(randomEmail("org"));
+  await page.getByLabel("Emailul organizatorului").fill(organizerEmail);
   await fillDate(page, "Începutul încărcărilor", inputDateTime(-3_600_000));
   await fillDate(page, "Sfârșitul încărcărilor", inputDateTime(86_400_000));
   await page.getByLabel("Preț de bază (lei)").fill("299");
@@ -94,6 +95,35 @@ test("creează evenimentul, arată prețul, data ștergerii și descarcă QR-ul"
   await expect(row).toContainText("299,00");
   await expect(row).toContainText("3 luni");
   await expect(row).toContainText("0 fișiere");
+});
+
+test("clientul primește emailul și acceptă termenii la prima intrare", async ({ page, browser }) => {
+  await loginAsNewAdmin(page, await createAdmin());
+  const clientEmail = randomEmail("client");
+  const name = uniqueName("Nunta clientului");
+  const since = new Date();
+  await createEvent(page, name, clientEmail);
+
+  const mail = await waitForEmail(clientEmail, { since, subjectIncludes: name });
+  expect(mail.Text).toContain("accepți termenii și condițiile");
+  expect(mail.Text).toContain("/terms");
+
+  const context = await browser.newContext(test.info().project.use);
+  const client = await context.newPage();
+  await login(client, clientEmail);
+  await gotoHydrated(client, "/events");
+  // Până la acceptare, clientul nu vede evenimentul.
+  await expect(client.getByRole("heading", { name: "Înainte să începi" })).toBeVisible();
+  await expect(client.getByText(name)).toHaveCount(0);
+
+  await client.getByRole("button", { name: "Acceptă și continuă" }).click();
+  await expect(client.getByText("Trebuie să accepți termenii și politica de confidențialitate.")).toBeVisible();
+
+  await client.getByLabel(/Accept termenii/).check();
+  await client.getByRole("button", { name: "Acceptă și continuă" }).click();
+  await expect(client.getByText(name)).toBeVisible();
+  await expect(client.getByRole("heading", { name: "Înainte să începi" })).toHaveCount(0);
+  await context.close();
 });
 
 test("validarea formularului arată erorile lângă câmpuri (FR-002)", async ({ page }) => {

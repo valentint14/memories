@@ -17,6 +17,20 @@ const config: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "256kb" },
   },
+  // Șablonul de cartonaș QR nu mai e public (006): îl fac doar organizatorii evenimentelor plătite,
+  // în pagina evenimentului. Linkurile vechi duc la lista evenimentelor (cu autentificare).
+  async redirects() {
+    return [
+      { source: "/sabloane", destination: "/events", permanent: false },
+      { source: "/sabloane/:file*", destination: "/events", permanent: false },
+    ];
+  },
+  async headers() {
+    return [
+      // Video-ul de prezentare (public/demo) se schimbă rar: o zi în cache, apoi revalidare în fundal.
+      { source: "/demo/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+    ];
+  },
 };
 
 export default config;

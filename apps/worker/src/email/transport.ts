@@ -3,7 +3,7 @@ import { config } from "../config.ts";
 
 let transporter: Transporter | undefined;
 
-/** SMTP: Resend `eu-west-1` în producție, Mailpit local și în CI (research.md R4, R17). */
+/** SMTP: Brevo în producție (`deploy/worker.env.example`), Mailpit local și în CI (research.md R4, R17). */
 export function transport(): Transporter {
   if (!transporter) {
     const smtp = config.smtp;
@@ -25,6 +25,13 @@ export function resetTransport(): void {
   transporter = undefined;
 }
 
-export async function sendMail(message: { to: string; subject: string; text: string; html: string }): Promise<void> {
+export async function sendMail(message: {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  /** Antete suplimentare, de ex. `List-Unsubscribe` pentru mementouri. */
+  headers?: Record<string, string>;
+}): Promise<void> {
   await transport().sendMail({ from: config.smtp.from, ...message });
 }
