@@ -7,6 +7,9 @@ import { ui } from "@/lib/ui";
 
 // Fișierele din public/demo se generează cu uneltele din repo-ul memories-media (tools/media/demo).
 const DEMO = "/demo/memories-demo";
+// Versiunea video-ului (data randării): browserele țin fișierele din /demo o zi în cache, iar un
+// video nou are aceleași nume, deci adresa nouă îl aduce pe loc. Se schimbă la fiecare video nou.
+const VERSION = "?v=2026-12-13";
 
 /**
  * Video-ul de prezentare de pe pagina principală. Până la apăsare se descarcă doar imaginea de
@@ -38,21 +41,21 @@ export function DemoVideo() {
         <video
           ref={video}
           className="block size-full"
-          poster={`${DEMO}-poster.jpg`}
+          poster={`${DEMO}-poster.jpg${VERSION}`}
           preload="none"
           playsInline
           controls={started}
           aria-label={t("home.demo.video")}
         >
-          {started && <source src={`${DEMO}-720.mp4`} type="video/mp4" media="(max-width: 639px)" />}
-          {started && <source src={`${DEMO}-1080.mp4`} type="video/mp4" />}
-          <track kind="captions" src={`${DEMO}.ro.vtt`} srcLang="ro" label={t("home.demo.captions")} />
+          {started && <source src={`${DEMO}-720.mp4${VERSION}`} type="video/mp4" media="(max-width: 639px)" />}
+          {started && <source src={`${DEMO}-1080.mp4${VERSION}`} type="video/mp4" />}
+          <track kind="captions" src={`${DEMO}.ro.vtt${VERSION}`} srcLang="ro" label={t("home.demo.captions")} />
         </video>
         {!started && (
           // Fundalul stă pe un strat separat: hover-ul butonului (semitransparent) cade peste hârtie, nu peste imagine.
           <div className="absolute bottom-3 left-3 rounded-xs bg-paper-raised whitespace-nowrap sm:bottom-4 sm:left-4">
             <a
-              href={`${DEMO}-1080.mp4`}
+              href={`${DEMO}-1080.mp4${VERSION}`}
               onClick={(e) => {
                 e.preventDefault();
                 start();

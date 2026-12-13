@@ -13,7 +13,7 @@ test("video-ul de prezentare se descarcă doar la apăsare și pornește în pag
 
   // Fără JavaScript, linkul deschide fișierul în playerul browserului.
   const play = page.getByRole("link", { name: /^Vezi cum funcționează/ });
-  await expect(play).toHaveAttribute("href", "/demo/memories-demo-1080.mp4");
+  await expect(play).toHaveAttribute("href", /^\/demo\/memories-demo-1080\.mp4\?v=[\w-]+$/);
   await expect(play).toHaveAccessibleName("Vezi cum funcționează (1 minut și 13 secunde)");
   expect(requested.filter((p) => p.endsWith(".mp4"))).toEqual([]);
 
@@ -24,7 +24,7 @@ test("video-ul de prezentare se descarcă doar la apăsare și pornește în pag
   await expect(video).toHaveJSProperty("controls", true);
   // Sursele apar abia acum: unele browsere (Safari) descarcă video-ul și cu preload="none".
   await expect(video.locator("source")).toHaveCount(2);
-  await expect(video.locator("track[kind=captions]")).toHaveAttribute("src", "/demo/memories-demo.ro.vtt");
+  await expect(video.locator("track[kind=captions]")).toHaveAttribute("src", /^\/demo\/memories-demo\.ro\.vtt\?v=[\w-]+$/);
 });
 
 test("după rotirea telefonului în peisaj și înapoi, video-ul încape din nou în ecran", async ({ page, isMobile }) => {
@@ -42,7 +42,8 @@ test("după rotirea telefonului în peisaj și înapoi, video-ul încape din nou
 });
 
 test("fișierele video se servesc pe bucăți, cum le cere Safari", async ({ request }) => {
-  for (const file of ["memories-demo-1080.mp4", "memories-demo-720.mp4"]) {
+  // Cu versiunea în adresă (?v=…), ca pe pagină.
+  for (const file of ["memories-demo-1080.mp4?v=test", "memories-demo-720.mp4?v=test"]) {
     const res = await request.get(`/demo/${file}`, { headers: { Range: "bytes=0-99" } });
     expect(res.status(), file).toBe(206);
     expect(res.headers()["content-type"], file).toBe("video/mp4");
