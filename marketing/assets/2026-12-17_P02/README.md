@@ -19,7 +19,8 @@ TikTok/Instagram, „LINK ÎN DESCRIERE” pe Facebook).
 ## Ce se vede
 
 Imaginile din aplicație sunt **înregistrări reale ale interfeței**, decupate din video-ul de
-prezentare de pe site (`apps/web/public/demo/memories-demo-1080.mp4`, eveniment demonstrativ
+prezentare de pe site, prima versiune (`apps/web/public/demo/memories-demo-1080.mp4` din commit-ul
+`38d9677`; video-ul de pe site a fost refăcut după noul design), eveniment demonstrativ
 „Nunta Ana și Mihai”, adrese `@example.com`). Peste ele: titlurile pașilor, indicatorul
 `01 02 03` și etichete, în stilul „Foaie de contact”.
 

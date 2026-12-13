@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<!-- Video-ul de prezentare (apps/web/public/demo), randat cadru cu cadru de compune.mjs: window.cadru(t, stare). -->
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/newsreader/400-italic.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-sans/500.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="{{FONTURI}}/@fontsource/ibm-plex-mono/500.css">
+<style>
+  :root { --paper: #f3eee4; --raised: #fbf8f2; --ink: #1b1a17; --muted: #5e584e; --rule: #d6cebf; --accent: #b4441f; --deep: #8a1f14; --success: #2f5d3a; --marker: #f2c94c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+  body { font-family: "IBM Plex Sans", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .abs { position: absolute; }
+  .strat { position: absolute; inset: 0; overflow: hidden; }
+  .serif { font-family: "Newsreader", serif; font-weight: 400; letter-spacing: -0.015em; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .bula { position: absolute; border-radius: 50%; }
+
+  /* titlurile scenelor din aplicație */
+  #text { left: 110px; top: 0; width: 600px; }
+  #eticheta { display: inline-block; background: var(--accent); color: #fff; font: 500 17px/1 "IBM Plex Mono", monospace; letter-spacing: .12em; padding: 7px 10px 6px; border-radius: 3px; margin-bottom: 18px; }
+  #numar { width: 50px; height: 50px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font: 500 24px/1 "IBM Plex Mono", monospace; margin-bottom: 22px; }
+  #titlu { font-size: 66px; line-height: 1.04; }
+  #titlu em { font-style: normal; background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat; background-position: 0 86%; background-size: var(--m, 0%) 28%; padding: 0 2px; }
+  #sub { margin-top: 20px; font-size: 25px; line-height: 1.45; color: var(--muted); max-width: 560px; }
+  #text.intunecat #titlu { color: var(--raised); }
+  #text.intunecat #titlu em { background-image: linear-gradient(rgba(242, 201, 76, .55), rgba(242, 201, 76, .55)); }
+  #text.intunecat #sub { color: rgba(251, 248, 242, .78); }
+
+  /* fereastra browserului */
+  #fer { border-radius: 12px; background: var(--raised); overflow: hidden; box-shadow: 0 30px 80px rgba(60, 40, 20, .22), 0 4px 14px rgba(60, 40, 20, .12); border: 1px solid rgba(27, 26, 23, .14); }
+  #bara { height: 46px; background: #ebe5d9; border-bottom: 1px solid var(--rule); display: flex; align-items: center; padding: 0 18px; gap: 9px; position: relative; }
+  #bara i { width: 13px; height: 13px; border-radius: 50%; background: #d3cab9; display: block; }
+  #url { position: absolute; left: 50%; transform: translateX(-50%); top: 9px; height: 28px; min-width: 380px; padding: 0 18px; border-radius: 7px; background: var(--raised); color: var(--muted); font: 400 15px/28px "IBM Plex Sans", sans-serif; text-align: center; white-space: nowrap; }
+  #url b { font-weight: 400; color: var(--ink); }
+  #ecran-cutie { position: relative; overflow: hidden; background: var(--paper); }
+  #ecran { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: block; }
+
+  /* telefonul */
+  .tel { background: #121110; border-radius: 58px; padding: 13px; box-shadow: 0 30px 70px rgba(30, 20, 10, .35); }
+  .tel .ecr { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: var(--paper); }
+  .tel .ecr img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tel .insula { position: absolute; top: 12px; left: 50%; width: 104px; height: 30px; margin-left: -52px; border-radius: 16px; background: #121110; z-index: 3; }
+  .legenda { font: 500 17px/1 "IBM Plex Mono", monospace; letter-spacing: .12em; color: var(--muted); text-align: center; }
+  .legenda .live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 2px; }
+
+  /* intro și final, pe portocaliu */
+  #portocaliu { background: radial-gradient(120% 120% at 30% 20%, #c4532a 0%, #b4441f 45%, #9a3517 100%); }
+  .polaroid { position: absolute; background: #fffdf8; padding: 12px 12px 42px; box-shadow: 0 16px 40px rgba(40, 10, 0, .35); }
+  .polaroid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .logo { display: flex; align-items: center; gap: 22px; color: var(--raised); }
+  .logo svg { width: 78px; height: 78px; }
+  .logo span { font: 400 88px/1 "Newsreader", serif; letter-spacing: -0.02em; }
+  .slogan { font: 400 50px/1.2 "Newsreader", serif; color: var(--raised); text-align: center; }
+  #site { font: 500 30px/1 "IBM Plex Mono", monospace; color: var(--accent); background: var(--raised); padding: 16px 30px; border-radius: 40px; letter-spacing: .03em; }
+
+  /* plata */
+  #card { width: 520px; height: 328px; border-radius: 26px; background: linear-gradient(135deg, #2a2724, #121110 70%); box-shadow: 0 30px 70px rgba(40, 10, 0, .45); color: #e9e2d4; }
+  #card .cip { position: absolute; left: 48px; top: 104px; width: 70px; height: 52px; border-radius: 9px; background: linear-gradient(135deg, #f0d48a, #b8913c); }
+  #card .nr { position: absolute; left: 48px; top: 196px; font: 500 30px/1 "IBM Plex Mono", monospace; letter-spacing: .14em; }
+  #card .nume { position: absolute; left: 48px; bottom: 40px; font: 400 19px/1 "IBM Plex Mono", monospace; letter-spacing: .16em; opacity: .8; }
+  #card .sigla { position: absolute; right: 40px; top: 36px; width: 46px; height: 46px; }
+  #bifa { width: 150px; height: 150px; border-radius: 50%; background: var(--success); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 16px rgba(47, 93, 58, .25); }
+  #plateste { background: var(--raised); color: var(--ink); font: 500 26px/1 "IBM Plex Sans", sans-serif; padding: 20px 30px; border-radius: 8px; box-shadow: 0 12px 30px rgba(40, 10, 0, .3); }
+  .confetti { position: absolute; width: 16px; height: 8px; }
+
+  /* la eveniment: cartonașul pe masă și telefonul care îl scanează */
+  #masa { background: radial-gradient(140% 120% at 50% 0%, #4a3426 0%, #2b1d15 55%, #1c130e 100%); }
+  #masa-fata { background: linear-gradient(180deg, #e9dfcf, #d8cab4); }
+  #cartonas { box-shadow: 0 30px 60px rgba(20, 10, 5, .45); }
+  #vizor { position: absolute; inset: 0; background: #0c0b0a; }
+  #vizor img { position: absolute; transform-origin: 0 0; filter: saturate(.9) brightness(.95); }
+  #vizor .colt { position: absolute; width: 54px; height: 54px; border: 6px solid var(--marker); }
+  #toast { position: absolute; left: 50%; top: 64%; transform: translateX(-50%); background: rgba(250, 248, 242, .94); color: var(--ink); font: 500 17px/1 "IBM Plex Sans", sans-serif; padding: 14px 18px; border-radius: 16px; white-space: nowrap; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); }
+  #toast b { color: var(--accent); font-weight: 500; }
+</style>
+</head>
+<body>
+  <!-- fundalul crem, cu lumini care plutesc -->
+  <div class="strat" id="crem"></div>
+
+  <!-- scenele din aplicație -->
+  <div class="strat" id="app">
+    <div class="abs" id="fer">
+      <div id="bara"><i></i><i></i><i></i><div id="url"></div></div>
+      <div id="ecran-cutie"><img id="ecran" alt=""></div>
+    </div>
+    <div class="abs tel" id="tel"><div class="ecr"><div class="insula"></div><img id="tel-img" alt=""></div></div>
+    <div class="abs legenda" id="leg-tel">TELEFONUL INVITATULUI</div>
+    <div class="abs legenda" id="leg-fer"><span class="live"></span>GALERIA TA, ÎN TIMP REAL</div>
+  </div>
+
+  <!-- la eveniment -->
+  <div class="strat" id="masa">
+    <div class="abs" id="masa-fata"></div>
+    <div id="lumini-masa"></div>
+    <img class="abs" id="cartonas" alt="">
+    <div class="abs tel" id="tel2"><div class="ecr"><div class="insula"></div>
+      <div id="vizor"><img id="vizor-img" alt=""><div class="colt" id="c0"></div><div class="colt" id="c1"></div><div class="colt" id="c2"></div><div class="colt" id="c3"></div><div id="toast">Deschide <b>memories.avify.ro</b></div></div>
+      <img id="tel2-img" alt="">
+    </div></div>
+  </div>
+
+  <!-- intro, plata și final, pe portocaliu -->
+  <div class="strat" id="portocaliu">
+    <div id="lumini"></div>
+    <div id="intro" class="strat">
+      <div id="polaroide"></div>
+      <div class="abs logo" id="logo-intro"></div>
+      <div class="abs slogan" id="slogan-intro">Toate pozele de la eveniment,<br>într-un singur loc.</div>
+    </div>
+    <div id="plata" class="strat">
+      <div class="abs" id="plata-text" style="left:150px; top:330px; width:600px">
+        <div id="numar-plata" style="width:50px;height:50px;border-radius:50%;background:var(--raised);color:var(--accent);display:flex;align-items:center;justify-content:center;font:500 24px/1 'IBM Plex Mono',monospace;margin-bottom:22px">4</div>
+        <div class="serif" style="font-size:66px;line-height:1.04;color:var(--raised)">Plătești cu cardul</div>
+        <div style="margin-top:20px;font-size:25px;line-height:1.45;color:rgba(251,248,242,.85)">…și evenimentul e activ pe loc.<br>Invitații pot încărca imediat.</div>
+      </div>
+      <div class="abs" id="card"><svg class="sigla" viewBox="0 0 48 48"><rect x="3" y="3" width="32" height="32" fill="none" stroke="#e9e2d4" stroke-width="3"/><path d="M35 13H45V45H13V35" fill="none" stroke="#e9e2d4" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="#b4441f"/></svg><div class="cip"></div><div class="nr">•••• •••• •••• 4242</div><div class="nume">ANA POPESCU</div></div>
+      <div class="abs" id="plateste">Plătește 248,00 RON</div>
+      <div class="abs" id="bifa"><svg width="78" height="78" viewBox="0 0 24 24"><path id="bifa-cale" d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div>
+      <div id="confetti"></div>
+    </div>
+    <div id="final" class="strat">
+      <div class="abs logo" id="logo-final"></div>
+      <div class="abs slogan" id="slogan-final">Creează-ți evenimentul în câteva minute.</div>
+      <div class="abs" id="site">memories.avify.ro</div>
+    </div>
+  </div>
+
+  <!-- titlul scenelor din aplicație și al scenei „la eveniment” -->
+  <div class="abs" id="text">
+    <div id="eticheta"></div>
+    <div id="numar"></div>
+    <div id="titlu" class="serif"></div>
+    <div id="sub"></div>
+  </div>
+
+<script>
+const SCENE = {{SCENE}};
+const POZE = {{POZE}};
+const CARTONAS = {{CARTONAS}};
+const W = 1920, H = 1080, FPS = 30;
+const $ = (id) => document.getElementById(id);
+
+// ─── ajutoare ───
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2; };
+const out = (x) => 1 - (1 - clamp(x)) ** 3;
+const back = (x) => { x = clamp(x); const c = 1.5; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const prog = (t, a, d) => clamp((t - a) / d);
+function aleator(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
+const set = (el, css) => Object.assign(el.style, css);
+
+const LOGO = (punct) => `<svg viewBox="0 0 48 48"><rect x="3" y="3" width="32" height="32" fill="none" stroke="#fbf8f2" stroke-width="3"/><path d="M35 13H45V45H13V35" fill="none" stroke="#fbf8f2" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="${punct}"/></svg><span>Memories</span>`;
+$("logo-intro").innerHTML = LOGO("#1b1a17");
+$("logo-final").innerHTML = LOGO("#1b1a17");
+
+// ─── lumini (bokeh) ───
+function lumini(cont, n, seed, culori, opMin, opMax) {
+  const r = aleator(seed);
+  const b = [];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("div");
+    el.className = "bula";
+    const d = 120 + r() * 420;
+    const c = culori[Math.floor(r() * culori.length)];
+    set(el, { width: d + "px", height: d + "px", background: `radial-gradient(circle, ${c} 0%, ${c} 55%, transparent 72%)` });
+    cont.appendChild(el);
+    b.push({ el, x: r() * W, y: r() * H, d, op: opMin + r() * (opMax - opMin), fx: .05 + r() * .12, fy: .04 + r() * .1, ax: 30 + r() * 60, ay: 20 + r() * 50, ph: r() * 6.28 });
+  }
+  return (t) => b.forEach((o) => set(o.el, { transform: `translate(${o.x - o.d / 2 + Math.sin(t * o.fx + o.ph) * o.ax}px, ${o.y - o.d / 2 + Math.cos(t * o.fy + o.ph) * o.ay}px)`, opacity: o.op }));
+}
+const lumCrem = lumini($("crem"), 16, 3, ["rgba(242,201,76,.55)", "rgba(196,83,42,.28)", "rgba(240,170,120,.45)"], .18, .45);
+const lumPort = lumini($("lumini"), 14, 9, ["rgba(255,214,170,.45)", "rgba(255,240,220,.35)", "rgba(140,30,10,.4)"], .2, .5);
+const lumMasa = lumini($("lumini-masa"), 18, 21, ["rgba(255,205,120,.55)", "rgba(255,170,90,.45)"], .12, .35);
+
+// ─── polaroidele din intro ───
+const POL = [
+  [190, 110, 230, -9], [520, 70, 200, 6], [1270, 90, 210, -5], [1600, 150, 230, 8],
+  [110, 600, 210, 7], [470, 760, 190, -6], [1330, 740, 200, 5], [1640, 600, 220, -8],
+];
+const polaroide = POL.map(([x, y, w, rot], i) => {
+  const el = document.createElement("div");
+  el.className = "polaroid";
+  set(el, { left: x + "px", top: y + "px", width: w + "px", height: w * 1.05 + 42 + "px" });
+  el.innerHTML = `<img src="${POZE[i % POZE.length]}">`;
+  $("polaroide").appendChild(el);
+  return { el, x, y, w, rot, i };
+});
+
+// ─── confetti la plată ───
+const conf = (() => {
+  const r = aleator(42);
+  const culori = ["#f2c94c", "#fbf8f2", "#1b1a17", "#f0a37c", "#2f5d3a"];
+  return Array.from({ length: 70 }, () => {
+    const el = document.createElement("div");
+    el.className = "confetti";
+    el.style.background = culori[Math.floor(r() * culori.length)];
+    $("confetti").appendChild(el);
+    const a = r() * Math.PI * 2;
+    const v = 380 + r() * 620;
+    return { el, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 420, rot: r() * 720 - 360, d: r() * .12 };
+  });
+})();
+
+// ─── scene ───
+function scena(t) {
+  for (let i = 0; i < SCENE.length; i++) {
+    const s = SCENE[i];
+    if (t < s.start + s.durata || i === SCENE.length - 1) return { s, ts: t - s.start, i };
+  }
+}
+
+function aranjeaza(s) {
+  // poziția titlului, a ferestrei și a telefonului, după tipul scenei
+  const L = s.layout;
+  if (L === "dreapta") {
+    // titlul în stânga, fereastra mare în dreapta
+    return { text: [110, 300], fer: [720, 150, 1130], tel: null };
+  }
+  if (L === "sus") {
+    return { text: [110, 70], fer: [385, 262, 1150], tel: null };
+  }
+  if (L === "tel+fer") {
+    return { text: [110, 70], fer: [700, 250, 1100], tel: [220, 205, 380] };
+  }
+  return { text: [110, 300], fer: [720, 150, 1130], tel: null };
+}
+
+window.cadru = async (t, st) => {
+  const { s, ts, i } = scena(t);
+  const urm = SCENE[i + 1];
+  const tip = s.tip;
+  const intrare = s.intrare ?? .45;
+  const iesire = s.iesire ?? .3;
+  const a = out(prog(ts, 0, intrare));                 // 0 → 1 la intrare
+  const b = 1 - ease(prog(ts, s.durata - iesire, iesire)); // 1 → 0 la ieșire
+
+  lumCrem(t); lumPort(t); lumMasa(t);
+
+  // straturile vizibile
+  const portocaliu = ["intro", "plata", "final"].includes(tip);
+  $("app").style.display = tip === "app" ? "block" : "none";
+  $("masa").style.display = tip === "masa" ? "block" : "none";
+  $("intro").style.display = tip === "intro" ? "block" : "none";
+  $("plata").style.display = tip === "plata" ? "block" : "none";
+  $("final").style.display = tip === "final" ? "block" : "none";
+  // stratul portocaliu intră și iese ca un cerc
+  if (portocaliu) {
+    const prev = SCENE[i - 1];
+    const vineDinPort = prev && ["intro", "plata", "final"].includes(prev.tip);
+    const pleacaInPort = urm && ["intro", "plata", "final"].includes(urm.tip);
+    let r = 150;
+    if (!vineDinPort && i > 0) r = 150 * ease(prog(ts, 0, .6));
+    if (!pleacaInPort && urm) r = Math.min(r, 150 * (1 - ease(prog(ts, s.durata - .55, .55))));
+    $("portocaliu").style.display = "block";
+    $("portocaliu").style.clipPath = r >= 150 ? "none" : `circle(${r}% at ${i === 0 ? 50 : 82}% ${i === 0 ? 50 : 78}%)`;
+  } else {
+    $("portocaliu").style.display = "none";
+  }
+
+  if (tip === "intro") intro(ts, s);
+  if (tip === "plata") plata(ts, s);
+  if (tip === "final") final(ts, s);
+  $("text").style.display = tip === "app" || tip === "masa" ? "block" : "none";
+  if (tip === "app" || tip === "masa") text(ts, s, b);
+  if (tip === "masa") await masa(ts, s, st, a, b);
+  if (tip === "app") await app(ts, s, st, a, b);
+};
+
+function intro(ts, s) {
+  polaroide.forEach((p) => {
+    const k = back(prog(ts, .15 + p.i * .09, .7));
+    const dx = (p.x + p.w / 2 - W / 2) * .5 * (1 - k);
+    const dy = (p.y - H / 2) * .5 * (1 - k) - 160 * (1 - k);
+    const iese = ease(prog(ts, s.durata - .5, .5));
+    set(p.el, { opacity: clamp(k * 1.4) * (1 - iese), transform: `translate(${-dx + Math.sin(ts * .7 + p.i) * 5}px, ${-dy + iese * -40}px) rotate(${p.rot * (0.4 + .6 * k) + Math.sin(ts * .6 + p.i) * 1.2}deg) scale(${.7 + .3 * k})` });
+  });
+  const kl = out(prog(ts, .5, .7));
+  set($("logo-intro"), { left: "50%", top: "390px", transform: `translate(-50%, ${(1 - kl) * 30}px) scale(${.92 + .08 * kl})`, opacity: kl });
+  const ks = out(prog(ts, 1.0, .7));
+  set($("slogan-intro"), { left: "50%", top: "530px", transform: `translate(-50%, ${(1 - ks) * 24}px)`, opacity: ks, width: "1100px" });
+}
+
+function plata(ts, s) {
+  const kt = out(prog(ts, .25, .6));
+  set($("plata-text"), { opacity: kt, transform: `translateY(${(1 - kt) * 30}px)` });
+  const kc = out(prog(ts, .1, .8));
+  set($("card"), { left: "1010px", top: "330px", transform: `translate(${(1 - kc) * 500}px, ${(1 - kc) * 120}px) rotate(${-8 + (1 - kc) * 20}deg)`, opacity: clamp(kc * 2) });
+  const kb = out(prog(ts, .6, .5));
+  const apasat = ts > 1.15 && ts < 1.3 ? .94 : 1;
+  set($("plateste"), { left: "1250px", top: "690px", opacity: kb, transform: `translateY(${(1 - kb) * 30}px) scale(${apasat})` });
+  const kv = back(prog(ts, 1.3, .45));
+  set($("bifa"), { left: "1420px", top: "250px", opacity: clamp(kv * 3), transform: `scale(${kv})` });
+  $("bifa-cale").style.strokeDasharray = "1";
+  $("bifa-cale").style.strokeDashoffset = String(1 - ease(prog(ts, 1.5, .4)));
+  const tc = ts - 1.35;
+  conf.forEach((c) => {
+    const u = tc - c.d;
+    if (u <= 0) { c.el.style.opacity = 0; return; }
+    const x = 1495 + c.vx * u, y = 325 + c.vy * u + 700 * u * u;
+    set(c.el, { opacity: clamp(1.8 - u), transform: `translate(${x}px, ${y}px) rotate(${c.rot * u}deg)` });
+  });
+  const iese = ease(prog(ts, s.durata - .45, .45));
+  $("plata").style.opacity = 1 - iese;
+}
+
+function final(ts) {
+  const kl = out(prog(ts, .5, .7));
+  set($("logo-final"), { left: "50%", top: "350px", transform: `translate(-50%, ${(1 - kl) * 30}px)`, opacity: kl });
+  const ks = out(prog(ts, .9, .7));
+  set($("slogan-final"), { left: "50%", top: "490px", transform: `translate(-50%, ${(1 - ks) * 24}px)`, opacity: ks, width: "1300px" });
+  const ku = back(prog(ts, 1.4, .6));
+  set($("site"), { left: "50%", top: "640px", transform: `translateX(-50%) scale(${.6 + .4 * ku})`, opacity: clamp(ku * 2) });
+}
+
+async function incarca(img, src) {
+  if (!src || img.dataset.src === src) return;
+  img.dataset.src = src;
+  img.src = src;
+  await img.decode().catch(() => {});
+}
+
+async function masa(ts, s, st, a, b) {
+  set($("masa-fata"), { left: 0, right: 0, top: "640px", bottom: 0 });
+  // cartonașul tipărit pe masă
+  const cw = 470, ch = cw * CARTONAS.h / CARTONAS.w;
+  $("cartonas").src = CARTONAS.src;
+  set($("cartonas"), { left: "440px", top: "320px", width: cw + "px", height: ch + "px", transform: `rotate(-3deg) translateY(${(1 - a) * 40}px)`, opacity: a * b });
+  // telefonul care scanează
+  const th = 820, tw = th * 390 / 844 + 26;
+  const kt = out(prog(ts, .1, .7));
+  set($("tel2"), { left: "1110px", top: "150px", width: tw + "px", height: th + 26 + "px", transform: `translate(${(1 - kt) * 260}px, ${(1 - kt) * 80}px) rotate(${4 * (1 - kt) + 2}deg)`, opacity: clamp(kt * 2) * b });
+  // vizorul camerei: codul QR de pe cartonaș, mărit
+  const sw = tw - 26, sh = th;
+  // codul QR ocupă cam 60% din lățimea ecranului, apoi telefonul se apropie puțin
+  const z = (.6 / CARTONAS.qw) * (1 + ts * .03);
+  const qx = CARTONAS.qr[0], qy = CARTONAS.qr[1];
+  const vi = $("vizor-img");
+  vi.src = CARTONAS.src;
+  const iw = sw * z, ih = iw * CARTONAS.h / CARTONAS.w;
+  set(vi, { width: iw + "px", height: ih + "px", left: `${sw / 2 - qx * iw}px`, top: `${sh * .42 - qy * ih}px` });
+  const cs = CARTONAS.qw * iw / 2 + 16;
+  [["c0", -1, -1], ["c1", 1, -1], ["c2", -1, 1], ["c3", 1, 1]].forEach(([id, sx, sy]) => {
+    const el = $(id);
+    const p = 1 + .05 * Math.sin(ts * 9);
+    set(el, { left: `${sw / 2 + sx * cs * p - 27}px`, top: `${sh * .42 + sy * cs * p - 27}px`, borderWidth: `${sy < 0 ? 6 : 0}px ${sx > 0 ? 6 : 0}px ${sy > 0 ? 6 : 0}px ${sx < 0 ? 6 : 0}px` });
+  });
+  const kto = back(prog(ts, s.toast, .35));
+  set($("toast"), { opacity: clamp(kto * 2), transform: `translateX(-50%) scale(${.8 + .2 * kto})` });
+  const schimb = prog(ts, s.toast + .75, .35);
+  $("vizor").style.opacity = 1 - schimb;
+  const ti = $("tel2-img");
+  await incarca(ti, st.telefon);
+  set(ti, { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: schimb });
+}
+
+function text(ts, s, b) {
+  const L = s.tip === "masa" ? { text: [110, 70] } : aranjeaza(s);
+  const ingust = s.layout === "dreapta";
+  $("text").classList.toggle("intunecat", s.tip === "masa");
+  const kt = out(prog(ts, .05, .55)) * b;
+  set($("text"), { left: L.text[0] + "px", top: L.text[1] + "px", width: ingust ? "560px" : s.tip === "masa" ? "900px" : "1500px", opacity: kt, transform: `translateY(${(1 - out(prog(ts, .05, .55))) * 26}px)` });
+  $("eticheta").style.display = s.eticheta ? "inline-block" : "none";
+  $("eticheta").textContent = s.eticheta ?? "";
+  $("numar").style.display = s.pas ? "flex" : "none";
+  $("numar").textContent = s.pas ?? "";
+  if ($("titlu").dataset.html !== s.titlu) { $("titlu").innerHTML = s.titlu; $("titlu").dataset.html = s.titlu; }
+  $("titlu").style.setProperty("--m", `${ease(prog(ts, .45, .6)) * 100}%`);
+  $("sub").innerHTML = s.sub ?? "";
+  $("sub").style.display = s.sub ? "block" : "none";
+  $("sub").style.maxWidth = ingust ? "560px" : "1100px";
+}
+
+async function app(ts, s, st, a, b) {
+  const L = aranjeaza(s);
+
+  // fereastra
+  const [fx, fy, fw] = L.fer;
+  const ih = fw * 800 / 1280;
+  const kf = out(prog(ts, .1, .6));
+  set($("fer"), { left: fx + "px", top: fy + "px", width: fw + "px", opacity: clamp(kf * 1.5) * b, transform: `translateY(${(1 - kf) * 60}px) scale(${.97 + .03 * kf})`, display: st.ecran ? "block" : "none" });
+  $("url").innerHTML = `<b>memories.avify.ro</b>${s.url ?? ""}`;
+  set($("ecran-cutie"), { width: fw + "px", height: ih + "px" });
+  if (st.ecran) {
+    const img = $("ecran");
+    await incarca(img, st.ecran);
+    const z = st.camera?.[0] ?? 1, cx = st.camera?.[1] ?? 640, cy = st.camera?.[2] ?? 400;
+    const scala = fw * z / 1920; // cadrele au 1920 px (1280 CSS × 1,5)
+    const lw = fw * z, lh = ih * z;
+    let ox = fw / 2 - cx * (lw / 1280), oy = ih / 2 - cy * (lh / 800);
+    ox = Math.min(0, Math.max(fw - lw, ox));
+    oy = Math.min(0, Math.max(ih - lh, oy));
+    set(img, { width: "1920px", height: "1200px", transform: `translate(${ox}px, ${oy}px) scale(${scala})` });
+  }
+
+  // telefonul
+  const telVizibil = Boolean(L.tel && st.telefon);
+  $("tel").style.display = telVizibil ? "block" : "none";
+  $("leg-tel").style.display = telVizibil ? "block" : "none";
+  $("leg-fer").style.display = telVizibil ? "block" : "none";
+  if (telVizibil) {
+    const [tx, ty, tw0] = L.tel;
+    const th = (tw0 - 26) * 844 / 390 + 26;
+    const kp = out(prog(ts, .15, .6));
+    set($("tel"), { left: tx + "px", top: ty + "px", width: tw0 + "px", height: th + "px", opacity: clamp(kp * 1.5) * b, transform: `translateY(${(1 - kp) * 60}px)` });
+    await incarca($("tel-img"), st.telefon);
+    set($("leg-tel"), { left: tx + "px", width: tw0 + "px", top: ty + th + 26 + "px", opacity: kp * b });
+    set($("leg-fer"), { left: fx + "px", width: fw + "px", top: fy + ih + 46 + 26 + "px", opacity: kf * b });
+  }
+}
+</script>
+</body>
+</html>

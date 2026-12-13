@@ -67,7 +67,7 @@ Coloana „Formulare sigură” e textul recomandat.
 | F20 | Încărcarea se pune pe pauză fără semnal și se reia singură | „Semnal slab în sală? Încărcarea se reia singură.” (doar cât pagina rămâne deschisă) | `upload.offlineBanner` |
 | F21 | Numele invitatului este opțional și apare lângă poze | „Vezi cine a trimis fiecare poză.” | `guest.nameHint` |
 | F22 | Coduri de reducere (personale sau de campanie) la plata activării | „Ai un cod? Îl aplici la plată.” | `activation.discount.*` |
-| F23 | Video de prezentare 1:08 pe pagina principală | sursă pentru clipuri: `apps/web/public/demo/` | `DemoVideo.tsx` |
+| F23 | Video de prezentare 1:13 pe pagina principală | sursă pentru clipuri: `apps/web/public/demo/` | `DemoVideo.tsx` |
 | F24 | Linkul trimis pe WhatsApp afișează o previzualizare „Încarcă poze la eveniment” | „Trimiți linkul pe grup și arată frumos.” | `share.guest*` |
 | F25 | Interfața este doar în limba română | piața: România + diaspora vorbitoare de română | `lib/i18n` |
 | F26 | La evenimentele create self-service, încărcările rămân deschise până la data ștergerii (perioada aleasă) | „Invitații pot încărca și a doua zi, și săptămâna următoare.” | `activation.optionUntil` |

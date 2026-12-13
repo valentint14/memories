@@ -2,8 +2,9 @@
 /**
  * Randează video-ul și coperta postării P02 („Cum funcționează, în 3 pași”), pentru fiecare platformă.
  *
- * Sursa imaginilor din aplicație: video-ul de prezentare de pe site
- * (apps/web/public/demo/memories-demo-1080.mp4), decupat în segmente. Decupajele ocolesc intenționat
+ * Sursa imaginilor din aplicație: prima versiune a video-ului de prezentare de pe site
+ * (apps/web/public/demo/memories-demo-1080.mp4 din commit-ul 38d9677, citit din git, pentru că
+ * video-ul de pe site a fost refăcut după noul design și are alte momente), decupat în segmente. Decupajele ocolesc intenționat
  * toate zonele cu prețuri (plata, opțiunile de păstrare, „preț final” din galerie): prețurile se
  * comunică doar în postarea dedicată, după verificarea pe site. Segmentul cu codul QR începe la 30,2 s
  * pentru că între 29,4 și 29,8 s pagina derulează prin opțiunile de păstrare, cu prețuri.
@@ -22,7 +23,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const AICI = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(AICI, "../../../..");
-const SURSA = join(REPO, "apps/web/public/demo/memories-demo-1080.mp4");
+// Decupajele de mai jos sunt pe momentele primei versiuni a video-ului (commit 38d9677).
+const SURSA = join(tmpdir(), "p02-sursa-memories-demo-1080.mp4");
+writeFileSync(SURSA, execFileSync("git", ["show", "38d9677:apps/web/public/demo/memories-demo-1080.mp4"], {
+  cwd: REPO, maxBuffer: 64 * 1024 * 1024,
+}));
 
 const arg = (nume, implicit) => {
   const i = process.argv.indexOf("--" + nume);
