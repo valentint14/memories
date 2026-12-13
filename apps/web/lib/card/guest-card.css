@@ -1,0 +1,100 @@
+/*
+ * Cartonașul din capul paginii invitaților (guest-card.ts, components/guest/GuestCard.tsx). Hârtia e
+ * cea a cartonașului tipărit (albă sau crem); culorile, cele ale mărcii. Animațiile rulează o singură
+ * dată, sub două secunde, și mișcă doar decorul: numele, textul și butoanele se văd de la prima
+ * afișare (LCP). Cu „mișcare redusă”, regula din globals.css le duce direct la starea finală.
+ */
+.gc-card { position: relative; overflow: hidden; }
+.gc-card.gc-alb { background: #fff; }
+.gc-card.gc-crem { background: var(--color-paper-raised); }
+
+.gc-corner { position: absolute; width: 1.5rem; height: 1.5rem; display: block; pointer-events: none; }
+.gc-corner svg { width: 100%; height: 100%; display: block; }
+.gc-corner-0 { left: 0.625rem; top: 0.625rem; }
+.gc-corner-1 { right: 0.625rem; top: 0.625rem; }
+.gc-corner-2 { left: 0.625rem; bottom: 0.625rem; }
+.gc-corner-3 { right: 0.625rem; bottom: 0.625rem; }
+
+.gc-motiv { display: block; width: 100%; height: auto; max-width: 20rem; margin: 0 auto; }
+
+/* Liniile se trasează, formele pline apar, liniile punctate se arată treptat. */
+.gc-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: gc-draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(250ms + var(--i, 0) * 80ms);
+}
+.gc-pop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gc-pop 0.45s ease forwards;
+  animation-delay: calc(800ms + var(--i, 0) * 50ms);
+}
+.gc-fade {
+  opacity: 0;
+  animation: gc-fade 0.8s ease forwards;
+  animation-delay: 900ms;
+}
+.gc-corner .gc-draw { animation-duration: 0.8s; animation-delay: 100ms; }
+.gc-corner .gc-pop { animation-delay: 600ms; }
+
+/* Amuzant: ștampila se aplică, confetti cade o dată. */
+.gc-stamp { transform: rotate(-3deg); animation: gc-thump 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both 0.7s; }
+.gc-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.gc-confetti i {
+  position: absolute;
+  top: -0.75rem;
+  width: 0.375rem;
+  height: 0.1875rem;
+  background: var(--color-ink);
+  opacity: 0;
+  animation: gc-fall 1.8s ease-in forwards;
+}
+.gc-confetti i.gc-accent { background: var(--color-accent); }
+
+/* Pentru invitații în vârstă: butonul mare pulsează discret de două ori, ca să fie găsit. */
+.gc-pulse { animation: gc-pulse 1.6s ease-out 2 1.2s; }
+
+@keyframes gc-draw { to { stroke-dashoffset: 0; } }
+@keyframes gc-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes gc-fade { to { opacity: 1; } }
+@keyframes gc-thump {
+  0% { transform: rotate(-3deg) scale(1.7); }
+  100% { transform: rotate(-3deg) scale(1); }
+}
+@keyframes gc-fall {
+  0% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(var(--fall, 320px)) rotate(var(--turn, 360deg)); }
+}
+@keyframes gc-pulse {
+  0% { outline: 0 solid var(--color-accent); outline-offset: 0; }
+  100% { outline: 0.875rem solid transparent; outline-offset: 0.25rem; }
+}
+
+/* După trimitere: polaroidul se developează pe măsură ce fișierul urcă (--developed: 0–1). */
+.gc-polaroid-img {
+  filter: grayscale(calc(1 - var(--developed, 1))) brightness(calc(1 + (1 - var(--developed, 1)) * 0.9))
+    contrast(calc(0.4 + var(--developed, 1) * 0.6));
+  transition: filter 0.6s ease;
+}
+.gc-polaroid { animation: gc-drop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.gc-polaroid:nth-child(odd) { rotate: -2deg; }
+.gc-polaroid:nth-child(even) { rotate: 1.5deg; }
+/* Fișierul refuzat ocupă tot rândul: drept, ca mesajul să se citească ușor. */
+.gc-polaroid.gc-flat { rotate: none; }
+/* Fără opacitate: textul polaroidului are contrast deplin din primul cadru. */
+@keyframes gc-drop { from { transform: translateY(-2rem) rotate(-10deg); } }
+
+/* Mulțumirea: câteva inimi se ridică o dată. */
+.gc-hearts { position: absolute; inset: 0 0 auto; height: 6rem; pointer-events: none; }
+.gc-hearts span { position: absolute; bottom: 0; width: 1rem; height: 1rem; opacity: 0; animation: gc-rise 2.2s ease-out forwards; }
+.gc-hearts svg { display: block; width: 100%; height: 100%; }
+
+/* Rama polaroidului: hârtie albă, ca la cartonașul tipărit. */
+.gc-frame { background: #fff; }
+@keyframes gc-rise {
+  0% { opacity: 0; transform: translateY(3rem) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-1.5rem) scale(1.1); }
+}

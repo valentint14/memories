@@ -11,8 +11,9 @@ import { serverEnv } from "../server-env";
 import { createPrintCheckoutSession, expireCheckoutSession } from "../stripe/checkout";
 import { stripe } from "../stripe/client";
 import { adminSupabase } from "../supabase/admin";
+import { cardDesignSchema } from "../validation/card";
 import { serverSupabase } from "../supabase/server";
-import { ActionError, runAction, throwIfDbError } from "./result";
+import { ActionError, runAction, throwIfDbError, type ActionResult } from "./result";
 import type { FormState } from "./self-service";
 
 const orderSchema = z.object({
@@ -128,4 +129,32 @@ export async function shipPrintOrderForm(_prev: ShipState, formData: FormData): 
     revalidatePath("/admin/print-orders");
   });
   return result.ok ? { status: "shipped" } : { status: "error", error: result.error };
+}
+
+const guestDesignSchema = z.object({
+  eventId: z.uuid(),
+  design: cardDesignSchema,
+  background: z.enum(["alb", "crem"]),
+});
+
+/**
+ * „Folosește și pe pagina invitaților” (006: FR-020): designul ales în editor devine capul paginii
+ * de încărcare a invitaților. Doar organizatorul unui eveniment activ (`save_event_card_design`).
+ */
+export async function saveGuestPageDesign(input: {
+  eventId: string;
+  design: { variant: string; name: string; date: string; text: string };
+  background: string;
+}): Promise<ActionResult<string>> {
+  return runAction(guestDesignSchema, input, async ({ eventId, design, background }) => {
+    const supabase = await serverSupabase();
+    const { error } = await supabase.rpc("save_event_card_design", {
+      p_event_id: eventId,
+      p_design: { ...design, text: design.variant === "varstnici" ? "" : design.text },
+      p_background: background,
+    });
+    throwIfDbError(error);
+    revalidatePath(`/events/${eventId}/cartonas`);
+    return new Date().toISOString();
+  });
 }

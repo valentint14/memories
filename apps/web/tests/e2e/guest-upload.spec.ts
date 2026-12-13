@@ -19,6 +19,9 @@ test.describe("pagina de upload a invitatului", () => {
     await gotoHydrated(page, `/e/${event.token}`);
 
     await expect(page.getByRole("heading", { name: "Nunta Elena și Dan" })).toBeVisible();
+    // Fără design salvat de organizator: cartonașul Clasic, cu aparatul foto (006/FR-021).
+    await expect(page.getByTestId("guest-card")).toHaveAttribute("data-variant", "clasic");
+    await expect(page.getByTestId("guest-card").locator(".gc-motiv")).toBeVisible();
     await expect(page.getByText("Cum folosim datele tale")).toBeVisible();
     await page.getByLabel("Numele tău (opțional)").fill("Maria 🌸");
 
@@ -30,6 +33,12 @@ test.describe("pagina de upload a invitatului", () => {
     ]);
     await expect(page.getByRole("progressbar")).toHaveCount(4);
     await expect(page.getByRole("status").filter({ hasText: "4 fișiere încărcate" })).toBeVisible({ timeout: 60_000 });
+    // Polaroidurile: miniatura pozei JPEG, eticheta pentru HEIC și video; mulțumirea pe nume (006/FR-023).
+    const files = page.getByRole("list", { name: "Fișierele tale" });
+    await expect(files.getByRole("listitem")).toHaveCount(4);
+    await expect(files.getByRole("listitem").filter({ hasText: "android.jpg" }).locator("img")).toBeVisible();
+    await expect(files.getByText("HEIC", { exact: true })).toBeVisible();
+    await expect(page.getByRole("status").getByText("Mulțumim, Maria 🌸!")).toBeVisible();
   });
 
   test("numele completat după primul fișier ajunge pe toate fișierele și rămâne după reîncărcare", async ({ page }) => {

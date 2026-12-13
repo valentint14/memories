@@ -374,6 +374,42 @@ export type Database = {
         }
         Relationships: []
       }
+      event_card_designs: {
+        Row: {
+          background: string
+          design: Json
+          event_id: string
+          updated_at: string
+        }
+        Insert: {
+          background: string
+          design: Json
+          event_id: string
+          updated_at?: string
+        }
+        Update: {
+          background?: string
+          design?: Json
+          event_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_card_designs_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_card_designs_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "organizer_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_retention_changes: {
         Row: {
           actor_kind: Database["public"]["Enums"]["retention_actor"]
@@ -1704,6 +1740,14 @@ export type Database = {
       }
       new_event_token: { Args: { p_name: string }; Returns: string }
       normalize_discount_code: { Args: { p_code: string }; Returns: string }
+      organizer_card_design: {
+        Args: { p_event_id: string }
+        Returns: {
+          background: string
+          design: Json
+          updated_at: string
+        }[]
+      }
       organizer_event_token: { Args: { p_event_id: string }; Returns: string }
       organizer_must_accept_terms: { Args: never; Returns: boolean }
       organizer_needs_terms: { Args: never; Returns: boolean }
@@ -1912,6 +1956,10 @@ export type Database = {
           selectable: boolean
           surcharge_minor: number
         }[]
+      }
+      save_event_card_design: {
+        Args: { p_background: string; p_design: Json; p_event_id: string }
+        Returns: undefined
       }
       start_guest_session: {
         Args: { p_display_name?: string; p_ip_hash: string; p_token: string }

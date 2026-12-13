@@ -2,7 +2,7 @@
 
 import "@/lib/card/card.css";
 import { useActionState, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { startPrintOrderForm } from "@/lib/actions/print-orders";
+import { saveGuestPageDesign, startPrintOrderForm } from "@/lib/actions/print-orders";
 import type { FormState } from "@/lib/actions/self-service";
 import {
   DATE_MAX,
@@ -16,11 +16,13 @@ import {
   type CardMode,
   type CardVariant,
 } from "@/lib/card/layout";
+import type { GuestCardDesign } from "@/lib/card/guest-card";
 import { downloadBlob, fitMotif, sheetPdf } from "@/lib/card/pdf";
 import { PRINT_CREAM_CARD_MINOR, PRINT_EXTRA_CARD_MINOR, PRINT_MAX_QUANTITY, PRINT_MIN_QUANTITY, printQuote } from "@/lib/card/pricing";
 import { PRINT_DELIVERY_WORKING_DAYS } from "@memories/shared";
 import { formatDate, formatMoney, t, type MessageKey } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
+import { GuestCard } from "../guest/GuestCard";
 import { Sheet } from "../ui/Sheet";
 import { SheetActions } from "../ui/SheetActions";
 
@@ -121,6 +123,7 @@ export function CardDesigner({
   defaultDate,
   retentionMonths,
   order,
+  saved = null,
 }: {
   eventId: string;
   qrSvg: string;
@@ -129,18 +132,49 @@ export function CardDesigner({
   defaultDate: string;
   retentionMonths: number;
   order: PrintOrderView | null;
+  /** Designul folosit deja pe pagina invitaților (006/FR-020); editorul pornește de la el. */
+  saved?: GuestCardDesign | null;
 }) {
-  const [variant, setVariant] = useState<CardVariant>("clasic");
-  const [name, setName] = useState(defaultName.slice(0, NAME_MAX));
-  const [date, setDate] = useState(defaultDate);
-  const [preset, setPreset] = useState(1);
-  const [text, setText] = useState(PRESETS[1]?.[1] ?? "");
+  const initialText = saved !== null && saved.design.text !== "" ? saved.design.text : (PRESETS[1]?.[1] ?? "");
+  const [variant, setVariant] = useState<CardVariant>(saved?.design.variant ?? "clasic");
+  const [name, setName] = useState(saved?.design.name ?? defaultName.slice(0, NAME_MAX));
+  const [date, setDate] = useState(saved?.design.date ?? defaultDate);
+  const [preset, setPreset] = useState(PRESETS.findIndex(([, x]) => x === initialText));
+  const [text, setText] = useState(initialText);
   const [format, setFormat] = useState<CardFormat>("a6");
-  const [background, setBackground] = useState<CardBackground>("alb");
+  const [background, setBackground] = useState<CardBackground>(saved?.background ?? "alb");
   const [mode, setMode] = useState<CardMode>("acasa");
   const [download, setDownload] = useState<{ status: "idle" | "busy" | "done" | "error"; file?: string }>({ status: "idle" });
 
   const design = { variant, name, date, text };
+  // Pe pagina invitaților, varianta pentru vârstnici nu are text (pașii îi țin locul).
+  const guestCard: GuestCardDesign = { design: { variant, name: name.trim(), date: date.trim(), text: variant === "varstnici" ? "" : text.trim() }, background };
+  const guestKey = JSON.stringify(guestCard);
+  const [savedKey, setSavedKey] = useState(saved === null ? null : JSON.stringify(saved));
+  const [guestSave, setGuestSave] = useState<"idle" | "busy" | "error" | "invalid">("idle");
+
+  async function onSaveGuestPage() {
+    setGuestSave("busy");
+    const result = await saveGuestPageDesign({ eventId, design: guestCard.design, background });
+    if (result.ok) {
+      setSavedKey(guestKey);
+      setGuestSave("idle");
+    } else {
+      setGuestSave(result.error === "VALIDATION" ? "invalid" : "error");
+    }
+  }
+  const guestStatus =
+    guestSave === "busy"
+      ? t("card.guest.saving")
+      : guestSave === "invalid"
+        ? t("card.guest.invalid")
+        : guestSave === "error"
+          ? t("card.guest.failed")
+          : savedKey === guestKey
+            ? t("card.guest.saved")
+            : savedKey === null
+              ? t("card.guest.default")
+              : t("card.guest.changed");
   // Previzualizarea arată cartonașul (cu marginea de tăiere); PDF-ul folosește locul de tipar ales.
   const preview = useMemo(
     () => sheet({ design: { variant, name, date, text }, format, mode: "tipografie", background, qrSvg, domain }),
@@ -299,6 +333,39 @@ export function CardDesigner({
               )}
             </div>
           </div>
+        </div>
+      </Sheet>
+
+      <Sheet id="card-guest" title={t("card.guest.title")}>
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div className="flex flex-col gap-4">
+            <p className="leading-relaxed">{t("card.guest.explain")}</p>
+            <SheetActions
+              status={
+                <p aria-live="polite" className={guestSave === "error" || guestSave === "invalid" ? ui.fieldError : ui.hint}>
+                  {guestStatus}
+                </p>
+              }
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  void onSaveGuestPage();
+                }}
+                disabled={guestSave === "busy" || savedKey === guestKey}
+                className={ui.buttonSecondary}
+              >
+                {t("card.guest.save")}
+              </button>
+            </SheetActions>
+          </div>
+          {/* Telefonul: cum arată capul paginii pe care o deschid invitații când scanează codul. */}
+          <figure className="mx-auto flex w-full max-w-72 flex-col gap-2">
+            <div data-testid="guest-preview" className="rounded-xs border-2 border-ink bg-paper p-2.5 pt-5">
+              <GuestCard key={`${variant}-${background}`} card={guestCard} open preview />
+            </div>
+            <figcaption className={`${ui.hint} text-center`}>{t("card.guest.previewCaption")}</figcaption>
+          </figure>
         </div>
       </Sheet>
 

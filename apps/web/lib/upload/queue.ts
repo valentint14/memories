@@ -105,6 +105,11 @@ export class UploadQueue {
 
   getSnapshot = (): readonly QueueItem[] => this.items;
 
+  /** Fișierul ales pentru un element (pentru miniatura din polaroid). */
+  fileOf(id: string): File | undefined {
+    return this.files.get(id);
+  }
+
   /** Adaugă fișiere; `replaceMediaIds` (nume → id) reia rezervările nefinalizate (FR-016a). */
   add(files: readonly File[], replaceMediaIds?: ReadonlyMap<string, string>): void {
     for (const file of files) {

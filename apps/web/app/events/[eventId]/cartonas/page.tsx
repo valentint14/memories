@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CardDesigner, type PrintOrderView } from "@/components/card/CardDesigner";
 import { qrSvg } from "@/lib/admin/qr";
+import type { GuestCardDesign } from "@/lib/card/guest-card";
+import { cardDesignSchema } from "@/lib/validation/card";
 import { t } from "@/lib/i18n";
 import { getOrganizerEvent } from "@/lib/organizer/media";
 import { uploadUrlForOrganizer } from "@/lib/organizer/qr";
@@ -57,10 +59,15 @@ export default async function CardPage({
   }
 
   const supabase = await serverSupabase();
-  const [svg, { data: orders }] = await Promise.all([
+  const [svg, { data: orders }, { data: designs }] = await Promise.all([
     uploadUrlForOrganizer(eventId).then(qrSvg),
     supabase.rpc("organizer_print_order", { p_event_id: eventId }),
+    supabase.rpc("organizer_card_design", { p_event_id: eventId }),
   ]);
+  const savedRow = designs?.[0];
+  const savedDesign = savedRow ? cardDesignSchema.safeParse(savedRow.design) : null;
+  const saved: GuestCardDesign | null =
+    savedRow && savedDesign?.success ? { design: savedDesign.data, background: savedRow.background === "crem" ? "crem" : "alb" } : null;
   const last = orders?.[0];
   const order: PrintOrderView | null = last
     ? {
@@ -101,6 +108,7 @@ export default async function CardPage({
         defaultDate={cardDate(event.eventDate)}
         retentionMonths={event.retentionMonths}
         order={order}
+        saved={saved}
       />
     </div>
   );
