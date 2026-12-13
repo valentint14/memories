@@ -174,9 +174,9 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
           <ul aria-label={t("admin.discounts.list.title")} className="flex flex-col sm:hidden">
             {shown.map((c) => (
               <li key={c.id} className="border-b border-rule last:border-b-0">
+                {/* Numele butonului e tot ce arată cartonașul, precedat de „Detaliile codului” (WCAG 2.5.3). */}
                 <button
                   type="button"
-                  aria-label={t("admin.discounts.open", { code: c.code })}
                   onClick={() => {
                     openCode(c.id);
                   }}
@@ -184,7 +184,10 @@ export function DiscountCodesSheet({ codes }: { codes: DiscountCodeRow[] }) {
                 >
                   <span className="flex min-w-0 flex-1 flex-col gap-3">
                     <span className="flex flex-col gap-0.5">
-                      <span className={`${ui.data} break-all text-lg leading-tight`}>{c.code}</span>
+                      <span className={`${ui.data} break-all text-lg leading-tight`}>
+                        <span className="sr-only">{t("admin.discounts.open", { code: "" })}</span>
+                        {c.code}
+                      </span>
                       {c.note !== null && <span className="text-sm text-ink-muted">{c.note}</span>}
                       <span className="text-sm text-ink-muted">
                         {t(`admin.discounts.kindLabel.${c.kind}`)} · <span className={ui.data}>{reduction(c)}</span>

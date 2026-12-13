@@ -90,10 +90,13 @@ export const buildArchive: JobHandler<{ type: "build_archive"; archive_job_id: s
     // ZIP64 se activează automat când o intrare sau arhiva depășește 4 GB.
     zip.end();
 
+    // `outputStream` e un PassThrough Node (tipurile @types/yazl îl declară generic).
+    const output = zip.outputStream;
+    if (!(output instanceof Readable)) throw new Error("flux yazl neașteptat");
+
     const upload = new Upload({
       client: s3(),
-      // `outputStream` e un PassThrough Node (tipurile @types/yazl îl declară generic).
-      params: { Bucket: "archives", Key: key, Body: zip.outputStream as Readable, ContentType: "application/zip" },
+      params: { Bucket: "archives", Key: key, Body: output, ContentType: "application/zip" },
       partSize: 16 * 1024 * 1024,
       queueSize: 2,
     });
@@ -102,7 +105,7 @@ export const buildArchive: JobHandler<{ type: "build_archive"; archive_job_id: s
     // îl închidem cu eroare și oprim uploadul multipart, ca `upload.done()` să se termine.
     zip.on("error", (error: Error) => {
       void upload.abort();
-      (zip.outputStream as Readable).destroy(error);
+      output.destroy(error);
     });
 
     try {
