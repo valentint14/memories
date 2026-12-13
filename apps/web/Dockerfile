@@ -3,10 +3,12 @@
 #
 # Variabilele NEXT_PUBLIC_* sunt incluse în bundle la build (ajung în browser), deci se dau ca
 # argumente de build; secretele (SUPABASE_SERVICE_ROLE_KEY etc.) se dau doar la rulare.
-FROM node:24.21.0-trixie-slim AS build
+FROM node:26.15.0-trixie-slim AS build
 
 WORKDIR /app
-RUN corepack enable
+# Node 26 nu mai include Corepack: îl instalăm din npm (versiune fixă), apoi el aduce pnpm-ul din
+# `packageManager`.
+RUN npm install -g corepack@0.37.0 && corepack enable
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 NEXT_TELEMETRY_DISABLED=1
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
@@ -29,7 +31,7 @@ ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL \
     NEXT_OUTPUT=standalone
 RUN pnpm --filter web build
 
-FROM node:24.21.0-trixie-slim
+FROM node:26.15.0-trixie-slim
 
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000

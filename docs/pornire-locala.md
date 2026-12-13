@@ -12,28 +12,30 @@ Toate comenzile se rulează în **PowerShell**, din folderul proiectului: `E:\me
 | Program | De ce | Verificare |
 | --- | --- | --- |
 | **Docker Desktop** (pornit) | Supabase local (bază de date, autentificare, stocare, emailuri de test) și worker-ul media | iconița Docker din bara de sistem e verde |
-| **fnm** cu **Node.js 24.21.0** | proiectul cere Node 24; pe calculator mai există Node 26, care nu merge | `fnm list` arată `v24.21.0` |
+| **Node.js 26** | proiectul cere Node 26 (orice 26.x; imaginile Docker folosesc 26.15.0) | `node --version` arată `v26.…` |
 | **Git** | deja instalat | `git --version` |
 
-> Dacă Node 24 lipsește: `fnm install 24.21.0`.
+> Dacă ai altă versiune: `fnm install 26` și `fnm default 26`.
 
 ---
 
-## 2. Pregătește terminalul (în fiecare fereastră nouă de PowerShell)
+## 2. Pregătește terminalul
 
-Calculatorul pornește implicit cu Node 26 și cu un `pnpm` global care nu funcționează cu acest
-proiect. Pune Node 24 primul în PATH, doar pentru fereastra curentă:
+**O singură dată:** Node 26 nu mai include Corepack (programul care aduce versiunea corectă de
+pnpm), deci îl instalezi din npm:
+
+```powershell
+npm install -g corepack@0.37.0
+```
+
+**În fiecare fereastră nouă de PowerShell:**
 
 ```powershell
 cd E:\memories
-$env:Path = "$env:APPDATA\fnm\node-versions\v24.21.0\installation;" + $env:Path
 node --version
 ```
 
-Trebuie să vezi `v24.21.0`.
-
-> **Important:** scrie comanda de mână sau copiaz-o fără caractere în plus la început (de
-> exemplu `$>` sau `>`). Dacă `node --version` arată tot `v26.3.0`, comanda nu s-a aplicat.
+Trebuie să vezi `v26.…`.
 
 Mai departe folosește **`corepack pnpm`** în loc de `pnpm`: așa rulează exact versiunea cerută de
 proiect (12.6.0), nu cea globală, care dă eroarea „…pnpm is not recognized…”.
@@ -239,9 +241,10 @@ modificat worker-ul) și 7.
 
 | Problemă | Cauză | Soluție |
 | --- | --- | --- |
-| `…\.pnpm-store\…\pnpm" is not recognized…` | rulează pnpm-ul global | folosește `corepack pnpm …` și Node 24 (pasul 2) |
-| `corepack : The term 'corepack' is not recognized` | terminalul folosește Node 26 | repetă pasul 2 și verifică `node --version` |
+| `…\.pnpm-store\…\pnpm" is not recognized…` | rulează pnpm-ul global | folosește `corepack pnpm …` (pasul 2) |
+| `corepack : The term 'corepack' is not recognized` | Corepack nu e instalat (Node 26 nu-l mai include) | `npm install -g corepack@0.37.0` (pasul 2) |
 | `corepack enable` → `EPERM … C:\Program Files\nodejs` | nu are drept de scriere acolo | nu e nevoie de `corepack enable`; folosește `corepack pnpm …` |
+| `Unsupported engine` / `engine-strict` la instalare | terminalul folosește alt Node decât 26 | `node --version`; vezi pasul 1 |
 | Nu vine niciun email în Mailpit | worker-ul nu rulează | `docker ps` → trebuie să apară `memories-worker-dev`; altfel pasul 6 |
 | „Codul nu este corect sau a expirat” | codul are 15 minute și o singură folosire; o cerere nouă îl invalidează pe cel vechi | cere un cod nou și folosește doar ultimul email |
 | Al 4-lea email pentru aceeași adresă nu mai vine | limita anti-abuz: 3 emailuri la 15 minute per adresă | așteaptă 15 minute sau golește contoarele (mai jos) |

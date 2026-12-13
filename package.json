@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@12.6.0",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "lint": "eslint .",
@@ -21,7 +21,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@supabase/supabase-js": "2.120.0",
-    "@types/node": "24.13.6",
+    "@types/node": "26.6.12",
     "@types/pg": "8.23.1",
     "eslint": "10.16.0",
     "globals": "17.15.0",
