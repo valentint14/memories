@@ -2,12 +2,14 @@
 /**
  * Randează video-ul și coperta postării P02 („Cum funcționează, în 3 pași”), pentru fiecare platformă.
  *
- * Sursa imaginilor din aplicație: prima versiune a video-ului de prezentare de pe site
- * (apps/web/public/demo/memories-demo-1080.mp4 din commit-ul 38d9677, citit din git, pentru că
- * video-ul de pe site a fost refăcut după noul design și are alte momente), decupat în segmente. Decupajele ocolesc intenționat
- * toate zonele cu prețuri (plata, opțiunile de păstrare, „preț final” din galerie): prețurile se
- * comunică doar în postarea dedicată, după verificarea pe site. Segmentul cu codul QR începe la 30,2 s
- * pentru că între 29,4 și 29,8 s pagina derulează prin opțiunile de păstrare, cu prețuri.
+ * Sursa imaginilor din aplicație: video-ul de prezentare de pe site, refăcut pe noul design
+ * (apps/web/public/demo/memories-demo-1080.mp4 din commit-ul 0522eee, citit din git, ca decupajele
+ * să rămână valabile și după o nouă versiune a video-ului), decupat pe zone: fereastra aplicației,
+ * telefonul invitatului, masa cu cartonașul. Decupajele ocolesc intenționat toate zonele cu prețuri
+ * (alegerea păstrării 14,9–20,3 s, plata 20,4–23,6 s, derularea peste prelungire până la 24,45 s, nota despre fundalul crem de la 32,0–34,0 s,
+ * secțiunea „Păstrarea fișierelor” de sub arhivă și finalul 64–68,5 s): prețurile se comunică doar
+ * în postarea dedicată, după verificarea pe site. Codurile QR din video duc la pagina principală
+ * (https://memories.avify.ro), deci nu mai sunt pixelate.
  *
  * Dependențe: aceleași ca la P01 (fonturile @fontsource și Playwright cu Chromium, ffmpeg cu libx264).
  *
@@ -23,9 +25,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const AICI = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(AICI, "../../../..");
-// Decupajele de mai jos sunt pe momentele primei versiuni a video-ului (commit 38d9677).
+// Decupajele de mai jos sunt pe momentele versiunii din commit-ul 0522eee (1:13, noul design).
 const SURSA = join(tmpdir(), "p02-sursa-memories-demo-1080.mp4");
-writeFileSync(SURSA, execFileSync("git", ["show", "38d9677:apps/web/public/demo/memories-demo-1080.mp4"], {
+writeFileSync(SURSA, execFileSync("git", ["show", "0522eee:apps/web/public/demo/memories-demo-1080.mp4"], {
   cwd: REPO, maxBuffer: 64 * 1024 * 1024,
 }));
 
@@ -49,29 +51,28 @@ let chromium;
 try { ({ chromium } = require("playwright")); } catch { ({ chromium } = createRequire(import.meta.url)("playwright")); }
 
 const HOOK = "Cum strângi toate pozele invitaților în 3 pași.";
-const P1 = "Creezi evenimentul și descarci codul QR pentru mese.";
+const P1 = "Creezi evenimentul și îți faci cartonașul pentru mese.";
 const P2 = "Invitații scanează și încarcă din browser. Fără cont, fără instalare.";
 const P3 = "Tu vezi totul pe măsură ce vine și descarci originalele.";
 
-// a, b: secunde în video-ul sursă; crop: [x, y, lățime, înălțime] în sursa 1920×1080
-// masca: zone [x, y, lățime, înălțime, pânăLa?] din sursă pixelate înainte de decupare; pânăLa =
-// secunda din sursă după care zona nu mai e pixelată. Codul QR de pe
-// cartonașul din demo duce la un eveniment demonstrativ; nu lăsăm în video un QR scanabil
-// care nu duce la pagina noastră (vezi 03-brand-si-voce.md).
-const QR_CARTONAS = [500, 425, 275, 275];
-const QR_TELEFON = [1138, 450, 252, 252, 36.4]; // după 36,4 s telefonul arată formularul de încărcare
+// a, b: secunde în video-ul sursă; crop: [x, y, lățime, înălțime] în sursa 1920×1080.
+// Zonele fixe ale scenei din video (marketing/tools/media/demo/scena.html):
+const FEREASTRA = [722, 198, 1128, 704]; // conținutul ferestrei de browser, scenele cu titlul în stânga
+const GALERIE = [386, 310, 1148, 718]; // fereastra scenei „Răsfoiești și descarci tot”
+const TELEFON = [238, 258, 344, 700]; // ecranul telefonului din scena „…și încarcă pozele”, fără colțuri
+const MASA = [400, 280, 1140, 780]; // cartonașul de pe masă și telefonul care îl scanează, fără titlu
 const SEGMENTE = [
-  { id: "s0", static: 34.4, durata: 2.2, crop: [300, 260, 700, 560], masca: [QR_CARTONAS], pas: 0, titlu: HOOK, eticheta: "", zoom: true },
-  { id: "s1a", a: 5.4, b: 6.5, viteza: 1, crop: [430, 610, 1000, 330], pas: 1, titlu: P1, eticheta: "EMAILUL, NUMELE, DATA. FĂRĂ PAROLĂ." },
-  { id: "s1b", a: 7.0, b: 8.4, viteza: 1, crop: [640, 610, 1000, 330], pas: 1, titlu: P1, eticheta: "EMAILUL, NUMELE, DATA. FĂRĂ PAROLĂ." },
-  { id: "s1c", a: 9.0, b: 9.9, viteza: 1, crop: [460, 610, 1000, 330], pas: 1, titlu: P1, eticheta: "EMAILUL, NUMELE, DATA. FĂRĂ PAROLĂ." },
-  { id: "s2", a: 30.2, b: 33.0, viteza: 1, crop: [840, 160, 990, 614], pas: 1, titlu: P1, eticheta: "CODUL QR, ÎN PNG SAU SVG" },
-  { id: "s3", a: 34.4, b: 37.2, viteza: 1, crop: [370, 234, 1090, 726], masca: [QR_CARTONAS, QR_TELEFON], pas: 2, titlu: P2, eticheta: "CU CAMERA TELEFONULUI" },
-  { id: "s4a", a: 38.6, b: 43.4, viteza: 1.5, crop: [300, 220, 460, 790], pas: 2, titlu: P2, eticheta: "TELEFONUL INVITATULUI" },
-  { id: "s4b", a: 41.6, b: 44.4, viteza: 1, crop: [870, 250, 780, 600], pas: 2, titlu: P2, eticheta: "GALERIA TA, LIVE" },
-  { id: "s5a", a: 47.4, b: 49.2, viteza: 1, crop: [470, 300, 980, 780], pas: 3, titlu: P3, eticheta: "CINE A TRIMIS FIECARE POZĂ" },
-  { id: "s5b", a: 50.0, b: 52.8, viteza: 1, crop: [400, 280, 1180, 780], pas: 3, titlu: P3, eticheta: "ORIGINALUL, DINTR-UN CLIC" },
-  { id: "s6", a: 54.3, b: 56.5, viteza: 1, crop: [300, 440, 1120, 226], pas: 3, titlu: P3, eticheta: "TOT, ÎNTR-O ARHIVĂ ZIP" },
+  { id: "s0", static: 39.6, durata: 2.0, crop: MASA, pas: 0, titlu: HOOK, eticheta: "", zoom: true },
+  { id: "s1", a: 5.6, b: 10.4, viteza: 1.6, crop: [722, 560, 1128, 290], pas: 1, titlu: P1, eticheta: "EMAILUL, NUMELE, DATA. FĂRĂ PAROLĂ." },
+  { id: "s2", a: 24.45, b: 25.9, viteza: 1, crop: [722, 198, 1128, 420], pas: 1, titlu: P1, eticheta: "CODUL QR E DEJA PE CARTONAȘ" },
+  { id: "s3", a: 27.2, b: 31.8, viteza: 1.6, crop: FEREASTRA, pas: 1, titlu: P1, eticheta: "CU EVENIMENTUL ACTIV: ALEGI VARIANTA ȘI TEXTUL" },
+  { id: "s4", a: 34.6, b: 37.6, viteza: 1.3, crop: FEREASTRA, pas: 1, titlu: P1, eticheta: "ȘI PE TELEFONUL INVITAȚILOR" },
+  { id: "s5", a: 38.7, b: 41.9, viteza: 1.2, crop: MASA, pas: 2, titlu: P2, eticheta: "CU CAMERA TELEFONULUI" },
+  { id: "s6", a: 42.8, b: 48.8, viteza: 1.8, crop: TELEFON, pas: 2, titlu: P2, eticheta: "TELEFONUL INVITATULUI" },
+  { id: "s7", a: 45.4, b: 47.2, viteza: 1, crop: [701, 298, 1098, 520], pas: 2, titlu: P2, eticheta: "GALERIA TA, LIVE" },
+  { id: "s8", a: 52.0, b: 53.4, viteza: 1, crop: [386, 330, 1148, 560], pas: 3, titlu: P3, eticheta: "CINE A TRIMIS FIECARE POZĂ" },
+  { id: "s9", a: 53.8, b: 56.4, viteza: 1.3, crop: GALERIE, pas: 3, titlu: P3, eticheta: "ORIGINALUL, DINTR-UN CLIC" },
+  { id: "s10", a: 60.2, b: 63.0, viteza: 1.3, crop: [630, 455, 660, 200], pas: 3, titlu: P3, eticheta: "TOT, ÎNTR-O ARHIVĂ ZIP" },
 ];
 
 mkdirSync(OUT, { recursive: true });

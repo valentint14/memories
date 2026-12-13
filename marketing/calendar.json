@@ -135,16 +135,16 @@
       "hook_voce": "Trei pași și ai toate pozele invitaților.",
       "script": [
         "0–2 s: hook pe ecran, peste cadrul cu cartonașul QR.",
-        "2–9 s: «01» (accent) — înregistrare de ecran: creezi evenimentul (email, nume, dată) și descarci codul QR. Voce: «Creezi evenimentul și descarci codul QR pentru mese.»",
-        "9–18 s: «02» — telefon care scanează codul, se deschide pagina, «Alege poze și video», bara de încărcare ajunge la «Încărcat». Voce: «Invitații scanează și încarcă din browser. Fără cont, fără instalare.»",
-        "18–26 s: «03» — galeria organizatorului: pozele apar live, apoi «Descarcă tot». Voce: «Tu vezi totul pe măsură ce vine și descarci originalele.»",
-        "26–30 s: logo + «Creezi gratuit. Plătești la activare.»"
+        "2–12 s: «01» (accent) — înregistrare de ecran: creezi evenimentul (email, nume, dată), apoi, cu evenimentul activ, îți faci cartonașul pentru mese (codul QR e deja pus) și îl folosești și pe pagina invitaților. Voce: «Creezi evenimentul și îți faci cartonașul pentru mese.»",
+        "12–20 s: «02» — telefonul scanează cartonașul, se deschide pagina cu același cartonaș, «Alege poze și video», polaroidurile ajung la «Încărcat» și «Mulțumim, Ioana!»; galeria se umple live. Voce: «Invitații scanează și încarcă din browser. Fără cont, fără instalare.»",
+        "20–25 s: «03» — galeria organizatorului: cine a trimis fiecare poză, originalul, apoi «Descarcă tot». Voce: «Tu vezi totul pe măsură ce vine și descarci originalele.»",
+        "25–28,5 s: logo + «Creezi gratuit. Plătești la activare.»"
       ],
       "slideuri": [],
       "descriere": {
         "tiktok": "1. Creezi evenimentul. 2. Invitații scanează. 3. Tu ai toate pozele. Atât 📲",
-        "instagram": "Cum funcționează Memories, în 3 pași:\n\n01 — Creezi evenimentul și descarci codul QR pentru mese.\n02 — Invitații îl scanează și încarcă pozele și filmările din browser. Fără cont, fără aplicație.\n03 — Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.\n\nCreezi evenimentul gratuit și descarci codul QR; plătești doar când îl activezi. Link în bio.",
-        "facebook": "Cum funcționează Memories, în 3 pași:\n\n01 — Creezi evenimentul și descarci codul QR pentru mese.\n02 — Invitații îl scanează și încarcă pozele și filmările din browser. Fără cont, fără aplicație.\n03 — Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.\n\nCreezi evenimentul gratuit; plătești doar când îl activezi: {{LINK}}"
+        "instagram": "Cum funcționează Memories, în 3 pași:\n\n01 — Creezi evenimentul, îl activezi și îți faci cartonașul pentru mese. Codul QR e deja pus, iar invitații văd același cartonaș pe telefon.\n02 — Invitații îl scanează și încarcă pozele și filmările din browser. Fără cont, fără aplicație.\n03 — Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.\n\nCreezi evenimentul gratuit și descarci codul QR; plătești doar când îl activezi. Link în bio.",
+        "facebook": "Cum funcționează Memories, în 3 pași:\n\n01 — Creezi evenimentul, îl activezi și îți faci cartonașul pentru mese. Codul QR e deja pus, iar invitații văd același cartonaș pe telefon.\n02 — Invitații îl scanează și încarcă pozele și filmările din browser. Fără cont, fără aplicație.\n03 — Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.\n\nCreezi evenimentul gratuit; plătești doar când îl activezi: {{LINK}}"
       },
       "hashtaguri": {
         "tiktok": [
@@ -189,11 +189,14 @@
         "F8",
         "F9",
         "F10",
-        "F16"
+        "F16",
+        "F27",
+        "F29",
+        "F30"
       ],
       "kpi_principal": "Vizionare completă ≥ 25%; clicuri pe link",
       "varianta_test": "Hook B: «Un cod QR pe masă. Atât.»",
-      "note": "Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (diferă de cele din seed, de verificat pe site), iar codul QR demonstrativ e pixelat.",
+      "note": "Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4, versiunea pe noul design din commit-ul 0522eee), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (de verificat pe site), iar codul QR din demo duce la pagina principală. Refăcută pe 2026-12-13 după noul design al paginii invitaților.",
       "materiale_produse": {
         "dosar": "memories-media/2026-12-17_P02/",
         "fisa": "marketing/assets/2026-12-17_P02/README.md",
@@ -210,7 +213,7 @@
           "P02_fb_coperta.jpg"
         ],
         "sursa": "marketing/tools/media/p02/",
-        "produs_la": "2026-12-11",
+        "produs_la": "2026-12-13",
         "de_facut_la_publicare": [
           "sunet din biblioteca comercială, adăugat în aplicație",
           "opțional: voce peste imagine (proprietarul), după scriptul din fișă",

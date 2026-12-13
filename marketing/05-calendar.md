@@ -164,10 +164,10 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 **Script (cadru cu cadru):**
 
 - 0–2 s: hook pe ecran, peste cadrul cu cartonașul QR.
-- 2–9 s: «01» (accent) — înregistrare de ecran: creezi evenimentul (email, nume, dată) și descarci codul QR. Voce: «Creezi evenimentul și descarci codul QR pentru mese.»
-- 9–18 s: «02» — telefon care scanează codul, se deschide pagina, «Alege poze și video», bara de încărcare ajunge la «Încărcat». Voce: «Invitații scanează și încarcă din browser. Fără cont, fără instalare.»
-- 18–26 s: «03» — galeria organizatorului: pozele apar live, apoi «Descarcă tot». Voce: «Tu vezi totul pe măsură ce vine și descarci originalele.»
-- 26–30 s: logo + «Creezi gratuit. Plătești la activare.»
+- 2–12 s: «01» (accent) — înregistrare de ecran: creezi evenimentul (email, nume, dată), apoi, cu evenimentul activ, îți faci cartonașul pentru mese (codul QR e deja pus) și îl folosești și pe pagina invitaților. Voce: «Creezi evenimentul și îți faci cartonașul pentru mese.»
+- 12–20 s: «02» — telefonul scanează cartonașul, se deschide pagina cu același cartonaș, «Alege poze și video», polaroidurile ajung la «Încărcat» și «Mulțumim, Ioana!»; galeria se umple live. Voce: «Invitații scanează și încarcă din browser. Fără cont, fără instalare.»
+- 20–25 s: «03» — galeria organizatorului: cine a trimis fiecare poză, originalul, apoi «Descarcă tot». Voce: «Tu vezi totul pe măsură ce vine și descarci originalele.»
+- 25–28,5 s: logo + «Creezi gratuit. Plătești la activare.»
 
 **Descriere TikTok:**
 
@@ -179,7 +179,7 @@ Hashtaguri: #nunta2027 #mireasa #weddingtok #nuntaromaneasca #PozeleInvitatilor
 
 > Cum funcționează Memories, în 3 pași:
 >
-> 01 — Creezi evenimentul și descarci codul QR pentru mese.
+> 01 — Creezi evenimentul, îl activezi și îți faci cartonașul pentru mese. Codul QR e deja pus, iar invitații văd același cartonaș pe telefon.
 > 02 — Invitații îl scanează și încarcă pozele și filmările din browser. Fără cont, fără aplicație.
 > 03 — Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.
 >
@@ -191,7 +191,7 @@ Hashtaguri: #nunta #nunta2027 #mireasa #organizarenunta #nuntaromaneasca #logodn
 
 > Cum funcționează Memories, în 3 pași:
 >
-> 01 — Creezi evenimentul și descarci codul QR pentru mese.
+> 01 — Creezi evenimentul, îl activezi și îți faci cartonașul pentru mese. Codul QR e deja pus, iar invitații văd același cartonaș pe telefon.
 > 02 — Invitații îl scanează și încarcă pozele și filmările din browser. Fără cont, fără aplicație.
 > 03 — Tu vezi totul pe măsură ce vine, descarci originalele și ștergi ce nu vrei.
 >
@@ -217,13 +217,13 @@ Hashtaguri: #nunta2027 #PozeleInvitatilor
 
 - Eveniment de test activ, cu fișiere de test
 
-**Fapte folosite (01 §3):** F1, F2, F8, F9, F10, F16
+**Fapte folosite (01 §3):** F1, F2, F8, F9, F10, F16, F27, F29, F30
 
 **KPI principal:** Vizionare completă ≥ 25%; clicuri pe link
 
 **Test A/B:** Hook B: «Un cod QR pe masă. Atât.»
 
-**Note:** Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (diferă de cele din seed, de verificat pe site), iar codul QR demonstrativ e pixelat.
+**Note:** Video montat din înregistrarea demo a aplicației (apps/web/public/demo/memories-demo-1080.mp4, versiunea pe noul design din commit-ul 0522eee), decupată pe zone și pusă în rama „Foaie de contact”. Prețurile din demo nu apar (de verificat pe site), iar codul QR din demo duce la pagina principală. Refăcută pe 2026-12-13 după noul design al paginii invitaților.
 
 **Materiale produse:** fișierele media în repo-ul `memories-media/2026-12-17_P02/` — fișa de publicare: [`README.md`](assets/2026-12-17_P02/README.md)
 - TikTok: `P02_tiktok.mp4`, `P02_tiktok_coperta.jpg`
