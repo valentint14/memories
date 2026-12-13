@@ -60,6 +60,37 @@ Administratorul vede în „Comenzi Krafted” comenzile plătite, descarcă PDF
 salvat + codul QR al evenimentului, cu 3 mm de tăiere), apoi marchează comanda ca expediată, cu
 AWB-ul opțional. Organizatorul primește emailul și vede AWB-ul în pagina cartonașului.
 
+### US4 — Pagina invitaților poartă cartonașul (P2, 2026-12-13)
+
+Invitatul care scanează codul vede, în capul paginii de încărcare, același cartonaș: varianta,
+numele, data, textul și ilustrația, pe hârtia aleasă. Ilustrația se desenează o singură dată.
+
+- **FR-020** În editor, foaia „Pagina invitaților” arată capul paginii ca pe un telefon. Butonul
+  „Folosește și pe pagina invitaților” salvează designul și hârtia (`save_event_card_design`).
+  Salvarea e explicită: modificările din editor nu ajung la invitați până nu apeși butonul. Starea e
+  afișată lângă buton: salvat, modificări nesalvate sau design implicit. La revenire, editorul
+  pornește din designul salvat (`organizer_card_design`). Doar proprietarul evenimentului activ
+  poate salva; altfel `FORBIDDEN`. Un design nevalid primește `VALIDATION`.
+- **FR-021** Fără design salvat, pagina invitaților arată varianta Clasic, cu numele și data
+  evenimentului și aparatul foto, pe hârtie albă. Varianta „Pentru invitații în vârstă” arată trei
+  pași mari în locul textului, iar butonul „Alege poze și video” pulsează discret de două ori.
+- **FR-022** Animațiile sunt decor:
+  - rulează o singură dată și se termină în cel mult ~2 s;
+  - nu ascund titlul, textul sau butoanele (LCP sub 2,5 s pe Slow 4G; contrastul e deplin din
+    primul cadru);
+  - cu „mișcare redusă”, se sar.
+  Ilustrațiile sunt `aria-hidden`.
+- **FR-023** După alegere, fiecare fișier apare ca polaroid. Pozele JPEG/PNG/WebP au miniatura
+  locală (`blob:`), care se „developează” pe măsură ce fișierul urcă. HEIC, video și fișierele
+  stricate primesc eticheta extensiei. Fișierele refuzate sau eșuate ocupă tot rândul, cu mesajul
+  și „Reîncearcă”. La final, rezumatul mulțumește pe numele invitatului: „Mulțumim, Maria!”.
+
+**Acceptare**:
+- designul salvat (Amuzant, crem) apare la invitați cu ștampila și hârtia crem;
+- schimbarea numelui fără salvare arată „modificări nesalvate”;
+- axe fără încălcări pe pagina invitaților;
+- designul se șterge la anonimizarea evenimentului.
+
 ### Rambursări și contestații
 
 `charge.refunded` și `charge.dispute.created` care nu aparțin unei plăți de eveniment se aplică
@@ -71,6 +102,9 @@ Evenimentul nu se schimbă.
 Adresa, telefonul și datele de facturare ale comenzii se șterg la anonimizarea evenimentului (ca la
 plăți); suma, data și referințele Stripe rămân pentru contabilitate. Comenzile neplătite (expirate,
 eșuate) se șterg după 90 de zile. Tabelul are RLS; citirea directă e doar a administratorilor aal2.
+Designul pentru pagina invitaților (`event_card_designs`: numele, data și textul scrise de
+organizator) se șterge la anonimizarea evenimentului. Tabelul are RLS, iar citirea directă e permisă
+doar administratorilor. Pagina invitaților îl citește pe server.
 
 ## Implementare
 
@@ -81,9 +115,14 @@ eșuate) se șterg după 90 de zile. Tabelul are RLS; citirea directă e doar a 
 - Web: `lib/card/` (așezare, ilustrații, PDF, prețuri), `components/card/CardDesigner.tsx`,
   `app/events/[eventId]/cartonas/`, `lib/actions/print-orders.ts`, `lib/stripe/` (sesiunea cu
   `purpose = print_order`, webhook, întoarcere), `app/admin/print-orders/`.
+- Pagina invitaților (US4): `supabase/migrations/20261213000300_event_card_designs.sql`,
+  `lib/card/guest-card.ts` + `guest-card.css`, `components/guest/GuestCard.tsx`,
+  `components/upload/FileRow.tsx` (polaroidul), `UploadSummary.tsx` (mulțumirea),
+  `lib/guest/event.ts` (`guestCardDesign`), `saveGuestPageDesign` în `lib/actions/print-orders.ts`.
 - Worker: jobul `print_order_notice` (plătită, expediată, de rambursat, contestată).
 - `/sabloane` nu mai e public: redirecționează la `/events` (autentificare).
-- Teste: `supabase/tests/functions/print-orders.test.ts`, `apps/web/tests/unit/card.test.ts`,
+- Teste: `supabase/tests/functions/print-orders.test.ts`, `card-designs.test.ts`,
+  `apps/web/tests/unit/card.test.ts`, `guest-card.test.ts`,
   `stripe-webhook.test.ts`, `apps/web/tests/e2e/cartonas.spec.ts`,
   `apps/worker/tests/print-order-email.test.ts`.
 

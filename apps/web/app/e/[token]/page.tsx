@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { GuestCard } from "@/components/guest/GuestCard";
 import { UploadClient } from "@/components/upload/UploadClient";
 import { Sheet } from "@/components/ui/Sheet";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { PlusIcon } from "@/components/ui/icons";
-import { guestSessionName, resolveGuestEvent } from "@/lib/guest/event";
+import { guestCardDesign, guestSessionName, resolveGuestEvent } from "@/lib/guest/event";
 import { formatDate, formatDateTime, t } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -36,6 +37,7 @@ export default async function GuestUploadPage({ params }: { params: Promise<{ to
     );
   }
 
+  const card = await guestCardDesign(event.eventId, event.name ?? "", event.eventDate);
   const closedMessage =
     event.state === "not_started" && event.uploadStartsAt !== null
       ? t("guest.notStarted", { date: formatDateTime(event.uploadStartsAt) })
@@ -57,10 +59,9 @@ export default async function GuestUploadPage({ params }: { params: Promise<{ to
       </div>
 
       <main id="continut" className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-8">
-        <header className="flex flex-col items-center gap-3 text-center">
-          {event.eventDate !== null && <p className={`${ui.kicker} text-accent`}>{formatDate(event.eventDate)}</p>}
-          <h1 className={ui.pageTitle}>{event.name}</h1>
-          {event.state === "open" && <p className="leading-relaxed text-ink-muted">{t("guest.intro")}</p>}
+        {/* Capul paginii arată ca acel cartonaș de pe masă (006: FR-020–FR-023). */}
+        <header>
+          <GuestCard card={card} open={event.state === "open"} />
         </header>
 
         {closedMessage !== null && (
@@ -77,6 +78,7 @@ export default async function GuestUploadPage({ params }: { params: Promise<{ to
             initialName={await guestSessionName(event.eventId, (await cookies()).get("mg_s")?.value)}
             limits={{ maxPhotoBytes: event.maxPhotoBytes, maxVideoBytes: event.maxVideoBytes }}
             privacy={<PrivacyNote purgeAt={event.purgeAt} />}
+            seniors={card.design.variant === "varstnici"}
           />
         )}
         {event.state !== "open" && (

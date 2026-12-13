@@ -207,6 +207,17 @@ export function motifSvg(id: Motif, variant: CardVariant): string {
   return `<svg class="cq-motiv" data-motiv="${id}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 36" fill="none" stroke="${INK}" stroke-width="${String(stroke)}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
 
+/**
+ * Desenul unui colț (viewBox 0 0 10 10), al `k`-lea în ordinea stânga-sus, dreapta-sus, stânga-jos,
+ * dreapta-jos; `sx`/`sy` oglindesc chenarul Clasic spre interior. Folosit și de pagina invitaților.
+ */
+export function cornerDrawing(variant: Exclude<CardVariant, "varstnici">, k: number, sx: 1 | -1, sy: 1 | -1): string {
+  const g = `transform="translate(${sx < 0 ? "10" : "0"} ${sy < 0 ? "10" : "0"}) scale(${String(sx)} ${String(sy)})"`;
+  return variant === "clasic"
+    ? `<g ${g} fill="none" stroke="${INK}" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="${INK}" stroke="none"/></g>`
+    : spark(5, 5, k % 3 === 0 ? 4.6 : 3.4) + `<circle cx="${k % 2 ? "9" : "1.4"}" cy="${k % 2 ? "1.6" : "9"}" r="0.75" fill="${INK}"/>`;
+}
+
 /** Colțurile, după variantă: chenar dublu fin (Clasic), scântei (Amuzant), nimic la „în vârstă” (lizibilitate). */
 function corners(variant: CardVariant, cx: number, cy: number, w: number, h: number, small: boolean): string {
   if (variant === "varstnici") return "";
@@ -220,12 +231,7 @@ function corners(variant: CardVariant, cx: number, cy: number, w: number, h: num
   ] as const;
   return pos
     .map(([x, y, sx, sy], k) => {
-      const g = `transform="translate(${sx < 0 ? "10" : "0"} ${sy < 0 ? "10" : "0"}) scale(${String(sx)} ${String(sy)})"`;
-      const drawing =
-        variant === "clasic"
-          ? `<g ${g} fill="none" stroke="${INK}" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="${INK}" stroke="none"/></g>`
-          : spark(5, 5, k % 3 === 0 ? 4.6 : 3.4) + `<circle cx="${k % 2 ? "9" : "1.4"}" cy="${k % 2 ? "1.6" : "9"}" r="0.75" fill="${INK}"/>`;
-      return `<svg class="cq-colt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" style="left:${r2(x)}mm;top:${r2(y)}mm;width:${r2(L)}mm;height:${r2(L)}mm">${drawing}</svg>`;
+      return `<svg class="cq-colt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" style="left:${r2(x)}mm;top:${r2(y)}mm;width:${r2(L)}mm;height:${r2(L)}mm">${cornerDrawing(variant, k, sx, sy)}</svg>`;
     })
     .join("");
 }

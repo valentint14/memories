@@ -169,6 +169,53 @@ test("organizatorul evenimentului activ își face cartonașul și îl descarcă
   expect(errors).toEqual([]);
 });
 
+test("organizatorul folosește cartonașul și pe pagina invitaților (FR-020–FR-023)", async ({ page, browser }) => {
+  const email = await createOrganizer();
+  const event = await createEvent({ organizerEmail: email, name: "Nunta Irinei" });
+  await loginWithMagicLink(page, email);
+  await gotoHydrated(page, `/events/${event.id}/cartonas`);
+
+  await expect(page.getByText("Până salvezi, pagina invitaților arată varianta Clasic")).toBeVisible();
+  await page.getByRole("radio", { name: "Amuzant" }).check({ force: true });
+  await page.getByRole("radio", { name: "Crem" }).check({ force: true });
+  const phone = page.getByTestId("guest-preview");
+  await expect(phone.getByTestId("guest-card")).toHaveAttribute("data-variant", "amuzant");
+  await expect(phone.getByText("POZE, VĂ ROG")).toBeVisible();
+  await page.getByRole("button", { name: "Folosește și pe pagina invitaților" }).click();
+  await expect(page.getByText("Invitații văd acum acest cartonaș.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Folosește și pe pagina invitaților" })).toBeDisabled();
+
+  // la revenire, editorul pornește din designul salvat
+  await gotoHydrated(page, `/events/${event.id}/cartonas`);
+  await expect(page.getByRole("radio", { name: "Amuzant" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Crem" })).toBeChecked();
+  await expect(page.getByText("Invitații văd acum acest cartonaș.")).toBeVisible();
+  await page.getByLabel("Numele evenimentului").fill("Nunta Irinei și a lui Vlad");
+  await expect(page.getByText(/arată încă cartonașul salvat înainte/)).toBeVisible();
+  await page.getByRole("button", { name: "Folosește și pe pagina invitaților" }).click();
+  await expect(page.getByText("Invitații văd acum acest cartonaș.")).toBeVisible();
+
+  const guest = await (await browser.newContext()).newPage();
+  await gotoHydrated(guest, `/e/${event.token}`);
+  const card = guest.getByTestId("guest-card");
+  await expect(card).toHaveAttribute("data-variant", "amuzant");
+  await expect(card).toHaveClass(/gc-crem/);
+  await expect(guest.getByRole("heading", { level: 1 })).toHaveText("Nunta Irinei și a lui Vlad");
+  await expect(card.getByText("POZE, VĂ ROG")).toBeVisible();
+  const accessibility = await new AxeBuilder({ page: guest }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+  expect(accessibility.violations.map((v) => v.id)).toEqual([]);
+
+  // pentru invitații în vârstă: pașii în locul textului, butonul mare pulsează
+  await page.getByRole("radio", { name: "Pentru invitații în vârstă" }).check({ force: true });
+  await page.getByRole("button", { name: "Folosește și pe pagina invitaților" }).click();
+  await expect(page.getByText("Invitații văd acum acest cartonaș.")).toBeVisible();
+  await gotoHydrated(guest, `/e/${event.token}`);
+  await expect(card).toHaveAttribute("data-variant", "varstnici");
+  await expect(card.getByRole("listitem")).toHaveText(["1Apasă butonul negru de jos", "2Alege pozele din telefon", "3Gata, le-am primit"]);
+  await expect(guest.locator("label.gc-pulse")).toContainText("Alege poze și video");
+  await guest.context().close();
+});
+
 test("comanda Krafted: prețul se calculează, plata o confirmă, Krafted o tipărește și o expediază", async ({ page, browser }) => {
   const eventName = uniqueName("Nunta Mariei");
   const eventId = await activeEvent(page, eventName);
