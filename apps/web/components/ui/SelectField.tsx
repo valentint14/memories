@@ -29,7 +29,10 @@ export function SelectField({
   triggerClassName?: string;
   /** Înălțimea lui `ui.inputCompact`, pentru barele de instrumente. */
   compact?: boolean;
-  /** Text fix pe buton în locul valorii alese (de ex. „Filtrează” pe bara registrului). */
+  /**
+   * Text fix pe buton în locul valorii alese (de ex. „Filtrează” pe bara registrului). Numele
+   * accesibil rămâne eticheta + valoarea, deci eticheta trebuie să înceapă cu acest text (WCAG 2.5.3).
+   */
   triggerText?: ReactNode;
   options: SelectOption[];
   errorMessage?: string;

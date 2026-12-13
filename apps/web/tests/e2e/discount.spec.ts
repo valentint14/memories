@@ -15,7 +15,7 @@ test("adminul generează coduri personale și de campanie, apoi dezactivează un
   if (!test.info().project.name.startsWith("mobile")) {
     await gotoHydrated(page, "/admin/events");
     // Contul stă în meniul „Cont” din dreapta sus: emailul și „Ieși din cont”.
-    await page.getByRole("button", { name: "Cont" }).click();
+    await page.getByRole("button", { name: "Cont", exact: true }).click();
     await expect(page.getByRole("dialog", { name: "Cont" }).getByRole("button", { name: "Ieși din cont" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog", { name: "Cont" })).toHaveCount(0);
