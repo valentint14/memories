@@ -41,3 +41,5 @@ marketing/assets/**/*.png
 marketing/assets/**/*.pdf
 marketing/assets/**/*.mov
 marketing/assets/**/*.webp
+
+__pycache__/
