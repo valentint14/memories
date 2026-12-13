@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { t } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
+// Fișierele din public/demo se generează cu uneltele din repo-ul memories-media (tools/media/demo).
 const DEMO = "/demo/memories-demo";
 
 /**

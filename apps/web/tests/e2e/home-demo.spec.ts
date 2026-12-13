@@ -14,7 +14,7 @@ test("video-ul de prezentare se descarcă doar la apăsare și pornește în pag
   // Fără JavaScript, linkul deschide fișierul în playerul browserului.
   const play = page.getByRole("link", { name: /^Vezi cum funcționează/ });
   await expect(play).toHaveAttribute("href", "/demo/memories-demo-1080.mp4");
-  await expect(play).toHaveAccessibleName("Vezi cum funcționează (1 minut și 8 secunde)");
+  await expect(play).toHaveAccessibleName("Vezi cum funcționează (1 minut și 13 secunde)");
   expect(requested.filter((p) => p.endsWith(".mp4"))).toEqual([]);
 
   await play.click();
