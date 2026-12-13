@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Pagina invitatului, personalizată ca cartonașul: propunere</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+:root { --paper:#f3eee4; --raised:#fbf8f2; --ink:#1b1a17; --muted:#5e584e; --rule:#d6cebf; --accent:#b4441f; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#e4ddd0; color:var(--ink); font-family:"IBM Plex Sans",system-ui,sans-serif; padding:32px; }
+h1.t { font-family:Newsreader,Georgia,serif; font-weight:400; font-size:34px; margin-bottom:6px; }
+.lead { color:var(--muted); max-width:820px; line-height:1.5; margin-bottom:16px; }
+.replay { font:500 14px "IBM Plex Sans"; border:1px solid var(--ink); background:transparent; padding:9px 16px; border-radius:2px; cursor:pointer; margin-bottom:24px; }
+.row { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+figure { display:flex; flex-direction:column; gap:10px; }
+figcaption { max-width:360px; font-size:13px; line-height:1.45; color:var(--muted); }
+figcaption b { color:var(--ink); font-weight:600; display:block; font-size:14px; margin-bottom:2px; }
+.notes { max-width:900px; margin-top:36px; display:grid; gap:18px; }
+.notes h2 { font-family:Newsreader,serif; font-weight:400; font-size:24px; }
+.notes ul { padding-left:20px; line-height:1.55; color:var(--ink); }
+.notes li { margin:3px 0; }
+
+/* telefonul (doar rama machetei) */
+.phone { width:360px; height:740px; background:var(--paper); border:10px solid #1b1a17; border-radius:38px; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+.bar { height:52px; border-bottom:1px solid var(--rule); display:flex; align-items:center; padding:0 16px; flex-shrink:0; }
+.brand { display:flex; align-items:center; gap:8px; font-family:Newsreader,serif; font-size:21px; }
+.brand svg { width:22px; height:22px; }
+.scroll { flex:1; overflow:hidden; padding:18px 14px 96px; display:flex; flex-direction:column; gap:16px; }
+.bottom { position:absolute; left:0; right:0; bottom:0; padding:12px 14px 18px; background:var(--paper); border-top:1px solid var(--rule); }
+.btn { background:var(--ink); color:var(--raised); text-align:center; font-weight:600; font-size:16px; padding:15px; border-radius:2px; }
+.btn.mare { font-size:20px; padding:20px; }
+.sheet { background:var(--raised); border:1px solid var(--rule); border-radius:2px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+.sheet h2 { font:600 12px "IBM Plex Sans"; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+.sheet label { font-size:14px; font-weight:500; }
+.input { border:1px solid var(--ink); border-radius:2px; padding:10px 12px; background:#fff; font-size:15px; }
+.hint { font-size:13px; color:var(--muted); }
+
+/* cartonașul din capul paginii */
+.card { position:relative; border:1px solid var(--rule); border-radius:2px; padding:30px 22px 20px; text-align:center; display:flex; flex-direction:column; align-items:center; overflow:hidden; }
+.card.alb { background:#fff; } .card.crem { background:var(--raised); }
+.c { position:absolute; width:24px; height:24px; display:block; }
+.c svg { width:100%; height:100%; display:block; }
+.c0 { left:9px; top:9px; } .c1 { right:9px; top:9px; transform:scaleX(-1); } .c2 { left:9px; bottom:9px; transform:scaleY(-1); } .c3 { right:9px; bottom:9px; transform:scale(-1,-1); }
+.v-amuzant .c1,.v-amuzant .c2,.v-amuzant .c3 { transform:none; }
+.data { font:500 12px "IBM Plex Mono"; letter-spacing:.14em; color:var(--accent); }
+.nume { font-family:Newsreader,serif; font-weight:400; font-size:42px; line-height:1.02; letter-spacing:-.01em; margin-top:6px; }
+.text { font-size:17px; line-height:1.35; margin-top:12px; max-width:270px; }
+.motif { width:100%; margin-top:10px; }
+.motif svg { width:100%; height:auto; display:block; position:static; }
+.motif.mic svg { width:70%; margin:0 auto; }
+.sub { font-size:13px; color:var(--muted); margin-top:8px; line-height:1.4; }
+.stampila { font:500 12px "IBM Plex Mono"; letter-spacing:.14em; border:2px solid var(--ink); padding:4px 9px; transform:rotate(-3deg); margin-bottom:12px; }
+.card.mare .nume { font-size:44px; }
+.card.mare .data { font-size:15px; }
+.pasi { list-style:none; margin-top:20px; display:flex; flex-direction:column; gap:12px; text-align:left; width:100%; }
+.pasi li { display:grid; grid-template-columns:38px 1fr; align-items:center; font-size:20px; line-height:1.25; }
+.pasi span { font:500 17px "IBM Plex Mono"; border:2px solid var(--ink); width:30px; height:30px; display:flex; align-items:center; justify-content:center; }
+.card.mic { padding:16px 18px 14px; }
+.nume-mic { font-family:Newsreader,serif; font-size:28px; line-height:1.05; margin-top:4px; }
+
+/* după încărcare: polaroidurile se developează */
+.album { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.pol { background:#fff; border:1px solid var(--rule); padding:5px 5px 7px; }
+.pol:nth-child(odd) { transform:rotate(-2.5deg); } .pol:nth-child(even) { transform:rotate(2deg); }
+.img { aspect-ratio:1; }
+.g1 { background:linear-gradient(150deg,#d9a273,#8b5a3c 60%,#3d2b23); }
+.g2 { background:linear-gradient(200deg,#b9c4b0,#6f7f63 55%,#2f3a2c); }
+.g3 { background:linear-gradient(120deg,#e8c9a8,#c27f5c 50%,#5a3328); }
+.g4 { background:linear-gradient(170deg,#9fb2c4,#5b6f82 55%,#27323d); }
+.prog { height:3px; background:var(--rule); margin-top:6px; }
+.prog i { display:block; height:100%; width:var(--p); background:var(--ink); }
+.pol.gata .prog i { background:var(--accent); }
+.multumim { position:relative; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; padding-top:28px; }
+.inimi { position:absolute; left:0; right:0; top:0; height:120px; pointer-events:none; }
+.inimi svg { position:absolute; width:16px; height:16px; opacity:0; }
+
+/* ---------- animațiile (o singură dată, la deschidere) ---------- */
+.play .motif svg *:not([stroke-dasharray]) { stroke-dasharray:var(--len,200); stroke-dashoffset:var(--len,200); animation:draw 1.3s cubic-bezier(.4,0,.2,1) forwards; animation-delay:calc(300ms + var(--i,0) * 90ms); }
+.play .motif svg [fill="#1b1a17"], .play .motif svg [fill="white"], .play .motif svg [stroke-dasharray] { stroke-dasharray:none; stroke-dashoffset:0; opacity:0; animation:pop .5s ease forwards; animation-delay:calc(900ms + var(--i,0) * 60ms); }
+.play .c svg * { stroke-dasharray:30; stroke-dashoffset:30; animation:draw .9s ease forwards .1s; }
+.play .c svg [fill="#1b1a17"] { stroke-dasharray:none; opacity:0; animation:pop .4s ease forwards .7s; }
+.play .stampila { animation:thump .55s cubic-bezier(.2,1.6,.4,1) both .8s; }
+.play .confetti i { position:absolute; top:-10px; width:6px; height:3px; background:var(--ink); animation:fall 1.8s ease-in forwards; }
+.play .confetti i:nth-child(3n) { background:var(--accent); }
+.play .puls { animation:puls 1.6s ease-out 2 1.2s; }
+.play .pol .img { animation:develop 2.6s ease forwards; }
+.play .pol.p2 .img { animation-delay:.4s; } .play .pol.p3 .img { animation-delay:.8s; } .play .pol.p4 .img { animation-delay:1.2s; animation-duration:6s; }
+.play .pol { animation:drop .6s cubic-bezier(.2,1.3,.4,1) both; }
+.play .pol.p2 { animation-delay:.15s; } .play .pol.p3 { animation-delay:.3s; } .play .pol.p4 { animation-delay:.45s; }
+.play .prog i { animation:grow 2.2s ease both .2s; }
+.play .inimi svg { animation:rise 2.4s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset:0; } }
+@keyframes pop { from { opacity:0; transform:scale(.4); } to { opacity:1; transform:none; } }
+@keyframes thump { 0% { opacity:0; transform:rotate(-3deg) scale(1.7); } 100% { opacity:1; transform:rotate(-3deg) scale(1); } }
+@keyframes fall { to { transform:translateY(var(--y,420px)) rotate(var(--r,540deg)); opacity:0; } }
+@keyframes puls { 0% { box-shadow:0 0 0 0 rgb(180 68 31 / .55); } 100% { box-shadow:0 0 0 14px rgb(180 68 31 / 0); } }
+@keyframes develop { 0% { filter:grayscale(1) brightness(2.1) contrast(.35); } 100% { filter:none; } }
+@keyframes drop { from { opacity:0; transform:translateY(-40px) rotate(-12deg); } }
+@keyframes grow { from { width:0; } }
+@keyframes rise { 0% { opacity:0; transform:translateY(60px) scale(.6); } 20% { opacity:1; } 100% { opacity:0; transform:translateY(-30px) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .play * { animation:none !important; stroke-dashoffset:0 !important; opacity:1 !important; } .play .inimi svg, .play .confetti i { display:none; } }
+</style>
+</head>
+<body class="play">
+<h1 class="t">Pagina invitatului, ca cartonașul cu codul QR</h1>
+<p class="lead">Invitatul scanează cartonașul de pe masă și ajunge pe o pagină care arată ca același cartonaș: aceeași variantă, același nume, aceeași dată, același text și aceeași ilustrație. Desenul se „trasează” o singură dată la deschidere, în mai puțin de două secunde; numele și butonul apar imediat. Mai jos, trei variante ale cartonașului și ecranul de după trimitere.</p>
+<button class="replay" onclick="replay()">Reia animațiile</button>
+<div class="row">
+ <figure>
+<div class="phone v-clasic"><div class="bar"><span class="brand"><svg viewBox="0 0 48 48"><rect x="3" y="3" width="32" height="32" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M35 13H45V45H13V35" fill="none" stroke="#1b1a17" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="#b4441f"/></svg><span>Memories</span></span></div>
+ <div class="scroll">
+  <div class="card alb"><span class="c c0"><svg class="colt" viewBox="0 0 10 10"><g fill="none" stroke="#1b1a17" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="#1b1a17" stroke="none"/></g></svg></span><span class="c c1"><svg class="colt" viewBox="0 0 10 10"><g fill="none" stroke="#1b1a17" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="#1b1a17" stroke="none"/></g></svg></span><span class="c c2"><svg class="colt" viewBox="0 0 10 10"><g fill="none" stroke="#1b1a17" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="#1b1a17" stroke="none"/></g></svg></span><span class="c c3"><svg class="colt" viewBox="0 0 10 10"><g fill="none" stroke="#1b1a17" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="#1b1a17" stroke="none"/></g></svg></span>
+   <p class="data">20 IUNIE 2027</p>
+   <h1 class="nume">Ana &amp; Mihai</h1>
+   <p class="text">Ziua noastră, prin ochii voștri.</p>
+   <div class="motif"><svg class="cq-motiv" data-motiv="verighete" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 36" fill="none" stroke="#1b1a17" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="21" r="9"/><circle cx="66" cy="21" r="9"/><path d="M66 7 L69 10 L66 12.5 L63 10 Z"/><path fill="#1b1a17" stroke="none" d="M77 6.4 Q77.36 8.64 79.6 9 Q77.36 9.36 77 11.6 Q76.64 9.36 74.4 9 Q76.64 8.64 77 6.4 Z"/><line x1="8" y1="18" x2="32" y2="18"/><line x1="88" y1="18" x2="112" y2="18"/><path d="M35 18 L37.5 15.5 L40 18 L37.5 20.5 Z M80 18 L82.5 15.5 L85 18 L82.5 20.5 Z" fill="#1b1a17" stroke="none"/></svg></div>
+   <p class="sub">Trimite pozele și filmările tale. Fără aplicație, fără cont.</p>
+  </div>
+  <section class="sheet"><h2>Cine trimite</h2><label>Numele tău (opțional)</label><div class="input">Ioana</div><p class="hint">Ana &amp; Mihai îl văd lângă pozele tale.</p></section>
+ </div><div class="bottom"><div class="btn ">Alege poze și video</div></div>
+</div><figcaption><b>Clasic, hârtie albă</b>Colțurile cu chenar dublu și ilustrația (verighetele, după textul ales) se desenează linie cu linie, ca cerneala pe hârtie.</figcaption></figure>
+ <figure>
+<div class="phone v-amuzant"><div class="bar"><span class="brand"><svg viewBox="0 0 48 48"><rect x="3" y="3" width="32" height="32" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M35 13H45V45H13V35" fill="none" stroke="#1b1a17" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="#b4441f"/></svg><span>Memories</span></span></div>
+ <div class="scroll">
+  <div class="card crem"><span class="c c0"><svg class="colt" viewBox="0 0 10 10"><path fill="#1b1a17" stroke="none" d="M5 0.40000000000000036 Q5.644 4.356 9.6 5 Q5.644 5.644 5 9.6 Q4.356 5.644 0.40000000000000036 5 Q4.356 4.356 5 0.40000000000000036 Z"/><circle cx="1.4" cy="9" r="0.75" fill="#1b1a17"/></svg></span><span class="c c1"><svg class="colt" viewBox="0 0 10 10"><path fill="#1b1a17" stroke="none" d="M5 1.6 Q5.476 4.524 8.4 5 Q5.476 5.476 5 8.4 Q4.524 5.476 1.6 5 Q4.524 4.524 5 1.6 Z"/><circle cx="9" cy="1.6" r="0.75" fill="#1b1a17"/></svg></span><span class="c c2"><svg class="colt" viewBox="0 0 10 10"><path fill="#1b1a17" stroke="none" d="M5 1.6 Q5.476 4.524 8.4 5 Q5.476 5.476 5 8.4 Q4.524 5.476 1.6 5 Q4.524 4.524 5 1.6 Z"/><circle cx="1.4" cy="9" r="0.75" fill="#1b1a17"/></svg></span><span class="c c3"><svg class="colt" viewBox="0 0 10 10"><path fill="#1b1a17" stroke="none" d="M5 0.40000000000000036 Q5.644 4.356 9.6 5 Q5.644 5.644 5 9.6 Q4.356 5.644 0.40000000000000036 5 Q4.356 4.356 5 0.40000000000000036 Z"/><circle cx="9" cy="1.6" r="0.75" fill="#1b1a17"/></svg></span><div class="confetti" aria-hidden="true"></div>
+   <div class="stampila">POZE, VĂ ROG</div>
+   <p class="data">14 SEPTEMBRIE 2027</p>
+   <h1 class="nume">Nunta lui Radu</h1>
+   <p class="text">Dacă ai filmat hora, te iubim. Scanează.</p>
+   <div class="motif"><svg class="cq-motiv" data-motiv="note" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 36" fill="none" stroke="#1b1a17" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-6 60 18)"><ellipse cx="30" cy="27" rx="3.2" ry="2.3" transform="rotate(-20 30 27)" fill="#1b1a17"/><line x1="32.9" y1="26.2" x2="32.9" y2="12"/><path d="M32.9 12 Q37 14 36 19"/><ellipse cx="54" cy="25" rx="3.2" ry="2.3" transform="rotate(-20 54 25)" fill="#1b1a17"/><line x1="56.9" y1="24.2" x2="56.9" y2="10"/><ellipse cx="66" cy="23" rx="3.2" ry="2.3" transform="rotate(-20 66 23)" fill="#1b1a17"/><line x1="68.9" y1="22.2" x2="68.9" y2="8"/><line x1="56.9" y1="10" x2="68.9" y2="8"/><line x1="56.9" y1="12.6" x2="68.9" y2="10.6"/><ellipse cx="90" cy="28" rx="3.2" ry="2.3" transform="rotate(-20 90 28)" fill="#1b1a17"/><line x1="92.9" y1="27.2" x2="92.9" y2="13"/><path d="M92.9 13 Q97 15 96 20"/><path d="M10 32 Q22 28 34 32 T58 32 T82 32 T110 32" stroke-dasharray="1.5 2.5"/></g></svg></div>
+   <p class="sub">Trimite pozele și filmările tale. Fără aplicație, fără cont.</p>
+  </div>
+  <section class="sheet"><h2>Cine trimite</h2><label>Numele tău (opțional)</label><div class="input">Ioana</div><p class="hint">Ana &amp; Mihai îl văd lângă pozele tale.</p></section>
+ </div><div class="bottom"><div class="btn ">Alege poze și video</div></div>
+</div><figcaption><b>Amuzant, hârtie crem</b>Ștampila „POZE, VĂ ROG” se aplică cu un mic impuls, cade o dată un pumn de confetti, iar notele muzicale se desenează pe portativ.</figcaption></figure>
+ <figure>
+<div class="phone v-varstnici"><div class="bar"><span class="brand"><svg viewBox="0 0 48 48"><rect x="3" y="3" width="32" height="32" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M35 13H45V45H13V35" fill="none" stroke="#1b1a17" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="#b4441f"/></svg><span>Memories</span></span></div>
+ <div class="scroll">
+  <div class="card alb mare">
+   <p class="data">3 MAI 2027</p>
+   <h1 class="nume">Botezul lui Luca</h1>
+   <ol class="pasi"><li><span>1</span>Apasă butonul negru de jos</li><li><span>2</span>Alege pozele din telefon</li><li><span>3</span>Gata, le-am primit</li></ol>
+  </div>
+ </div><div class="bottom"><div class="btn mare puls">Alege pozele</div></div>
+</div><figcaption><b>Pentru invitații în vârstă</b>Fără decor în mișcare: litere mari, trei pași numerotați și un buton mare care pulsează discret de două ori, ca să fie găsit.</figcaption></figure>
+ <figure>
+<div class="phone v-dupa"><div class="bar"><span class="brand"><svg viewBox="0 0 48 48"><rect x="3" y="3" width="32" height="32" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M35 13H45V45H13V35" fill="none" stroke="#1b1a17" stroke-width="3"/><circle cx="19" cy="19" r="6" fill="#b4441f"/></svg><span>Memories</span></span></div>
+ <div class="scroll">
+  <div class="card alb mic"><span class="c c0"><svg class="colt" viewBox="0 0 10 10"><g fill="none" stroke="#1b1a17" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="#1b1a17" stroke="none"/></g></svg></span><span class="c c1"><svg class="colt" viewBox="0 0 10 10"><g fill="none" stroke="#1b1a17" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="#1b1a17" stroke="none"/></g></svg></span><span class="c c2"><svg class="colt" viewBox="0 0 10 10"><g fill="none" stroke="#1b1a17" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="#1b1a17" stroke="none"/></g></svg></span><span class="c c3"><svg class="colt" viewBox="0 0 10 10"><g fill="none" stroke="#1b1a17" stroke-width="0.45"><path d="M0.5 9.5 V0.5 H9.5"/><path d="M2.6 9.5 V2.6 H9.5"/><circle cx="2.6" cy="2.6" r="0.9" fill="#1b1a17" stroke="none"/></g></svg></span>
+   <p class="data">20 IUNIE 2027</p>
+   <p class="nume-mic">Ana &amp; Mihai</p>
+  </div>
+  <div class="album"><div class="pol p1 gata"><div class="img g1"></div><div class="prog"><i style="--p:100%"></i></div></div><div class="pol p2 gata"><div class="img g2"></div><div class="prog"><i style="--p:100%"></i></div></div><div class="pol p3 gata"><div class="img g3"></div><div class="prog"><i style="--p:100%"></i></div></div><div class="pol p4"><div class="img g4"></div><div class="prog"><i style="--p:64%"></i></div></div></div>
+  <div class="multumim">
+   <div class="inimi" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 17 C2 12 2 5 10 7.5 C18 5 18 12 10 17 Z" fill="#b4441f"/></svg><svg viewBox="0 0 20 20"><path d="M10 17 C2 12 2 5 10 7.5 C18 5 18 12 10 17 Z" fill="#b4441f"/></svg><svg viewBox="0 0 20 20"><path d="M10 17 C2 12 2 5 10 7.5 C18 5 18 12 10 17 Z" fill="#b4441f"/></svg><svg viewBox="0 0 20 20"><path d="M10 17 C2 12 2 5 10 7.5 C18 5 18 12 10 17 Z" fill="#b4441f"/></svg><svg viewBox="0 0 20 20"><path d="M10 17 C2 12 2 5 10 7.5 C18 5 18 12 10 17 Z" fill="#b4441f"/></svg><svg viewBox="0 0 20 20"><path d="M10 17 C2 12 2 5 10 7.5 C18 5 18 12 10 17 Z" fill="#b4441f"/></svg></div>
+   <div class="motif mic"><svg class="cq-motiv" data-motiv="inimi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 36" fill="none" stroke="#1b1a17" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M55 26.65 C42.25 19.43 47.78 10.07 55 16.02 C62.23 10.07 67.75 19.43 55 26.65 Z"/><path d="M67 21.4 C58 16.3 61.9 9.7 67 13.9 C72.1 9.7 76 16.3 67 21.4 Z"/><path d="M46 8.3 C43 6.6 44.3 4.4 46 5.8 C47.7 4.4 49 6.6 46 8.3 Z" fill="#1b1a17"/><path d="M77 30.8 C74 29.1 75.3 26.9 77 28.3 C78.7 26.9 80 29.1 77 30.8 Z" fill="#1b1a17"/><line x1="8" y1="18" x2="32" y2="18"/><line x1="88" y1="18" x2="112" y2="18"/><path d="M35 18 L37.5 15.5 L40 18 L37.5 20.5 Z M80 18 L82.5 15.5 L85 18 L82.5 20.5 Z" fill="#1b1a17" stroke="none"/></svg></div>
+   <p class="nume-mic">Mulțumim, Ioana!</p>
+   <p class="text">3 poze au ajuns la Ana &amp; Mihai. Încă una se trimite.</p>
+  </div>
+ </div><div class="bottom"><div class="btn ">Mai adaugă poze</div></div>
+</div><figcaption><b>După trimitere</b>Fiecare poză apare ca un polaroid care se developează, cu bara de trimitere sub el; la final, câteva inimi se ridică și invitatul primește mulțumirea pe nume.</figcaption></figure>
+</div>
+<div class="notes">
+ <section><h2>Ce se personalizează</h2><ul>
+  <li>Din designul cartonașului: varianta (Clasic, Amuzant, Pentru invitații în vârstă), numele, data, textul, ilustrația aleasă după text, hârtia (albă sau crem), colțurile și ștampila.</li>
+  <li>Organizatorul salvează designul o singură dată, în editorul cartonașului de pe pagina evenimentului („Folosește și pe pagina invitaților”), cu o previzualizare pe telefon. Comanda Krafted folosește același design.</li>
+  <li>Fără design salvat, pagina arată ca acum, dar în varianta Clasic: numele, data și ilustrația cu aparatul foto.</li>
+ </ul></section>
+ <section><h2>Animațiile</h2><ul>
+  <li>Doar decorul se mișcă: liniile ilustrației și ale colțurilor se trasează, ștampila se aplică, confetti cade o dată. Numele, textul și butonul sunt vizibile de la prima afișare, ca pagina să rămână rapidă pe 4G (ținta de sub 2,5 secunde rămâne).</li>
+  <li>Totul e CSS și SVG desenat de server, fără biblioteci noi și fără imagini de descărcat.</li>
+  <li>Rulează o singură dată, sub două secunde; cine are „mișcare redusă” în telefon vede direct desenul final.</li>
+  <li>După trimitere: polaroidurile care se developează înlocuiesc lista de fișiere de acum; mulțumirea folosește numele introdus.</li>
+ </ul></section>
+ <section><h2>Ce nu se schimbă</h2><ul>
+  <li>Fluxul: fără cont, fără aplicație, butonul fixat jos, limitele de fișiere, nota de confidențialitate.</li>
+  <li>Previzualizarea linkului în WhatsApp rămâne generică (linkul e secret), deci nu arată numele evenimentului.</li>
+ </ul></section>
+</div>
+<script>
+function prepare() {
+  document.querySelectorAll(".motif svg *, .c svg *").forEach((el, k) => {
+    let len = 60; try { len = Math.ceil(el.getTotalLength()) + 2; } catch (e) {}
+    el.style.setProperty("--len", len); el.style.setProperty("--i", k % 14);
+  });
+  document.querySelectorAll(".confetti").forEach((box) => {
+    box.innerHTML = "";
+    for (let k = 0; k < 22; k++) {
+      const i = document.createElement("i");
+      i.style.left = (4 + Math.random() * 92) + "%";
+      i.style.animationDelay = (0.9 + Math.random() * 0.5) + "s";
+      i.style.setProperty("--y", (380 + Math.random() * 200) + "px");
+      i.style.setProperty("--r", (Math.random() * 900 - 450) + "deg");
+      box.appendChild(i);
+    }
+  });
+  document.querySelectorAll(".inimi svg").forEach((h, k) => {
+    h.style.left = (14 + k * 14) + "%"; h.style.top = (30 + (k % 3) * 18) + "px";
+    h.style.animationDelay = (2.4 + k * 0.18) + "s";
+  });
+}
+function replay() { document.body.classList.remove("play"); void document.body.offsetWidth; prepare(); document.body.classList.add("play"); }
+prepare();
+</script>
+</body>
+</html>
