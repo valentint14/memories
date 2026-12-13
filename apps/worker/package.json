@@ -17,7 +17,7 @@
     "@memories/shared": "workspace:*",
     "@sentry/node": "11.25.0",
     "@supabase/supabase-js": "2.120.0",
-    "exiftool-vendored": "38.1.2",
+    "exiftool-vendored": "39.5.0",
     "file-type": "22.3.0",
     "nodemailer": "10.6.6",
     "pg": "8.23.1",
