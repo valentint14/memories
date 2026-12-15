@@ -117,24 +117,33 @@ export function SignOutButton({ className }: { className: string }) {
 export function PublicAction({ signedIn, adminLabel }: { signedIn: boolean; adminLabel: string | null }) {
   const pathname = usePathname();
   if (pathname.startsWith("/login") || pathname.startsWith("/auth")) return null;
-  return signedIn ? (
+  // „Prețuri” duce la secțiunea de pe pagina principală (`PricingSection`), de pe orice pagină publică.
+  // Autentificat, pe telefon, antetul ar avea prea multe linkuri: acolo „Prețuri” apare doar de la `sm`.
+  return (
     <div className="flex items-center gap-5 text-sm">
-      {adminLabel !== null && (
-        <Link href={ADMIN_HOME} className={ui.link}>
-          {adminLabel}
-        </Link>
+      <Link href="/#pret" className={signedIn ? `${ui.link} hidden sm:inline` : ui.link}>
+        {t("home.pricing.nav")}
+      </Link>
+      {signedIn ? (
+        <>
+          {adminLabel !== null && (
+            <Link href={ADMIN_HOME} className={ui.link}>
+              {adminLabel}
+            </Link>
+          )}
+          <Link href="/events" className={ui.link}>
+            {t("organizer.myEvents")}
+          </Link>
+        </>
+      ) : (
+        <p className="text-ink-muted">
+          <span className="hidden sm:inline">{t("home.haveAccount")} </span>
+          <Link href="/login" className={ui.link}>
+            {t("home.login")}
+          </Link>
+        </p>
       )}
-      <Link href="/events" className={ui.link}>
-        {t("organizer.myEvents")}
-      </Link>
     </div>
-  ) : (
-    <p className="text-sm text-ink-muted">
-      <span className="hidden sm:inline">{t("home.haveAccount")} </span>
-      <Link href="/login" className={ui.link}>
-        {t("home.login")}
-      </Link>
-    </p>
   );
 }
 

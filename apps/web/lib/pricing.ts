@@ -1,0 +1,35 @@
+import "server-only";
+import { throwIfDbError } from "./actions/result";
+import { serverSupabase } from "./supabase/server";
+
+export interface PublicPricingOption {
+  months: number;
+  /** Prețul total al pachetului cu această opțiune de păstrare (ca la activare). */
+  amountMinor: number;
+}
+
+export interface PublicPricing {
+  /** Opțiunile active, de la cea mai scurtă la cea mai lungă. */
+  options: PublicPricingOption[];
+  maxFilesPerGuest: number;
+  maxPhotoBytes: number;
+  maxVideoBytes: number;
+}
+
+/**
+ * Prețurile pentru vizitatori (secțiunea „Prețul” de pe pagina principală), din aceleași setări ca
+ * activarea (`/admin/package`, `/admin/retention`). `null` dacă nu e nicio opțiune activă: atunci
+ * secțiunea nu apare, în loc să arate un preț gol.
+ */
+export async function publicPricing(): Promise<PublicPricing | null> {
+  const { data, error } = await (await serverSupabase()).rpc("public_pricing");
+  throwIfDbError(error);
+  const first = data?.[0];
+  if (!data || !first) return null;
+  return {
+    options: data.map((o) => ({ months: o.months, amountMinor: o.amount_minor })),
+    maxFilesPerGuest: first.max_files_per_guest,
+    maxPhotoBytes: first.max_photo_bytes,
+    maxVideoBytes: first.max_video_bytes,
+  };
+}

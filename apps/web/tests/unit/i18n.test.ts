@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ERROR_CODES } from "@memories/shared";
-import { formatDateTime, formatMoney, formatBytes, t, tp } from "../../lib/i18n";
+import { formatDateTime, formatLei, formatMoney, formatBytes, t, tp } from "../../lib/i18n";
 import { ro } from "../../lib/i18n/messages/ro";
 
 describe("t()", () => {
@@ -31,6 +31,12 @@ describe("tp() — pluralul românesc", () => {
 describe("formatare", () => {
   it("afișează sumele în lei, din bani", () => {
     expect(formatMoney(39_800)).toMatch(/^398,00\sRON$/);
+  });
+
+  it("afișează prețurile publice cum se scriu în text („199 lei”)", () => {
+    expect(formatLei(19_900)).toBe("199 lei");
+    expect(formatLei(50)).toBe("0,50 lei");
+    expect(formatLei(129_900)).toBe("1.299 lei");
   });
 
   it("afișează datele în ora României", () => {

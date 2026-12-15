@@ -5,9 +5,11 @@ import { TurnstileField } from "@/components/security/TurnstileField";
 import { CreateEventForm } from "@/components/self-service/CreateEventForm";
 import { DemoVideo } from "@/components/self-service/DemoVideo";
 import { OrganizerCreateForm } from "@/components/self-service/OrganizerCreateForm";
+import { PricingHint, PricingSection } from "@/components/self-service/PricingSection";
 import { t } from "@/lib/i18n";
 import { currentLegalVersions } from "@/lib/legal";
 import { organizerCreateFormProps } from "@/lib/organizer/create";
+import { publicPricing } from "@/lib/pricing";
 import { serverSupabase } from "@/lib/supabase/server";
 import { ui } from "@/lib/ui";
 import { todayInAppZone } from "@/lib/validation/self-service";
@@ -15,6 +17,9 @@ import { todayInAppZone } from "@/lib/validation/self-service";
 export const metadata: Metadata = { title: { absolute: "Memories — pozele invitaților, într-un singur loc" } };
 
 const STEPS = ["home.step1", "home.step2", "home.step3"] as const;
+
+/** Ancora formularului de creare (butonul din secțiunea „Prețul”). */
+const FORM_ANCHOR = "creeaza";
 
 /** Cei trei pași: pe ecrane late, trei coloane egale, fiecare deschisă de o linie; pe telefon, una sub alta. */
 function Steps() {
@@ -40,7 +45,7 @@ export default async function HomePage() {
   const { data } = await (await serverSupabase()).auth.getUser();
   const signedInEmail = data.user?.email ?? null;
   const organizerProps = signedInEmail === null ? null : await organizerCreateFormProps();
-  const versions = await currentLegalVersions();
+  const [versions, pricing] = await Promise.all([currentLegalVersions(), publicPricing()]);
   const today = todayInAppZone(new Date());
   const maxDate = `${String(Number(today.slice(0, 4)) + 2)}${today.slice(4)}`;
 
@@ -48,7 +53,7 @@ export default async function HomePage() {
     <div className="flex flex-1 flex-col">
       <SiteHeader context="public" email={signedInEmail} />
 
-      {/* Prezentarea (cu video-ul alături), formularul ca bandă pe toată lățimea, apoi pașii. */}
+      {/* Prezentarea (cu video-ul alături), formularul ca bandă pe toată lățimea, pașii, apoi prețul. */}
       <main id="continut" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10 sm:px-8 sm:py-14">
         {/* Pe ecrane late, prezentarea în stânga și video-ul în dreapta; pe telefon, video-ul vine după text.
             Coloanele pornesc de la 0 (minmax): altfel Safari, după rotirea telefonului, păstrează lățimea
@@ -65,7 +70,7 @@ export default async function HomePage() {
         </div>
 
         {/* Formularul e o foaie ca oricare alta din aplicație: banda de titlu, apoi câmpurile. */}
-        <section aria-labelledby="create-title" className={ui.sheet}>
+        <section id={FORM_ANCHOR} aria-labelledby="create-title" className={`${ui.sheet} scroll-mt-20`}>
           <h2 id="create-title" className={ui.sheetTitle}>
             {t("home.formTitle")}
           </h2>
@@ -84,10 +89,13 @@ export default async function HomePage() {
                 <OrganizerCreateForm {...organizerProps} />
               </>
             )}
+            {pricing !== null && <PricingHint pricing={pricing} />}
           </div>
         </section>
 
         <Steps />
+
+        {pricing !== null && <PricingSection pricing={pricing} formAnchor={FORM_ANCHOR} />}
       </main>
     </div>
   );
