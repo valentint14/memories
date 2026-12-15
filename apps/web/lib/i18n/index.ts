@@ -33,6 +33,13 @@ export function formatMoney(minor: number): string {
   return moneyFormat.format(minor / 100);
 }
 
+const leiWhole = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 });
+const leiCents = new Intl.NumberFormat(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** Prețurile afișate vizitatorilor, cum se scriu în text: „199 lei”, „0,50 lei”, „1.299 lei”. */
+export function formatLei(minor: number): string {
+  return `${(minor % 100 === 0 ? leiWhole : leiCents).format(minor / 100)} lei`;
+}
+
 const dateFormat = new Intl.DateTimeFormat(LOCALE, { timeZone: APP_TIME_ZONE, day: "numeric", month: "long", year: "numeric" });
 const timeFormat = new Intl.DateTimeFormat(LOCALE, { timeZone: APP_TIME_ZONE, hour: "2-digit", minute: "2-digit" });
 

@@ -1835,6 +1835,17 @@ export type Database = {
         Args: { p_cream: boolean; p_included: number; p_quantity: number }
         Returns: number
       }
+      public_pricing: {
+        Args: never
+        Returns: {
+          amount_minor: number
+          included: boolean
+          max_files_per_guest: number
+          max_photo_bytes: number
+          max_video_bytes: number
+          months: number
+        }[]
+      }
       purge_auth_requests: { Args: { p_now?: string }; Returns: number }
       purge_payment_noise: { Args: never; Returns: undefined }
       purge_stale_auth_users: { Args: { p_now?: string }; Returns: number }
