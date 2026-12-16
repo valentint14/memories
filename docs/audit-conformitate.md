@@ -52,6 +52,7 @@ Textele legale sunt scrise pentru a fi complete, dar **nu sunt verificate juridi
 | Cartonașe Krafted by AVIFY (006) | Termenii și politica `2026-12-12` (migrarea `20261212000200_legal_krafted.sql`): Krafted by AVIFY ca denumire comercială a aceluiași prestator, comanda de cartonașe tipărite, livrarea în România în 5 zile lucrătoare, riscul, întârzierea, garanția de conformitate, lipsa dreptului de retragere pentru produsele personalizate (OUG 34/2014, art. 16 lit. c; bifă obligatorie la comandă), prețul pe componente; în politică, datele comenzii, curierul ca destinatar și ștergerea datelor de livrare la 90 de zile după expediere (`erase_print_shipping`, zilnic). Organizatorii reacceptă termenii. |
 | Furnizorul de email (punctul 18, neconcordanța 1) | Confirmat de proprietar pe 2026-12-12: emailurile pleacă prin **Brevo**. Politica `2026-12-12` spune „Brevo (Franța)”; comentariile din worker și `pfa-obligatii.md` au fost aliniate. |
 | Mementouri de activare (002: FR-019a–FR-019d) | Politica `2026-12-13` (migrarea `20261213000200_legal_reminders.sql`) descrie emailurile despre evenimente, inclusiv cel mult două mementouri de activare pentru un eveniment neactivat, pe temeiul interesului legitim (Legea 506/2004, art. 12 alin. (2): adresa obținută în contextul serviciului început, cu posibilitatea de opoziție în fiecare mesaj). Fiecare memento are un link de oprire, fără autentificare, și antetul `List-Unsubscribe`. |
+| Statistici de vizitare | Politica `2026-12-16` (migrarea `20261216000100_legal_stats.sql`) le descrie: ce se măsoară, ce nu, fără cookie-uri, IP nepăstrat, 12 luni, interes legitim, găzduite pe serverul propriu. Detalii și garanții la punctul 10. |
 
 Textele de mai jos descriu starea la momentul auditului (înainte de versiunile `2026-12-08`).
 
@@ -121,7 +122,7 @@ Singurele servicii externe contactate de browser, toate permise explicit în CSP
 - **Supabase**: API, Storage și Realtime;
 - **Sentry**: raportarea erorilor, doar dacă DSN-ul e setat.
 
-Nu există fonturi de pe CDN (fonturile se descarcă la build și se servesc de pe domeniul propriu, `next/font`), analytics, hărți, videoclipuri sau widget-uri sociale. Politica de confidențialitate numește Turnstile, Stripe, Supabase și Sentry.
+Nu există fonturi de pe CDN (fonturile se descarcă la build și se servesc de pe domeniul propriu, `next/font`), hărți, videoclipuri sau widget-uri sociale. Statisticile de vizitare (Umami) rulează pe serverul propriu și se încarcă tot de pe domeniul propriu (punctul 10). Politica de confidențialitate numește Turnstile, Stripe, Supabase, Sentry și Umami.
 
 ## 8. Drepturi de autor la imagini — ✅
 
@@ -145,7 +146,17 @@ Ar fi util o secțiune scurtă „Cookie-uri” în politică, care să le enume
 
 ## 10. Urmărire (tracking) — ✅
 
-Nu există analytics, pixeli de reclamă, hărți de căldură sau scripturi de marketing (am căutat Google Analytics, Meta Pixel, Hotjar, Plausible, Matomo, Mixpanel, Vercel Analytics și altele în cod și dependențe). Singura telemetrie este Sentry, cu datele personale șterse înainte de trimitere (`lib/observability/scrub.ts`: emailuri, tokenuri din URL, căi de fișiere, nume) și cu colectarea informațiilor de utilizator, a cookie-urilor și a antetelor dezactivată.
+Nu există pixeli de reclamă, hărți de căldură sau scripturi de marketing ale unor terți (am căutat Google Analytics, Meta Pixel, Hotjar, Plausible, Matomo, Mixpanel, Vercel Analytics și altele în cod și dependențe).
+
+**Statistici de vizitare (adăugate la 2026-12-16, politica 2026-12-16):** Umami, găzduit de noi pe același server, opțional (`UMAMI_WEBSITE_ID`, `docs/livrare-server-propriu.md` § 10). Garanțiile, toate verificate prin teste:
+
+- scriptul se încarcă doar pe `/`, `/privacy`, `/terms` și `/login`; paginile invitaților (`/e/…`), ale organizatorilor și ale administratorilor nu îl conțin;
+- scriptul și colectorul sunt pe domeniul propriu (`/stats/*`), deci CSP nu primește nicio origine nouă și browserul nu contactează un terț;
+- colectorul (`app/stats/api/send`) oprește orice vizită din afara celor patru pagini, păstrează doar parametrii `utm_*` și domeniul din referrer, trece spre Umami doar câmpurile cunoscute (nu `ip`, `userAgent`, `id`) și nu transmite cookie-uri;
+- niciun cookie și nimic în `localStorage` (cu `data-do-not-track` respectat); sarea hash-ului vizitatorului se schimbă zilnic (`SALT_ROTATION=daily`), adresa IP nu se păstrează;
+- retenția: 12 luni (`deploy/umami-retention.sh`).
+
+Singura telemetrie în afară de aceasta este Sentry, cu datele personale șterse înainte de trimitere (`lib/observability/scrub.ts`: emailuri, tokenuri din URL, căi de fișiere, nume) și cu colectarea informațiilor de utilizator, a cookie-urilor și a antetelor dezactivată.
 
 Adresa IP se folosește doar pentru limitarea cererilor, ca HMAC cu un secret (`lib/security/ip-hash.ts`), nu în clar.
 
@@ -177,9 +188,11 @@ Butoanele au etichete de acțiune: „Trimite codul”, „Creează evenimentul�
 
 ## 14. Consimțământ pentru cookie-uri — ✅ (cu o condiție)
 
-Nu e nevoie de bară de consimțământ în starea actuală: cookie-urile folosite sunt **strict necesare** (autentificare și sesiunea invitatului), iar legislația ePrivacy scutește de consimțământ astfel de cookie-uri. Nu există cookie-uri de analiză sau de marketing.
+Nu e nevoie de bară de consimțământ în starea actuală: cookie-urile folosite sunt **strict necesare** (autentificare și sesiunea invitatului), iar legislația ePrivacy scutește de consimțământ astfel de cookie-uri. Nu există cookie-uri de analiză sau de marketing; statisticile de vizitare (punctul 10) nu pun cookie-uri și nu scriu nimic pe dispozitiv.
 
-**Condiția:** dacă se adaugă vreodată analytics, reclame sau un widget terț care setează cookie-uri, apare obligația de consimțământ prealabil și de o bară de acceptare. Informarea despre cookie-uri rămâne recomandată oricum (punctul 9).
+**Condiția:** dacă se adaugă vreodată reclame, un widget terț sau o unealtă de analiză care setează cookie-uri ori scrie pe dispozitiv, apare obligația de consimțământ prealabil și de o bară de acceptare. Informarea despre cookie-uri rămâne recomandată oricum (punctul 9).
+
+**De verificat juridic:** scriptul de statistici citește rezoluția ecranului și limba browserului, deci intră sub art. 5(3) din Directiva ePrivacy. Practica unor autorități (de exemplu CNIL, pentru măsurarea audienței fără cookie-uri și fără urmărire între site-uri) o scutește de consimțământ, dar ANSPDCP nu are un ghid explicit. Recomandare: o verificare juridică scurtă; dacă rezultă că e nevoie, se adaugă un comutator de opoziție pe pagina de confidențialitate (tracker-ul respectă deja `localStorage['umami.disabled']`).
 
 ## 15. Datele reale ale firmei — ❌
 

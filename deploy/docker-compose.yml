@@ -12,6 +12,9 @@ services:
     environment:
       # În spatele Cloudflare, prima valoare din x-forwarded-for vine de la client (falsificabilă).
       TRUSTED_IP_HEADER: cf-connecting-ip
+      # Statisticile de vizitare (profilul `stats`, mai jos). Pagina le încarcă doar dacă `web.env`
+      # conține și UMAMI_WEBSITE_ID; fără el, rutele /stats/* nu există.
+      UMAMI_INTERNAL_URL: http://umami:3000
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
@@ -35,3 +38,52 @@ services:
     restart: unless-stopped
     depends_on:
       - web
+
+  # Statistici de vizitare (docs/livrare-server-propriu.md › 10). Pornesc doar cu profilul `stats`
+  # (COMPOSE_PROFILES=stats în `.env`), deci `update.sh` și `docker compose up -d` nu le ating până
+  # nu le activezi. Niciun port publicat: aplicația le trimite vizitele prin rețeaua internă
+  # (/stats/api/send), iar panoul se deschide doar prin tunel, în spatele Cloudflare Access.
+  umami:
+    profiles: [stats]
+    # Tag + digest: o actualizare a Umami se face conștient (Dependabot propune digestul nou).
+    image: ghcr.io/umami-software/umami:postgresql-latest@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:-}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:-}
+      # IP-ul vine de la aplicație, în x-forwarded-for (rutele /stats/*), nu de la browser.
+      CLIENT_IP_HEADER: x-forwarded-for
+      # Sarea cu care se face hash-ul vizitatorului se schimbă zilnic: același om nu poate fi recunoscut de la o zi la alta.
+      SALT_ROTATION: daily
+      DISABLE_TELEMETRY: "1"
+      DISABLE_UPDATES: "1"
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    mem_limit: 768m
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:3000/api/heartbeat"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  umami-db:
+    profiles: [stats]
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:-}
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    mem_limit: 512m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  umami-db-data:

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { track } from "@/lib/analytics/track";
 import { t } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -33,6 +34,7 @@ export function DemoVideo() {
     el.focus();
     // Dacă browserul refuză redarea, controalele native rămân la îndemână.
     el.play().catch(() => {});
+    track("video-pornit");
   }
 
   return (
@@ -45,6 +47,9 @@ export function DemoVideo() {
           preload="none"
           playsInline
           controls={started}
+          onEnded={() => {
+            track("video-terminat");
+          }}
           aria-label={t("home.demo.video")}
         >
           {started && <source src={`${DEMO}-720.mp4${VERSION}`} type="video/mp4" media="(max-width: 639px)" />}

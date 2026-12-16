@@ -53,6 +53,7 @@ export const config = {
   // Webhook-ul Stripe (003) nu are sesiune și nu servește HTML: fără Auth și fără CSP. La fel
   // iconițele și imaginea de partajare: sunt fișiere statice (și le cer roboții din mesagerie),
   // deci n-au de ce să apeleze Supabase Auth la fiecare cerere. La fel video-ul de prezentare (public/demo),
-  // pe care browserul îl cere pe bucăți (Range).
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|opengraph-image.png|demo/|api/stripe/webhook).*)"],
+  // pe care browserul îl cere pe bucăți (Range). La fel rutele de statistici (`/stats/*`): scriptul și
+  // colectorul nu servesc HTML, deci n-au nevoie de nonce, de CSP sau de sesiune.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|opengraph-image.png|demo/|stats/|api/stripe/webhook).*)"],
 };

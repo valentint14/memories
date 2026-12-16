@@ -13,7 +13,7 @@ merge pe `main`, inclusiv pentru `arm64` (procesorul Ampere al instanței). Pe s
 compilează nimic.
 
 Ordinea recomandată: instanța (1), Supabase (2), domeniul și Cloudflare (3), Brevo (4), GitHub (5),
-pornirea (6). Worker-ul poate porni înaintea aplicației web (6, „Doar worker-ul”).
+pornirea (6). Worker-ul poate porni înaintea aplicației web (6, „Doar worker-ul”). Statisticile de vizitare (10) sunt opționale și se adaugă oricând după pornire.
 
 ---
 
@@ -368,3 +368,91 @@ Tot ce ține de server e în `deploy/` și în cele trei fișiere `.env`. Pe ins
 cu aceleași fișiere `.env`; tunelul se mută singur (același token). Adaugă IP-ul noii instanțe în
 Brevo › _Authorized IPs_. Oprește instanța veche după ce noua arată `healthy`; dacă n-o mai
 folosești, șterge-o (_Terminate_), ca să nu ocupe din limitele Always Free.
+
+---
+
+## 10. Statistici de vizitare: Umami (opțional)
+
+Umami rulează pe aceeași instanță, în două containere (`umami`, `umami-db`), în profilul `stats` din
+`deploy/docker-compose.yml`. Fără profilul activ, nimic nu se schimbă: `update.sh` și
+`docker compose up -d` nu le ating, iar site-ul nu încarcă niciun script de măsurare.
+
+```
+Browser ──▶ memories.avify.ro/stats/script.js, /stats/api/send ──▶ web ──(rețeaua internă)──▶ umami ──▶ umami-db
+Tu      ──▶ memories-stats.avify.ro (panoul, în spatele Cloudflare Access) ──tunel──▶ umami
+```
+
+Browserul vorbește doar cu domeniul aplicației. Aplicația (`apps/web/app/stats/*`) transmite spre
+Umami doar vizitele de pe paginile publice (`/`, `/privacy`, `/terms`, `/login`), doar cu parametrii
+`utm_*`, fără cookie-uri și fără antetele browserului; IP-ul și browserul trec în antete, nu în
+corp. Paginile invitaților (`/e/…`), ale organizatorilor și ale administratorilor nu încarcă
+scriptul și, chiar dacă ar trimite ceva, serverul oprește trimiterea.
+
+### Pornirea
+
+1. În `deploy/.env` adaugă (valorile le generezi cu comenzile din comentariile din `.env.example`):
+
+   ```
+   COMPOSE_PROFILES=stats
+   UMAMI_DB_PASSWORD=…        # openssl rand -hex 16
+   UMAMI_APP_SECRET=…         # openssl rand -hex 32
+   ```
+
+2. `cd ~/memories/deploy && git pull && docker compose up -d`. `docker compose ps` arată `umami` și
+   `umami-db` ca `healthy` după un minut.
+3. **Panoul:** în Cloudflare, _Zero Trust › Networks › Tunnels › `memories` › Routes › Add route ›
+   Published application_: _Subdomain_ `memories-stats`, _Domain_ `avify.ro`, _Service URL_
+   **`http://umami:3000`**. Subdomeniul rămâne la un singur nivel (`memories-stats.avify.ro`, nu
+   `stats.memories.avify.ro`): certificatul gratuit Cloudflare acoperă doar un nivel. Verifică în
+   _DNS_ că a apărut `CNAME`-ul cu proxy activ.
+4. **Acces numai pentru tine:** _Zero Trust › Access › Applications › Add › Self-hosted_, domeniul
+   `memories-stats.avify.ro`, politică _Allow_ doar pentru adresa ta de email (cod pe email).
+   Panoul nu se mai deschide pentru nimeni altcineva, nici cu parola Umami.
+5. **În Umami** (`https://memories-stats.avify.ro`, utilizatorul `admin`, parola inițială `umami`):
+   schimbă parola din _Settings › Profile_; _Settings › Websites › Add website_ (nume „Memories”,
+   domeniu `memories.avify.ro`); din _Edit_ copiază **Website ID**.
+6. În `deploy/web.env` pune `UMAMI_WEBSITE_ID=<id-ul>`, apoi
+   `docker compose up -d --force-recreate web`.
+7. Verifică: deschide pagina principală cu `?utm_source=test&utm_content=verificare`; în Umami,
+   _Realtime_ arată vizita, cu sursa `test`. Pe o pagină de invitat (`/e/…`) nu apare nimic și
+   în _Network_ din browser nu există cereri spre `/stats/`.
+
+### Oprirea de urgență
+
+Șterge (sau golește) `UMAMI_WEBSITE_ID` din `web.env` și `docker compose up -d --force-recreate web`:
+scriptul dispare de pe site fără un deploy nou. Datele din Umami rămân.
+
+### Retenția: 12 luni
+
+Politica de confidențialitate promite 12 luni, iar Umami nu curăță singur. Lunar, din `crontab -e`:
+
+```cron
+0 4 1 * * /home/ubuntu/memories/deploy/umami-retention.sh >> /home/ubuntu/umami-retention.log 2>&1
+```
+
+### Backup
+
+Baza Umami e separată de Supabase. Pierderea ei nu strică aplicația, doar istoricul statisticilor.
+Un export, de rulat din când în când sau din cron:
+
+```sh
+cd ~/memories/deploy && docker compose exec -T umami-db pg_dump -U umami umami | gzip > ~/umami-$(date +%F).sql.gz
+```
+
+### Actualizarea Umami
+
+Imaginea e fixată cu digest (`docker-compose.yml`): `update.sh` o aduce, dar nu o schimbă singur.
+Pentru o versiune nouă, înlocuiești digestul (`docker buildx imagetools inspect
+ghcr.io/umami-software/umami:postgresql-latest`, rândul `Digest`), apoi `docker compose up -d`.
+Umami își migrează singur baza la pornire; fă un backup înainte.
+
+### Probleme frecvente
+
+| Simptom | Cauza |
+| --- | --- |
+| `docker compose up -d` nu pornește `umami` | lipsește `COMPOSE_PROFILES=stats` din `deploy/.env` |
+| `umami-db` repornește mereu | `UMAMI_DB_PASSWORD` lipsește sau s-a schimbat după prima pornire (parola rămâne cea din volum) |
+| nicio vizită în Umami, scriptul se încarcă | `UMAMI_WEBSITE_ID` din `web.env` nu e al site-ului din panou, sau domeniul site-ului nu e cel din `APP_URL` |
+| `/stats/script.js` dă 404 | `UMAMI_WEBSITE_ID` gol, sau `web` nu a fost recreat după ce l-ai completat |
+| `/stats/script.js` dă 502 | `umami` nu rulează încă: `docker compose logs umami` |
+| toate vizitele au același vizitator | `x-forwarded-for` nu ajunge la Umami: verifică `TRUSTED_IP_HEADER` în compose și `CLIENT_IP_HEADER` pe `umami` |

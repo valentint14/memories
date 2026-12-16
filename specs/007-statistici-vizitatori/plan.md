@@ -1,6 +1,6 @@
 # Plan de implementare: statistici despre vizitatori
 
-**Data:** 2026-12-16 · **Stare:** propunere, neîncepută
+**Data:** 2026-12-16 · **Stare:** etapa 0 făcută (#94); etapa 1 implementată (vezi „Abateri față de plan” la sfârșit); etapa 2 neîncepută
 
 **Scopul:** să știm de unde vin vizitatorii site-ului, cât stau, ce citesc și cât de mulți ajung să creeze un eveniment și să plătească. Totul fără cookie-uri de analiză și fără date despre invitați.
 
@@ -75,9 +75,9 @@ Am verificat în sursa Umami v3.5.1 (2 decembrie 2026):
 - **Eticheta imaginii:** de verificat pe ghcr dacă există `postgresql-v3.5.1`. Dacă nu, fixăm digestul.
 - **Dependabot:** `.github/dependabot.yml` urmărește deja `deploy/docker-compose.yml`; verificăm că prinde și imaginile noi.
 
-### 1.3 Panoul de statistici: `stats.memories.avify.ro`
+### 1.3 Panoul de statistici: `memories-stats.avify.ro`
 
-- **Tunel:** în Cloudflare Zero Trust › Tunnels › tunelul existent, se adaugă un „public hostname” `stats.memories.avify.ro` → `http://umami:3000`. Se face din interfață; compose-ul nu se schimbă.
+- **Tunel:** în Cloudflare Zero Trust › Tunnels › tunelul existent, se adaugă un „public hostname” `memories-stats.avify.ro` → `http://umami:3000`. Se face din interfață; compose-ul nu se schimbă.
 - **Acces:** recomand **Cloudflare Access** pe acest hostname (gratuit până la 50 de utilizatori), cu cod pe email doar pentru adresa ta. Panoul nu mai e expus public nici dacă parola Umami ar fi slabă.
 - **La prima pornire:**
   - schimbi parola implicită `admin`/`umami`;
@@ -313,7 +313,7 @@ alter table public.event_acquisition enable row level security;  -- fără polit
 |---|---|
 | Înainte de PR 1 | Decizi: Cloudflare Access pe `stats.` (recomandat) și 12 luni de retenție. |
 | După merge PR 1 | Pe server:<ol><li>creezi `umami.env` (`DATABASE_URL`, `APP_SECRET`) și `umami-db.env`;</li><li>`docker compose pull && docker compose up -d`.</li></ol> |
-| | În Cloudflare: hostname-ul `stats.memories.avify.ro` → `http://umami:3000` și politica Access. |
+| | În Cloudflare: hostname-ul `memories-stats.avify.ro` → `http://umami:3000` și politica Access. |
 | | În Umami:<ol><li>schimbi parola `admin`;</li><li>creezi site-ul și copiezi `website-id` în `web.env` ca `UMAMI_WEBSITE_ID`;</li><li>`docker compose up -d web`.</li></ol> |
 | | Configurezi pâlnia și obiectivele din 1.5 (îți dau pașii exact). |
 | După merge PR 2 | `supabase db push` din `main`. |
@@ -336,3 +336,17 @@ alter table public.event_acquisition enable row level security;  -- fără polit
 3. **Etapa 2**, PR 2: sursa și venitul pe sursă.
 
 **Total:** ~3,5–4 zile de lucru în cod, în trei PR-uri independente.
+
+---
+
+## Abateri față de plan (etapa 1, implementată)
+
+- **Panoul:** `memories-stats.avify.ro`, nu `stats.memories.avify.ro`. Certificatul gratuit Cloudflare acoperă un singur nivel de subdomeniu.
+- **Profil compose:** serviciile `umami` și `umami-db` sunt în profilul `stats` (`COMPOSE_PROFILES=stats` în `deploy/.env`). Așa `update.sh` și `docker compose up -d` nu le ating până nu le activezi, iar lipsa fișierelor lor nu strică actualizarea.
+- **Imaginea Umami:** `postgresql-latest`, fixată cu digest. Registrul GitHub nu are etichete de versiune peste `postgresql-3.0.0`, iar `3.0.0` nu e sigur că cunoaște `SALT_ROTATION`. Versiunea exactă a digestului se vede în panou, la _Settings_; verifică-o la prima pornire.
+- **Filtrul de confidențialitate** rulează și pe server (`app/stats/api/send`), nu doar în browser: serverul oprește orice vizită din afara celor patru pagini publice, păstrează doar câmpurile cunoscute (nu `ip` sau `userAgent`) și trimite spre Umami doar parametrii `utm_*`.
+- **Evenimente:**
+  - `video-pornit`, `video-terminat`, `preturi-vazute`, `link-preturi` (linkul „Prețuri” din antet), `cta-creeaza` cu `loc=preturi` (butonul din secțiunea de prețuri; pagina nu are alt buton spre formular), `timp-pe-pagina`;
+  - `formular-trimis` se trimite la fiecare încercare de trimitere a formularului (inclusiv cele respinse de validare), pentru că trimiterea reușită se termină cu o redirecționare spre altă pagină. Numărul real de evenimente create vine din etapa 2.
+- **Timp pe pagină:** se trimite o dată per pagină, la prima ieșire din tab (sau la schimbarea paginii); dacă vizitatorul revine în tab, nu se mai trimite a doua oară.
+- **Politica de confidențialitate** `2026-12-16` (migrarea `20261216000100_legal_stats.sql`): versiune nouă, deci organizatorii o reacceptă la următoarea folosire.

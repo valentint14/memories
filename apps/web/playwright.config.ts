@@ -30,11 +30,13 @@ const extraServers: { name: string; port: number; match: RegExp; env: Record<str
   // Limita de producție, explicit: `.env.local` o ridică pentru testarea de mână.
   { name: "limits", port: 3001, match: /abuse-limits\.spec\.ts/, env: { RATE_LIMIT_IP_PER_HOUR: "20" } },
   { name: "captcha-reject", port: 3002, match: /captcha-reject\.spec\.ts/, env: { TURNSTILE_SECRET_KEY: "2x0000000000000000000000000000000AA" } },
+  // Statisticile de vizitare (Umami): un Umami fals (tests/e2e/support/umami-fake.mjs), pe un server cu statisticile pornite.
+  { name: "stats", port: 3004, match: /stats\.spec\.ts/, env: { UMAMI_WEBSITE_ID: "e2e-website-id", UMAMI_INTERNAL_URL: "http://127.0.0.1:12112" } },
   ...(process.env.CI || process.env.E2E_TURNSTILE_SMOKE === "1"
     ? [{ name: "turnstile-smoke", port: 3003, match: /turnstile-widget\.spec\.ts/, env: { TURNSTILE_OFFLINE: "", RATE_LIMIT_IP_PER_HOUR: "100000" } }]
     : []),
 ];
-const EXTRA = /(abuse-limits|captcha-reject|turnstile-widget)\.spec\.ts/;
+const EXTRA = /(abuse-limits|captcha-reject|turnstile-widget|stats)\.spec\.ts/;
 
 const webServer: PlaywrightTestConfig["webServer"] = process.env.E2E_BASE_URL
   ? undefined
@@ -43,6 +45,13 @@ const webServer: PlaywrightTestConfig["webServer"] = process.env.E2E_BASE_URL
         // Stripe fals cu stare (003, research R9): sesiuni Checkout cu id-uri unice, „plătibile” din teste.
         command: "node tests/e2e/support/stripe-fake.mjs",
         url: "http://127.0.0.1:12111/health",
+        reuseExistingServer: !process.env.CI,
+        timeout: 30_000,
+      },
+      {
+        // Umami fals (statistici de vizitare): colectorul și trackerul, cu cererile primite la îndemâna testelor.
+        command: "node tests/e2e/support/umami-fake.mjs",
+        url: "http://127.0.0.1:12112/health",
         reuseExistingServer: !process.env.CI,
         timeout: 30_000,
       },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Analytics } from "@/components/analytics/Analytics";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { TurnstileField } from "@/components/security/TurnstileField";
 import { AuthPage, authIntro } from "@/components/ui/AuthPage";
@@ -23,6 +24,7 @@ export default async function LoginPage({
   const params = await searchParams;
   return (
     <AuthPage title={t("login.title")} intro={<p className={authIntro}>{t("login.intro")}</p>}>
+      <Analytics />
       {params.error === "link" && (
         <p role="alert" className={ui.alert}>
           {t("login.linkInvalid")}
