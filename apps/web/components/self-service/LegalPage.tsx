@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { Analytics } from "@/components/analytics/Analytics";
 import { formatDate, t } from "@/lib/i18n";
 import { currentLegalVersions, legalText, type LegalKind } from "@/lib/legal";
 import { LegalDocument } from "./LegalDocument";
@@ -9,5 +10,10 @@ export async function LegalPage({ kind }: { kind: LegalKind }) {
   await connection();
   const versions = await currentLegalVersions();
   const source = await legalText(kind, versions[kind]);
-  return <LegalDocument source={source} effective={t("legal.version", { date: formatDate(versions.effectiveAt[kind]) })} />;
+  return (
+    <>
+      <Analytics />
+      <LegalDocument source={source} effective={t("legal.version", { date: formatDate(versions.effectiveAt[kind]) })} />
+    </>
+  );
 }

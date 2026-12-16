@@ -5,7 +5,7 @@ import { closePool, createTestEvent, organizerClient, randomEmail, sql, type Sup
 afterAll(closePool);
 
 const TERMS = "2026-12-12";
-const PRIVACY = "2026-12-13";
+const PRIVACY = "2026-12-16";
 
 function inDays(days: number): string {
   return new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);

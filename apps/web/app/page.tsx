@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { Analytics } from "@/components/analytics/Analytics";
 import { SiteHeader } from "@/components/nav/SiteHeader";
 import { TurnstileField } from "@/components/security/TurnstileField";
 import { CreateEventForm } from "@/components/self-service/CreateEventForm";
@@ -52,6 +53,7 @@ export default async function HomePage() {
   return (
     <div className="flex flex-1 flex-col">
       <SiteHeader context="public" email={signedInEmail} />
+      <Analytics />
 
       {/* Prezentarea (cu video-ul alături), formularul ca bandă pe toată lățimea, pașii, apoi prețul. */}
       <main id="continut" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10 sm:px-8 sm:py-14">

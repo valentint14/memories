@@ -27,7 +27,7 @@ async function awaitingEvent(eventDate: string): Promise<string> {
     p_name: "Nuntă de activat",
     p_event_date: eventDate,
     p_terms_version: "2026-12-12",
-    p_privacy_version: "2026-12-13",
+    p_privacy_version: "2026-12-16",
   });
   if (error) throw new Error(error.message);
   return data;

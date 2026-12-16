@@ -121,7 +121,7 @@ export function PublicAction({ signedIn, adminLabel }: { signedIn: boolean; admi
   // Autentificat, pe telefon, antetul ar avea prea multe linkuri: acolo „Prețuri” apare doar de la `sm`.
   return (
     <div className="flex items-center gap-5 text-sm">
-      <Link href="/#pret" className={signedIn ? `${ui.link} hidden sm:inline` : ui.link}>
+      <Link href="/#pret" data-umami-event="link-preturi" className={signedIn ? `${ui.link} hidden sm:inline` : ui.link}>
         {t("home.pricing.nav")}
       </Link>
       {signedIn ? (

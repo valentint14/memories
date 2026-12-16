@@ -12,6 +12,9 @@ const HOUR = 3_600_000;
 
 async function expectAccessible(page: Page, label: string): Promise<void> {
   await waitForHydration(page);
+  // După o navigare din acțiune de server (redirect), documentul rămâne același, deci hidratarea e
+  // deja marcată, iar titlul paginii noi apare cu o clipă după conținut: fără titlu, `document-title` pică.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const summary = results.violations.map((v) => `${v.id} (${v.impact ?? "?"}): ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
   expect(summary, label).toEqual([]);

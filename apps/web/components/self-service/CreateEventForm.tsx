@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, type ReactNode } from "react";
+import { track } from "@/lib/analytics/track";
 import { requestEventCreationForm, type FormState } from "@/lib/actions/self-service";
 import { useFocusFirstError } from "@/lib/focus-first-error";
 import { t, type MessageKey } from "@/lib/i18n";
@@ -42,7 +43,15 @@ export function CreateEventForm({
   const formRef = useFocusFirstError<HTMLFormElement>(state.status === "error" ? state : null);
 
   return (
-    <form ref={formRef} action={action} noValidate className={ui.sheetForm}>
+    <form
+      ref={formRef}
+      action={action}
+      onSubmit={() => {
+        track("formular-trimis");
+      }}
+      noValidate
+      className={ui.sheetForm}
+    >
       <input type="hidden" name="termsVersion" value={termsVersion} />
       <input type="hidden" name="privacyVersion" value={privacyVersion} />
 

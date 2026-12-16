@@ -1,3 +1,4 @@
+import { ViewTracker } from "@/components/analytics/ViewTracker";
 import { formatBytes, formatLei, t, tp, type MessageKey } from "@/lib/i18n";
 import type { PublicPricing } from "@/lib/pricing";
 import { ui } from "@/lib/ui";
@@ -24,6 +25,7 @@ export function PricingSection({ pricing, formAnchor }: { pricing: PublicPricing
 
   return (
     <section id={PRICING_ANCHOR} aria-labelledby="pret-title" className="flex scroll-mt-20 flex-col gap-6">
+      <ViewTracker targetId={PRICING_ANCHOR} event="preturi-vazute" />
       <div className="flex flex-col gap-3">
         <p className={`${ui.kicker} text-accent`}>{t("home.pricing.kicker")}</p>
         <h2 id="pret-title" className="font-serif text-3xl leading-tight text-balance sm:text-4xl">
@@ -65,7 +67,12 @@ export function PricingSection({ pricing, formAnchor }: { pricing: PublicPricing
 
         <div className="flex flex-col gap-4 border-t border-rule p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="leading-relaxed">{t("home.pricing.free")}</p>
-          <a href={`#${formAnchor}`} className={`${ui.buttonSecondary} shrink-0`}>
+          <a
+            href={`#${formAnchor}`}
+            data-umami-event="cta-creeaza"
+            data-umami-event-loc="preturi"
+            className={`${ui.buttonSecondary} shrink-0`}
+          >
             {t("home.pricing.create")}
           </a>
         </div>

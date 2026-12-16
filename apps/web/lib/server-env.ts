@@ -75,4 +75,14 @@ export const serverEnv = {
     if (!Number.isInteger(value) || value < 1) throw new Error("RATE_LIMIT_DISCOUNT_IP_PER_HOUR trebuie să fie un întreg pozitiv");
     return value;
   },
+  /** Id-ul site-ului din Umami (statistici de vizitare); gol = statisticile sunt oprite și scriptul nu se încarcă. */
+  get umamiWebsiteId(): string | null {
+    const value = process.env.UMAMI_WEBSITE_ID?.trim();
+    return value === undefined || value === "" ? null : value;
+  },
+  /** Adresa Umami în rețeaua internă (ex. `http://umami:3000`); fără ea, rutele `/stats/*` răspund 404. */
+  get umamiInternalUrl(): URL | null {
+    const raw = process.env.UMAMI_INTERNAL_URL?.trim();
+    return raw === undefined || raw === "" ? null : new URL(raw);
+  },
 };
