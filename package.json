@@ -27,7 +27,7 @@
     "globals": "17.15.0",
     "otpauth": "9.6.0",
     "pg": "8.23.1",
-    "supabase": "2.117.0",
+    "supabase": "3.6.0",
     "typescript": "6.0.3",
     "typescript-7": "npm:typescript@7.0.2",
     "typescript-eslint": "8.75.0",
